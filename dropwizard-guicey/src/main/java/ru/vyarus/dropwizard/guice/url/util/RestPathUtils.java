@@ -34,7 +34,7 @@ public final class RestPathUtils {
      *                                         hierarchy
      */
     public static String getResourcePath(final Class<?> resource) {
-        return getResourcePath(null, resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,9 +50,8 @@ public final class RestPathUtils {
      * @throws java.lang.IllegalStateException if {@link jakarta.ws.rs.Path} annotation not found in resource class
      *                                         hierarchy
      */
-    public static String getResourcePath(final @Nullable String basePath, final Class<?> resource,
-                                         final Object... args) {
-        return buildPath(basePath, resource, args).buildTemplate();
+    public static String getResourcePath(@Nullable final String basePath, final Class<?> resource, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +64,7 @@ public final class RestPathUtils {
      *                                         hierarchy
      */
     public static <T> RestPathBuilder<T> buildPath(final Class<T> resource) {
-        return buildPath(null, resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,10 +78,8 @@ public final class RestPathUtils {
      * @throws java.lang.IllegalStateException if {@link jakarta.ws.rs.Path} annotation not found in resource class
      *                                         hierarchy
      */
-    public static <T> RestPathBuilder<T> buildPath(final @Nullable String basePath, final Class<T> resource,
-                                                   final Object... args) {
-        // no injector provider - no ParamConverter support
-        return new RestPathBuilder<>(basePath != null ? String.format(basePath, args) : null, null, resource, false);
+    public static <T> RestPathBuilder<T> buildPath(@Nullable final String basePath, final Class<T> resource, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,9 +94,7 @@ public final class RestPathUtils {
      * @return builder to specify path or query params
      * @param <T> sub-resource type
      */
-    public static <T> RestPathBuilder<T> buildSubResourcePath(final @Nullable String basePath,
-                                                              final Class<T> subResource, final Object... args) {
-        // no injector provider - no ParamConverter support
-        return new RestPathBuilder<>(basePath != null ? String.format(basePath, args) : null, null, subResource, true);
+    public static <T> RestPathBuilder<T> buildSubResourcePath(@Nullable final String basePath, final Class<T> subResource, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

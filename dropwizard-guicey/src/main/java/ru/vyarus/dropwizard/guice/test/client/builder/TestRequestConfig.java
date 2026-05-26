@@ -11,7 +11,6 @@ import ru.vyarus.dropwizard.guice.test.client.builder.util.RequestModifierSource
 import ru.vyarus.dropwizard.guice.test.client.builder.util.TestRequestConfigPrinter;
 import ru.vyarus.dropwizard.guice.test.client.builder.util.conf.JerseyRequestConfigurer;
 import ru.vyarus.dropwizard.guice.test.client.util.SourceAwareValue;
-
 import java.text.DateFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -49,31 +48,44 @@ import java.util.stream.Collectors;
  * @author Vyacheslav Rusakov
  * @since 13.09.2025
  */
-@SuppressWarnings({"PMD.GodClass", "PMD.TooManyMethods", "PMD.ExcessivePublicCount", "PMD.CouplingBetweenObjects",
-        "PMD.CyclomaticComplexity", "checkstyle:OverloadMethodsDeclarationOrder"})
+@SuppressWarnings({ "PMD.GodClass", "PMD.TooManyMethods", "PMD.ExcessivePublicCount", "PMD.CouplingBetweenObjects", "PMD.CyclomaticComplexity", "checkstyle:OverloadMethodsDeclarationOrder" })
 public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consumer<Invocation.Builder> {
 
     // suppliers used for "defaults" case
     private final Map<String, SourceAwareValue<Object>> queryParams = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Object>> matrixParams = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Object>> pathParams = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Object>> headers = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Cookie>> cookies = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Object>> properties = new LinkedHashMap<>();
+
     // jersey extensions registration (normally registered with .register())
     private final Map<Class<?>, SourceAwareValue<?>> extensions = new LinkedHashMap<>();
 
     private final List<SourceAwareValue<Function<WebTarget, WebTarget>>> pathModifiers = new ArrayList<>();
+
     private final List<SourceAwareValue<Consumer<Invocation.Builder>>> requestModifiers = new ArrayList<>();
 
     private SourceAwareValue<String[]> acceptHeader;
+
     private SourceAwareValue<String[]> languageHeader;
+
     private SourceAwareValue<String[]> encondingHeader;
+
     private SourceAwareValue<CacheControl> cache;
+
     // used for form fields serialization
     private SourceAwareValue<DateFormat> dateFormatter;
+
     private SourceAwareValue<DateTimeFormatter> dateTimeFormatter;
+
     private boolean debugEnabled;
+
     private Consumer<RequestTracker> requestAssertion;
 
     /**
@@ -82,7 +94,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @param base base configuration (optional) to copy values from
      */
     @SuppressWarnings("PMD.ConstructorCallsOverridableMethod")
-    public TestRequestConfig(final @Nullable TestRequestConfig base) {
+    public TestRequestConfig(@Nullable final TestRequestConfig base) {
         configurePath(this);
         configureRequest(this);
         if (base != null) {
@@ -97,8 +109,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig configurePath(final Function<WebTarget, WebTarget> modifier) {
-        pathModifiers.add(value(() -> modifier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,8 +119,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig configureRequest(final Consumer<Invocation.Builder> modifier) {
-        requestModifiers.add(value(() -> modifier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +133,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @see org.glassfish.jersey.client.ClientProperties
      */
     public TestRequestConfig property(final String name, final Object value) {
-        return property(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,8 +148,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @see org.glassfish.jersey.client.ClientProperties
      */
     public TestRequestConfig property(final String name, final Supplier<Object> supplier) {
-        properties.put(name, value(supplier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +164,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @SuppressWarnings("unchecked")
     public <K> TestRequestConfig register(final Class<K> type) {
-        return register(type, () -> (K) type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,7 +181,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @SuppressWarnings("unchecked")
     public <K> TestRequestConfig register(final K extension) {
-        return register((Class<K>) extension.getClass(), () -> extension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,9 +197,8 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @param <K>      extension type
      * @return builder instance for chained calls
      */
-    public <K> TestRequestConfig register(final Class<K> type, final @Nullable Supplier<K> supplier) {
-        extensions.put(type, value(supplier));
-        return this;
+    public <K> TestRequestConfig register(final Class<K> type, @Nullable final Supplier<K> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,8 +211,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @see jakarta.ws.rs.core.MediaType
      */
     public TestRequestConfig accept(final String... accept) {
-        this.acceptHeader = value(() -> accept);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,8 +224,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig acceptLanguage(final String... language) {
-        this.languageHeader = value(() -> language);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,8 +237,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig acceptEncoding(final String... encoding) {
-        this.encondingHeader = value(() -> encoding);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,8 +250,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig cacheControl(final String cacheControl) {
-        return cacheControl(RuntimeDelegate.getInstance().createHeaderDelegate(CacheControl.class)
-                .fromString(cacheControl));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,8 +263,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig cacheControl(final CacheControl cacheControl) {
-        this.cache = cacheControl == null ? null : value(() -> cacheControl);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,9 +280,8 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig queryParam(final String name, final Object value) {
-        return queryParam(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Configure request query parameter ({@link jakarta.ws.rs.client.WebTarget#queryParam(String, Object...)}).
@@ -295,8 +297,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig queryParam(final String name, final Supplier<Object> supplier) {
-        this.queryParams.put(name, value(supplier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,7 +312,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig pathParam(final String name, final Object value) {
-        return pathParam(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -323,8 +324,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig pathParam(final String name, final Supplier<Object> supplier) {
-        this.pathParams.put(name, value(supplier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,9 +341,8 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig matrixParam(final String name, final Object value) {
-        return matrixParam(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Configure request matrix parameter ({@link jakarta.ws.rs.client.WebTarget#matrixParam(String, Object...)}).
@@ -359,8 +358,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig matrixParam(final String name, final Supplier<Object> supplier) {
-        this.matrixParams.put(name, value(supplier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,7 +371,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig header(final String name, final Object value) {
-        return header(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,8 +384,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig header(final String name, final Supplier<Object> supplier) {
-        this.headers.put(name, value(supplier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,7 +399,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @see jakarta.ws.rs.core.NewCookie
      */
     public TestRequestConfig cookie(final Cookie cookie) {
-        return cookie(cookie.getName(), () -> cookie);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -416,8 +413,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @see jakarta.ws.rs.core.NewCookie
      */
     public TestRequestConfig cookie(final String name, final Supplier<Cookie> supplier) {
-        this.cookies.put(name, value(supplier));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -428,8 +424,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig formDateFormatter(final DateFormat formatter) {
-        this.dateFormatter = value(() -> formatter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -440,8 +435,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig formDateTimeFormatter(final DateTimeFormatter formatter) {
-        this.dateTimeFormatter = value(() -> formatter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -451,8 +445,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig debug(final boolean debug) {
-        this.debugEnabled = debug;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -467,9 +460,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig assertRequest(final Consumer<RequestTracker> assertion) {
-        debug(true);
-        this.requestAssertion = assertion;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,23 +471,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @SuppressWarnings("PMD.SystemPrintln")
     public Invocation.Builder applyRequestConfiguration(final WebTarget webTarget) {
-        WebTarget target = webTarget;
-        if (debugEnabled) {
-            final RequestTracker tracker = new RequestTracker();
-            target = tracker.track(webTarget, () -> {
-                System.out.println("Request configuration: \n" + printConfiguration());
-                System.out.println("Jersey request configuration: \n" + tracker.getLog());
-                if (requestAssertion != null) {
-                    requestAssertion.accept(tracker);
-                }
-            });
-        }
-        for (Supplier<Function<WebTarget, WebTarget>> fun : pathModifiers) {
-            target = fun.get().apply(target);
-        }
-        final Invocation.Builder request = target.request();
-        requestModifiers.forEach(fun -> fun.get().accept(request));
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -505,176 +480,134 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return builder instance for chained calls
      */
     public TestRequestConfig clear() {
-        queryParams.clear();
-        matrixParams.clear();
-        pathParams.clear();
-        headers.clear();
-        cookies.clear();
-        properties.clear();
-        extensions.clear();
-        acceptHeader = null;
-        languageHeader = null;
-        encondingHeader = null;
-        pathModifiers.subList(1, pathModifiers.size()).clear();
-        requestModifiers.subList(1, requestModifiers.size()).clear();
-        dateFormatter = null;
-        dateTimeFormatter = null;
-        cache = null;
-        debugEnabled = false;
-        requestAssertion = null;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if any configuration applied, false otherwise
      */
-    @SuppressWarnings({"checkstyle:CyclomaticComplexity", "checkstyle:BooleanExpressionComplexity"})
+    @SuppressWarnings({ "checkstyle:CyclomaticComplexity", "checkstyle:BooleanExpressionComplexity" })
     public boolean hasConfiguration() {
-        return !queryParams.isEmpty()
-                || !matrixParams.isEmpty()
-                || !pathParams.isEmpty()
-                || !headers.isEmpty()
-                || !cookies.isEmpty()
-                || !properties.isEmpty()
-                || !extensions.isEmpty()
-                || acceptHeader != null
-                || languageHeader != null
-                || encondingHeader != null
-                // config is a modifier itself
-                || pathModifiers.size() > 1
-                || requestModifiers.size() > 1
-                || dateFormatter != null
-                || dateTimeFormatter != null
-                || cache != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return render configured values as string
      */
     public String printConfiguration() {
-        return TestRequestConfigPrinter.print(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured query parameter names or empty set if not configured
      */
     public Set<String> getConfiguredQueryParams() {
-        return queryParams.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured query parameters map or empty map if not configured
      */
     public Map<String, Object> getConfiguredQueryParamsMap() {
-        final Map<String, Object> res = new HashMap<>();
-        queryParams.forEach((key, value) -> res.put(key, value.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return query parameters with declaration sources or empty map if not configured
      */
     public Map<String, SourceAwareValue<Object>> getConfiguredQueryParamsSource() {
-        return queryParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured matrix parameter names or empty set if not configured
      */
     public Set<String> getConfiguredMatrixParams() {
-        return matrixParams.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured matrix parameters map or empty map if not configured
      */
     public Map<String, Object> getConfiguredMatrixParamsMap() {
-        final Map<String, Object> res = new HashMap<>();
-        matrixParams.forEach((key, value) -> res.put(key, value.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return matrix parameters with declaration sources or empty map if not configured
      */
     public Map<String, SourceAwareValue<Object>> getConfiguredMatrixParamsSource() {
-        return matrixParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured header names or empty set if not configured
      */
     public Set<String> getConfiguredHeaders() {
-        return headers.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured headers map or empty map if not configured
      */
     public Map<String, Object> getConfiguredHeadersMap() {
-        final Map<String, Object> res = new HashMap<>();
-        headers.forEach((key, value) -> res.put(key, value.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured headers with declaration sources or empty map if not configured
      */
     public Map<String, SourceAwareValue<Object>> getConfiguredHeadersSource() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured cookie names or empty set if not configured
      */
     public Set<String> getConfiguredCookies() {
-        return cookies.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured cookies map or empty map if not configured
      */
     public Map<String, Cookie> getConfiguredCookiesMap() {
-        final Map<String, Cookie> res = new HashMap<>();
-        cookies.forEach((key, value) -> res.put(key, value.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured cookie with declaration sources or empty map if not configured
      */
     public Map<String, SourceAwareValue<Cookie>> getConfiguredCookiesSource() {
-        return cookies;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured property names or empty set if not configured
      */
     public Set<String> getConfiguredProperties() {
-        return properties.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured properties map or empty map if not configured
      */
     public Map<String, Object> getConfiguredPropertiesMap() {
-        final Map<String, Object> res = new HashMap<>();
-        properties.forEach((key, value) -> res.put(key, value.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured properties with declaration sources or empty map if not configured.
      */
     public Map<String, SourceAwareValue<Object>> getConfiguredPropertiesSource() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured extension classes or empty set if not configured.
      */
     public Set<Class<?>> getConfiguredExtensions() {
-        return extensions.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -683,46 +616,42 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      * @return configured extensions map or empty map if not configured
      */
     public Map<Class<?>, Object> getConfiguredExtensionsMap() {
-        final Map<Class<?>, Object> res = new HashMap<>();
-        extensions.forEach((key, value) -> res.put(key, value.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured extensions with declaration sources or empty map if not configured
      */
     public Map<Class<?>, SourceAwareValue<?>> getConfiguredExtensionsSource() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured path param names or empty set if not configured
      */
     public Set<String> getConfiguredPathParams() {
-        return pathParams.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured path params map or empty map if not configured
      */
     public Map<String, Object> getConfiguredPathParamsMap() {
-        final Map<String, Object> res = new HashMap<>();
-        pathParams.forEach((key, value) -> res.put(key, value.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured path params with declaration sources or empty map if not configured
      */
     public Map<String, SourceAwareValue<Object>> getConfiguredPathParamsSource() {
-        return pathParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured accept media types or empty list if not configured
      */
     public List<String> getConfiguredAccepts() {
-        return acceptHeader == null ? Collections.emptyList() : Arrays.asList(acceptHeader.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -730,14 +659,14 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public SourceAwareValue<String[]> getConfiguredAcceptsSource() {
-        return acceptHeader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured languages or empty list if not configured
      */
     public List<String> getConfiguredLanguages() {
-        return languageHeader == null ? Collections.emptyList() : Arrays.asList(languageHeader.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -745,14 +674,14 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public SourceAwareValue<String[]> getConfiguredLanguagesSource() {
-        return languageHeader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured accept languages or empty list if not configured
      */
     public List<String> getConfiguredEncodings() {
-        return encondingHeader == null ? Collections.emptyList() : Arrays.asList(encondingHeader.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -760,7 +689,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public SourceAwareValue<String[]> getConfiguredEncodingsSource() {
-        return encondingHeader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -768,7 +697,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public DateFormat getConfiguredFormDateFormatter() {
-        return dateFormatter == null ? null : dateFormatter.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -776,7 +705,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public SourceAwareValue<DateFormat> getConfiguredFormDateFormatterSource() {
-        return dateFormatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,7 +713,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public DateTimeFormatter getConfiguredFormDateTimeFormatter() {
-        return dateTimeFormatter == null ? null : dateTimeFormatter.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -792,7 +721,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public SourceAwareValue<DateTimeFormatter> getConfiguredFormDateTimeFormatterSource() {
-        return dateTimeFormatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -800,7 +729,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public CacheControl getConfiguredCacheControl() {
-        return cache == null ? null : cache.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -808,50 +737,42 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Nullable
     public SourceAwareValue<CacheControl> getConfiguredCacheControlSource() {
-        return cache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return custom path modifiers (excluding config object itself)
      */
     public List<Function<WebTarget, WebTarget>> getConfiguredPathModifiers() {
-        return pathModifiers.size() == 1 ? Collections.emptyList()
-                : pathModifiers.subList(1, pathModifiers.size())
-                .stream().map(SourceAwareValue::get)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured path modifiers with declaration sources or empty list
      */
     public List<? extends SourceAwareValue<Function<WebTarget, WebTarget>>> getConfiguredPathModifiersSource() {
-        return pathModifiers.size() == 1 ? Collections.emptyList()
-                : pathModifiers.subList(1, pathModifiers.size());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return custom request modifiers (excluding config object itself)
      */
     public List<Consumer<Invocation.Builder>> getConfiguredRequestModifiers() {
-        return requestModifiers.size() == 1 ? Collections.emptyList()
-                : requestModifiers.subList(1, requestModifiers.size())
-                .stream().map(SourceAwareValue::get)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured request modifiers with declaration sources or empty list
      */
     public List<? extends SourceAwareValue<Consumer<Invocation.Builder>>> getConfiguredRequestModifiersSource() {
-        return requestModifiers.size() == 1 ? Collections.emptyList()
-                : requestModifiers.subList(1, requestModifiers.size());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if debug enabled
      */
     public boolean isDebugEnabled() {
-        return debugEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -864,26 +785,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Override
     public WebTarget apply(final WebTarget webTarget) {
-        WebTarget target = webTarget;
-        if (!pathParams.isEmpty()) {
-            target = target.resolveTemplatesFromEncoded(getConfiguredPathParamsMap());
-        }
-        if (!queryParams.isEmpty()) {
-            target = JerseyRequestConfigurer.applyQueryParams(target, queryParams);
-        }
-        if (!matrixParams.isEmpty()) {
-            target = JerseyRequestConfigurer.applyMatrixParams(target, matrixParams);
-        }
-        if (!properties.isEmpty()) {
-            for (Map.Entry<String, ? extends Supplier<Object>> entry : properties.entrySet()) {
-                target.property(entry.getKey(), entry.getValue().get());
-            }
-        }
-        if (!extensions.isEmpty()) {
-            JerseyRequestConfigurer.applyExtensions(target, extensions);
-        }
-
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -895,24 +797,7 @@ public class TestRequestConfig implements Function<WebTarget, WebTarget>, Consum
      */
     @Override
     public void accept(final Invocation.Builder request) {
-        if (acceptHeader != null) {
-            request.accept(acceptHeader.get());
-        }
-        if (languageHeader != null) {
-            request.acceptLanguage(languageHeader.get());
-        }
-        if (encondingHeader != null) {
-            request.acceptEncoding(encondingHeader.get());
-        }
-        if (!headers.isEmpty()) {
-            headers.forEach((name, value) -> request.header(name, value.get()));
-        }
-        if (!cookies.isEmpty()) {
-            cookies.values().forEach(cookie -> request.cookie(cookie.get()));
-        }
-        if (cache != null) {
-            request.cacheControl(cache.get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void copy(final TestRequestConfig base) {

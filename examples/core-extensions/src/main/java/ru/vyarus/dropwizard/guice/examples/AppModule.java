@@ -13,9 +13,6 @@ public class AppModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(SampleService.class).to(SampleServiceImpl.class);
-
-        // extension recognition from guice binding
-        bind(MyResourceFromBinding.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

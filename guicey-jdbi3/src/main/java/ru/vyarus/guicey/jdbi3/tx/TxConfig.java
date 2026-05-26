@@ -13,27 +13,28 @@ import org.jdbi.v3.core.transaction.TransactionIsolationLevel;
 public final class TxConfig {
 
     private TransactionIsolationLevel level = TransactionIsolationLevel.UNKNOWN;
+
     private boolean readOnly;
 
     /**
      * @return configured isolation level
      */
     public TransactionIsolationLevel getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true for read only transaction
      */
     public boolean isReadOnly() {
-        return readOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true when non default level set
      */
     public boolean isLevelSet() {
-        return level != TransactionIsolationLevel.UNKNOWN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,8 +42,7 @@ public final class TxConfig {
      * @return config itself for chained calls
      */
     public TxConfig level(final TransactionIsolationLevel level) {
-        this.level = level;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +50,6 @@ public final class TxConfig {
      * @return config itself for chained calls
      */
     public TxConfig readOnly(final boolean readOnly) {
-        this.readOnly = readOnly;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

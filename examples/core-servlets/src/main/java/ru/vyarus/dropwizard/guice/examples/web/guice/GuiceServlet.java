@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.web.guice;
 
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.servlet.ServletException;
@@ -22,7 +21,6 @@ public class GuiceServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        resp.getWriter().write(service.servletPart() + " guice");
-        resp.flushBuffer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

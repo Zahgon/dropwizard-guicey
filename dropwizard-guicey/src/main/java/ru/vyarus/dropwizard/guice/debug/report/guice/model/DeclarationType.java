@@ -69,10 +69,7 @@ public enum DeclarationType {
      * Anyway, even on lower levels bindings will be marked as exposed (with a marker at the end).
      */
     Exposed(ExposedBinding.class, true),
-
-
     // EXTENSIONS (only servlets and multibindings extensions supported)
-
     /**
      * Http filter registration by class. This is not real binding, it could only be revealed with extensions target
      * visitor. Real binding in injector is ignored (it's marked as internal).
@@ -93,11 +90,8 @@ public enum DeclarationType {
      * visitor. Real binding in injector is ignored (it's marked as internal).
      */
     ServletInstance(InstanceServletBinding.class, false),
-
     // INJECTOR TYPES (appear only for bindings from injector and never appeared during module elements analysis)
-
     // com.google.inject.spi.ProviderBinding is intentionally skipped as not useful for report!
-
     /**
      * Used for all types, instantiated by guice (mostly right sides). Appear instead of {@link #Untargetted}
      * bindings for bindings requested from injector.
@@ -108,8 +102,8 @@ public enum DeclarationType {
      */
     ConvertedConstant(ConvertedConstantBinding.class, true);
 
-
     private final Class<?> type;
+
     private final boolean runtimeBinding;
 
     DeclarationType(final Class<?> type, final boolean runtimeBinding) {
@@ -121,14 +115,14 @@ public enum DeclarationType {
      * @return true for actual bindings in injector, false for configuration time elements (scopes, listeners).
      */
     public boolean isRuntimeBinding() {
-        return runtimeBinding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return binding type
      */
     public Class<?> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,11 +130,6 @@ public enum DeclarationType {
      * @return detected type or null
      */
     public static DeclarationType detect(final Class<? extends Element> type) {
-        for (DeclarationType dec : values()) {
-            if (dec.type.isAssignableFrom(type)) {
-                return dec;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

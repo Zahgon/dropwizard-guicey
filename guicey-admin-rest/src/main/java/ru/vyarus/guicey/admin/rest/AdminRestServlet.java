@@ -5,7 +5,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.IOException;
 
 /**
@@ -19,6 +18,7 @@ import java.io.IOException;
  * @since 04.08.2015
  */
 public class AdminRestServlet extends HttpServlet {
+
     /**
      * Request attribute name set with 'true' value to distinguish admin rest from user context rest call.
      */
@@ -37,9 +37,7 @@ public class AdminRestServlet extends HttpServlet {
     }
 
     @Override
-    protected void service(final HttpServletRequest req, final HttpServletResponse resp)
-            throws ServletException, IOException {
-        req.setAttribute(ADMIN_PROPERTY, true);
-        restServlet.service(req, resp);
+    protected void service(final HttpServletRequest req, final HttpServletResponse resp) throws ServletException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

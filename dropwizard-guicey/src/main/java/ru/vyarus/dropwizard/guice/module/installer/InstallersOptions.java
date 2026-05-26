@@ -18,7 +18,6 @@ public enum InstallersOptions implements Option {
      * servlet registration (not managed by installer) and so be not affected by this option.
      */
     DenyServletRegistrationWithClash(Boolean.class, false),
-
     /**
      * Affects {@link ru.vyarus.dropwizard.guice.module.installer.feature.web.listener.WebListenerInstaller}.
      * By default, dropwizard does not have configured sessions support (to be stateless), so session listeners
@@ -100,6 +99,7 @@ public enum InstallersOptions implements Option {
     JerseyExtensionsRecognizedByType(Boolean.class, true);
 
     private final Class<?> type;
+
     private final Object value;
 
     <T> InstallersOptions(final Class<T> type, final T value) {
@@ -107,14 +107,13 @@ public enum InstallersOptions implements Option {
         this.value = value;
     }
 
-
     @Override
     public Class<?> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getDefaultValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

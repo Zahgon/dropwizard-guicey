@@ -18,7 +18,6 @@ import org.junit.platform.commons.support.AnnotationSupport;
 import ru.vyarus.dropwizard.guice.injector.lookup.InjectorLookup;
 import ru.vyarus.dropwizard.guice.test.ClientSupport;
 import ru.vyarus.dropwizard.guice.test.jupiter.param.Jit;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Parameter;
 import java.util.List;
@@ -42,69 +41,18 @@ import java.util.Optional;
  */
 public abstract class TestParametersSupport implements ParameterResolver {
 
-    private final List<Class<?>> supportedClasses = ImmutableList.of(
-            ObjectMapper.class,
-            ClientSupport.class,
-            DropwizardTestSupport.class,
-            ExtensionContext.class);
+    private final List<Class<?>> supportedClasses = ImmutableList.of(ObjectMapper.class, ClientSupport.class, DropwizardTestSupport.class, ExtensionContext.class);
 
     @Override
     @SuppressWarnings("checkstyle:ReturnCount")
-    public boolean supportsParameter(final ParameterContext parameterContext,
-                                     final ExtensionContext extensionContext) throws ParameterResolutionException {
-        final Parameter parameter = parameterContext.getParameter();
-        if (parameter.getAnnotations().length > 0) {
-            if (AnnotationSupport.isAnnotated(parameter, Jit.class)) {
-                return true;
-            } else if (!isQualifierAnnotation(parameter.getAnnotations())) {
-                // if any other annotation declared on the parameter - skip it (possibly other extension's parameter)
-                return false;
-            }
-        }
-
-        final Class<?> type = parameter.getType();
-        if (Application.class.isAssignableFrom(type) || Configuration.class.isAssignableFrom(type)) {
-            // special case when exact app or configuration class used
-            return true;
-        } else {
-            for (Class<?> cls : supportedClasses) {
-                if (type.equals(cls)) {
-                    return true;
-                }
-            }
-        }
-
-        // declared guice binding (by class only)
-        return getInjector(extensionContext)
-                .map(it -> it.getExistingBinding(getKey(parameter)) != null)
-                .orElse(false);
+    public boolean supportsParameter(final ParameterContext parameterContext, final ExtensionContext extensionContext) throws ParameterResolutionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("checkstyle:ReturnCount")
-    public Object resolveParameter(final ParameterContext parameterContext,
-                                   final ExtensionContext extensionContext) throws ParameterResolutionException {
-        final Parameter parameter = parameterContext.getParameter();
-        final Class<?> type = parameter.getType();
-        if (ClientSupport.class.equals(type)) {
-            return Preconditions.checkNotNull(getClient(extensionContext), "ClientSupport object not available");
-        }
-        final DropwizardTestSupport<?> support = Preconditions.checkNotNull(getSupport(extensionContext));
-        if (Application.class.isAssignableFrom(type)) {
-            return support.getApplication();
-        }
-        if (ObjectMapper.class.equals(type)) {
-            return support.getObjectMapper();
-        }
-        if (DropwizardTestSupport.class.isAssignableFrom(type)) {
-            return support;
-        }
-        if (ExtensionContext.class.isAssignableFrom(type)) {
-            return extensionContext;
-        }
-        return InjectorLookup.getInjector(support.getApplication())
-                .map(it -> it.getInstance(getKey(parameter)))
-                .get();
+    public Object resolveParameter(final ParameterContext parameterContext, final ExtensionContext extensionContext) throws ParameterResolutionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,15 +75,12 @@ public abstract class TestParametersSupport implements ParameterResolver {
 
     private boolean isQualifierAnnotation(final Annotation... annotations) {
         final Annotation ann = annotations[0];
-        return annotations.length == 1
-                && (AnnotationSupport.isAnnotated(ann.annotationType(), Qualifier.class)
-                || AnnotationSupport.isAnnotated(ann.annotationType(), BindingAnnotation.class));
+        return annotations.length == 1 && (AnnotationSupport.isAnnotated(ann.annotationType(), Qualifier.class) || AnnotationSupport.isAnnotated(ann.annotationType(), BindingAnnotation.class));
     }
 
     private Key<?> getKey(final Parameter parameter) {
         final Key<?> key;
-        if (parameter.getAnnotations().length > 0
-                && !AnnotationSupport.isAnnotated(parameter, Jit.class)) {
+        if (parameter.getAnnotations().length > 0 && !AnnotationSupport.isAnnotated(parameter, Jit.class)) {
             // qualified bean
             key = Key.get(parameter.getParameterizedType(), parameter.getAnnotations()[0]);
         } else {

@@ -16,7 +16,6 @@ import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.order.Ordered;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import jakarta.servlet.ServletRegistration;
 import jakarta.servlet.annotation.WebInitParam;
 import jakarta.servlet.annotation.WebServlet;
@@ -24,7 +23,6 @@ import jakarta.servlet.http.HttpServlet;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
-
 import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.DenyServletRegistrationWithClash;
 
 /**
@@ -54,53 +52,32 @@ import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.Deny
  * @since 06.08.2016
  */
 @Order(90)
-public class WebServletInstaller extends InstallerOptionsSupport
-        implements FeatureInstaller, InstanceInstaller<HttpServlet>, Ordered, WebInstaller {
+public class WebServletInstaller extends InstallerOptionsSupport implements FeatureInstaller, InstanceInstaller<HttpServlet>, Ordered, WebInstaller {
 
     private final Logger logger = LoggerFactory.getLogger(WebServletInstaller.class);
+
     private final Reporter reporter = new Reporter(WebServletInstaller.class, "servlets =");
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.is(type, HttpServlet.class)
-                && FeatureUtils.hasAnnotation(type, WebServlet.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final Environment environment, final HttpServlet instance) {
-        final Class<? extends HttpServlet> extType = FeatureUtils.getInstanceClass(instance);
-        final WebServlet annotation = FeatureUtils.getAnnotation(extType, WebServlet.class);
-        final String[] patterns = annotation.urlPatterns().length > 0 ? annotation.urlPatterns() : annotation.value();
-        Preconditions.checkArgument(patterns.length > 0,
-                "Servlet %s not specified url pattern for mapping", extType.getName());
-        final AdminContext context = FeatureUtils.getAnnotation(extType, AdminContext.class);
-        final String name = WebUtils.getServletName(annotation, extType);
-        reporter.line("%-25s %-8s %-4s %s   %s", Joiner.on(",").join(patterns),
-                WebUtils.getAsyncMarker(annotation), WebUtils.getContextMarkers(context),
-                RenderUtils.renderClassLine(extType), name);
-
-        if (WebUtils.isForMain(context)) {
-            configure(environment.servlets(), instance, extType, name, annotation);
-        }
-        if (WebUtils.isForAdmin(context)) {
-            configure(environment.admin(), instance, extType, name, annotation);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void configure(final ServletEnvironment environment, final HttpServlet servlet,
-                           final Class<? extends HttpServlet> type, final String name, final WebServlet annotation) {
+    private void configure(final ServletEnvironment environment, final HttpServlet servlet, final Class<? extends HttpServlet> type, final String name, final WebServlet annotation) {
         final ServletRegistration.Dynamic mapping = environment.addServlet(name, servlet);
-        final Set<String> clash = mapping
-                .addMapping(annotation.urlPatterns().length > 0 ? annotation.urlPatterns() : annotation.value());
+        final Set<String> clash = mapping.addMapping(annotation.urlPatterns().length > 0 ? annotation.urlPatterns() : annotation.value());
         if (clash != null && !clash.isEmpty()) {
-            final String msg = String.format(
-                    "Servlet registration %s clash with already installed servlets on paths: %s",
-                    type.getSimpleName(), Joiner.on(',').join(clash));
+            final String msg = String.format("Servlet registration %s clash with already installed servlets on paths: %s", type.getSimpleName(), Joiner.on(',').join(clash));
             if (option(DenyServletRegistrationWithClash)) {
                 throw new IllegalStateException(msg);
             } else {
@@ -117,7 +94,6 @@ public class WebServletInstaller extends InstallerOptionsSupport
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("extends " + HttpServlet.class.getSimpleName()
-                + " + @" + WebServlet.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

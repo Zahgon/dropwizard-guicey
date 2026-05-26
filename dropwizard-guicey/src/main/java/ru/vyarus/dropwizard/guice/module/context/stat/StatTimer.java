@@ -13,7 +13,9 @@ import com.google.common.base.Stopwatch;
  * @since 25.02.2025
  */
 public class StatTimer {
+
     private final Stopwatch stopwatch;
+
     private int started;
 
     /**
@@ -31,13 +33,7 @@ public class StatTimer {
      * @return timer instance
      */
     public StatTimer start() {
-        synchronized (stopwatch) {
-            if (started == 0) {
-                stopwatch.start();
-            }
-            started++;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,26 +42,20 @@ public class StatTimer {
      * @throws java.lang.IllegalStateException if the timer already stopped
      */
     public void stop() {
-        Preconditions.checkState(started >= 1, "Timer already stopped");
-        synchronized (stopwatch) {
-            if (started == 1) {
-                stopwatch.stop();
-            }
-            started--;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if the timer is running
      */
     public boolean isRunning() {
-        return stopwatch.isRunning();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return underlying stopwatch
      */
     public Stopwatch getStopwatch() {
-        return stopwatch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

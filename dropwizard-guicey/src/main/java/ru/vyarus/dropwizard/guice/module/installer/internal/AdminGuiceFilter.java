@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.module.installer.internal;
 
 import com.google.inject.servlet.GuiceFilter;
-
 import jakarta.servlet.*;
 import java.io.IOException;
 
@@ -31,17 +30,16 @@ public class AdminGuiceFilter implements Filter {
 
     @Override
     public void init(final FilterConfig filterConfig) throws ServletException {
-        // not needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void doFilter(final ServletRequest request, final ServletResponse response, final FilterChain chain)
-            throws IOException, ServletException {
-        filter.doFilter(request, response, chain);
+    public void doFilter(final ServletRequest request, final ServletResponse response, final FilterChain chain) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        // not needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

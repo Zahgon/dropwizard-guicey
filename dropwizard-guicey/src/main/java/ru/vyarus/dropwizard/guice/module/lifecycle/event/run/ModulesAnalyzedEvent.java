@@ -5,7 +5,6 @@ import com.google.inject.Module;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.RunPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -21,8 +20,11 @@ import java.util.List;
 public class ModulesAnalyzedEvent extends RunPhaseEvent {
 
     private final List<Module> analyzedModules;
+
     private final List<Class<?>> extensions;
+
     private final List<Class<? extends Module>> transitiveModulesRemoved;
+
     private final List<Binding> bindingsRemoved;
 
     /**
@@ -35,11 +37,7 @@ public class ModulesAnalyzedEvent extends RunPhaseEvent {
      * @param bindingsRemoved          removed bindings
      */
     @SuppressWarnings("checkstyle:ParameterNumber")
-    public ModulesAnalyzedEvent(final EventsContext context,
-                                final List<Module> analyzedModules,
-                                final List<Class<?>> extensions,
-                                final List<Class<? extends Module>> transitiveModulesRemoved,
-                                final List<Binding> bindingsRemoved) {
+    public ModulesAnalyzedEvent(final EventsContext context, final List<Module> analyzedModules, final List<Class<?>> extensions, final List<Class<? extends Module>> transitiveModulesRemoved, final List<Binding> bindingsRemoved) {
         super(GuiceyLifecycle.ModulesAnalyzed, context);
         this.analyzedModules = analyzedModules;
         this.extensions = extensions;
@@ -51,14 +49,14 @@ public class ModulesAnalyzedEvent extends RunPhaseEvent {
      * @return list of module instances used for analysis or empty list
      */
     public List<Module> getAnalyzedModules() {
-        return analyzedModules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all registered manual extensions (including possibly disabled in the future)
      */
     public List<Class<?>> getExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +68,7 @@ public class ModulesAnalyzedEvent extends RunPhaseEvent {
      * @return removed inner guice modules (after bindings analysis) or empty list
      */
     public List<Class<? extends Module>> getTransitiveModulesRemoved() {
-        return transitiveModulesRemoved;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,6 +81,6 @@ public class ModulesAnalyzedEvent extends RunPhaseEvent {
      * @return disabled extensions bindings removed or empty list
      */
     public List<Binding> getBindingsRemoved() {
-        return bindingsRemoved;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package ru.vyarus.guicey.gsp.app.asset.freemarker;
 
 import freemarker.cache.URLTemplateLoader;
 import ru.vyarus.guicey.gsp.views.template.TemplateContext;
-
 import java.net.URL;
 
 /**
@@ -25,8 +24,6 @@ public class FreemarkerTemplateLoader extends URLTemplateLoader {
 
     @Override
     protected URL getURL(final String name) {
-        // ASSUMPTION: gsp prepared correct absolute url for the template and so this is already correct
-        // template classpath location. Anyway, relative path would also be correctly resolved by fallback logic.
-        return TemplateContext.getInstance().loadAsset(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

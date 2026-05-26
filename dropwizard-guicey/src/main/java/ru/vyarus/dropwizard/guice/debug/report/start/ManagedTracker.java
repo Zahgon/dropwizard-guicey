@@ -5,7 +5,6 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import io.dropwizard.lifecycle.JettyManaged;
 import io.dropwizard.lifecycle.setup.LifecycleEnvironment;
 import org.eclipse.jetty.util.component.LifeCycle;
-
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -20,13 +19,14 @@ import java.util.List;
  * @author Vyacheslav Rusakov
  * @since 10.03.2025
  */
-@SuppressFBWarnings({"CT_CONSTRUCTOR_THROW", "EQ_DOESNT_OVERRIDE_EQUALS", "SE_BAD_FIELD"})
+@SuppressFBWarnings({ "CT_CONSTRUCTOR_THROW", "EQ_DOESNT_OVERRIDE_EQUALS", "SE_BAD_FIELD" })
 public class ManagedTracker extends ArrayList<LifeCycle> {
 
     /**
      * Startup time.
      */
     private final StartupTimeInfo start;
+
     /**
      * Shutdown time.
      */
@@ -39,9 +39,7 @@ public class ManagedTracker extends ArrayList<LifeCycle> {
      * @param stop      stop info
      * @param lifecycle lifecycle instance
      */
-    public ManagedTracker(final StartupTimeInfo start,
-                          final ShutdownTimeInfo stop,
-                          final LifecycleEnvironment lifecycle) {
+    public ManagedTracker(final StartupTimeInfo start, final ShutdownTimeInfo stop, final LifecycleEnvironment lifecycle) {
         this.start = start;
         this.stop = stop;
         injectTracker(lifecycle);
@@ -49,28 +47,27 @@ public class ManagedTracker extends ArrayList<LifeCycle> {
 
     @Override
     public boolean add(final LifeCycle lifeCycle) {
-        // wraps managed or lifecycle object to track its execution
-        return super.add(new LifeCycleTracker(lifeCycle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(final int index, final LifeCycle element) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(final Collection<? extends LifeCycle> c) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(final int index, final Collection<? extends LifeCycle> c) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LifeCycle set(final int index, final LifeCycle element) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -95,7 +92,9 @@ public class ManagedTracker extends ArrayList<LifeCycle> {
     private class LifeCycleTracker implements LifeCycle {
 
         private final LifeCycle object;
+
         private final boolean managed;
+
         private final Class<?> type;
 
         LifeCycleTracker(final LifeCycle object) {
@@ -106,58 +105,52 @@ public class ManagedTracker extends ArrayList<LifeCycle> {
 
         @Override
         public void start() throws Exception {
-            final Stopwatch timer = Stopwatch.createStarted();
-            object.start();
-            start.getManagedTimes().put(type, timer.stop().elapsed());
-            start.getManagedTypes().put(type, managed ? "managed" : "lifecycle");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void stop() throws Exception {
-            final Stopwatch timer = Stopwatch.createStarted();
-            object.stop();
-            stop.getManagedTimes().put(type, timer.stop().elapsed());
-            stop.getManagedTypes().put(type, managed ? "managed" : "lifecycle");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isRunning() {
-            return object.isRunning();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isStarted() {
-            return object.isStarted();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isStarting() {
-            return object.isStarting();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isStopping() {
-            return object.isStopping();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isStopped() {
-            return object.isStopped();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isFailed() {
-            return object.isFailed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean addEventListener(final EventListener listener) {
-            return object.addEventListener(listener);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean removeEventListener(final EventListener listener) {
-            return object.removeEventListener(listener);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

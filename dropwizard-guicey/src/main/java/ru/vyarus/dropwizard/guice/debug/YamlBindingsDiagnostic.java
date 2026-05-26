@@ -31,9 +31,7 @@ public class YamlBindingsDiagnostic extends UniqueGuiceyLifecycleListener {
      * Create diagnostic.
      */
     public YamlBindingsDiagnostic() {
-        this(new BindingsConfig()
-                .showConfigurationTree()
-                .showNullValues());
+        this(new BindingsConfig().showConfigurationTree().showNullValues());
     }
 
     /**
@@ -47,14 +45,6 @@ public class YamlBindingsDiagnostic extends UniqueGuiceyLifecycleListener {
 
     @Override
     protected void beforeRun(final BeforeRunEvent event) {
-        final boolean customOnly = config.isShowCustomConfigOnly();
-        final String report;
-        if (customOnly && event.getConfigurationTree().getRootTypes().size() == 1) {
-            report = Reporter.NEWLINE + Reporter.NEWLINE + Reporter.TAB + "No custom bindings";
-        } else {
-            report = new ConfigBindingsRenderer(event.getConfigurationTree()).renderReport(config);
-        }
-        logger.info("Available {}configuration bindings = {}",
-                customOnly ? "custom " : "", report);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

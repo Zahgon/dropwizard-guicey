@@ -8,7 +8,6 @@ import ru.vyarus.dropwizard.guice.GuiceBundle;
 import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.configuration.BeforeInitEvent;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -49,29 +48,13 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class RecordLogsHook implements GuiceyConfigurationHook {
 
     private final List<Recorder> recorders = new ArrayList<>();
+
     private final AtomicInteger counter = new AtomicInteger(1);
 
     @Override
     @SuppressWarnings("unchecked")
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-
-        // The first re-attach called in time of hooks processing (this happens in time of GuiceBundle builder
-        // finalization). This is the earliest point after application creation (logs reset in application
-        // constructor - Application.bootstrapLogging)
-        recorders.forEach(Recorder::attach);
-
-        builder.listen(event -> {
-            // Dropwizard resets loggers just before the run phase
-            // (see logging configuration see io.dropwizard.logging.common.DefaultLoggingFactory).
-            // All logs in guice bundles, registered before guice bundle would remain invisible,
-            // but we can register dropwizard bundle here (directly!), which would be registered before all
-            // dropwizard bundles registered through guicey, and so be able to intercept all logs for such bundles.
-            // (dropwizard bundles, registered by guicey are always go before guice bundle itself because
-            // dropwizard calls initialization BEFORE adding bundle - no way to register them after)
-            if (event.getType().equals(GuiceyLifecycle.BeforeInit)) {
-                ((BeforeInitEvent) event).getBootstrap().addBundle(new RecordedLogsTrackingBundle());
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,14 +67,14 @@ public class RecordLogsHook implements GuiceyConfigurationHook {
      * @return builder for additional configuration
      */
     public Builder record() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear recorded logs for all registered recorders.
      */
     public void clearLogs() {
-        recorders.forEach(Recorder::clear);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,15 +84,18 @@ public class RecordLogsHook implements GuiceyConfigurationHook {
      * and so stale appenders would be removed in any case before each new test.
      */
     public void destroy() {
-        recorders.forEach(Recorder::destroy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Log recorder configuration builder.
      */
     public class Builder {
+
         private String name;
+
         private final List<Class<?>> typedLoggers = new ArrayList<>();
+
         private final List<String> stringLoggers = new ArrayList<>();
 
         /**
@@ -120,8 +106,7 @@ public class RecordLogsHook implements GuiceyConfigurationHook {
          * @return builder instance
          */
         public Builder recorderName(final String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -131,8 +116,7 @@ public class RecordLogsHook implements GuiceyConfigurationHook {
          * @return builder instance
          */
         public Builder loggers(final Class<?>... typedLoggers) {
-            Collections.addAll(this.typedLoggers, typedLoggers);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -142,8 +126,7 @@ public class RecordLogsHook implements GuiceyConfigurationHook {
          * @return builder instance
          */
         public Builder loggers(final String... loggers) {
-            Collections.addAll(this.stringLoggers, loggers);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -162,24 +145,7 @@ public class RecordLogsHook implements GuiceyConfigurationHook {
          * @return recorded logs access object
          */
         public RecordedLogs start(final Level level) {
-            final List<String> loggers = new ArrayList<>();
-            if (!typedLoggers.isEmpty()) {
-                loggers.addAll(typedLoggers.stream().map(Class::getName).toList());
-            }
-            loggers.addAll(stringLoggers);
-            String id = name;
-            if (id == null) {
-                id = "Logs recorder #" + counter.getAndIncrement();
-            }
-            final Recorder recorder = new Recorder(id, level == null ? Level.WARN : level, loggers);
-            recorders.add(recorder);
-
-            // attach here (before application run) to gather all possible logs, but dropwizard will reset it during
-            // app creation (bootstrapLogging) and during loggers configuration (DefaultLoggingFactory)
-            // So it must be re-attached both just after app creation and in the run phase
-            recorder.attach();
-
-            return recorder.getRecordedLogs();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -187,10 +153,10 @@ public class RecordLogsHook implements GuiceyConfigurationHook {
      * Technical bundle used to re-attach log recorders after dropwizard resets all loggers.
      */
     public final class RecordedLogsTrackingBundle implements ConfiguredBundle<Configuration> {
+
         @Override
-        public void run(final Configuration configuration,
-                        final Environment environment) throws Exception {
-            recorders.forEach(Recorder::attach);
+        public void run(final Configuration configuration, final Environment environment) throws Exception {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

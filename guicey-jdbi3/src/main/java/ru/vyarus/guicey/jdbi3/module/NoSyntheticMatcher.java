@@ -1,7 +1,6 @@
 package ru.vyarus.guicey.jdbi3.module;
 
 import com.google.inject.matcher.Matcher;
-
 import java.lang.reflect.Method;
 
 /**
@@ -21,11 +20,11 @@ public final class NoSyntheticMatcher implements Matcher<Method> {
      * @return method matcher for filtering synthetic methods
      */
     public static NoSyntheticMatcher instance() {
-        return NO_SYNTHETIC_MATCHER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean matches(final Method method) {
-        return !method.isSynthetic();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

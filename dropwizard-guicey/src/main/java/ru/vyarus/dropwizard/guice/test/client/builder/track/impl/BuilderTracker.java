@@ -14,7 +14,6 @@ import jakarta.ws.rs.core.NewCookie;
 import jakarta.ws.rs.core.Response;
 import ru.vyarus.dropwizard.guice.test.client.builder.track.RequestData;
 import ru.vyarus.dropwizard.guice.test.client.builder.track.RequestTracker;
-
 import java.util.Arrays;
 import java.util.Locale;
 
@@ -24,20 +23,27 @@ import java.util.Locale;
  * @author Vyacheslav Rusakov
  * @since 04.10.2025
  */
-@SuppressWarnings({"PMD.CouplingBetweenObjects", "PMD.ExcessivePublicCount", "PMD.TooManyMethods",
-        "PMD.AvoidFieldNameMatchingMethodName"})
+@SuppressWarnings({ "PMD.CouplingBetweenObjects", "PMD.ExcessivePublicCount", "PMD.TooManyMethods", "PMD.AvoidFieldNameMatchingMethodName" })
 public class BuilderTracker implements Invocation.Builder, TrackableData {
 
     private static final String GET = "GET";
+
     private static final String DELETE = "DELETE";
+
     private static final String POST = "POST";
+
     private static final String PUT = "PUT";
+
     private static final String HEAD = "HEAD";
+
     private static final String OPTIONS = "OPTIONS";
+
     private static final String TRACE = "TRACE";
 
     private final RequestTracker tracker;
+
     private final RequestData data;
+
     private final Invocation.Builder target;
 
     /**
@@ -54,287 +60,231 @@ public class BuilderTracker implements Invocation.Builder, TrackableData {
 
     @Override
     public Invocation build(final String method) {
-        data.method(method, null);
-        return target.build(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation build(final String method, final Entity<?> entity) {
-        data.method(method, entity);
-        return target.build(method, entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation buildGet() {
-        data.method(GET, null);
-        return target.buildGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation buildDelete() {
-        data.method(DELETE, null);
-        return target.buildDelete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation buildPost(final Entity<?> entity) {
-        data.method(POST, entity);
-        return target.buildPost(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation buildPut(final Entity<?> entity) {
-        data.method(PUT, entity);
-        return target.buildPut(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AsyncInvoker async() {
-        // intentionally not tracked
-        return target.async();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder accept(final String... mediaTypes) {
-        data.accept(mediaTypes);
-        target.accept(mediaTypes);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder accept(final MediaType... mediaTypes) {
-        data.accept(Arrays.stream(mediaTypes).map(MediaType::toString).toArray(String[]::new));
-        target.accept(mediaTypes);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder acceptLanguage(final Locale... locales) {
-        data.language(Arrays.stream(locales).map(Locale::toString).toArray(String[]::new));
-        target.acceptLanguage(locales);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder acceptLanguage(final String... locales) {
-        data.language(locales);
-        target.acceptLanguage(locales);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder acceptEncoding(final String... encodings) {
-        data.encoding(encodings);
-        target.acceptEncoding(encodings);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder cookie(final Cookie cookie) {
-        data.cookie(cookie);
-        target.cookie(cookie);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder cookie(final String name, final String value) {
-        cookie(new NewCookie.Builder(name).value(value).build());
-        target.cookie(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder cacheControl(final CacheControl cacheControl) {
-        data.cacheControl(cacheControl);
-        target.cacheControl(cacheControl);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder header(final String name, final Object value) {
-        data.header(name, value);
-        target.header(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder headers(final MultivaluedMap<String, Object> headers) {
-        data.headers(headers);
-        target.headers(headers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder property(final String name, final Object value) {
-        data.property(name, value);
-        target.property(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStageRxInvoker rx() {
-        // intentionally not tracked
-        return target.rx();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends RxInvoker> T rx(final Class<T> clazz) {
-        // intentionally not tracked
-        return target.rx(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response get() {
-        data.method(GET, null);
-        return target.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T get(final Class<T> responseType) {
-        data.method(GET, null, responseType);
-        return target.get(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T get(final GenericType<T> responseType) {
-        data.method(GET, null, responseType);
-        return target.get(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response put(final Entity<?> entity) {
-        data.method(PUT, entity);
-        return target.put(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T put(final Entity<?> entity, final Class<T> responseType) {
-        data.method(PUT, entity, responseType);
-        return target.put(entity, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T put(final Entity<?> entity, final GenericType<T> responseType) {
-        data.method(PUT, entity, responseType);
-        return target.put(entity, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response post(final Entity<?> entity) {
-        data.method(POST, entity);
-        return target.post(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T post(final Entity<?> entity, final Class<T> responseType) {
-        data.method(POST, entity, responseType);
-        return target.post(entity, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T post(final Entity<?> entity, final GenericType<T> responseType) {
-        data.method(POST, entity, responseType);
-        return target.post(entity, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response delete() {
-        data.method(DELETE, null);
-        return target.delete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T delete(final Class<T> responseType) {
-        data.method(DELETE, null, responseType);
-        return target.delete(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T delete(final GenericType<T> responseType) {
-        data.method(DELETE, null, responseType);
-        return target.delete(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response head() {
-        data.method(HEAD, null);
-        return target.head();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response options() {
-        data.method(OPTIONS, null);
-        return target.options();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T options(final Class<T> responseType) {
-        data.method(OPTIONS, null, responseType);
-        return target.options(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T options(final GenericType<T> responseType) {
-        data.method(OPTIONS, null, responseType);
-        return target.options(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response trace() {
-        data.method(TRACE, null);
-        return target.trace();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T trace(final Class<T> responseType) {
-        data.method(TRACE, null, responseType);
-        return target.trace(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T trace(final GenericType<T> responseType) {
-        data.method(TRACE, null, responseType);
-        return target.trace(responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response method(final String name) {
-        data.method(name, null);
-        return target.method(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T method(final String name, final Class<T> responseType) {
-        data.method(name, null, responseType);
-        return target.method(name, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T method(final String name, final GenericType<T> responseType) {
-        data.method(name, null, responseType);
-        return target.method(name, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response method(final String name, final Entity<?> entity) {
-        data.method(name, entity);
-        return target.method(name, entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T method(final String name, final Entity<?> entity, final Class<T> responseType) {
-        data.method(name, entity, responseType);
-        return target.method(name, entity, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T method(final String name, final Entity<?> entity, final GenericType<T> responseType) {
-        data.method(name, entity, responseType);
-        return target.method(name, entity, responseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RequestTracker getTracker() {
-        return tracker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

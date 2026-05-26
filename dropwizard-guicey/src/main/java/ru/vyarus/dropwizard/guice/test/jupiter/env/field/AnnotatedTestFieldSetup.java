@@ -11,7 +11,6 @@ import ru.vyarus.dropwizard.guice.test.jupiter.env.TestExtension;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.listen.EventContext;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.listen.TestExecutionListener;
 import ru.vyarus.dropwizard.guice.test.util.TestSetupUtils;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,14 +50,14 @@ import java.util.List;
  * @author Vyacheslav Rusakov
  * @since 10.02.2025
  */
-@SuppressWarnings({"PMD.TooManyMethods", "PMD.GodClass"})
-public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implements
-        TestEnvironmentSetup, TestExecutionListener {
+@SuppressWarnings({ "PMD.TooManyMethods", "PMD.GodClass" })
+public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implements TestEnvironmentSetup, TestExecutionListener {
 
     /**
      * Indicates user-provided value (field was pre-initialized by user).
      */
     protected static final String FIELD_MANUAL = "manual_creation";
+
     /**
      * Indicates injected field value (or pre-initialized value presence).
      */
@@ -68,18 +67,22 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * True if guicey extension start application per test class (for all methods).
      */
     protected boolean appPerClass;
+
     /**
      * Test class.
      */
     protected Class<?> regTestClass;
+
     /**
      * Human-readable (if @DisplayName or spock used) class or method name.
      */
     protected String setupContextName;
+
     /**
      * Resolved annotated fields.
      */
     protected List<AnnotatedField<A, T>> fields;
+
     /**
      * Junit context, used for fields search. Required for reporting (because the report would be generated
      * on the different phase).
@@ -88,7 +91,9 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
 
     // inner state
     private final Class<A> fieldAnnotation;
+
     private final Class<T> fieldType;
+
     // test context storage key for resolved fields
     private final String storageKey;
 
@@ -102,9 +107,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @param fieldType       required fields type (could be Object)
      * @param storageKey      key used to store a fields list in junit context (must be unique for extension)
      */
-    public AnnotatedTestFieldSetup(final Class<A> fieldAnnotation,
-                                   final Class<T> fieldType,
-                                   final String storageKey) {
+    public AnnotatedTestFieldSetup(final Class<A> fieldAnnotation, final Class<T> fieldType, final String storageKey) {
         this.fieldAnnotation = fieldAnnotation;
         this.fieldType = fieldType;
         this.storageKey = storageKey;
@@ -112,22 +115,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
 
     @Override
     public Object setup(final TestExtension extension) {
-        appPerClass = extension.isApplicationStartedForClass();
-        setupContext = extension.getJunitContext();
-        regTestClass = setupContext.getRequiredTestClass();
-        regTestInstance = setupContext.getTestInstances().orElse(null);
-        this.setupContextName = TestSetupUtils.getContextTestName(setupContext);
-
-        // find all annotated fields in test class (if not already found)
-        // For nested test and guice extension per method initialization, all fields resolved for top classes
-        // must also be included (otherwise their values would remain null)
-        fields = lookupFields(setupContext, () -> extension.findAnnotatedFields(fieldAnnotation, fieldType));
-        if (!fields.isEmpty()) {
-            // avoid registration if no fields declared
-            registerHooks(extension);
-            extension.listen(this);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +141,6 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @param extension extension configuration object
      */
     protected abstract void registerHooks(TestExtension extension);
-
 
     /**
      * Configure application for a field (user value might be provided). There might be field object instance creation
@@ -241,72 +228,33 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
     // the application is ready to be started, but test instance is already available
     @Override
     public void starting(final EventContext context) throws Exception {
-        for (final AnnotatedField<A, T> field : fields) {
-            // look if field already initialized
-            if (regTestInstance != null || field.isStatic()) {
-                final T existing = field.getValue(regTestInstance);
-                if (existing != null) {
-                    // use manually initialized instance (field value)
-                    initializeField(field, existing);
-                    field.setCustomData(FIELD_MANUAL, true);
-                    // mark static value as injected: no need to re-inject
-                    field.setCustomData(FIELD_INJECTED, field.isStatic() ? field.getDeclaringClass()
-                            : field.findRequiredInstance(regTestInstance));
-                    continue;
-                }
-            }
-
-            // bind as type - guice will create instance
-            initializeField(field, null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // the application started
     @Override
     public void started(final EventContext context) {
-        // here because manual stubs detection will appear only during injector startup
-        if (context.isDebug() && !fields.isEmpty()) {
-            report(new EventContext(setupContext, true), fields);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeAll(final EventContext context) {
-        // inject static fields
-        final Class<?> testClass = context.getJunitContext().getRequiredTestClass();
-        if (testClass == regTestClass) {
-            injectValues(context, fields, null);
-        } else {
-            // in case on nested tests - search for declared fields and fail because injector already created
-            validateUnreachableFieldsInNestedTest(testClass);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeEach(final EventContext context) {
-        // inject non-static fields
-        final TestInstances testInstances = context.getJunitContext().getRequiredTestInstances();
-        injectValues(context, fields, testInstances);
-        // call lifecycle methods on stub if required
-        valueLifecycle(context, fields, testInstances, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterEach(final EventContext context) {
-        // call lifecycle methods on stub if required
-        valueLifecycle(context, fields, context.getJunitContext().getRequiredTestInstances(), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stopped(final EventContext context) {
-        // after app shutdown clear static fields injected with guice-managed bean
-        // otherwise it would be impossible to differentiate it from manual stub for the next test (on per method)
-        fields.forEach(field -> {
-            if (field.isStatic() && !field.isCustomDataSet(FIELD_MANUAL)) {
-                field.setValue(null, null);
-                field.clearCustomData();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,34 +266,9 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @param fieldsProvider fields searching logic
      * @return all annotated fields
      */
-    protected List<AnnotatedField<A, T>> lookupFields(
-            final ExtensionContext context,
-            final Provider<List<AnnotatedField<A, T>>> fieldsProvider) {
-        final ExtensionContext ctx = getClassContext(context);
-
-        // resolved fields are always stored under CLASS context
-        // so if extension created per method it would analyze fields just once
-        // Nested tests would also use already prepared parent fields (when extension created per method)
-        List<AnnotatedField<A, T>> res = getOwnFields(ctx);
-        if (res == null) {
-            res = fieldsProvider.get();
-            if (!res.isEmpty()) {
-                // validate only own fields - top level fields assumed to be already validated (we are inside nested
-                // test)
-                res.forEach(field -> fieldDetected(context, field));
-            }
-            getStore(ctx).put(storageKey, res);
-        }
-
-        // now looking for fields stored in parent contexts and adding all them (with state reset)
-        final List<AnnotatedField<A, T>> inherited = getParentFields(ctx);
-        // reset parent state!
-        inherited.forEach(AnnotatedField::clearCustomData);
-        res.addAll(inherited);
-        return res;
+    protected List<AnnotatedField<A, T>> lookupFields(final ExtensionContext context, final Provider<List<AnnotatedField<A, T>>> fieldsProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     /**
      * Inject field values into test instance (under beforeEach). User defined values stay as is. Value is injected
@@ -355,31 +278,9 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @param fields        annotated fields
      * @param testInstances tests instances (might be several for nested tests)
      */
-    @SuppressWarnings({"CyclomaticComplexity", "PMD.SimplifiedTernary", "PMD.CompareObjectsWithEquals"})
-    protected void injectValues(final EventContext context,
-                                final List<AnnotatedField<A, T>> fields,
-                                final TestInstances testInstances) {
-        final boolean checkFieldValueInvisibleOnInitialization = testInstances != null && appPerClass;
-        fields.forEach(field -> {
-            if (checkFieldValueInvisibleOnInitialization && !field.isStatic()) {
-                // when injector created in beforeAll, it can't see instance fields, but later we can validate
-                // and fail on wrong usage
-                failIfInstanceFieldInitialized(field, testInstances);
-            }
-            beforeValueInjection(context, field);
-
-            // exact instance required because it must be stored
-            final Object instance = field.findRequiredInstance(testInstances);
-            final boolean isAlreadyInjected = (field.isStatic() && field.isCustomDataSet(FIELD_INJECTED))
-                    // instance check required because field might be used in multiple test instances during
-                    // injector lifetime
-                    || (!field.isStatic() && instance == field.getCustomData(FIELD_INJECTED));
-            // static fields might be not initialized in beforeAll (so do it in beforeEach)
-            if ((instance != null || field.isStatic()) && !isAlreadyInjected) {
-                field.setValue(instance, injectFieldValue(context, field));
-                field.setCustomData(FIELD_INJECTED, field.isStatic() ? true : instance);
-            }
-        });
+    @SuppressWarnings({ "CyclomaticComplexity", "PMD.SimplifiedTernary", "PMD.CompareObjectsWithEquals" })
+    protected void injectValues(final EventContext context, final List<AnnotatedField<A, T>> fields, final TestInstances testInstances) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,20 +291,8 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @param testInstances test instances (might be several for nested tests)
      * @param before        true for beforeEach, false for afterEach
      */
-    protected void valueLifecycle(final EventContext context,
-                                  final List<AnnotatedField<A, T>> fields,
-                                  final TestInstances testInstances,
-                                  final boolean before) {
-        fields.forEach(field -> {
-            // value might be re-assigned in test setup method, but such change could be detected only after test:
-            // throwing error to, at least, indicate problem (otherwise would be a confusion point)
-            final T value = field.checkValueNotChanged(testInstances);
-            if (before) {
-                beforeTest(context, field, value);
-            } else {
-                afterTest(context, field, value);
-            }
-        });
+    protected void valueLifecycle(final EventContext context, final List<AnnotatedField<A, T>> fields, final TestInstances testInstances, final boolean before) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -411,7 +300,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @return universal prefix for field declaration errors
      */
     protected String getDeclarationErrorPrefix(final AnnotatedField<A, T> field) {
-        return "Incorrect @" + fieldAnnotation.getSimpleName() + " '" + field.toStringField() + "' declaration: ";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,14 +311,8 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @param field         field to check
      * @param testInstances test instances (might be several in case of nested tests)
      */
-    protected void failIfInstanceFieldInitialized(final AnnotatedField<A, T> field,
-                                                  final TestInstances testInstances) {
-        final Object value = field.getValue(testInstances);
-        if (value != null && !field.isCustomDataSet(FIELD_INJECTED)) {
-            throw new IllegalStateException(getDeclarationErrorPrefix(field) + "field value can't be used because "
-                    + "guice context starts in beforeAll phase. Either make field static or remove value ("
-                    + "guice will create instance with guice injector)");
-        }
+    protected void failIfInstanceFieldInitialized(final AnnotatedField<A, T> field, final TestInstances testInstances) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -440,14 +323,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @param testClass nested test class
      */
     protected void validateUnreachableFieldsInNestedTest(final Class<?> testClass) {
-        final List<AnnotatedField<A, T>> wrongFields = TestFieldUtils
-                .findAnnotatedFields(testClass, fieldAnnotation, fieldType);
-        if (!wrongFields.isEmpty()) {
-            throw new IllegalStateException(getDeclarationErrorPrefix(wrongFields.get(0)) + "nested test runs under "
-                    + "already started application and so new fields could not be added. Either remove annotated"
-                    + " fields in nested tests or run application for each test method (with non-static "
-                    + "@RegisterExtension field)");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -460,17 +336,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @return all fields in parent contexts
      */
     protected List<AnnotatedField<A, T>> getParentFields(final ExtensionContext context) {
-        final List<AnnotatedField<A, T>> res = new ArrayList<>();
-        ExtensionContext ctx = context.getParent().orElse(null);
-        while (ctx != null && ctx.getTestClass().isPresent()) {
-            final List<AnnotatedField<A, T>> tmp = getOwnFields(ctx);
-            if (tmp != null) {
-                res.addAll(tmp);
-            }
-            ctx = ctx.getParent().orElse(null);
-        }
-
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,7 +345,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      */
     @SuppressWarnings("unchecked")
     protected List<AnnotatedField<A, T>> getOwnFields(final ExtensionContext context) {
-        return (List<AnnotatedField<A, T>>) getStore(context).get(storageKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -489,8 +355,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @return extension storage object
      */
     protected ExtensionContext.Store getStore(final ExtensionContext context) {
-        // IMPORTANT getClass() used to store under different keys for different extensions
-        return context.getStore(ExtensionContext.Namespace.create(getClass(), context.getRequiredTestClass()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,11 +366,7 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @return class junit context
      */
     protected ExtensionContext getClassContext(final ExtensionContext context) {
-        ExtensionContext ctx = context;
-        while (ctx.getTestMethod().isPresent()) {
-            ctx = ctx.getParent().get();
-        }
-        return ctx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,8 +376,6 @@ public abstract class AnnotatedTestFieldSetup<A extends Annotation, T> implement
      * @return true if guice does not manage bean instance, false otherwise
      */
     protected boolean isInstanceBinding(final Binding<?> binding) {
-        // Note: there might be other situations, like guice-managed provider, providing instances
-        // or longer binding chain. All cases are not checked intentionally - just the most obvious
-        return binding instanceof InstanceBinding<?> || binding instanceof ProviderInstanceBinding<?>;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

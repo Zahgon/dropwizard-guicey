@@ -5,7 +5,6 @@ import com.google.inject.Inject;
 import io.dropwizard.hibernate.UnitOfWork;
 import ru.vyarus.dropwizard.guice.examples.model.Sample;
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -31,10 +30,6 @@ public class SampleResource {
     @Timed
     @UnitOfWork
     public Response doStaff() {
-        final Sample sample = new Sample("sample");
-        service.create(sample);
-        final List<Sample> res = service.findAll();
-        // using response to render entities inside unit of work and avoid lazy load exceptions
-        return Response.ok(res).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

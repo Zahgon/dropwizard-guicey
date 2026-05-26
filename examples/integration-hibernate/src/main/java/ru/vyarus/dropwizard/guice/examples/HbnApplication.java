@@ -17,16 +17,11 @@ public class HbnApplication extends Application<HbnAppConfiguration> {
 
     @Override
     public void initialize(Bootstrap<HbnAppConfiguration> bootstrap) {
-        final HbnBundle hibernate = new HbnBundle();
-        // register hbn bundle before guice to make sure factory initialized before guice context start
-        bootstrap.addBundle(hibernate);
-        bootstrap.addBundle(GuiceBundle.builder()
-                .enableAutoConfig()
-                .modules(new HbnModule(hibernate))
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(HbnAppConfiguration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

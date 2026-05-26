@@ -19,6 +19,7 @@ import org.jvnet.hk2.guice.bridge.api.GuiceIntoHK2Bridge;
 public class GuiceBridgeActivator {
 
     private final InjectionManager injectionManager;
+
     private final Injector injector;
 
     /**
@@ -36,9 +37,6 @@ public class GuiceBridgeActivator {
      * Activate HK2 guice bridge.
      */
     public void activate() {
-        final ServiceLocator locator = injectionManager.getInstance(ServiceLocator.class);
-        GuiceBridge.getGuiceBridge().initializeGuiceBridge(locator);
-        final GuiceIntoHK2Bridge guiceBridge = injectionManager.getInstance(GuiceIntoHK2Bridge.class);
-        guiceBridge.bridgeGuiceInjector(injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

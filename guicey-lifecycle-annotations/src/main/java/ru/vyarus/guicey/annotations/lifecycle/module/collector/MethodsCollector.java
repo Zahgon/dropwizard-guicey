@@ -5,7 +5,6 @@ import com.google.common.collect.LinkedListMultimap;
 import com.google.common.collect.Multimap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -19,6 +18,7 @@ import java.util.List;
  * @since 27.11.2018
  */
 public class MethodsCollector {
+
     private final Logger logger = LoggerFactory.getLogger(MethodsCollector.class);
 
     private final Multimap<Class<? extends Annotation>, MethodInstance> listeners = LinkedListMultimap.create();
@@ -34,21 +34,8 @@ public class MethodsCollector {
      * @param instance   object instance
      * @param method     annotated method
      */
-    public void register(final Class<? extends Annotation> annotation,
-                         final Object instance,
-                         final Method method) {
-        final MethodInstance methodInstance = new MethodInstance(instance, method);
-        listeners.put(annotation, methodInstance);
-        // could appear due to JIT (when bean not registered and being instantiated after injector creation (on demand))
-        if (processed.contains(annotation)) {
-            logger.warn("@{} listener registered after event processing: {}. "
-                    + "This could happen when bean is not registered and instantiated on demand "
-                    + "(by guice JIT). "
-                    + "To avoid this warning register bean directly in guice module. "
-                    + "Immediate initialization will be performed.", annotation.getSimpleName(), methodInstance);
-
-            callInstance(annotation, methodInstance, true);
-        }
+    public void register(final Class<? extends Annotation> annotation, final Object instance, final Method method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +45,7 @@ public class MethodsCollector {
      * @param annotation target method annotation
      */
     public void call(final Class<? extends Annotation> annotation) {
-        doCall(annotation, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,14 +56,12 @@ public class MethodsCollector {
      * @param annotation target method annotation
      */
     public void safeCall(final Class<? extends Annotation> annotation) {
-        doCall(annotation, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void doCall(final Class<? extends Annotation> annotation, final boolean safe) {
-        Preconditions.checkState(!processed.contains(annotation),
-                "Lifecycle @%s methods were already processed", annotation.getSimpleName());
+        Preconditions.checkState(!processed.contains(annotation), "Lifecycle @%s methods were already processed", annotation.getSimpleName());
         processed.add(annotation);
-
         final Collection<MethodInstance> methods = listeners.get(annotation);
         if (!methods.isEmpty()) {
             logger.debug("Executing @{} lifecycle methods", annotation.getSimpleName());
@@ -86,9 +71,7 @@ public class MethodsCollector {
         }
     }
 
-    private void callInstance(final Class<? extends Annotation> annotation,
-                              final MethodInstance method,
-                              final boolean safe) {
+    private void callInstance(final Class<? extends Annotation> annotation, final MethodInstance method, final boolean safe) {
         try {
             method.call();
         } catch (Exception ex) {

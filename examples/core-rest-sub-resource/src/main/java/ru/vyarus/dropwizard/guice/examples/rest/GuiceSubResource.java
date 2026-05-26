@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.rest;
 
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Provider;
 import jakarta.inject.Singleton;
@@ -19,6 +18,7 @@ import jakarta.ws.rs.core.UriInfo;
 public class GuiceSubResource {
 
     private Provider<UriInfo> uri;
+
     private SampleService service;
 
     @Inject
@@ -29,7 +29,6 @@ public class GuiceSubResource {
 
     @GET
     public String handle() {
-        final String pathParamId = uri.get().getPathParameters().getFirst("pathParamId");
-        return "guice " + service.applyState(pathParamId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

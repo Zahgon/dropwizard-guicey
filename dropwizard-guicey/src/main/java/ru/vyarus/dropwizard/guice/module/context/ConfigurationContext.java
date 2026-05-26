@@ -49,7 +49,6 @@ import ru.vyarus.dropwizard.guice.module.installer.scanner.ClasspathScanner;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.LifecycleSupport;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigTreeBuilder;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -62,7 +61,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.BindConfigurationByPath;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.BundleTime;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.DropwizardBundleInitTime;
@@ -83,22 +81,31 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.DropwizardBund
  * @see ConfigurationInfo for acessing collected info at runtime
  * @since 06.07.2016
  */
-@SuppressWarnings({"PMD.GodClass", "PMD.TooManyMethods", "checkstyle:ClassFanOutComplexity",
-        "PMD.ExcessiveImports", "PMD.ExcessivePublicCount", "PMD.CyclomaticComplexity",
-        "checkstyle:ClassDataAbstractionCoupling", "PMD.CouplingBetweenObjects"})
+@SuppressWarnings({ "PMD.GodClass", "PMD.TooManyMethods", "checkstyle:ClassFanOutComplexity", "PMD.ExcessiveImports", "PMD.ExcessivePublicCount", "PMD.CyclomaticComplexity", "checkstyle:ClassDataAbstractionCoupling", "PMD.CouplingBetweenObjects" })
 public final class ConfigurationContext {
+
     private final Logger logger = LoggerFactory.getLogger(ConfigurationContext.class);
 
     private final List<Predicate<Class<?>>> autoScanFilters = new ArrayList<>();
+
     private final List<DelayedConfig> delayedConfigurations = new ArrayList<>();
+
     private final SharedConfigurationState sharedState = new SharedConfigurationState();
+
     private DuplicateConfigDetector duplicates;
+
     private Bootstrap bootstrap;
+
     private Bootstrap bootstrapProxy;
+
     private Configuration configuration;
+
     private ConfigurationTree configurationTree;
+
     private Environment environment;
+
     private ExtensionsHolder extensionsHolder;
+
     private List<GuiceyBundle> initOrder;
 
     /**
@@ -111,36 +118,44 @@ public final class ConfigurationContext {
      * Preserve registration order.
      */
     private final Multimap<ConfigItem, Object> itemsHolder = LinkedHashMultimap.create();
+
     /**
      * Multiple instances of the same type could be registered for bundles or modules. Holds all registered
      * items by type to simplify duplicates detector calls.
      * Preserve registration order.
      */
     private final Multimap<Class<?>, Object> instanceItemsIndex = LinkedHashMultimap.create();
+
     /**
      * Configuration details (stored mostly for diagnostics).
      */
     private final Map<ItemId, ItemInfo> detailsHolder = Maps.newHashMap();
+
     /**
      * Holds disabled entries separately. Preserve registration order.
      */
     private final Multimap<ConfigItem, ItemId> disabledItemsHolder = LinkedHashMultimap.create();
+
     /**
      * Holds disable source for disabled items (item -- scope).
      */
     private final Multimap<ItemId, ItemId> disabledByHolder = LinkedHashMultimap.create();
+
     /**
      * Holds all instances considered as duplicates (and so ignored).
      */
     private final Multimap<ConfigItem, Object> duplicatesHolder = LinkedHashMultimap.create();
+
     /**
      * Holds used classes (extensions, modules etc) in order to detect same classes from different class loaders.
      */
     private final Map<String, Class<?>> usedClassesHolder = new HashMap<>();
+
     /**
      * Disable predicates listen for first item registration and could immediately disable it.
      */
     private final List<PredicateHandler> disablePredicates = new ArrayList<>();
+
     /**
      * Current scope hierarchy. The last one is actual scope (application or bundle).
      */
@@ -150,16 +165,18 @@ public final class ConfigurationContext {
      * Used to gather guicey startup metrics.
      */
     private final StatsTracker tracker = new StatsTracker();
+
     /**
      * Used to set and get options within guicey.
      */
     private final OptionsSupport optionsSupport = new OptionsSupport<>();
+
     private final Options readOnlyOptions = new Options(optionsSupport);
+
     /**
      * Guicey lifecycle listeners support.
      */
-    private final LifecycleSupport lifecycleTracker = new LifecycleSupport(tracker, readOnlyOptions,
-            sharedState, tracker::verifyTimersDone);
+    private final LifecycleSupport lifecycleTracker = new LifecycleSupport(tracker, readOnlyOptions, sharedState, tracker::verifyTimersDone);
 
     /**
      * Create a context.
@@ -175,7 +192,7 @@ public final class ConfigurationContext {
      * @param filter filter instance
      */
     public void addAutoScanFilter(final Predicate<Class<?>> filter) {
-        autoScanFilters.add(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,12 +200,7 @@ public final class ConfigurationContext {
      * @return true if extension class could be used, false otherwise (auto scan filter)
      */
     public boolean isAcceptableAutoScanClass(final Class<?> clazz) {
-        for (Predicate<Class<?>> filter : autoScanFilters) {
-            if (!filter.test(clazz)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,11 +209,7 @@ public final class ConfigurationContext {
      * @param detector new policy
      */
     public void setDuplicatesDetector(final DuplicateConfigDetector detector) {
-        if (duplicates != null) {
-            logger.warn("Configured duplicates detector {} is overridden with {}",
-                    duplicates.getClass().getSimpleName(), detector.getClass().getSimpleName());
-        }
-        this.duplicates = detector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,7 +219,7 @@ public final class ConfigurationContext {
      * @param config delayed configuration
      */
     public void addDelayedConfiguration(final Consumer<GuiceyEnvironment> config) {
-        delayedConfigurations.add(new DelayedConfig(getScope(), config));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,21 +228,17 @@ public final class ConfigurationContext {
      * @param environment guicey environment
      */
     public void processDelayedConfigurations(final GuiceyEnvironment environment) {
-        for (DelayedConfig action : delayedConfigurations) {
-            action.process(environment);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- SCOPE
-
     /**
      * Current configuration context (application, bundle or classpath scan).
      *
      * @param scope scope key
      */
     public void openScope(final ItemId scope) {
-        Preconditions.checkState(currentScope == null, "State error: current scope not closed");
-        currentScope = scope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,21 +248,17 @@ public final class ConfigurationContext {
      * @return previous scope or null (for application scope)
      */
     public ItemId replaceContextScope(final ItemId scope) {
-        final ItemId current = currentScope;
-        currentScope = scope;
-        return current;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears current scope.
      */
     public void closeScope() {
-        Preconditions.checkState(currentScope != null, "State error: trying to close not opened scope");
-        currentScope = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- COMMANDS
-
     /**
      * Register commands resolved with classpath scan.
      *
@@ -266,15 +266,10 @@ public final class ConfigurationContext {
      * @see ru.vyarus.dropwizard.guice.GuiceBundle.Builder#searchCommands()
      */
     public void registerCommands(final List<Class<Command>> commands) {
-        openScope(ConfigScope.ClasspathScan.getKey());
-        for (Class<Command> cmd : commands) {
-            register(ConfigItem.Command, cmd);
-        }
-        closeScope();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- BUNDLES
-
     /**
      * Register bundles resolved by lookup mechanism. {@link GuiceyBundleLookup} used as context.
      *
@@ -282,13 +277,7 @@ public final class ConfigurationContext {
      * @see GuiceyBundleLookup
      */
     public void registerLookupBundles(final List<GuiceyBundle> bundles) {
-        openScope(ConfigScope.BundleLookup.getKey());
-        for (GuiceyBundle bundle : bundles) {
-            register(ConfigItem.Bundle, bundle);
-        }
-        closeScope();
-        lifecycle().bundlesFromLookupResolved(bundles);
-        lifecycle().bundlesResolved(getEnabledBundles(), getDisabledBundles(), getIgnoredItems(ConfigItem.Bundle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,15 +289,7 @@ public final class ConfigurationContext {
      * @return list of actually registered bundles (without duplicates)
      */
     public List<GuiceyBundle> registerBundles(final GuiceyBundle... bundles) {
-        final List<GuiceyBundle> res = new ArrayList<>();
-        for (GuiceyBundle bundle : bundles) {
-            final GuiceyBundleItemInfo info = register(ConfigItem.Bundle, bundle);
-            // avoid duplicates (equal or same instances)
-            if (info.getRegistrationAttempts() == 1) {
-                res.add(bundle);
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,16 +300,14 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("PMD.UseVarargs")
     public void disableBundle(final Class<? extends GuiceyBundle>[] bundles) {
-        for (Class<? extends GuiceyBundle> bundle : bundles) {
-            registerDisable(ConfigItem.Bundle, ItemId.from(bundle));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all configured bundles (without duplicates)
      */
     public List<GuiceyBundle> getEnabledBundles() {
-        return getEnabledItems(ConfigItem.Bundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,11 +318,7 @@ public final class ConfigurationContext {
      * @param orderedBundles bundles in initialization order
      */
     public void storeBundlesInitOrder(final List<GuiceyBundle> orderedBundles) {
-        initOrder = orderedBundles;
-        int order = 1;
-        for (GuiceyBundle bundle : orderedBundles) {
-            ((GuiceyBundleItemInfoImpl) getInfo(bundle)).setInitOrder(order++);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,9 +328,8 @@ public final class ConfigurationContext {
      * @return all bundles in the initialization order
      */
     public List<GuiceyBundle> getBundlesOrdered() {
-        return initOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Note: before configuration finalization this returns all actually disabled bundles and after
@@ -364,7 +338,7 @@ public final class ConfigurationContext {
      * @return all configured disabled bundles (without duplicates)
      */
     public List<GuiceyBundle> getDisabledBundles() {
-        return getDisabledItems(ConfigItem.Bundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -375,11 +349,10 @@ public final class ConfigurationContext {
      * @return true if bundle enabled, false otherwise
      */
     public boolean isBundleEnabled(final ItemId id) {
-        return isEnabled(ConfigItem.Bundle, id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- DROPWIZARD BUNDLES
-
     /**
      * Direct dropwizard bundle registration from
      * {@link ru.vyarus.dropwizard.guice.GuiceBundle.Builder#dropwizardBundles(ConfiguredBundle...)}
@@ -390,14 +363,7 @@ public final class ConfigurationContext {
      * @param bundles dropwizard bundles
      */
     public void registerDropwizardBundles(final ConfiguredBundle... bundles) {
-        for (ConfiguredBundle bundle : bundles) {
-            final DropwizardBundleItemInfo info = register(ConfigItem.DropwizardBundle, bundle);
-            // register only non duplicate bundles
-            // bundles, registered in root GuiceBundle will be registered as soon as bootstrap would be available
-            if (info.getRegistrationAttempts() == 1 && bootstrap != null) {
-                installDropwizardBundle(bundle);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,23 +374,21 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("PMD.UseVarargs")
     public void disableDropwizardBundle(final Class<? extends ConfiguredBundle>[] bundles) {
-        for (Class<? extends ConfiguredBundle> bundle : bundles) {
-            registerDisable(ConfigItem.DropwizardBundle, ItemId.from(bundle));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all configured dropwizard bundles (without duplicates)
      */
     public List<ConfiguredBundle> getEnabledDropwizardBundles() {
-        return getEnabledItems(ConfigItem.DropwizardBundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all disabled dropwizard bundles
      */
     public List<ConfiguredBundle> getDisabledDropwizardBundles() {
-        return getDisabledItems(ConfigItem.DropwizardBundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -433,32 +397,22 @@ public final class ConfigurationContext {
      * @return bootstrap proxy object
      */
     public Bootstrap getBootstrapProxy() {
-        if (bootstrapProxy == null) {
-            bootstrapProxy = BootstrapProxyFactory.create(bootstrap, this);
-        }
-        return bootstrapProxy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- MODULES
-
     /**
      * @param modules guice modules to register
      */
     public void registerModules(final Module... modules) {
-        for (Module module : modules) {
-            register(ConfigItem.Module, module);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param modules overriding guice modules to register
      */
     public void registerModulesOverride(final Module... modules) {
-        ModuleItemInfoImpl.overrideScope(() -> {
-            for (Module module : modules) {
-                register(ConfigItem.Module, module);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,9 +423,7 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("PMD.UseVarargs")
     public void disableModules(final Class<? extends Module>[] modules) {
-        for (Class<? extends Module> module : modules) {
-            registerDisable(ConfigItem.Module, ItemId.from(module));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,25 +432,21 @@ public final class ConfigurationContext {
      * @return all configured and enabled guice modules (without duplicates)
      */
     public List<Module> getEnabledModules() {
-        return getEnabledItems(ConfigItem.Module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of all enabled normal guice modules or empty list
      */
     public List<Module> getNormalModules() {
-        return getEnabledModules().stream()
-                .filter(mod -> !((ModuleItemInfo) getInfo(mod)).isOverriding())
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of all enabled overriding modules or empty list
      */
     public List<Module> getOverridingModules() {
-        return getEnabledModules().stream()
-                .filter(mod -> ((ModuleItemInfo) getInfo(mod)).isOverriding())
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,7 +456,7 @@ public final class ConfigurationContext {
      * @return list of disabled modules or empty list
      */
     public List<Module> getDisabledModules() {
-        return getDisabledItems(ConfigItem.Module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -516,12 +464,10 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("unchecked")
     public List<Class<Object>> getDisabledModuleTypes() {
-        final Collection disabledIds = disabledItemsHolder.get(ConfigItem.Module);
-        return ItemId.typesOnly((Collection<ItemId<Object>>) disabledIds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- INSTALLERS
-
     /**
      * Usual installer registration from {@link ru.vyarus.dropwizard.guice.GuiceBundle.Builder#installers(Class[])}
      * or {@link ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBootstrap#installers(Class[])}.
@@ -530,9 +476,7 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("PMD.UseVarargs")
     public void registerInstallers(final Class<? extends FeatureInstaller>[] installers) {
-        for (Class<? extends FeatureInstaller> installer : installers) {
-            register(ConfigItem.Installer, installer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -541,11 +485,7 @@ public final class ConfigurationContext {
      * @param installers installers found by classpath scan
      */
     public void registerInstallersFromScan(final List<Class<? extends FeatureInstaller>> installers) {
-        openScope(ConfigScope.ClasspathScan.getKey());
-        for (Class<? extends FeatureInstaller> installer : installers) {
-            register(ConfigItem.Installer, installer);
-        }
-        closeScope();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -557,16 +497,14 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("PMD.UseVarargs")
     public void disableInstallers(final Class<? extends FeatureInstaller>[] installers) {
-        for (Class<? extends FeatureInstaller> installer : installers) {
-            registerDisable(ConfigItem.Installer, ItemId.from(installer));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all configured and enabled installers (including resolved by scan)
      */
     public List<Class<? extends FeatureInstaller>> getEnabledInstallers() {
-        return getEnabledItems(ConfigItem.Installer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -576,7 +514,7 @@ public final class ConfigurationContext {
      * @return list of disabled installers
      */
     public List<Class<? extends FeatureInstaller>> getDisabledInstallers() {
-        return getDisabledItems(ConfigItem.Installer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -585,18 +523,15 @@ public final class ConfigurationContext {
      * @param installers installers to use in correct order
      */
     public void installersResolved(final List<FeatureInstaller> installers) {
-        this.extensionsHolder = new ExtensionsHolder(installers);
-        lifecycle().installersResolved(new ArrayList<>(installers), getDisabledInstallers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- EXTENSIONS
-
-
     /**
      * @return extensions holder object
      */
     public ExtensionsHolder getExtensionsHolder() {
-        return extensionsHolder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -606,9 +541,7 @@ public final class ConfigurationContext {
      * @param extensions extensions to register
      */
     public void registerExtensions(final Class<?>... extensions) {
-        for (Class<?> extension : extensions) {
-            register(ConfigItem.Extension, extension);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -619,10 +552,7 @@ public final class ConfigurationContext {
      * @param extensions optional extensions to register
      */
     public void registerExtensionsOptional(final Class<?>... extensions) {
-        for (Class<?> extension : extensions) {
-            final ExtensionItemInfoImpl info = register(ConfigItem.Extension, extension);
-            info.setOptional(true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -637,17 +567,7 @@ public final class ConfigurationContext {
      * @return extension info container
      */
     public ExtensionItemInfoImpl getOrRegisterExtension(final Class<?> extension, final boolean fromScan) {
-        final ExtensionItemInfoImpl info;
-        if (fromScan) {
-            openScope(ConfigScope.ClasspathScan.getKey());
-            info = register(ConfigItem.Extension, extension);
-            closeScope();
-        } else {
-            // info will be available for sure because such type was stored before (during manual registration)
-            info = getInfo(extension);
-        }
-
-        return info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -661,14 +581,8 @@ public final class ConfigurationContext {
      * @param topScope  top module in registration modules hierarchy
      * @return extension info container
      */
-    public ExtensionItemInfoImpl getOrRegisterBindingExtension(final Class<?> extension,
-                                                               final Class<? extends Module> topScope) {
-        openScope(ItemId.from(topScope));
-        // extension could be already registered by classpath scan or manually and in this case just registration
-        // attempt will be registered
-        final ExtensionItemInfoImpl info = register(ConfigItem.Extension, extension);
-        closeScope();
-        return info;
+    public ExtensionItemInfoImpl getOrRegisterBindingExtension(final Class<?> extension, final Class<? extends Module> topScope) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -678,8 +592,7 @@ public final class ConfigurationContext {
      * @param extension extension after setting installer
      */
     public void notifyExtensionRecognized(final ExtensionItemInfoImpl extension) {
-        Preconditions.checkState(extension.isAllDataCollected());
-        fireRegistration(extension, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -690,9 +603,7 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("PMD.UseVarargs")
     public void disableExtensions(final Class<?>[] extensions) {
-        for (Class<?> extension : extensions) {
-            registerDisable(ConfigItem.Extension, ItemId.from(extension));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -700,14 +611,14 @@ public final class ConfigurationContext {
      * @return true if extension is enabled, false if disabled
      */
     public boolean isExtensionEnabled(final Class<?> extension) {
-        return isEnabled(ConfigItem.Extension, ItemId.from(extension));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all configured extensions (including resolved by scan)
      */
     public List<Class<?>> getEnabledExtensions() {
-        return getEnabledItems(ConfigItem.Extension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -717,11 +628,10 @@ public final class ConfigurationContext {
      * @return list of disabled extensions
      */
     public List<Class<?>> getDisabledExtensions() {
-        return getDisabledItems(ConfigItem.Extension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- OPTIONS
-
     /**
      * @param option option enum
      * @param value  option value (not null)
@@ -729,7 +639,7 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("unchecked")
     public <T extends Enum & Option> void setOption(final T option, final Object value) {
-        optionsSupport.set(option, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -740,25 +650,24 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("unchecked")
     public <V, T extends Enum & Option> V option(final T option) {
-        return (V) optionsSupport.get(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return options support object
      */
     public OptionsSupport options() {
-        return optionsSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return read-only options
      */
     public Options optionsReadOnly() {
-        return readOnlyOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- GENERAL
-
     /**
      * Register disable predicates, used to disable all matched items.
      * <p>
@@ -767,15 +676,9 @@ public final class ConfigurationContext {
      *
      * @param predicates disable predicates
      */
-    @SuppressWarnings({"PMD.UseVarargs", "unchecked"})
+    @SuppressWarnings({ "PMD.UseVarargs", "unchecked" })
     public void registerDisablePredicates(final Predicate<? extends ItemInfo>[] predicates) {
-        // accept typed predicates, but downgrade to base entity (assumed that predicate would be formed
-        // correctly with Disables.* methods)
-        final List<PredicateHandler> list = Arrays.stream(predicates)
-                .map(p -> new PredicateHandler((Predicate<ItemInfo>) p, getScope()))
-                .collect(Collectors.toList());
-        disablePredicates.addAll(list);
-        applyPredicatesForRegisteredItems(list);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,40 +687,14 @@ public final class ConfigurationContext {
      * @param builder bundle builder
      */
     public void runHooks(final GuiceBundle.Builder builder) {
-        final StatTimer timer = stat().timer(Stat.HooksTime);
-        ConfigurationHooksSupport.logRegisteredAliases();
-        // lookup hooks from system property "guicey.hooks" (lookup executed after builder configuration to
-        // let user declare alias hooks)
-        ConfigurationHooksSupport.loadSystemHooks();
-        // Support for external configuration (for tests)
-        // Use special scope to distinguish external configuration
-        openScope(ConfigScope.Hook.getKey());
-        final Set<GuiceyConfigurationHook> hooks = ConfigurationHooksSupport.run(builder, stat());
-        hooks.forEach(hook -> hookTypes.add(hook.getClass()));
-        closeScope();
-        timer.stop();
-        lifecycle().configurationHooksProcessed(hooks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param bootstrap dropwizard bootstrap instance
      */
     public void initPhaseStarted(final Bootstrap bootstrap) {
-        this.bootstrap = bootstrap;
-        // register in shared state just in case
-        this.sharedState.put(Bootstrap.class, bootstrap);
-        this.sharedState.assignTo(bootstrap.getApplication());
-        lifecycle().beforeInit(bootstrap);
-        // delayed init of registered dropwizard bundles
-        final StatTimer time = stat().timer(BundleTime);
-        final StatTimer dwtime = stat().timer(DropwizardBundleInitTime);
-        for (ConfiguredBundle bundle : getEnabledDropwizardBundles()) {
-            installDropwizardBundle(bundle);
-        }
-        dwtime.stop();
-        time.stop();
-        lifecycle().dropwizardBundlesInitialized(getEnabledDropwizardBundles(),
-                getDisabledDropwizardBundles(), getIgnoredItems(ConfigItem.DropwizardBundle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -825,18 +702,7 @@ public final class ConfigurationContext {
      * @param environment   dropwizard environment instance
      */
     public void runPhaseStarted(final Configuration configuration, final Environment environment) {
-        this.configuration = configuration;
-        final StatTimer timer = stat().timer(Stat.ConfigurationAnalysis);
-        this.configurationTree = ConfigTreeBuilder
-                .build(bootstrap, configuration, option(BindConfigurationByPath));
-        timer.stop();
-        this.environment = environment;
-        // register in shared state just in case
-        this.sharedState.put(Configuration.class, configuration);
-        this.sharedState.put(ConfigurationTree.class, configurationTree);
-        this.sharedState.put(Environment.class, environment);
-        this.sharedState.listen(environment);
-        lifecycle().runPhase(configuration, configurationTree, environment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -844,34 +710,7 @@ public final class ConfigurationContext {
      * Merges disabled items configuration with registered items or creates new items to hold disable info.
      */
     public void finalizeConfiguration() {
-        // process disabled items
-        for (ConfigItem type : disabledItemsHolder.keys()) {
-            for (ItemId item : disabledItemsHolder.get(type)) {
-                final Collection<Object> instances = instanceItemsIndex.get(item.getType());
-                if (type.isInstanceConfig() && !instances.isEmpty()) {
-                    // disable all instances
-                    for (Object instance : instances) {
-                        final DisableSupport info = getOrCreateInfo(type, instance);
-                        info.getDisabledBy().addAll(disabledByHolder.get(item));
-                    }
-                } else {
-                    DisableSupport info = (DisableSupport) detailsHolder.get(item);
-                    if (info == null) {
-                        // if no registrations, create empty disable-only item (for instance items by type only)
-                        info = getOrCreateInfo(type, item.getType());
-                    }
-
-                    info.getDisabledBy().addAll(disabledByHolder.get(item));
-                }
-            }
-        }
-
-        // prepare extensions for installation
-        final List<ExtensionItemInfoImpl> exts = new ArrayList<>();
-        for (Class<?> ext : getEnabledExtensions()) {
-            exts.add(getInfo(ext));
-        }
-        extensionsHolder.registerExtensions(exts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -879,8 +718,7 @@ public final class ConfigurationContext {
      * after guice bundle) may not yet be called).
      */
     public void bundleStarted() {
-        lifecycle().applicationRun();
-        sharedState.forgetStartupInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -890,8 +728,7 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("unchecked")
     public <T> List<T> getItems(final ConfigItem type) {
-        final Collection<Object> res = itemsHolder.get(type);
-        return res.isEmpty() ? Collections.<T>emptyList() : (List<T>) Lists.newArrayList(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -902,11 +739,7 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("unchecked")
     public <T> List<T> getItems(final ConfigItem type, final Predicate<T> filter) {
-        final Collection<T> items = (Collection<T>) itemsHolder.get(type);
-        if (items.isEmpty()) {
-            return Collections.emptyList();
-        }
-        return items.stream().filter(filter).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -916,8 +749,7 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("unchecked")
     public <T> List<T> getIgnoredItems(final ConfigItem type) {
-        final Collection<Object> res = duplicatesHolder.get(type);
-        return res.isEmpty() ? Collections.<T>emptyList() : (List<T>) Lists.newArrayList(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -927,63 +759,63 @@ public final class ConfigurationContext {
      */
     @SuppressWarnings("unchecked")
     public <T extends ItemInfoImpl> T getInfo(final Object item) {
-        return (T) detailsHolder.get(ItemId.from(item));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return startup statistics tracker instance
      */
     public StatsTracker stat() {
-        return tracker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return lifecycle events broadcaster
      */
     public LifecycleSupport lifecycle() {
-        return lifecycleTracker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return dropwizard bootstrap object
      */
     public Bootstrap getBootstrap() {
-        return bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return dropwizard configuration object
      */
     public Configuration getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return introspected configuration object
      */
     public ConfigurationTree getConfigurationTree() {
-        return configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return dropwizard environment object
      */
     public Environment getEnvironment() {
-        return environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return application-wide registry object
      */
     public SharedConfigurationState getSharedState() {
-        return sharedState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of executed hooks
      */
     public List<Class<? extends GuiceyConfigurationHook>> getExecutedHookTypes() {
-        return hookTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ItemId getScope() {
@@ -997,17 +829,8 @@ public final class ConfigurationContext {
      * @param predicates new predicates
      */
     private void applyPredicatesForRegisteredItems(final List<PredicateHandler> predicates) {
-        ImmutableList.builder()
-                .addAll(getEnabledModules())
-                .addAll(getEnabledBundles())
-                .addAll(getEnabledExtensions())
-                .addAll(getEnabledInstallers())
-                .build()
-                .stream()
-                .<ItemInfo>map(this::getInfo)
-                // avoid extensions without installer set (could be important for disable)
-                .filter(ItemInfo::isAllDataCollected)
-                .forEach(item -> applyDisablePredicates(predicates, item));
+        ImmutableList.builder().addAll(getEnabledModules()).addAll(getEnabledBundles()).addAll(getEnabledExtensions()).addAll(getEnabledInstallers()).build().stream().<ItemInfo>map(this::getInfo).// avoid extensions without installer set (could be important for disable)
+        filter(ItemInfo::isAllDataCollected).forEach(item -> applyDisablePredicates(predicates, item));
     }
 
     private void registerDisable(final ConfigItem type, final ItemId id) {
@@ -1032,16 +855,13 @@ public final class ConfigurationContext {
     private <T extends ItemInfoImpl> T register(final ConfigItem type, final Object srcItem) {
         final Object item = detectDuplicate(type, srcItem);
         final T info = getOrCreateInfo(type, item);
-
         if (type.isInstanceConfig() && info.getRegistrationAttempts() == 0) {
             // mark registration order for instance items to differentiate them
             // (but only for actually registered - duplicate instances are ignored)
             ((InstanceItemInfoImpl) info).setInstanceCount(instanceItemsIndex.get(info.getType()).size());
         }
-
         // if registered multiple times in one scope attempts will reveal it
         info.countRegistrationAttempt(getScope());
-
         fireRegistration(info, false);
         return info;
     }
@@ -1071,17 +891,13 @@ public final class ConfigurationContext {
             final Class clsFromOtherCL = detectClassFromDifferentClassLoader(item.getClass());
             // use correct class in order to correctly detect registered instances of the same type..
             // this way instances could rely only on properly implemented equals (or external deduplicator)
-            final Collection<Object> registeredInstances = instanceItemsIndex
-                    .get(clsFromOtherCL != null ? clsFromOtherCL : item.getClass());
+            final Collection<Object> registeredInstances = instanceItemsIndex.get(clsFromOtherCL != null ? clsFromOtherCL : item.getClass());
             // when at least one instance of the same type registered - check for duplicates
             if (!registeredInstances.isEmpty()) {
                 original = findDuplicateInstance(type, registeredInstances, item);
                 if (clsFromOtherCL != null && original == null) {
                     // important to warn in case of incomplete equals implementation (for cases when it's not intended)
-                    logger.warn("Registered instances of class {} use different class loaders and may not be "
-                                    + "properly checked for duplicates: {}, {}",
-                            clsFromOtherCL.getName(), clsFromOtherCL.getClassLoader().toString(),
-                            item.getClass().getClassLoader().toString());
+                    logger.warn("Registered instances of class {} use different class loaders and may not be " + "properly checked for duplicates: {}, {}", clsFromOtherCL.getName(), clsFromOtherCL.getClassLoader().toString(), item.getClass().getClassLoader().toString());
                     // NOTE in configuration items class will not be unified, so care must be taken when building
                     // reports (or perform other configuration analysis)
                 }
@@ -1112,7 +928,6 @@ public final class ConfigurationContext {
     private Class detectClassFromDifferentClassLoader(final Class cls) {
         final String clsName = cls.getName();
         final Class reg = usedClassesHolder.get(clsName);
-
         // detected already registered class, but loaded by different class loader
         if (reg != null && !reg.equals(cls)) {
             return reg;
@@ -1123,10 +938,8 @@ public final class ConfigurationContext {
         return null;
     }
 
-    @SuppressWarnings({"unchecked", "PMD.CompareObjectsWithEquals"})
-    private Object findDuplicateInstance(final ConfigItem type,
-                                         final Collection<Object> registeredInstances,
-                                         final Object item) {
+    @SuppressWarnings({ "unchecked", "PMD.CompareObjectsWithEquals" })
+    private Object findDuplicateInstance(final ConfigItem type, final Collection<Object> registeredInstances, final Object item) {
         Object original = null;
         // first check if exactly the same instance already registered or object is equal to some
         // already registered instance - automatic duplicate
@@ -1141,9 +954,7 @@ public final class ConfigurationContext {
             // use external duplicate detection logic
             original = duplicates.getDuplicateItem(new ArrayList<>(registeredInstances), item);
             if (original != null) {
-                Preconditions.checkState(registeredInstances.contains(original),
-                        "Incorrect instance duplicates detection result: returned item must "
-                                + "be already registered");
+                Preconditions.checkState(registeredInstances.contains(original), "Incorrect instance duplicates detection result: returned item must " + "be already registered");
             }
         }
         if (original != null && original != item) {
@@ -1151,12 +962,8 @@ public final class ConfigurationContext {
             final InstanceItemInfo originalInfo = (InstanceItemInfo) detailsHolder.get(originalId);
             // remember duplicate item, but lost instance itself
             originalInfo.getDuplicates().add(ItemId.from(item));
-
             // log as info because duplicate instances may be way not obvious from code
-            logger.info("IGNORE {} {}/{} as duplicate for {}/{} (#{})",
-                    type, getScope().getType().getSimpleName(), ItemId.from(item),
-                    originalInfo.getRegistrationScope().getType().getSimpleName(),
-                    originalId, originalInfo.getInstanceCount());
+            logger.info("IGNORE {} {}/{} as duplicate for {}/{} (#{})", type, getScope().getType().getSimpleName(), ItemId.from(item), originalInfo.getRegistrationScope().getType().getSimpleName(), originalId, originalInfo.getInstanceCount());
             duplicatesHolder.put(type, item);
         }
         return original;
@@ -1165,8 +972,7 @@ public final class ConfigurationContext {
     private void fireRegistration(final ItemInfo item, final boolean afterCompleteInitialization) {
         // Fire event only for initial registration and for items which could be disabled
         // Apply predicate ONLY when all required data prepared (affects extensions)
-        if (item instanceof DisableSupport && item.isAllDataCollected()
-                && (item.getRegistrationAttempts() == 1 || afterCompleteInitialization)) {
+        if (item instanceof DisableSupport && item.isAllDataCollected() && (item.getRegistrationAttempts() == 1 || afterCompleteInitialization)) {
             applyDisablePredicates(disablePredicates, item);
         }
     }
@@ -1208,14 +1014,12 @@ public final class ConfigurationContext {
 
     private <T> List<T> getDisabledItems(final ConfigItem type) {
         final Collection<ItemId> disabled = disabledItemsHolder.get(type);
-        return disabled.isEmpty()
-                ? Collections.emptyList() : getItems(type, item -> disabled.contains(ItemId.from(item)));
+        return disabled.isEmpty() ? Collections.emptyList() : getItems(type, item -> disabled.contains(ItemId.from(item)));
     }
 
     private <T> List<T> getEnabledItems(final ConfigItem type) {
         final Collection<ItemId> disabled = disabledItemsHolder.get(type);
-        return disabled.isEmpty()
-                ? getItems(type) : getItems(type, item -> !disabled.contains(ItemId.from(item)));
+        return disabled.isEmpty() ? getItems(type) : getItems(type, item -> !disabled.contains(ItemId.from(item)));
     }
 
     private boolean isEnabled(final ConfigItem type, final ItemId itemId) {
@@ -1226,8 +1030,7 @@ public final class ConfigurationContext {
     private void installDropwizardBundle(final ConfiguredBundle bundle) {
         // register decorated dropwizard bundle to track transitive bundles
         // or bundle directly if tracking disabled
-        bootstrap.addBundle(option(GuiceyOptions.TrackDropwizardBundles)
-                ? new DropwizardBundleTracker<>(bundle, this) : bundle);
+        bootstrap.addBundle(option(GuiceyOptions.TrackDropwizardBundles) ? new DropwizardBundleTracker<>(bundle, this) : bundle);
     }
 
     /**
@@ -1235,7 +1038,9 @@ public final class ConfigurationContext {
      * items as disabled by that scope.
      */
     private class PredicateHandler {
+
         private final ItemId predicateScope;
+
         private final Predicate<ItemInfo> predicate;
 
         PredicateHandler(final Predicate<ItemInfo> predicate, final ItemId predicateScope) {
@@ -1251,15 +1056,7 @@ public final class ConfigurationContext {
          * @return true if item was disabled, false otherwise
          */
         public boolean disable(final ItemInfo item) {
-            final boolean test = predicate.test(item);
-            if (test) {
-                final ItemId scope = currentScope;
-                // change scope to indicate predicate's registration scope as disable source
-                currentScope = predicateScope;
-                registerDisable(item.getItemType(), item.getId());
-                currentScope = scope;
-            }
-            return test;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1267,7 +1064,9 @@ public final class ConfigurationContext {
      * Delayed configuration action with preserved source context.
      */
     private class DelayedConfig {
+
         private final ItemId scope;
+
         private final Consumer<GuiceyEnvironment> action;
 
         DelayedConfig(final ItemId scope, final Consumer<GuiceyEnvironment> action) {
@@ -1276,11 +1075,7 @@ public final class ConfigurationContext {
         }
 
         public void process(final GuiceyEnvironment environment) {
-            final ItemId original = currentScope;
-            // change scope to indicate actual registration scope (diff. app scope and hook)
-            currentScope = scope;
-            action.accept(environment);
-            currentScope = original;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

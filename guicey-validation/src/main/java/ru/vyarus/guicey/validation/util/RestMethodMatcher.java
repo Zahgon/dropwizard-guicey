@@ -2,7 +2,6 @@ package ru.vyarus.guicey.validation.util;
 
 import com.google.inject.matcher.Matcher;
 import jakarta.ws.rs.HttpMethod;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 
@@ -20,14 +19,6 @@ public class RestMethodMatcher implements Matcher<Method> {
 
     @Override
     public boolean matches(final Method method) {
-        boolean res = false;
-        for (Annotation ann : method.getDeclaredAnnotations()) {
-            // found @GET, @POST, etc. annotated method
-            if (ann.annotationType().getDeclaredAnnotation(HttpMethod.class) != null) {
-                res = true;
-                break;
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

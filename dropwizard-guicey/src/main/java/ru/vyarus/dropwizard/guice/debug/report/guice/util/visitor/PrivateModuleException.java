@@ -28,6 +28,6 @@ public class PrivateModuleException extends RuntimeException {
      * @return private elements
      */
     public PrivateElements getElements() {
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

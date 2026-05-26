@@ -5,10 +5,8 @@ import io.dropwizard.jobs.Job;
 import io.dropwizard.jobs.JobManager;
 import org.quartz.spi.JobFactory;
 import ru.vyarus.dropwizard.guice.examples.JobsAppConfiguration;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
-
 import java.util.ArrayList;
 import java.util.Set;
 
@@ -34,6 +32,6 @@ public class JobsManager extends JobManager {
 
     @Override
     protected JobFactory getJobFactory() {
-        return factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

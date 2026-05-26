@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.debug.report.jersey;
 import com.google.common.collect.ImmutableSet;
 import org.glassfish.jersey.internal.inject.InjectionResolver;
 import org.glassfish.jersey.server.spi.internal.ValueParamProvider;
-
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.container.ContainerResponseFilter;
 import jakarta.ws.rs.container.DynamicFeature;
@@ -21,20 +20,7 @@ import java.util.Set;
  */
 public class JerseyConfig {
 
-    private static final Set<Class<?>> EXTENSION_TYPES = ImmutableSet.of(
-            ExceptionMapper.class,
-            ParamConverterProvider.class,
-            ContextResolver.class,
-            MessageBodyReader.class,
-            MessageBodyWriter.class,
-            ReaderInterceptor.class,
-            WriterInterceptor.class,
-            ContainerRequestFilter.class,
-            ContainerResponseFilter.class,
-            DynamicFeature.class,
-            ValueParamProvider.class,
-            InjectionResolver.class
-    );
+    private static final Set<Class<?>> EXTENSION_TYPES = ImmutableSet.of(ExceptionMapper.class, ParamConverterProvider.class, ContextResolver.class, MessageBodyReader.class, MessageBodyWriter.class, ReaderInterceptor.class, WriterInterceptor.class, ContainerRequestFilter.class, ContainerResponseFilter.class, DynamicFeature.class, ValueParamProvider.class, InjectionResolver.class);
 
     // remember activation order
     private final Set<Class<?>> types = new LinkedHashSet<>();
@@ -45,8 +31,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showExceptionMappers() {
-        types.add(ExceptionMapper.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,8 +40,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showMessageReaders() {
-        types.add(MessageBodyReader.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,8 +49,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showMessageWriters() {
-        types.add(MessageBodyWriter.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,8 +58,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showReadInterceptors() {
-        types.add(ReaderInterceptor.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,8 +67,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showWriteInterceptors() {
-        types.add(WriterInterceptor.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,8 +76,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showRequestFilters() {
-        types.add(ContainerRequestFilter.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,8 +85,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showResponseFilters() {
-        types.add(ContainerResponseFilter.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,8 +94,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showDynamicFeatures() {
-        types.add(DynamicFeature.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,8 +103,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showContextResolvers() {
-        types.add(ContextResolver.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,8 +112,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showParamConverters() {
-        types.add(ParamConverterProvider.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,8 +121,7 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showParamValueProviders() {
-        types.add(ValueParamProvider.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,14 +130,13 @@ public class JerseyConfig {
      * @return config instance for chained calls
      */
     public JerseyConfig showInjectionResolvers() {
-        types.add(InjectionResolver.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of extensions to show in report or all types if nothing configured
      */
     public Set<Class<?>> getRequiredTypes() {
-        return types.isEmpty() ? EXTENSION_TYPES : types;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

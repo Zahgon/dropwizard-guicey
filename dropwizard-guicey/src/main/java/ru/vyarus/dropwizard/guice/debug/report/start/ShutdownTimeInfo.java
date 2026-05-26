@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.debug.report.start;
 
 import ru.vyarus.dropwizard.guice.module.context.stat.StatsInfo;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -17,73 +16,78 @@ import java.util.Map;
 public class ShutdownTimeInfo {
 
     private Duration stopTime;
+
     private final Map<Class, Duration> managedTimes = new LinkedHashMap<>();
+
     // managed or lifecycle
     private final Map<Class, String> managedTypes = new LinkedHashMap<>();
+
     private Duration listenersTime;
+
     private final List<Class> events = new ArrayList<>();
+
     private StatsInfo stats;
 
     /**
      * @return shutdown time
      */
     public Duration getStopTime() {
-        return stopTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return managed objects durations
      */
     public Map<Class, Duration> getManagedTimes() {
-        return managedTimes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of managed objects
      */
     public Map<Class, String> getManagedTypes() {
-        return managedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return overall listeners time
      */
     public Duration getListenersTime() {
-        return listenersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param listenersTime overall listeners time
      */
     public void setListenersTime(final Duration listenersTime) {
-        this.listenersTime = listenersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param stopTime shutdown time
      */
     public void setStopTime(final Duration stopTime) {
-        this.stopTime = stopTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return executed guicey events
      */
     public List<Class> getEvents() {
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return stats instance
      */
     public StatsInfo getStats() {
-        return stats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param stats stats instance
      */
     public void setStats(final StatsInfo stats) {
-        this.stats = stats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

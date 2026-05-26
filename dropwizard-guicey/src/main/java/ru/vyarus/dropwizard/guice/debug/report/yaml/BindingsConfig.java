@@ -9,8 +9,11 @@ package ru.vyarus.dropwizard.guice.debug.report.yaml;
 public class BindingsConfig {
 
     private boolean configurationTree;
+
     private boolean bindings = true;
+
     private boolean nullValues;
+
     private boolean onlyCustomConfigs;
 
     /**
@@ -19,8 +22,7 @@ public class BindingsConfig {
      * @return config object for chained calls
      */
     public BindingsConfig showConfigurationTree() {
-        configurationTree = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,9 +31,7 @@ public class BindingsConfig {
      * @return config object for chained calls
      */
     public BindingsConfig showConfigurationTreeOnly() {
-        showConfigurationTree();
-        bindings = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,8 +40,7 @@ public class BindingsConfig {
      * @return config object for chained calls
      */
     public BindingsConfig showNullValues() {
-        nullValues = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,35 +50,34 @@ public class BindingsConfig {
      * @return config object for chained calls
      */
     public BindingsConfig showCustomConfigOnly() {
-        onlyCustomConfigs = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to print configuration tree, false to avoid
      */
     public boolean isShowConfigurationTree() {
-        return configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to print bindings, false to avoid (assumed tree is enabled to show only tree)
      */
     public boolean isShowBindings() {
-        return bindings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to show paths with null values, false to hide null value paths
      */
     public boolean isShowNullValues() {
-        return nullValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to hide dropwizard configuration bindings, false to show all binding paths
      */
     public boolean isShowCustomConfigOnly() {
-        return onlyCustomConfigs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

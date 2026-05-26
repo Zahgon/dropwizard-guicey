@@ -13,7 +13,6 @@ import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.order.Ordered;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterRegistration;
@@ -47,58 +46,33 @@ import java.util.List;
  * @since 06.08.2016
  */
 @Order(100)
-public class WebFilterInstaller implements FeatureInstaller,
-        InstanceInstaller<Filter>, Ordered, WebInstaller {
+public class WebFilterInstaller implements FeatureInstaller, InstanceInstaller<Filter>, Ordered, WebInstaller {
 
     private final Reporter reporter = new Reporter(WebFilterInstaller.class, "filters =");
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.is(type, Filter.class)
-                && FeatureUtils.hasAnnotation(type, WebFilter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final Environment environment, final Filter instance) {
-        final Class<? extends Filter> extType = FeatureUtils.getInstanceClass(instance);
-        final WebFilter annotation = FeatureUtils.getAnnotation(extType, WebFilter.class);
-        final String[] servlets = annotation.servletNames();
-        final String[] patterns = annotation.urlPatterns().length > 0 ? annotation.urlPatterns() : annotation.value();
-        Preconditions.checkArgument(servlets.length > 0 || patterns.length > 0,
-                "Filter %s not specified servlet or pattern for mapping", extType.getName());
-        Preconditions.checkArgument(servlets.length == 0 || patterns.length == 0,
-                "Filter %s specifies both servlets and patters, when only one allowed",
-                extType.getName());
-        final boolean servletMapping = servlets.length > 0;
-        final AdminContext context = FeatureUtils.getAnnotation(extType, AdminContext.class);
-        final String name = WebUtils.getFilterName(annotation, extType);
-        reporter.line("%-25s %-8s %-4s %s   %s", Joiner.on(",").join(servletMapping ? servlets : patterns),
-                WebUtils.getAsyncMarker(annotation), WebUtils.getContextMarkers(context),
-                RenderUtils.renderClassLine(extType), name);
-
-        if (WebUtils.isForMain(context)) {
-            configure(environment.servlets(), instance, name, annotation);
-        }
-        if (WebUtils.isForAdmin(context)) {
-            configure(environment.admin(), instance, name, annotation);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.LooseCoupling")
-    private void configure(final ServletEnvironment environment, final Filter filter,
-                           final String name, final WebFilter annotation) {
+    private void configure(final ServletEnvironment environment, final Filter filter, final String name, final WebFilter annotation) {
         final FilterRegistration.Dynamic mapping = environment.addFilter(name, filter);
         final EnumSet<DispatcherType> dispatcherTypes = EnumSet.copyOf(Arrays.asList(annotation.dispatcherTypes()));
         if (annotation.servletNames().length > 0) {
             mapping.addMappingForServletNames(dispatcherTypes, false, annotation.servletNames());
         } else {
-            final String[] urlPatterns = annotation.urlPatterns().length > 0
-                    ? annotation.urlPatterns() : annotation.value();
+            final String[] urlPatterns = annotation.urlPatterns().length > 0 ? annotation.urlPatterns() : annotation.value();
             mapping.addMappingForUrlPatterns(dispatcherTypes, false, urlPatterns);
         }
         if (annotation.initParams().length > 0) {
@@ -111,7 +85,6 @@ public class WebFilterInstaller implements FeatureInstaller,
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("implements " + Filter.class.getSimpleName()
-                + " + @" + WebFilter.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

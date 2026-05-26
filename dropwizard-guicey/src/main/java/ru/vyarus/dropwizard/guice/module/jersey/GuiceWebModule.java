@@ -5,9 +5,7 @@ import com.google.inject.servlet.GuiceFilter;
 import com.google.inject.servlet.ServletModule;
 import io.dropwizard.core.setup.Environment;
 import ru.vyarus.dropwizard.guice.module.installer.internal.AdminGuiceFilter;
-
 import jakarta.servlet.DispatcherType;
-
 import java.util.EnumSet;
 
 /**
@@ -27,9 +25,11 @@ public class GuiceWebModule extends ServletModule {
      * Guice filter registration name.
      */
     public static final String GUICE_FILTER = "Guice Filter";
+
     private static final String ROOT_PATH = "/*";
 
     private final Environment environment;
+
     private final EnumSet<DispatcherType> dispatcherTypes;
 
     /**
@@ -45,13 +45,6 @@ public class GuiceWebModule extends ServletModule {
 
     @Override
     protected void configureServlets() {
-        // avoid registrations for guice reports (performing modules analysis and so calling this code many times)
-        if (currentStage() != Stage.TOOL) {
-            final GuiceFilter guiceFilter = new GuiceFilter();
-            environment.servlets().addFilter(GUICE_FILTER, guiceFilter)
-                    .addMappingForUrlPatterns(dispatcherTypes, false, ROOT_PATH);
-            environment.admin().addFilter(GUICE_FILTER, new AdminGuiceFilter(guiceFilter))
-                    .addMappingForUrlPatterns(dispatcherTypes, false, ROOT_PATH);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

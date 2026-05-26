@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.module.yaml;
 import ru.vyarus.java.generics.resolver.context.container.ParameterizedTypeImpl;
 import ru.vyarus.java.generics.resolver.util.GenericsUtils;
 import ru.vyarus.java.generics.resolver.util.TypeToStringUtils;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -32,19 +31,30 @@ public class ConfigPath {
     private static final String QUOTE = "\"";
 
     private final ConfigPath root;
+
     private final List<ConfigPath> children = new ArrayList<>();
+
     // configuration class where it was declared (may be sub object class)
     private final Class declarationClass;
+
     // class declaration (except Object case, when type could be resolved from instance)
     private final Class declaredType;
+
     // actual value type
     private final Class valueType;
+
     private final List<Type> declaredTypeGenerics;
+
     private final List<Type> valueTypeGenerics;
+
     private final String path;
+
     private final Object value;
+
     private final boolean customType;
+
     private final boolean objectDeclaration;
+
     private final Annotation qualifier;
 
     /**
@@ -62,19 +72,8 @@ public class ConfigPath {
      * @param objectDeclaration    raw Object declared
      * @param qualifier            field qualifier annotation (to use)
      */
-    @SuppressWarnings({"checkstyle:ParameterNumber", "PMD.ExcessiveParameterList"})
-    public ConfigPath(
-            final ConfigPath root,
-            final Class declarationClass,
-            final Class declaredType,
-            final Class valueType,
-            final List<Type> declaredTypeGenerics,
-            final List<Type> valueTypeGenerics,
-            final String path,
-            final Object value,
-            final boolean customType,
-            final boolean objectDeclaration,
-            final Annotation qualifier) {
+    @SuppressWarnings({ "checkstyle:ParameterNumber", "PMD.ExcessiveParameterList" })
+    public ConfigPath(final ConfigPath root, final Class declarationClass, final Class declaredType, final Class valueType, final List<Type> declaredTypeGenerics, final List<Type> valueTypeGenerics, final String path, final Object value, final boolean customType, final boolean objectDeclaration, final Annotation qualifier) {
         this.declarationClass = declarationClass;
         this.declaredType = declaredType;
         this.valueType = valueType;
@@ -94,7 +93,7 @@ public class ConfigPath {
      * @return parent config level or null for root level
      */
     public ConfigPath getRoot() {
-        return root;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +103,7 @@ public class ConfigPath {
      * @return list of child properties
      */
     public List<ConfigPath> getChildren() {
-        return children;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +113,7 @@ public class ConfigPath {
      * @return class where property was declared
      */
     public Class getDeclarationClass() {
-        return declarationClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,9 +127,8 @@ public class ConfigPath {
      * @return type declaration from class
      */
     public Class getDeclaredType() {
-        return declaredType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * When value is null, type may be still different from {@link #getDeclaredType()} if declared
@@ -139,7 +137,7 @@ public class ConfigPath {
      * @return actual path value type (from actual instance or declared type, when instance is null)
      */
     public Class getValueType() {
-        return valueType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +151,7 @@ public class ConfigPath {
      * @see #getDeclaredTypeGenericClasses()
      */
     public List<Type> getDeclaredTypeGenerics() {
-        return declaredTypeGenerics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +162,7 @@ public class ConfigPath {
      * @return generics of value type or empty list if not generified type
      */
     public List<Type> getValueTypeGenerics() {
-        return valueTypeGenerics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,14 +171,14 @@ public class ConfigPath {
      * @return full yaml path of property
      */
     public String getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return property value (may be null)
      */
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,7 +188,7 @@ public class ConfigPath {
      * @return true when value is sub-configuration object, false when value is just a value
      */
     public boolean isCustomType() {
-        return customType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,7 +202,7 @@ public class ConfigPath {
      * @return true when property is declared as Object in class, false otherwise
      */
     public boolean isObjectDeclaration() {
-        return objectDeclaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +212,7 @@ public class ConfigPath {
      * @return custom qualifier annotation declared on config class or null
      */
     public Annotation getQualifier() {
-        return qualifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +223,7 @@ public class ConfigPath {
      * @see #getDeclaredTypeGenerics()
      */
     public List<Class> getDeclaredTypeGenericClasses() {
-        return getClasses(declaredTypeGenerics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,7 +232,7 @@ public class ConfigPath {
      * @return value type generics as class or empty map if not generics
      */
     public List<Class> getValueTypeGenericClasses() {
-        return getClasses(valueTypeGenerics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,18 +242,14 @@ public class ConfigPath {
      * @return root configuration class where entire path started
      */
     public Class getRootDeclarationClass() {
-        ConfigPath res = this;
-        while (res.getRoot() != null) {
-            res = res.getRoot();
-        }
-        return res.getDeclarationClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return declared type with known generics (parameterized type) or simple class if no generics provided
      */
     public Type getDeclaredTypeWithGenerics() {
-        return getType(declaredType, declaredTypeGenerics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,29 +259,28 @@ public class ConfigPath {
      * @return value type with generics (parameterized type) or simple clas if not generics provided
      */
     public Type getTypeWithGenerics() {
-        return getType(valueType, valueTypeGenerics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return last path element (e.g. for "some.long.path" return "path")
      */
     public String getLastPathLevel() {
-        final int idx = path.lastIndexOf('.');
-        return idx < 0 ? path : path.substring(idx + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return declared type string including generics
      */
     public String toStringDeclaredType() {
-        return TypeToStringUtils.toStringType(getDeclaredTypeWithGenerics(), Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return value type string including generics
      */
     public String toStringType() {
-        return TypeToStringUtils.toStringType(getTypeWithGenerics(), Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,58 +289,31 @@ public class ConfigPath {
      * @return value as string
      */
     public String toStringValue() {
-        return value instanceof String ? (QUOTE + value + QUOTE) : String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder res = new StringBuilder(100)
-                .append('[').append(getRootDeclarationClass().getSimpleName()).append("] ")
-                .append(path).append(" (").append(toStringDeclaredType());
-        // indicate Object declaration in class (should never occur in sane configurations)
-        if (isObjectDeclaration() && declaredType != Object.class) {
-            res.append('*');
-        }
-        // if value is null, type will be the same as declared
-        if (!declaredType.equals(valueType)) {
-            res.append(" as ").append(toStringType());
-        }
-        res.append(") = ").append(toStringValue());
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ConfigPath)) {
-            return false;
-        }
-
-        final ConfigPath that = (ConfigPath) o;
-        // dropwizard application always use only one configuration object so only path is meaningful
-        return path.equals(that.path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        // dropwizard application always use only one configuration object so only path is meaningful
-        return path.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Class> getClasses(final List<Type> generics) {
-        return generics.isEmpty() ? Collections.emptyList()
-                // no type variables could appear inside
-                : generics.stream()
-                .map(type -> GenericsUtils.resolveClass(type, Collections.emptyMap()))
-                .collect(Collectors.toList());
+        return generics.isEmpty() ? Collections.emptyList() : // no type variables could appear inside
+        generics.stream().map(type -> GenericsUtils.resolveClass(type, Collections.emptyMap())).collect(Collectors.toList());
     }
 
     private Type getType(final Class<?> type, final List<Type> generics) {
-        return generics.isEmpty()
-                ? type
-                // outer class required for proper guice binding (if current is inner)
-                : new ParameterizedTypeImpl(type, generics.toArray(new Type[0]), type.getEnclosingClass());
+        return generics.isEmpty() ? type : // outer class required for proper guice binding (if current is inner)
+        new ParameterizedTypeImpl(type, generics.toArray(new Type[0]), type.getEnclosingClass());
     }
 }

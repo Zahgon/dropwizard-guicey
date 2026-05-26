@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.module.GuiceyConfigurationInfo;
 import ru.vyarus.dropwizard.guice.module.context.Filters;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 import ru.vyarus.dropwizard.guice.module.installer.feature.jersey.ResourceInstaller;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -32,45 +31,27 @@ public class ExtensionsSelector {
      * @return list of enabled rest resources
      */
     public List<Class<?>> getResources() {
-        return info.getData().getItems(Filters.extensions()
-                        .and(Filters.installedBy(ResourceInstaller.class))
-                        .and(Filters.enabled()))
-                .stream()
-                .map(ItemId::getType)
-                .sorted(Comparator.comparing(Class::getSimpleName))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return count of disabled rest resources
      */
     public int getDisabledResourcesCount() {
-        return info.getData().getItems(Filters.extensions()
-                .and(Filters.installedBy(ResourceInstaller.class))
-                .and(Filters.disabled())).size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of enabled jersey extensions
      */
     public List<Class<?>> getExtensions() {
-        return info.getData().getItems(Filters.extensions()
-                        .and(Filters.jerseyExtension()
-                                .and(Filters.installedBy(ResourceInstaller.class).negate()))
-                        .and(Filters.enabled()))
-                .stream()
-                .map(ItemId::getType)
-                .sorted(Comparator.comparing(Class::getSimpleName))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return count of disabled jersey extensions
      */
     public int getDisabledExtensionsCount() {
-        return info.getData().getItems(Filters.extensions()
-                .and(Filters.jerseyExtension()
-                        .and(Filters.installedBy(ResourceInstaller.class).negate()))
-                .and(Filters.disabled())).size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

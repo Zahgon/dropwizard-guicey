@@ -13,7 +13,6 @@ import org.slf4j.LoggerFactory;
 import ru.vyarus.dropwizard.guice.debug.report.guice.GuiceProvisionRenderer;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyEnvironment;
-
 import java.time.Duration;
 
 /**
@@ -51,7 +50,9 @@ import java.time.Duration;
  * @since 24.03.2025
  */
 public class GuiceProvisionDiagnostic implements GuiceyBundle {
+
     private final Logger logger = LoggerFactory.getLogger(GuiceProvisionDiagnostic.class);
+
     private final ListMultimap<Binding<?>, Duration> data = LinkedListMultimap.create();
 
     private final boolean printStartupReport;
@@ -67,18 +68,14 @@ public class GuiceProvisionDiagnostic implements GuiceyBundle {
 
     @Override
     public void run(final GuiceyEnvironment environment) throws Exception {
-        environment.modules(new ProvisionListenerModule(data));
-        if (printStartupReport) {
-            environment.onApplicationStartup(injector ->
-                    logger.info("Guice bindings provision time: {}", renderReport()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear collected data (to record new data at runtime).
      */
     public void clear() {
-        data.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,14 +84,14 @@ public class GuiceProvisionDiagnostic implements GuiceyBundle {
      * @return recorded provision data
      */
     public ListMultimap<Binding<?>, Duration> getRecordedData() {
-        return LinkedListMultimap.create(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return generated report for collected data
      */
     public String renderReport() {
-        return new GuiceProvisionRenderer().render(LinkedListMultimap.create(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,14 +112,7 @@ public class GuiceProvisionDiagnostic implements GuiceyBundle {
 
         @Override
         protected void configure() {
-            bindListener(Matchers.any(), new ProvisionListener() {
-                @Override
-                public <T> void onProvision(final ProvisionInvocation<T> provision) {
-                    final Stopwatch stopwatch = Stopwatch.createStarted();
-                    provision.provision();
-                    provisions.put(provision.getBinding(), stopwatch.stop().elapsed());
-                }
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

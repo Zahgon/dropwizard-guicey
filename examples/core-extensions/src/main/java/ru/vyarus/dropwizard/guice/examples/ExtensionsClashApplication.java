@@ -18,26 +18,11 @@ public class ExtensionsClashApplication extends Application<Configuration> {
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                // scan will find everything
-                .enableAutoConfig()
-                // all three directly registered
-                .extensions(MyResource.class, MyResourceFromScan.class, MyResourceFromBinding.class)
-                // and all three set as bindings
-                .modules(new AppModule(), new AbstractModule() {
-                    @Override
-                    protected void configure() {
-                        bind(MyResource.class);
-                        bind(MyResourceFromScan.class);
-                    }
-                })
-
-                // to show configured extensions
-                .printDiagnosticInfo()
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

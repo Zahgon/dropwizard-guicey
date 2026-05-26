@@ -14,7 +14,9 @@ import jakarta.servlet.http.HttpServletRequestWrapper;
 public class TemplateRequest extends HttpServletRequestWrapper {
 
     private final String path;
+
     private final String context;
+
     private final String mapping;
 
     /**
@@ -25,11 +27,7 @@ public class TemplateRequest extends HttpServletRequestWrapper {
      * @param context context
      * @param mapping servlet mapping path
      */
-    public TemplateRequest(
-            final HttpServletRequest request,
-            final String path,
-            final String context,
-            final String mapping) {
+    public TemplateRequest(final HttpServletRequest request, final String path, final String context, final String mapping) {
         super(request);
         this.path = path;
         this.context = context;
@@ -38,29 +36,22 @@ public class TemplateRequest extends HttpServletRequestWrapper {
 
     @Override
     public String getRequestURI() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StringBuffer getRequestURL() {
-        // it's not efficient because original buffer is overridden, but at least correct
-        final String originalPath = super.getRequestURI();
-        final String res = super.getRequestURL().toString()
-                .replace(originalPath, path);
-        return new StringBuffer(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // overrides below are required for proper handling inside admin context (with flat mapping)
-
     @Override
     public String getContextPath() {
-        // (main) context mapping path
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getServletPath() {
-        // (main) servlet mapping path
-        return mapping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.debug.report.guice.model;
 
 import com.google.inject.Module;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -15,94 +14,99 @@ import java.util.Objects;
 public class ModuleDeclaration {
 
     private Class type;
+
     private String parent;
+
     private final List<ModuleDeclaration> children = new ArrayList<>();
+
     private final List<BindingDeclaration> declarations = new ArrayList<>();
+
     private final List<String> markers = new ArrayList<>();
+
     private boolean privateModule;
 
     /**
      * @return module type
      */
     public Class getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param type module type
      */
     public void setType(final Class type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return parent module or null
      */
     public String getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param parent parent module
      */
     public void setParent(final String parent) {
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return children modules
      */
     public List<ModuleDeclaration> getChildren() {
-        return children;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return declared bindings
      */
     public List<BindingDeclaration> getDeclarations() {
-        return declarations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return module markers
      */
     public List<String> getMarkers() {
-        return markers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true for private module
      */
     public boolean isPrivateModule() {
-        return privateModule;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param privateModule true for private module
      */
     public void setPrivateModule(final boolean privateModule) {
-        this.privateModule = privateModule;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true for synthetic module, collecting JIT bindings.
      */
     public boolean isJitModule() {
-        return getType().equals(Module.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return type.getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return type.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object obj) {
-        return obj instanceof ModuleDeclaration && Objects.equals(type, ((ModuleDeclaration) obj).getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

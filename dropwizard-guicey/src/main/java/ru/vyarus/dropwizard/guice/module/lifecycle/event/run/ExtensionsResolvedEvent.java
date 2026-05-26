@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.module.lifecycle.event.run;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.RunPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -18,6 +17,7 @@ import java.util.List;
 public class ExtensionsResolvedEvent extends RunPhaseEvent {
 
     private final List<Class<?>> extensions;
+
     private final List<Class<?>> disabled;
 
     /**
@@ -27,9 +27,7 @@ public class ExtensionsResolvedEvent extends RunPhaseEvent {
      * @param extensions actual extensions
      * @param disabled   disabled extensions
      */
-    public ExtensionsResolvedEvent(final EventsContext context,
-                                   final List<Class<?>> extensions,
-                                   final List<Class<?>> disabled) {
+    public ExtensionsResolvedEvent(final EventsContext context, final List<Class<?>> extensions, final List<Class<?>> disabled) {
         super(GuiceyLifecycle.ExtensionsResolved, context);
         this.extensions = extensions;
         this.disabled = disabled;
@@ -39,13 +37,13 @@ public class ExtensionsResolvedEvent extends RunPhaseEvent {
      * @return list of all enabled extensions or empty list if no extensions registered or all of them disabled
      */
     public List<Class<?>> getExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of disabled extensions or empty list
      */
     public List<Class<?>> getDisabled() {
-        return disabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

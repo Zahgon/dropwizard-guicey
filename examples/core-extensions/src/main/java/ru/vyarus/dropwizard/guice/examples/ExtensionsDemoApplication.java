@@ -16,25 +16,16 @@ import ru.vyarus.dropwizard.guice.examples.rest.MyResource;
 public class ExtensionsDemoApplication extends Application<Configuration> {
 
     public static void main(String[] args) throws Exception {
-        new ExtensionsDemoApplication().run("server");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                // direct resource registration
-                .extensions(MyResource.class)
-                // scan must find another resource
-                .enableAutoConfig("ru.vyarus.dropwizard.guice.examples.rest.scan")
-                // third resource bound in module
-                .modules(new AppModule())
-
-                // to show configured extensions
-                .printDiagnosticInfo()
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

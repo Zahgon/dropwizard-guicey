@@ -2,7 +2,6 @@ package ru.vyarus.guicey.spa.filter;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkArgument;
 
 /**
@@ -12,6 +11,7 @@ import static com.google.common.base.Preconditions.checkArgument;
  * @since 18.03.2025
  */
 public class SpaBundleState {
+
     private final List<String> usedAssetNames = new ArrayList<>();
 
     /**
@@ -20,9 +20,6 @@ public class SpaBundleState {
      * @param assetName new asset name (for the registering bundle)
      */
     public void checkUnique(final String assetName) {
-        // important because name used for filter mapping
-        checkArgument(!usedAssetNames.contains(assetName),
-                "SPA with name '%s' is already registered", assetName);
-        usedAssetNames.add(assetName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

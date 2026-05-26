@@ -9,7 +9,6 @@ import org.glassfish.jersey.innate.spi.MessageBodyWorkersSettable;
 import ru.vyarus.dropwizard.guice.test.client.builder.util.conf.FormParamsSupport;
 import ru.vyarus.dropwizard.guice.test.client.util.MultipartCheck;
 import ru.vyarus.dropwizard.guice.test.client.builder.util.conf.MultipartSupport;
-
 import java.io.File;
 import java.io.InputStream;
 import java.text.DateFormat;
@@ -64,7 +63,9 @@ import java.util.Map;
 public class FormBuilder {
 
     private final WebTarget target;
+
     private final TestRequestConfig config;
+
     private final Map<String, Object> formParams = new HashMap<>();
 
     private boolean multipart;
@@ -89,8 +90,7 @@ public class FormBuilder {
      * @return builder instance for chained calls
      */
     public FormBuilder forceMultipart() {
-        this.multipart = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,8 +101,7 @@ public class FormBuilder {
      * @see #dateFormat(String) for short declaration
      */
     public FormBuilder dateFormatter(final DateFormat formatter) {
-        this.config.formDateFormatter(formatter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,8 +112,7 @@ public class FormBuilder {
      * @see #dateFormat(String) for short declaration
      */
     public FormBuilder dateTimeFormatter(final DateTimeFormatter formatter) {
-        this.config.formDateTimeFormatter(formatter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,9 +125,7 @@ public class FormBuilder {
      */
     @SuppressWarnings("PMD.SimpleDateFormatNeedsLocale")
     public FormBuilder dateFormat(final String format) {
-        this.config.formDateFormatter(new SimpleDateFormat(format));
-        this.config.formDateTimeFormatter(DateTimeFormatter.ofPattern(format));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,8 +159,7 @@ public class FormBuilder {
      * @return builder instance for chained calls
      */
     public FormBuilder param(final String name, final Object value) {
-        formParams.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,7 +170,7 @@ public class FormBuilder {
      * @return builder instance for chained calls
      */
     public FormBuilder param(final String name, final Object... values) {
-        return param(name, Arrays.asList(values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,8 +180,7 @@ public class FormBuilder {
      * @return builder instance for chained calls
      */
     public FormBuilder params(final Map<String, Object> params) {
-        formParams.putAll(params);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,7 +191,7 @@ public class FormBuilder {
      * @return POST request builder
      */
     public TestClientRequestBuilder buildPost() {
-        return new TestClientRequestBuilder(target, HttpMethod.POST, buildEntity(), config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,9 +204,7 @@ public class FormBuilder {
      * @return GET request builder
      */
     public TestClientRequestBuilder buildGet() {
-        Preconditions.checkState(!isMultipart(), "Multipart form can't be sent with GET");
-        return new TestClientRequestBuilder(target, HttpMethod.GET, null, config)
-                .queryParams(buildQueryParams());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,37 +216,7 @@ public class FormBuilder {
      * @return entity (form body)
      */
     public Entity<?> buildEntity() {
-        Preconditions.checkState(!formParams.isEmpty(), "At least one form param is required");
-        final boolean multipart = this.multipart || isMultipart();
-
-        if (!multipart) {
-            final Form form = new Form();
-            formParams.forEach((s, o) -> {
-                if (o instanceof Collection) {
-                    for (Object v : ((Collection) o)) {
-                        form.param(s, FormParamsSupport.parameterToString(v,
-                                config.getConfiguredFormDateFormatter(),
-                                config.getConfiguredFormDateTimeFormatter()));
-                    }
-                } else if (o.getClass().isArray()) {
-                    for (Object v : ((Object[]) o)) {
-                        form.param(s, FormParamsSupport.parameterToString(v,
-                                config.getConfiguredFormDateFormatter(),
-                                config.getConfiguredFormDateTimeFormatter()));
-                    }
-                } else {
-                    form.param(s, FormParamsSupport.parameterToString(o,
-                            config.getConfiguredFormDateFormatter(),
-                            config.getConfiguredFormDateTimeFormatter()));
-                }
-            });
-            return Entity.form(form);
-        }
-
-        MultipartCheck.requireEnabled();
-        return MultipartSupport.buildMultipart(formParams,
-                config.getConfiguredFormDateFormatter(),
-                config.getConfiguredFormDateTimeFormatter());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,33 +231,18 @@ public class FormBuilder {
      */
     @SuppressWarnings("unchecked")
     public Map<String, Object> buildQueryParams() {
-        Preconditions.checkState(!formParams.isEmpty(), "At least one form param is required");
-        final Map<String, Object> result = new HashMap<>();
-        formParams.forEach((s, o) -> {
-            if (o instanceof Collection) {
-                result.put(s, handleMultivalue((Collection) o));
-            } else if (o.getClass().isArray()) {
-                result.put(s, handleMultivalue((Object[]) o));
-            } else {
-                result.put(s, FormParamsSupport.parameterToString(o,
-                        config.getConfiguredFormDateFormatter(),
-                        config.getConfiguredFormDateTimeFormatter()));
-            }
-        });
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Form builder for: " + target.getUri().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<String> handleMultivalue(final Collection<Object> values) {
         final List<String> res = new ArrayList<>();
         for (Object v : values) {
-            res.add(FormParamsSupport.parameterToString(v,
-                    config.getConfiguredFormDateFormatter(),
-                    config.getConfiguredFormDateTimeFormatter()));
+            res.add(FormParamsSupport.parameterToString(v, config.getConfiguredFormDateFormatter(), config.getConfiguredFormDateTimeFormatter()));
         }
         return res;
     }
@@ -303,9 +250,7 @@ public class FormBuilder {
     private List<String> handleMultivalue(final Object... values) {
         final List<String> res = new ArrayList<>();
         for (Object v : values) {
-            res.add(FormParamsSupport.parameterToString(v,
-                    config.getConfiguredFormDateFormatter(),
-                    config.getConfiguredFormDateTimeFormatter()));
+            res.add(FormParamsSupport.parameterToString(v, config.getConfiguredFormDateFormatter(), config.getConfiguredFormDateTimeFormatter()));
         }
         return res;
     }
@@ -329,10 +274,8 @@ public class FormBuilder {
     }
 
     private boolean isMultipart(final Object value) {
-        return value instanceof File
-                || value instanceof InputStream
-                // includes BodyPart and other file mapping fields (not directly BodyPart to support case
-                // when multipart jar not declared)
-                || value instanceof MessageBodyWorkersSettable;
+        return value instanceof File || value instanceof InputStream || // includes BodyPart and other file mapping fields (not directly BodyPart to support case
+        // when multipart jar not declared)
+        value instanceof MessageBodyWorkersSettable;
     }
 }

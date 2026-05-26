@@ -8,7 +8,6 @@ import ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState;
 import ru.vyarus.dropwizard.guice.module.context.option.Options;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigTreeBuilder;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
-
 import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Optional;
@@ -25,58 +24,57 @@ import java.util.function.Supplier;
  * @since 06.06.2015
  */
 @SuppressWarnings("PMD.AvoidFieldNameMatchingMethodName")
-public abstract class DropwizardAwareModule<C extends Configuration> extends AbstractModule implements
-        EnvironmentAwareModule,
-        BootstrapAwareModule<C>,
-        ConfigurationAwareModule<C>,
-        ConfigurationTreeAwareModule,
-        OptionsAwareModule {
+public abstract class DropwizardAwareModule<C extends Configuration> extends AbstractModule implements EnvironmentAwareModule, BootstrapAwareModule<C>, ConfigurationAwareModule<C>, ConfigurationTreeAwareModule, OptionsAwareModule {
 
     private static final String STATE_NOT_FOUND = "Shared state not found";
 
     private C configuration;
+
     private Bootstrap<C> bootstrap;
+
     private Environment environment;
+
     private Options options;
+
     private ConfigurationTree configurationTree;
 
     @Override
     public void setConfiguration(final C configuration) {
-        this.configuration = configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBootstrap(final Bootstrap<C> bootstrap) {
-        this.bootstrap = bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setEnvironment(final Environment environment) {
-        this.environment = environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setOptions(final Options options) {
-        this.options = options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setConfigurationTree(final ConfigurationTree configurationTree) {
-        this.configurationTree = configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return application bootstrap object
      */
     protected Bootstrap<C> bootstrap() {
-        return bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return application configuration
      */
     protected C configuration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +89,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see #configurationTree() for custom configuration searches
      */
     protected <T> T configuration(final String yamlPath) {
-        return configurationTree().valueByPath(yamlPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +117,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see #configurationTree() for custom configuration searches
      */
     protected <T, K extends T> K configuration(final Class<T> type) {
-        return configurationTree().valueByUniqueDeclaredType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +140,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see #configurationTree() for custom configuration searches
      */
     protected <T> List<? extends T> configurations(final Class<T> type) {
-        return configurationTree().valuesByType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,7 +159,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @throws java.lang.IllegalStateException if multiple values found
      */
     protected <T> T annotatedConfiguration(final Annotation annotation) {
-        return configurationTree().annotatedValue(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +175,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @throws java.lang.IllegalStateException if multiple values found
      */
     protected <T> T annotatedConfiguration(final Class<? extends Annotation> qualifierType) {
-        return configurationTree().annotatedValue(qualifierType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -195,28 +193,28 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see ru.vyarus.dropwizard.guice.module.yaml.bind.Config for available guice configuration bindings
      */
     protected ConfigurationTree configurationTree() {
-        return configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return application environment
      */
     protected Environment environment() {
-        return environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return application class package (most likely root package for entire application)
      */
     protected String appPackage() {
-        return bootstrap().getApplication().getClass().getPackage().getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return options accessor object
      */
     protected Options options() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +245,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState
      */
     public <V> void shareState(final Class<V> key, final V value) {
-        SharedConfigurationState.getOrFail(environment(), STATE_NOT_FOUND).put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +262,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState
      */
     public <T> T sharedState(final Class<T> key, final Supplier<T> defaultValue) {
-        return SharedConfigurationState.getOrFail(environment(), STATE_NOT_FOUND).get(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,7 +276,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState
      */
     protected <T> Optional<T> sharedState(final Class<T> key) {
-        return SharedConfigurationState.lookup(environment(), key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,7 +292,7 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @see ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState
      */
     protected <T> T sharedStateOrFail(final Class<T> key, final String message, final Object... args) {
-        return SharedConfigurationState.lookupOrFail(environment(), key, message, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,6 +304,6 @@ public abstract class DropwizardAwareModule<C extends Configuration> extends Abs
      * @param <V>    value type
      */
     protected <V> void whenSharedStateReady(final Class<V> key, final Consumer<V> action) {
-        SharedConfigurationState.getOrFail(environment(), "Shared state not available").whenReady(key, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

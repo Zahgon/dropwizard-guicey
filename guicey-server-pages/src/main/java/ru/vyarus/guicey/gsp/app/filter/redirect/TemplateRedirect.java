@@ -13,7 +13,6 @@ import ru.vyarus.guicey.gsp.app.rest.mapping.ViewRestLookup;
 import ru.vyarus.guicey.gsp.app.rest.support.TemplateAnnotationFilter;
 import ru.vyarus.guicey.gsp.app.util.TemplateRequest;
 import ru.vyarus.guicey.gsp.views.template.TemplateContext;
-
 import java.io.IOException;
 
 /**
@@ -42,20 +41,27 @@ public class TemplateRedirect {
     private final Logger logger = LoggerFactory.getLogger(TemplateRedirect.class);
 
     private final Servlet restServlet;
+
     private final String app;
+
     private final String mapping;
+
     private final ViewRestLookup views;
+
     private final AssetLookup assets;
+
     private final ErrorRedirect errorRedirect;
 
     /**
      * Full rest path (applicationContextPath + rootPath).
-      */
+     */
     private String rootPath;
+
     /**
      * "server.applicationContextPath".
      */
     private String restContextPath;
+
     /**
      * "server.rootPath".
      */
@@ -71,12 +77,7 @@ public class TemplateRedirect {
      * @param assets        assets lookup
      * @param errorRedirect error redirector
      */
-    public TemplateRedirect(final Servlet restServlet,
-                            final String app,
-                            final String mapping,
-                            final ViewRestLookup views,
-                            final AssetLookup assets,
-                            final ErrorRedirect errorRedirect) {
+    public TemplateRedirect(final Servlet restServlet, final String app, final String mapping, final ViewRestLookup views, final AssetLookup assets, final ErrorRedirect errorRedirect) {
         this.restServlet = restServlet;
         this.app = app;
         this.mapping = mapping;
@@ -90,9 +91,7 @@ public class TemplateRedirect {
      * @param servletMapping rest servlet mapping path
      */
     public void setRootPath(final String contextPath, final String servletMapping) {
-        this.restContextPath = contextPath;
-        this.restServletMapping = servletMapping;
-        this.rootPath = PathUtils.path(contextPath, servletMapping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,54 +106,29 @@ public class TemplateRedirect {
      * @throws IOException      on dispatching errors
      * @throws ServletException on dispatching errors
      */
-    public void redirect(final HttpServletRequest request,
-                         final HttpServletResponse response,
-                         final String page,
-                         final ViewRenderer directTemplateRenderer) throws IOException, ServletException {
-        // for root context will be empty
-        final String contextUrl = views.lookupSubContext(page);
-        final String restPrefix = views.lookupRestPrefix(contextUrl);
-        CONTEXT_TEMPLATE.set(new TemplateContext(app,
-                mapping,
-                contextUrl,
-                restPrefix,
-                directTemplateRenderer,
-                assets,
-                errorRedirect,
-                request,
-                response));
-        try {
-            final String path = PathUtils.path(rootPath, views.buildRestPath(contextUrl, page));
-            logger.debug("Redirecting '{}' to view path '{}' (app context: {}, rest mapping prefix: {})",
-                    page, path, contextUrl.isEmpty() ? PathUtils.SLASH : contextUrl, PathUtils.SLASH + restPrefix);
-            // this moment is especially important for admin apps where context could be radically different
-            restServlet.service(
-                    new TemplateRequest(request, path, restContextPath, restServletMapping), response);
-
-        } finally {
-            CONTEXT_TEMPLATE.remove();
-        }
+    public void redirect(final HttpServletRequest request, final HttpServletResponse response, final String page, final ViewRenderer directTemplateRenderer) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return custom error pages support
      */
     public ErrorRedirect getErrorRedirect() {
-        return errorRedirect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return root rest mapping path
      */
     public String getRootPath() {
-        return rootPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return thread bound template context or null
      */
     public static TemplateContext templateContext() {
-        return CONTEXT_TEMPLATE.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,6 +137,6 @@ public class TemplateRedirect {
      * @param context custom template context
      */
     public static void setContext(final TemplateContext context) {
-        CONTEXT_TEMPLATE.set(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

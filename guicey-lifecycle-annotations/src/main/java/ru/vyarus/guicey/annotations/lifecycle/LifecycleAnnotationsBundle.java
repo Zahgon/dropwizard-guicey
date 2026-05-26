@@ -70,13 +70,6 @@ public class LifecycleAnnotationsBundle extends UniqueGuiceyBundle {
 
     @Override
     public void run(final GuiceyEnvironment environment) {
-        final LifecycleAnnotationsModule module = new LifecycleAnnotationsModule(typeMatcher);
-        final DropwizardLifecycleListener lifecycle = new DropwizardLifecycleListener(module.getCollector());
-
-        environment
-                .modules(module)
-                // do not register as extension to not put additional beans into the guice context
-                .manage(lifecycle)
-                .listenServer(lifecycle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

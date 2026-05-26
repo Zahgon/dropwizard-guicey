@@ -14,11 +14,11 @@ public class SampleService implements Managed {
 
     @Override
     public void start() throws Exception {
-        logger.info("Starting some resource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() throws Exception {
-        logger.info("Shutting down some resource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,6 +10,7 @@ package ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.track;
  * @since 04.02.2025
  */
 public enum GuiceyTestTime {
+
     /**
      * Before all time.
      */
@@ -26,7 +27,6 @@ public enum GuiceyTestTime {
      * After all time.
      */
     AfterAll("After all"),
-
     /**
      * Guice injectMemebers() executed for test instance.
      */
@@ -75,6 +75,6 @@ public enum GuiceyTestTime {
      * @return display name
      */
     public String getDisplayName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

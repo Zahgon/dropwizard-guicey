@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.rest;
 
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Path;
 
@@ -17,21 +16,17 @@ public class RootResource {
 
     @Inject
     private SampleService service;
+
     @Inject
     private GuiceSubResource subResource;
 
     @Path("{pathParamId}/guice-sub")
     public GuiceSubResource guiceSubResource() {
-        service.setState("root1");
-        // simply returning guice managed instance (singleton)
-        return subResource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Path("{pathParamId}/hk-sub")
     public Class<HkSubResource> hkSubResource() {
-        // use state to guarantee the same instance used in sub resource
-        service.setState("root2");
-        // sub resource will be instantiated by hk2
-        return HkSubResource.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

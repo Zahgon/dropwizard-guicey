@@ -5,7 +5,6 @@ import jakarta.ws.rs.client.WebTarget;
 import jakarta.ws.rs.core.Configuration;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.UriBuilder;
-
 import java.net.URI;
 import java.util.Map;
 
@@ -24,128 +23,121 @@ public class TargetMock implements WebTarget {
 
     @Override
     public URI getUri() {
-        return uriBuilder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UriBuilder getUriBuilder() {
-        return uriBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget path(final String path) {
-        uriBuilder.path(path);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplate(final String name, final Object value) {
-        uriBuilder.resolveTemplate(name, value);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplate(final String name, final Object value, final boolean encodeSlashInPath) {
-        uriBuilder.resolveTemplate(name, value, encodeSlashInPath);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplateFromEncoded(final String name, final Object value) {
-        uriBuilder.resolveTemplateFromEncoded(name, value);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplates(final Map<String, Object> templateValues) {
-        uriBuilder.resolveTemplates(templateValues);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplates(final Map<String, Object> templateValues, final boolean encodeSlashInPath) {
-        uriBuilder.resolveTemplates(templateValues, encodeSlashInPath);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplatesFromEncoded(final Map<String, Object> templateValues) {
-        uriBuilder.resolveTemplatesFromEncoded(templateValues);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget matrixParam(final String name, final Object... values) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget queryParam(final String name, final Object... values) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder request() {
-        return new BuilderMock();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder request(final String... acceptedResponseTypes) {
-        return new BuilderMock();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder request(final MediaType... acceptedResponseTypes) {
-        return new BuilderMock();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Configuration getConfiguration() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget property(final String name, final Object value) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass, final int priority) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass, final Class<?>... contracts) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass, final Map<Class<?>, Integer> contracts) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component, final int priority) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component, final Class<?>... contracts) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component, final Map<Class<?>, Integer> contracts) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

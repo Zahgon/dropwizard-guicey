@@ -24,47 +24,47 @@ public class TestExecutionListenerLambdaAdapter implements TestExecutionListener
      * @param listener listener to add
      */
     public void listen(final ListenerEvent event, final LambdaTestListener listener) {
-        listeners.put(event, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void starting(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.Starting);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void started(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.Started);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeAll(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.BeforeAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeEach(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.BeforeEach);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterEach(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.AfterEach);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterAll(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.AfterAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stopping(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.Stopping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stopped(final EventContext context) throws Exception {
-        callListeners(context, ListenerEvent.Stopped);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void callListeners(final EventContext context, final ListenerEvent event) throws Exception {

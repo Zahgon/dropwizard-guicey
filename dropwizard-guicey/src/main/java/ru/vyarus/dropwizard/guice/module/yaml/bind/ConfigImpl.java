@@ -1,10 +1,8 @@
 package ru.vyarus.dropwizard.guice.module.yaml.bind;
 
 import com.google.inject.internal.Annotations;
-
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -36,32 +34,26 @@ public class ConfigImpl implements Config, Serializable {
 
     @Override
     public String value() {
-        return this.val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        // This is specified in java.lang.Annotation.
-        return (127 * "value".hashCode()) ^ val.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object o) {
-        if (!(o instanceof Config)) {
-            return false;
-        }
-
-        final Config other = (Config) o;
-        return val.equals(other.value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "@" + Config.class.getName() + "(value=" + Annotations.memberValueString(val) + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Annotation> annotationType() {
-        return Config.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

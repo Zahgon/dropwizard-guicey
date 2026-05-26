@@ -7,7 +7,6 @@ import org.glassfish.jersey.media.multipart.FormDataMultiPart;
 import org.glassfish.jersey.media.multipart.file.FileDataBodyPart;
 import org.glassfish.jersey.media.multipart.file.StreamDataBodyPart;
 import org.jspecify.annotations.Nullable;
-
 import java.io.File;
 import java.io.InputStream;
 import java.net.URLEncoder;
@@ -59,9 +58,7 @@ public class MultipartArgumentHelper {
      * @return content-disposition header
      */
     public static String createDispositionHeader(final String field, final String filename) {
-        return "form-data; name=\"" + field + "\"; filename=\""
-                + filename.replaceAll("[^\\p{ASCII}]", "") + "\"; filename*=UTF-8''"
-                + URLEncoder.encode(filename, StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,9 +69,7 @@ public class MultipartArgumentHelper {
      * @throws java.lang.IllegalStateException if resource not found
      */
     public InputStream fromClasspath(final String path) {
-        final InputStream res = MultipartArgumentHelper.class.getResourceAsStream(path);
-        Preconditions.checkState(res != null, "Classpath resource '%s' not found", path);
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,11 +82,7 @@ public class MultipartArgumentHelper {
      * @see #file(String) for obtaining local file
      */
     public InputStream fromFile(final String path) {
-        try {
-            return Files.newInputStream(file(path).toPath());
-        } catch (Exception e) {
-            throw new IllegalStateException("Failed to read file '" + path + "' stream", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,9 +91,7 @@ public class MultipartArgumentHelper {
      * @throws java.lang.IllegalStateException if file does not exist or it is a directory
      */
     public File file(final String path) {
-        final File res = new File(path);
-        Preconditions.checkState(res.exists() && !res.isDirectory(), "'%s' does not exist or is a directory", path);
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +102,7 @@ public class MultipartArgumentHelper {
      * @return content-disposition object
      */
     public FormDataContentDisposition disposition(final String field, final File file) {
-        return disposition(field, file.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,11 +114,7 @@ public class MultipartArgumentHelper {
      * @return content-disposition object
      */
     public FormDataContentDisposition disposition(final String field, final String filename) {
-        try {
-            return new FormDataContentDisposition(createDispositionHeader(field, filename));
-        } catch (Exception e) {
-            throw new IllegalStateException("Failed to create content-disposition for field " + field, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +126,7 @@ public class MultipartArgumentHelper {
      * @return simple body part
      */
     public FormDataBodyPart part(final String field, final String value) {
-        return new FormDataBodyPart(field, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +138,7 @@ public class MultipartArgumentHelper {
      * @return file body part
      */
     public FileDataBodyPart filePart(final String field, final File file) {
-        return new FileDataBodyPart(field, file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +151,7 @@ public class MultipartArgumentHelper {
      * @throws java.lang.IllegalStateException if target file does not exist, or it is a directory
      */
     public FileDataBodyPart filePart(final String field, final String path) {
-        return new FileDataBodyPart(field, file(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +165,7 @@ public class MultipartArgumentHelper {
      * @return stream body part
      */
     public StreamDataBodyPart streamPart(final String field, final InputStream stream) {
-        return streamPart(field, stream, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,9 +177,8 @@ public class MultipartArgumentHelper {
      * @param filename optional filename
      * @return stream body part
      */
-    public StreamDataBodyPart streamPart(final String field, final InputStream stream,
-                                         @Nullable final String filename) {
-        return new StreamDataBodyPart(field, stream, filename);
+    public StreamDataBodyPart streamPart(final String field, final InputStream stream, @Nullable final String filename) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,8 +192,7 @@ public class MultipartArgumentHelper {
      * @return stream body part
      */
     public StreamDataBodyPart streamPart(final String field, final String classpath) {
-        final int idx1 = classpath.lastIndexOf('/');
-        return streamPart(field, fromClasspath(classpath), idx1 >= 0 ? classpath.substring(idx1 + 1) : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,14 +202,16 @@ public class MultipartArgumentHelper {
      * @return multipart object builder.
      */
     public Builder multipart() {
-        return new Builder(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Multipart object builder.
      */
     public static class Builder {
+
         private final MultipartArgumentHelper helper;
+
         private final FormDataMultiPart multiPart = new FormDataMultiPart();
 
         /**
@@ -246,8 +231,7 @@ public class MultipartArgumentHelper {
          * @return builder instance for chained calls
          */
         public Builder field(final String field, final String value) {
-            multiPart.bodyPart(helper.part(field, value));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -258,10 +242,7 @@ public class MultipartArgumentHelper {
          * @return builder instance for chained calls
          */
         public Builder file(final String field, final File... files) {
-            for (File f : files) {
-                multiPart.bodyPart(helper.filePart(field, f));
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -274,10 +255,7 @@ public class MultipartArgumentHelper {
          * @throws java.lang.IllegalStateException if file does not exist or is directory
          */
         public Builder file(final String field, final String... paths) {
-            for (String p : paths) {
-                multiPart.bodyPart(helper.filePart(field, p));
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -290,10 +268,7 @@ public class MultipartArgumentHelper {
          * @throws java.lang.IllegalStateException if classpath resource not found
          */
         public Builder stream(final String field, final String... paths) {
-            for (String p : paths) {
-                multiPart.bodyPart(helper.streamPart(field, p));
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -306,7 +281,7 @@ public class MultipartArgumentHelper {
          * @return builder instance for chained calls
          */
         public Builder stream(final String field, final InputStream stream) {
-            return stream(field, stream, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -318,16 +293,14 @@ public class MultipartArgumentHelper {
          * @return builder instance for chained calls
          */
         public Builder stream(final String field, final InputStream stream, @Nullable final String filename) {
-            multiPart.bodyPart(helper.streamPart(field, stream, filename));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return multipart object
          */
         public FormDataMultiPart build() {
-            Preconditions.checkState(!multiPart.getFields().isEmpty(), "Multipart must have at least one field");
-            return multiPart;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

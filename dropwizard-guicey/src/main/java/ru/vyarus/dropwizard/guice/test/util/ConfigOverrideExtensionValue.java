@@ -22,10 +22,15 @@ public class ConfigOverrideExtensionValue extends ConfigOverride implements Conf
     private final Logger logger = LoggerFactory.getLogger(ConfigOverrideExtensionValue.class);
 
     private final ExtensionContext.Namespace namespace;
+
     private final String storageKey;
+
     private final String configPath;
+
     private String prefix;
+
     private String originalValue;
+
     private String value;
 
     /**
@@ -35,9 +40,7 @@ public class ConfigOverrideExtensionValue extends ConfigOverride implements Conf
      * @param storageKey storage key
      * @param configPath config yaml path
      */
-    public ConfigOverrideExtensionValue(final ExtensionContext.Namespace namespace,
-                                        final String storageKey,
-                                        final String configPath) {
+    public ConfigOverrideExtensionValue(final ExtensionContext.Namespace namespace, final String storageKey, final String configPath) {
         this.namespace = Preconditions.checkNotNull(namespace, "Extension namespace required");
         this.storageKey = Preconditions.checkNotNull(storageKey, "Storage key required");
         this.configPath = Preconditions.checkNotNull(configPath, "Configuration path required");
@@ -45,7 +48,7 @@ public class ConfigOverrideExtensionValue extends ConfigOverride implements Conf
 
     @Override
     public void setPrefix(final String prefix) {
-        this.prefix = prefix.endsWith(DOT) ? prefix : prefix + DOT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,29 +58,16 @@ public class ConfigOverrideExtensionValue extends ConfigOverride implements Conf
      * @param context test context
      */
     public void resolveValue(final ExtensionContext context) {
-        final Object res = context.getStore(namespace).get(storageKey);
-        if (res != null) {
-            value = String.valueOf(res);
-        } else {
-            logger.warn("Configuration override value for '" + configPath + "' was not initialized by junit "
-                    + "extension (under '" + storageKey + "' key). Make sure extensions order is correct.");
-            value = "";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addToSystemProperties() {
-        Preconditions.checkNotNull(prefix, "Prefix is not defined");
-        Preconditions.checkNotNull(value, "Value wasn't resolved");
-        this.originalValue = System.setProperty(prefix + configPath, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeFromSystemProperties() {
-        if (originalValue != null) {
-            System.setProperty(prefix + configPath, originalValue);
-        } else {
-            System.clearProperty(prefix + configPath);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

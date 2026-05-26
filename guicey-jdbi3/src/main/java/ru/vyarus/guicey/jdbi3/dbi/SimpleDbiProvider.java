@@ -28,6 +28,6 @@ public class SimpleDbiProvider<C extends Configuration> implements ConfigAwarePr
 
     @Override
     public Jdbi get(final C configuration, final Environment environment) {
-        return new JdbiFactory().build(environment, database.get(configuration, environment), "db");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

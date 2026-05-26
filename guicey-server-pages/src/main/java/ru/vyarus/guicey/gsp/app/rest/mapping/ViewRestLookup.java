@@ -2,7 +2,6 @@ package ru.vyarus.guicey.gsp.app.rest.mapping;
 
 import com.google.common.base.CharMatcher;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
-
 import java.util.Map;
 
 /**
@@ -31,15 +30,14 @@ public class ViewRestLookup {
      * @return main mapping prefix
      */
     public String getPrimaryMapping() {
-        return prefixes.get("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured view rest prefixes
      */
     public Map<String, String> getPrefixes() {
-        // immutable
-        return prefixes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,18 +51,7 @@ public class ViewRestLookup {
      * @return target sub context or empty for root context
      */
     public String lookupSubContext(final String path) {
-        final String relativePath = CharMatcher.is('/').trimLeadingFrom(path);
-        // value will always match to default root mapping if special url mapping not found
-        String res = null;
-        for (Map.Entry<String, String> entry : prefixes.entrySet()) {
-            final String url = entry.getKey();
-            if (relativePath.startsWith(url)) {
-                // cut off custom app mapping and add correct rest mapping part
-                res = url;
-                break;
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +59,7 @@ public class ViewRestLookup {
      * @return target rest prefix for provided context
      */
     public String lookupRestPrefix(final String context) {
-        return prefixes.get(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,9 +68,6 @@ public class ViewRestLookup {
      * @return target rest prefix for provided context
      */
     public String buildRestPath(final String subContext, final String path) {
-        final String prefix = prefixes.get(subContext);
-        // cut off custom app mapping and add correct rest mapping part
-        final String relativeUrl = path.startsWith(subContext) ? path.substring(subContext.length()) : path;
-        return PathUtils.path(prefix, relativeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

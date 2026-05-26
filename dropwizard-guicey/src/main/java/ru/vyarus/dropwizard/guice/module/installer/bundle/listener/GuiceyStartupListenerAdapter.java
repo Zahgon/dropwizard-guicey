@@ -13,6 +13,7 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.ApplicationRunEvent
  * @since 28.09.2019
  */
 public class GuiceyStartupListenerAdapter<C extends Configuration> extends GuiceyLifecycleAdapter {
+
     private final GuiceyStartupListener<C> listener;
 
     /**
@@ -26,16 +27,11 @@ public class GuiceyStartupListenerAdapter<C extends Configuration> extends Guice
 
     @Override
     protected void applicationRun(final ApplicationRunEvent event) {
-        try {
-            listener.configure(event.getConfiguration(), event.getEnvironment(), event.getInjector());
-        } catch (Exception e) {
-            Throwables.throwIfUnchecked(e);
-            throw new IllegalStateException("Failed to process guicey startup listener", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "GuiceyStartupListener(" + listener.getClass().getSimpleName() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

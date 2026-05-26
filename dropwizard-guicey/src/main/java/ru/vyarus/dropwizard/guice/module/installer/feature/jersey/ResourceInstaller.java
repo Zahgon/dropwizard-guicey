@@ -1,6 +1,5 @@
 package ru.vyarus.dropwizard.guice.module.installer.feature.jersey;
 
-
 import com.google.common.base.Preconditions;
 import com.google.inject.Binder;
 import com.google.inject.Binding;
@@ -13,7 +12,6 @@ import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.util.BindingUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding;
-
 import jakarta.ws.rs.Path;
 import java.util.Arrays;
 import java.util.List;
@@ -36,51 +34,36 @@ import java.util.List;
  * @since 01.09.2014
  */
 @Order(40)
-public class ResourceInstaller extends AbstractJerseyInstaller<Object> implements
-        BindingInstaller,
-        TypeInstaller<Object> {
+public class ResourceInstaller extends AbstractJerseyInstaller<Object> implements BindingInstaller, TypeInstaller<Object> {
 
     @Override
     public boolean matches(final Class<?> type) {
-        return !type.isInterface()
-                && (FeatureUtils.hasAnnotation(type, Path.class) || hasMatchedInterfaces(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bind(final Binder binder, final Class<?> type, final boolean lazyMarker) {
-        final boolean jerseyManaged = isJerseyExtension(type);
-        final boolean lazy = isLazy(type, lazyMarker);
-        // register in guice only if not managed by hk and just in time (lazy) binding not requested
-        if (!jerseyManaged && !lazy) {
-            bindInGuice(binder, type);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> void manualBinding(final Binder binder, final Class<T> type, final Binding<T> binding) {
-        // no need to bind in case of manual binding
-        final boolean hkManaged = isJerseyExtension(type);
-        Preconditions.checkState(!hkManaged,
-                // intentially no "at" before stacktrtace because idea may hide error in some cases
-                "Resource annotated as jersey managed is declared manually in guice: %s (%s)",
-                type.getName(), BindingUtils.getDeclarationSource(binding));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final Environment environment, final Class<Object> type) {
-        // type registration is required to properly start resource
-        environment.jersey().register(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final AbstractBinder binder, final Injector injector, final Class<Object> type) {
-        final boolean jerseyManaged = isJerseyExtension(type);
-        JerseyBinding.bindComponent(binder, injector, type, jerseyManaged, isForceSingleton(type, jerseyManaged));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        // dropwizard logs installed resources
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasMatchedInterfaces(final Class<?> type) {
@@ -97,7 +80,6 @@ public class ResourceInstaller extends AbstractJerseyInstaller<Object> implement
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Arrays.asList("@" + Path.class.getSimpleName() + " on class",
-                "@" + Path.class.getSimpleName() + " on implemented interface");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

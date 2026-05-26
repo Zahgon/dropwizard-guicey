@@ -9,10 +9,8 @@ import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 import ru.vyarus.dropwizard.guice.debug.util.TreeNode;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigPath;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
-
 import java.lang.annotation.Annotation;
 import java.util.Collection;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 
@@ -33,7 +31,9 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
 
     private static final String EQUAL = " = ";
+
     private static final String CONFIG = "@Config";
+
     private static final String SPACE = " ";
 
     private final ConfigurationTree tree;
@@ -49,17 +49,7 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
 
     @Override
     public String renderReport(final BindingsConfig config) {
-        final StringBuilder res = new StringBuilder();
-        if (config.isShowConfigurationTree()) {
-            renderConfigurationTree(config, res);
-        }
-        if (config.isShowBindings()) {
-            renderRootTypes(config, res);
-            renderUniqueSubConfigs(config, res);
-            renderQualified(res);
-            renderPaths(config, res);
-        }
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void renderConfigurationTree(final BindingsConfig config, final StringBuilder res) {
@@ -76,8 +66,7 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
         if (isHidden(path, config)) {
             return;
         }
-        final StringBuilder name = new StringBuilder()
-                .append(path.getLastPathLevel()).append(": ").append(path.toStringType());
+        final StringBuilder name = new StringBuilder().append(path.getLastPathLevel()).append(": ").append(path.toStringType());
         if (!path.isCustomType()) {
             name.append(EQUAL).append(path.toStringValue());
         }
@@ -90,15 +79,12 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
             // only Configuration binding exists
             return;
         }
-        res.append(NEWLINE).append(NEWLINE).append(TAB)
-                .append("Configuration object bindings:").append(NEWLINE);
+        res.append(NEWLINE).append(NEWLINE).append(TAB).append("Configuration object bindings:").append(NEWLINE);
         for (Class type : tree.getRootTypes()) {
             if (config.isShowCustomConfigOnly() && type.equals(Configuration.class)) {
                 continue;
             }
-            res.append(TAB).append(TAB)
-                    .append(CONFIG).append(SPACE).append(type.getSimpleName())
-                    .append(NEWLINE);
+            res.append(TAB).append(TAB).append(CONFIG).append(SPACE).append(type.getSimpleName()).append(NEWLINE);
         }
     }
 
@@ -110,13 +96,10 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
             }
             if (!header) {
                 // delayed render for no displayed items case
-                res.append(NEWLINE).append(NEWLINE).append(TAB)
-                        .append("Unique sub configuration objects bindings:").append(NEWLINE);
+                res.append(NEWLINE).append(NEWLINE).append(TAB).append("Unique sub configuration objects bindings:").append(NEWLINE);
                 header = true;
             }
-            res.append(NEWLINE).append(TAB).append(TAB)
-                    .append(item.getRootDeclarationClass().getSimpleName()).append('.').append(item.getPath())
-                    .append(NEWLINE).append(TAB).append(TAB).append(TAB).append(CONFIG).append(SPACE);
+            res.append(NEWLINE).append(TAB).append(TAB).append(item.getRootDeclarationClass().getSimpleName()).append('.').append(item.getPath()).append(NEWLINE).append(TAB).append(TAB).append(TAB).append(CONFIG).append(SPACE);
             renderPath(item, res);
             res.append(NEWLINE);
         }
@@ -130,7 +113,6 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
                 bindings.put(key, item);
             }
         }
-
         boolean header = false;
         for (Key<?> key : bindings.keySet()) {
             final Collection<ConfigPath> values = bindings.get(key);
@@ -141,13 +123,10 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
             }
             if (!header) {
                 // delayed render for no displayed items case
-                res.append(NEWLINE).append(NEWLINE).append(TAB)
-                        .append("Qualified bindings:").append(NEWLINE);
+                res.append(NEWLINE).append(NEWLINE).append(TAB).append("Qualified bindings:").append(NEWLINE);
                 header = true;
             }
-
             res.append(TAB).append(TAB).append(RenderUtils.renderAnnotation(qualifier)).append(' ');
-
             if (values.size() > 1) {
                 res.append("Set<").append(first.toStringDeclaredType()).append("> = (aggregated values)\n");
                 for (ConfigPath path : values) {
@@ -171,19 +150,15 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
             }
             if (!header) {
                 // delayed render for no displayed items case
-                res.append(NEWLINE).append(NEWLINE).append(TAB)
-                        .append("Configuration paths bindings:").append(NEWLINE);
+                res.append(NEWLINE).append(NEWLINE).append(TAB).append("Configuration paths bindings:").append(NEWLINE);
                 header = true;
             }
             if (rootConfig != item.getRootDeclarationClass()) {
                 // root declaring configuration class (sub section)
                 rootConfig = item.getRootDeclarationClass();
-                res.append(NEWLINE).append(TAB).append(TAB)
-                        .append(rootConfig.getSimpleName()).append(':').append(NEWLINE);
+                res.append(NEWLINE).append(TAB).append(TAB).append(rootConfig.getSimpleName()).append(':').append(NEWLINE);
             }
-
-            res.append(TAB).append(TAB).append(TAB)
-                    .append(CONFIG).append("(\"").append(item.getPath()).append("\") ");
+            res.append(TAB).append(TAB).append(TAB).append(CONFIG).append("(\"").append(item.getPath()).append("\") ");
             renderPath(item, res);
             res.append(NEWLINE);
         }
@@ -198,7 +173,6 @@ public class ConfigBindingsRenderer implements ReportRenderer<BindingsConfig> {
     }
 
     private boolean isHidden(final ConfigPath path, final BindingsConfig config) {
-        return (!config.isShowNullValues() && path.getValue() == null)
-                || (config.isShowCustomConfigOnly() && path.getRootDeclarationClass().equals(Configuration.class));
+        return (!config.isShowNullValues() && path.getValue() == null) || (config.isShowCustomConfigOnly() && path.getRootDeclarationClass().equals(Configuration.class));
     }
 }

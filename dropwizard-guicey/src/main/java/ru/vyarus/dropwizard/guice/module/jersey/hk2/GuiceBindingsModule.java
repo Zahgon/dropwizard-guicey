@@ -7,14 +7,12 @@ import com.google.inject.servlet.RequestScoped;
 import org.glassfish.jersey.server.AsyncContext;
 import org.glassfish.jersey.server.ContainerRequest;
 import org.glassfish.jersey.server.internal.inject.MultivaluedParameterExtractorProvider;
-
 import jakarta.inject.Provider;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.ws.rs.container.ResourceInfo;
 import jakarta.ws.rs.core.*;
 import jakarta.ws.rs.ext.Providers;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding.bindJerseyComponent;
 
 /**
@@ -44,6 +42,7 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding.bin
 public class GuiceBindingsModule extends AbstractModule {
 
     private final Provider<Injector> provider;
+
     private final boolean guiceServletSupport;
 
     /**
@@ -59,25 +58,7 @@ public class GuiceBindingsModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        jerseyToGuiceGlobal(MultivaluedParameterExtractorProvider.class);
-        jerseyToGuiceGlobal(Application.class);
-        jerseyToGuiceGlobal(Providers.class);
-
-        // request scoped objects
-        jerseyToGuice(UriInfo.class);
-        jerseyToGuice(ResourceInfo.class);
-        jerseyToGuice(HttpHeaders.class);
-        jerseyToGuice(SecurityContext.class);
-        jerseyToGuice(Request.class);
-        jerseyToGuice(ContainerRequest.class);
-        jerseyToGuice(AsyncContext.class);
-
-        if (!guiceServletSupport) {
-            // bind request and response objects when guice servlet module not registered
-            // but this will work only for resources
-            jerseyToGuice(HttpServletRequest.class);
-            jerseyToGuice(HttpServletResponse.class);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void jerseyToGuiceGlobal(final Class<?> type) {

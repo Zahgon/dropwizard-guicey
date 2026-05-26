@@ -18,6 +18,7 @@ import ru.vyarus.dropwizard.guice.test.jupiter.ext.GuiceyExtensionsSupport;
 public class EventContext {
 
     private final ExtensionContext context;
+
     private final boolean debug;
 
     /**
@@ -35,7 +36,7 @@ public class EventContext {
      * @return junit context
      */
     public ExtensionContext getJunitContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +45,7 @@ public class EventContext {
      * @return true if debug is enabled on guicey extension
      */
     public boolean isDebug() {
-        return debug;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,8 +55,7 @@ public class EventContext {
      * @throws IllegalStateException if the support object not found (should be impossible)
      */
     public DropwizardTestSupport<?> getSupport() {
-        return GuiceyExtensionsSupport.lookupSupport(context)
-                .orElseThrow(() -> new IllegalStateException("Test support not found"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,8 +65,7 @@ public class EventContext {
      * @throws IllegalStateException if the injector object not found (should be impossible)
      */
     public Injector getInjector() {
-        return GuiceyExtensionsSupport.lookupInjector(context)
-                .orElseThrow(() -> new IllegalStateException("Injector not found"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +76,7 @@ public class EventContext {
      * @return bean instance, never null (throw error if not found)
      */
     public <T> T getBean(final Class<T> type) {
-        return getInjector().getInstance(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,14 +86,13 @@ public class EventContext {
      * @throws IllegalStateException if the client object not found (should be impossible)
      */
     public ClientSupport getClient() {
-        return GuiceyExtensionsSupport.lookupClient(context)
-                .orElseThrow(() -> new IllegalStateException("Client not found"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if complete application started, false for guice-only part
      */
     public boolean isWebStarted() {
-        return !(getSupport() instanceof GuiceyTestSupport<?>);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

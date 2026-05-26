@@ -49,6 +49,6 @@ public final class Options {
      */
     @SuppressWarnings("unchecked")
     public <V, T extends Enum & Option> V get(final T option) {
-        return (V) optionsSupport.get(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

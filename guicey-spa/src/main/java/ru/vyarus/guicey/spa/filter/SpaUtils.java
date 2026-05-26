@@ -4,7 +4,6 @@ import com.google.common.base.Strings;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,6 +19,7 @@ import java.util.regex.Pattern;
  * @since 16.01.2019
  */
 public final class SpaUtils {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(SpaUtils.class);
 
     private SpaUtils() {
@@ -33,8 +33,7 @@ public final class SpaUtils {
      * @return true if provided path is application root path, false otherwise
      */
     public static boolean isRootPage(final String currentPath, final String rootPath) {
-        final String path = PathUtils.trailingSlash(currentPath);
-        return path.equals(rootPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,22 +45,7 @@ public final class SpaUtils {
      * @return true if request expect html, false otherwise
      */
     public static boolean isHtmlRequest(final HttpServletRequest req) {
-        final String accept = req.getHeader(HttpHeaders.ACCEPT);
-        if (Strings.emptyToNull(accept) != null) {
-            // accept header could contain multiple mime types
-            for (String type : accept.split(",")) {
-                try {
-                    // only exact accept, no wildcard
-                    if (MediaType.valueOf(type).equals(MediaType.TEXT_HTML_TYPE)) {
-                        return true;
-                    }
-                } catch (Exception ex) {
-                    // ignore errors for better behaviour
-                    LOGGER.debug("Failed to parse media type '" + type + "':", ex.getMessage());
-                }
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +57,7 @@ public final class SpaUtils {
      * @return true if request could be SPA route, false if not
      */
     public static boolean isSpaRoute(final HttpServletRequest req, final Pattern noRedirect) {
-        return isHtmlRequest(req) && !noRedirect.matcher(req.getRequestURI()).find();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +66,7 @@ public final class SpaUtils {
      * @param resp response instance
      */
     public static void noCache(final HttpServletResponse resp) {
-        resp.setHeader(HttpHeaders.CACHE_CONTROL, "must-revalidate,no-cache,no-store");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,13 +81,7 @@ public final class SpaUtils {
      * @throws IOException      on error
      * @throws ServletException on error
      */
-    public static void doRedirect(final HttpServletRequest req,
-                                  final HttpServletResponse res,
-                                  final String target) throws IOException, ServletException {
-        // remove previous error (404)
-        res.reset();
-        // redirect to root
-        noCache(res);
-        req.getRequestDispatcher(target).forward(req, res);
+    public static void doRedirect(final HttpServletRequest req, final HttpServletResponse res, final String target) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

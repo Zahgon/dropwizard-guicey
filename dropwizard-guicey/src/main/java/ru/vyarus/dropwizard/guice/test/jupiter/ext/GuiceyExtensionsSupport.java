@@ -35,7 +35,6 @@ import ru.vyarus.dropwizard.guice.test.util.HooksUtil;
 import ru.vyarus.dropwizard.guice.test.util.ReusableAppUtils;
 import ru.vyarus.dropwizard.guice.test.util.StoredReusableApp;
 import ru.vyarus.dropwizard.guice.test.util.TestSetupUtils;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -73,26 +72,29 @@ import java.util.Set;
  * @see TestParametersSupport for supported test parameters
  * @since 29.04.2020
  */
-@SuppressWarnings({"PMD.ExcessiveImports", "ClassDataAbstractionCoupling", "ClassFanOutComplexity"})
-public abstract class GuiceyExtensionsSupport extends TestParametersSupport implements
-        BeforeAllCallback,
-        AfterAllCallback,
-        BeforeEachCallback,
-        AfterEachCallback {
+@SuppressWarnings({ "PMD.ExcessiveImports", "ClassDataAbstractionCoupling", "ClassFanOutComplexity" })
+public abstract class GuiceyExtensionsSupport extends TestParametersSupport implements BeforeAllCallback, AfterAllCallback, BeforeEachCallback, AfterEachCallback {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(GuiceyExtensionsSupport.class);
 
     // dropwizard support storage key (store visible for all relative tests)
     private static final String DW_SUPPORT = "DW_SUPPORT";
+
     // injector storage key
     private static final String INJECTOR = "INJECTOR";
+
     // storage key used to indicate reusable app usage instead of test-specific instance (even for first test)
     private static final String DW_SUPPORT_GLOBAL = "DW_SUPPORT_GLOBAL";
+
     // ClientFactory instance
     private static final String DW_CLIENT = "DW_CLIENT";
+
     // indicator storage key of nested test (when extension activated in parent test)
     private static final String INHERITED_DW_SUPPORT = "INHERITED_DW_SUPPORT";
+
     // indicator storage key for case when application started for each method in test
     private static final String PER_METHOD_DW_SUPPORT = "PER_METHOD_DW_SUPPORT";
+
     // list of test instance hashes where injection was performed (injectOnce option tracker)
     private static final String INJECTION_INTSTANCE_HASH = "INJECTION_INTSTANCE_HASH";
 
@@ -103,6 +105,7 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * Extensions registration tracker.
      */
     protected final TestExtensionsTracker tracker;
+
     /**
      * Event listeners support.
      */
@@ -120,89 +123,25 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
 
     @Override
     public void beforeAll(final ExtensionContext context) throws Exception {
-        final Stopwatch timer = Stopwatch.createStarted();
-        tracker.lifecyclePhase(context, GuiceyTestTime.BeforeAll);
-        synchronized (SYNC) {
-            // check if app is reusable and start it (or apply already started to context)
-            checkReusableApp(context);
-        }
-
-        if (!lookupSupport(context).isPresent()) {
-            start(context, null);
-        } else {
-            // in case of nested test, beforeAll for root extension will be called second time (because junit keeps
-            // only one extension instance!) and this means we should not perform initialization, but we also must
-            // prevent afterAll call for this nested test too and so need to store marker value!
-
-            // Also, this branch works with reusable apps when only first test starts new application and other
-            // tests just use already started instance (just like with nested classes)
-
-            final ExtensionContext.Store localStore = getLocalExtensionStore(context);
-            // just in case
-            Preconditions.checkState(localStore.get(INHERITED_DW_SUPPORT) == null,
-                    "Storage assumptions were wrong or unexpected junit usage appear. "
-                            + "Please report this case to guicey developer.");
-            localStore.put(INHERITED_DW_SUPPORT, true);
-        }
-        listeners.broadcastBeforeAll(context);
-        tracker.performanceTrack(GuiceyTestTime.BeforeAll, timer.elapsed());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeEach(final ExtensionContext context) throws Exception {
-        final Stopwatch timer = Stopwatch.createStarted();
-        tracker.lifecyclePhase(context, GuiceyTestTime.BeforeEach);
-        // run-per-method support (activated with @RegisterExtension on non-static field only)
-        if (!lookupSupport(context).isPresent()) {
-            start(context, context.getTestInstance().get());
-            // mark per-method mode to properly shut down after test method
-            getLocalExtensionStore(context).put(PER_METHOD_DW_SUPPORT, true);
-        }
-
-        // before each used to properly handle both default @TestInstance(TestInstance.Lifecycle.PER_METHOD)
-        // and @TestInstance(TestInstance.Lifecycle.PER_CLASS) (in later case BeforeAllCallback called after
-        // TestInstancePostProcessor, making it not usable for this task)
-
-        injectMembers(context);
-
-        listeners.broadcastBefore(context);
-        tracker.performanceTrack(GuiceyTestTime.BeforeEach, timer.elapsed());
-        // log guicey time on each test method to see how overall time increase (and where)
-        tracker.logGuiceyTestTime(GuiceyTestTime.BeforeEach, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterEach(final ExtensionContext context) throws Exception {
-        final Stopwatch timer = Stopwatch.createStarted();
-        tracker.lifecyclePhase(context, GuiceyTestTime.AfterEach);
-        final boolean perMethod = getLocalExtensionStore(context).get(PER_METHOD_DW_SUPPORT) != null;
-        if (perMethod) {
-            stop(context);
-        }
-        listeners.broadcastAfter(context);
-        tracker.performanceTrack(GuiceyTestTime.AfterEach, timer.elapsed());
-        if (perMethod) {
-            tracker.logGuiceyTestTime(GuiceyTestTime.AfterEach, context);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterAll(final ExtensionContext context) throws Exception {
-        final Stopwatch timer = Stopwatch.createStarted();
-        tracker.lifecyclePhase(context, GuiceyTestTime.AfterAll);
-        // do nothing in application per test method mode
-        if (lookupSupport(context).isPresent()
-                // nested tests support: do nothing for nested - extension managed on upper context
-                && getLocalExtensionStore(context).remove(INHERITED_DW_SUPPORT) == null) {
-            stop(context);
-        }
-        listeners.broadcastAfterAll(context);
-        tracker.performanceTrack(GuiceyTestTime.AfterAll, timer.elapsed());
-        tracker.logGuiceyTestTime(GuiceyTestTime.AfterAll, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------- 3rd party extensions support
-
     /**
      * Static "hack" for other extensions extending base guicey extensions abilities.
      * <p>
@@ -215,9 +154,8 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * its beforeAll hook was not called yet
      */
     @SuppressWarnings("unchecked")
-    public static <C extends Configuration> Optional<DropwizardTestSupport<C>> lookupSupport(
-            final ExtensionContext extensionContext) {
-        return Optional.ofNullable((DropwizardTestSupport<C>) getExtensionStore(extensionContext).get(DW_SUPPORT));
+    public static <C extends Configuration> Optional<DropwizardTestSupport<C>> lookupSupport(final ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +168,7 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * @return application injector or empty optional
      */
     public static Optional<Injector> lookupInjector(final ExtensionContext extensionContext) {
-        return Optional.ofNullable((Injector) getExtensionStore(extensionContext).get(INJECTOR));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +180,7 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * @return client factory object or empty optional
      */
     public static Optional<ClientSupport> lookupClient(final ExtensionContext extensionContext) {
-        return Optional.ofNullable((ClientSupport) getExtensionStore(extensionContext).get(DW_CLIENT));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,7 +191,7 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * @return true if global application instance used, false otherwise
      */
     public static boolean isReusableAppUsed(final ExtensionContext extensionContext) {
-        return getExtensionStore(extensionContext).get(DW_SUPPORT_GLOBAL) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,12 +208,10 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * @return true if app was closed, false otherwise
      */
     public static boolean closeReusableApp(final ExtensionContext extensionContext) {
-        final Class<?> baseClass = (Class<?>) getExtensionStore(extensionContext).get(DW_SUPPORT_GLOBAL);
-        return baseClass != null && ReusableAppUtils.closeGlobalApp(extensionContext, baseClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------- end of 3rd party extensions support
-
     /**
      * Returns existing config or parse it from annotation.
      * <p>
@@ -297,23 +233,21 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * @param setups       setup extensions resolved from fields (or empty list)
      * @return configured dropwizard test support object
      */
-    protected abstract DropwizardTestSupport<?> prepareTestSupport(String configPrefix,
-                                                                   ExtensionContext context,
-                                                                   List<TestEnvironmentSetup> setups);
+    protected abstract DropwizardTestSupport<?> prepareTestSupport(String configPrefix, ExtensionContext context, List<TestEnvironmentSetup> setups);
 
     @Override
     protected DropwizardTestSupport<?> getSupport(final ExtensionContext extensionContext) {
-        return lookupSupport(extensionContext).orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ClientSupport getClient(final ExtensionContext extensionContext) {
-        return lookupClient(extensionContext).orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Optional<Injector> getInjector(final ExtensionContext extensionContext) {
-        return lookupInjector(extensionContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,8 +255,7 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * @return extension-specific store
      */
     protected static ExtensionContext.Store getExtensionStore(final ExtensionContext context) {
-        // Store is extension specific, but nested tests will see it too (because key is extension class)
-        return context.getStore(ExtensionContext.Namespace.create(GuiceyExtensionsSupport.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,8 +264,7 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      */
     private ExtensionContext.Store getLocalExtensionStore(final ExtensionContext context) {
         // test scoped extension scope (required to differentiate nested classes or parameterized executions)
-        return context.getStore(ExtensionContext.Namespace
-                .create(GuiceyExtensionsSupport.class, context.getRequiredTestClass()));
+        return context.getStore(ExtensionContext.Namespace.create(GuiceyExtensionsSupport.class, context.getRequiredTestClass()));
     }
 
     private void checkReusableApp(final ExtensionContext context) throws Exception {
@@ -342,14 +274,10 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
             final StoredReusableApp globalApp = ReusableAppUtils.getGlobalApp(context, config.reuseDeclarationClass);
             final ExtensionContext.Store store = getExtensionStore(context);
             if (globalApp != null) {
-                Preconditions.checkState(globalApp.getSource().equals(config.reuseSource),
-                        "Can't apply reusable app instance from %s in test %s because different reusable app (%s)"
-                                + "is already registered", source, context.getRequiredTestClass().getSimpleName(),
-                        globalApp.getSource());
+                Preconditions.checkState(globalApp.getSource().equals(config.reuseSource), "Can't apply reusable app instance from %s in test %s because different reusable app (%s)" + "is already registered", source, context.getRequiredTestClass().getSimpleName(), globalApp.getSource());
                 // highlight ignored extensions (@EnableSetup, @EnableSetup)
                 final Stopwatch timer = Stopwatch.createStarted();
-                new FieldSupport(context.getRequiredTestClass(), null, null)
-                        .hintIgnoredFields(config.reuseDeclarationClass);
+                new FieldSupport(context.getRequiredTestClass(), null, null).hintIgnoredFields(config.reuseDeclarationClass);
                 tracker.performanceTrack(GuiceyTestTime.ReusableAppWarnings, timer.elapsed());
                 if (store.get(DW_SUPPORT) == null) {
                     // global app already started, simply use it for current test (extension treat this case the same
@@ -360,17 +288,13 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
                     store.put(DW_CLIENT, globalApp.getClient());
                 } else {
                     // DW_SUPPORT might be available at this point in nested tests
-                    Preconditions.checkState(store.get(DW_SUPPORT).equals(globalApp.getSupport()),
-                            "Can't apply reusable app instance from %s in test %s context because it already contains"
-                                    + " started app", source, context.getRequiredTestClass().getSimpleName());
+                    Preconditions.checkState(store.get(DW_SUPPORT).equals(globalApp.getSupport()), "Can't apply reusable app instance from %s in test %s context because it already contains" + " started app", source, context.getRequiredTestClass().getSimpleName());
                 }
             } else {
                 // start new application and apply it into global store
                 start(context, null);
                 // global context would close after all tests and would automatically call app close
-                ReusableAppUtils.registerGlobalApp(context, new StoredReusableApp(
-                        config.reuseDeclarationClass, source, lookupSupport(context).get(),
-                        lookupClient(context).get()));
+                ReusableAppUtils.registerGlobalApp(context, new StoredReusableApp(config.reuseDeclarationClass, source, lookupSupport(context).get(), lookupClient(context).get()));
             }
             // exists in nested tests
             if (store.get(DW_SUPPORT_GLOBAL) == null) {
@@ -390,11 +314,9 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
             fields.hintIncorrectFieldsUsage(config.reuseDeclarationClass);
         }
         fields.activateBaseHooks();
-
         // config overrides work through system properties, so it is important to have unique prefixes
         final String configPrefix = ConfigOverrideUtils.createPrefix(context);
-        final DropwizardTestSupport<?> support = prepareTestSupport(configPrefix, context,
-                addDefaultSetupObjects(fields.getSetupObjects(), config.defaultExtensionsEnabled));
+        final DropwizardTestSupport<?> support = prepareTestSupport(configPrefix, context, addDefaultSetupObjects(fields.getSetupObjects(), config.defaultExtensionsEnabled));
         // activate hooks declared in test static fields (so hooks declared in annotation goes before)
         fields.activateClassHooks();
         store.put(DW_SUPPORT, support);
@@ -405,7 +327,6 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
         store.put(DW_CLIENT, client);
         // to be able to access the support object outside of extension context
         TestSupportHolder.setContext(support, client);
-
         tracker.enableDebugFromSystemProperty();
         listeners.broadcastStarting(context);
         tracker.logUsedHooksAndSetupObjects(configPrefix);
@@ -421,7 +342,6 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
     private void stop(final ExtensionContext context) throws Exception {
         // just in case, normally hooks cleared automatically after appliance
         ConfigurationHooksSupport.reset();
-
         final DropwizardTestSupport<?> support = getSupport(context);
         if (support != null) {
             listeners.broadcastStopping(context);
@@ -443,46 +363,32 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
         }
     }
 
-    private List<TestEnvironmentSetup> addDefaultSetupObjects(final List<TestEnvironmentSetup> fields,
-                                                              final boolean useDefaultExtensions) {
+    private List<TestEnvironmentSetup> addDefaultSetupObjects(final List<TestEnvironmentSetup> fields, final boolean useDefaultExtensions) {
         // fields resolution already tracked, so they must be registered first
         final List<TestEnvironmentSetup> res = new ArrayList<>(fields);
         if (useDefaultExtensions) {
-            res.addAll(tracker.lookupExtensions(
-                    TestSetupUtils.lookup()
-            ));
+            res.addAll(tracker.lookupExtensions(TestSetupUtils.lookup()));
             // extensions use aop and so must go last
-            res.addAll(tracker.defaultExtensions(
-                    new SpyFieldsSupport(),
-                    new TrackerFieldsSupport()
-            ));
-
+            res.addAll(tracker.defaultExtensions(new SpyFieldsSupport(), new TrackerFieldsSupport()));
         }
         return res;
     }
 
     @SuppressWarnings("unchecked")
     private void injectMembers(final ExtensionContext context) {
-        final Object testInstance = context.getTestInstance()
-                .orElseThrow(() -> new IllegalStateException("Unable to get the current test instance"));
+        final Object testInstance = context.getTestInstance().orElseThrow(() -> new IllegalStateException("Unable to get the current test instance"));
         final Integer instanceHash = System.identityHashCode(testInstance);
-
-        final DropwizardTestSupport<?> support = Preconditions.checkNotNull(getSupport(context),
-                "Guicey test support was not initialized: most likely, you are trying to manually "
-                        + "register extension using non-static field - such usage is not supported.");
-
+        final DropwizardTestSupport<?> support = Preconditions.checkNotNull(getSupport(context), "Guicey test support was not initialized: most likely, you are trying to manually " + "register extension using non-static field - such usage is not supported.");
         // parent would always present as current is a method context
         final ExtensionContext.Store localStore = getLocalExtensionStore(context.getParent().get());
         Set<Integer> lastInstanceHash = (Set<Integer>) localStore.get(INJECTION_INTSTANCE_HASH, Set.class);
         if (lastInstanceHash == null) {
             lastInstanceHash = new HashSet<>();
         }
-
         final boolean injectOnce = getConfig(context).injectOnce;
         // inject each time, except if only one injection requested per test instance
         if (!injectOnce || !lastInstanceHash.contains(instanceHash)) {
-            tracker.performanceTrack(GuiceyTestTime.GuiceInjection,
-                    TestSupport.injectBeans(support, testInstance));
+            tracker.performanceTrack(GuiceyTestTime.GuiceInjection, TestSupport.injectBeans(support, testInstance));
             lastInstanceHash.add(instanceHash);
             localStore.put(INJECTION_INTSTANCE_HASH, lastInstanceHash);
         }
@@ -498,24 +404,28 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
      * Setup extensions from fields are always registered after all other.
      */
     private static class FieldSupport {
+
         private final Class<?> testClass;
+
         // test instance in application per test method case (beforeEach)
         private final Object instance;
+
         private final TestExtensionsTracker tracker;
+
         private final List<AnnotatedField<EnableHook, GuiceyConfigurationHook>> parentHookFields;
+
         private final List<AnnotatedField<EnableHook, GuiceyConfigurationHook>> ownHookFields;
+
         private final List<AnnotatedField<EnableSetup, TestEnvironmentSetup>> extensionFields;
 
         FieldSupport(final Class<?> testClass, final Object instance, final TestExtensionsTracker tracker) {
             this.testClass = testClass;
             this.instance = instance;
             this.tracker = tracker;
-
             final Stopwatch timer = Stopwatch.createStarted();
             final boolean staticFieldsRequired = instance == null;
             // find and validate all fields
-            ownHookFields = TestFieldUtils.findAnnotatedFields(
-                    testClass, EnableHook.class, GuiceyConfigurationHook.class);
+            ownHookFields = TestFieldUtils.findAnnotatedFields(testClass, EnableHook.class, GuiceyConfigurationHook.class);
             if (staticFieldsRequired) {
                 // only static fields could be processed for beforeAll
                 ownHookFields.forEach(AnnotatedField::requireStatic);
@@ -525,10 +435,8 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
             if (tracker != null) {
                 tracker.performanceTrack(GuiceyTestTime.GuiceyFieldsSearch, timer.stop().elapsed());
             }
-
             timer.reset().start();
-            extensionFields = TestFieldUtils.findAnnotatedFields(
-                    testClass, EnableSetup.class, TestEnvironmentSetup.class);
+            extensionFields = TestFieldUtils.findAnnotatedFields(testClass, EnableSetup.class, TestEnvironmentSetup.class);
             if (staticFieldsRequired) {
                 // only static fields could be processed for beforeAll
                 extensionFields.forEach(AnnotatedField::requireStatic);
@@ -550,15 +458,7 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
          * @param declarationClass base class where reusable app is declared
          */
         public void hintIncorrectFieldsUsage(final Class<?> declarationClass) {
-            final Stopwatch timer = Stopwatch.createStarted();
-            final List<String> wrong = findNonBaseFields(declarationClass);
-            if (!wrong.isEmpty()) {
-                LOGGER.warn("The following extensions were used during reusable app startup in test {}, but they did "
-                                + "not belong to base class {} hierarchy where reusable app is declared and so would "
-                                + "be ignored if reusable app would start by different test: \n{}",
-                        testClass.getName(), declarationClass.getName(), Joiner.on("\n").join(wrong));
-            }
-            tracker.performanceTrack(GuiceyTestTime.GuiceyFieldsSearch, timer.stop().elapsed());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -568,43 +468,19 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
          * @param declarationClass base class where reusable app is declared
          */
         public void hintIgnoredFields(final Class<?> declarationClass) {
-            final Stopwatch timer = Stopwatch.createStarted();
-            final List<String> wrong = findNonBaseFields(declarationClass);
-            if (!wrong.isEmpty()) {
-                LOGGER.warn("The following extensions were ignored in test {} because reusable application was "
-                                + "already started by another test: \n{}",
-                        testClass.getName(), Joiner.on("\n").join(wrong));
-            }
-            if (tracker != null) {
-                tracker.performanceTrack(GuiceyTestTime.GuiceyFieldsSearch, timer.stop().elapsed());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<TestEnvironmentSetup> getSetupObjects() {
-            final Stopwatch timer = Stopwatch.createStarted();
-            try {
-                tracker.extensionsFromFields(extensionFields, instance);
-                return extensionFields.isEmpty() ? Collections.emptyList()
-                        : TestFieldUtils.getValues(extensionFields, instance);
-            } finally {
-                tracker.performanceTrack(GuiceyTestTime.GuiceyFieldsSearch, timer.stop().elapsed());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void activateBaseHooks() {
-            final Stopwatch timer = Stopwatch.createStarted();
-            // activate hooks declared in base classes
-            activateFieldHooks(parentHookFields);
-            tracker.hooksFromFields(parentHookFields, true, instance);
-            tracker.performanceTrack(GuiceyTestTime.GuiceyFieldsSearch, timer.stop().elapsed());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void activateClassHooks() {
-            final Stopwatch timer = Stopwatch.createStarted();
-            // activate all remaining hooks (in test class)
-            activateFieldHooks(ownHookFields);
-            tracker.hooksFromFields(ownHookFields, false, instance);
-            tracker.performanceTrack(GuiceyTestTime.GuiceyFieldsSearch, timer.stop().elapsed());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
@@ -616,13 +492,10 @@ public abstract class GuiceyExtensionsSupport extends TestParametersSupport impl
             return wrong;
         }
 
-        private void checkFieldsDeclaration(final List<String> wrong,
-                                            final List<AnnotatedField<?, ?>> fields,
-                                            final Class<?> baseClass) {
+        private void checkFieldsDeclaration(final List<String> wrong, final List<AnnotatedField<?, ?>> fields, final Class<?> baseClass) {
             fields.forEach(field -> {
                 if (!field.getDeclaringClass().isAssignableFrom(baseClass)) {
-                    wrong.add("\t" + field.getDeclaringClass().getName() + "." + field.getName()
-                            + " (" + field.getType().getSimpleName() + ")");
+                    wrong.add("\t" + field.getDeclaringClass().getName() + "." + field.getName() + " (" + field.getType().getSimpleName() + ")");
                 }
             });
         }

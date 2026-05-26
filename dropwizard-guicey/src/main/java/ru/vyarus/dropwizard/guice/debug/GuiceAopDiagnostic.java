@@ -19,6 +19,7 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.jersey.ApplicationStart
 public class GuiceAopDiagnostic extends GuiceyLifecycleAdapter {
 
     private final Logger logger = LoggerFactory.getLogger(GuiceAopDiagnostic.class);
+
     private final GuiceAopConfig config;
 
     /**
@@ -32,7 +33,6 @@ public class GuiceAopDiagnostic extends GuiceyLifecycleAdapter {
 
     @Override
     protected void applicationStarted(final ApplicationStartedEvent event) {
-        final String report = new GuiceAopMapRenderer(event.getInjector()).renderReport(config);
-        logger.info("Guice AOP map = {}", report);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

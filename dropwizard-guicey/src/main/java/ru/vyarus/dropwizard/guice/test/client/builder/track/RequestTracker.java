@@ -11,7 +11,6 @@ import ru.vyarus.dropwizard.guice.test.client.builder.track.impl.TargetTracker;
 import ru.vyarus.dropwizard.guice.test.client.builder.track.impl.TrackableData;
 import ru.vyarus.dropwizard.guice.test.client.util.SourceAwareValue;
 import ru.vyarus.java.generics.resolver.util.TypeToStringUtils;
-
 import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Collections;
@@ -66,7 +65,7 @@ public class RequestTracker {
      * @return tracker or null if the object doesn't support tracking
      */
     public static Optional<RequestTracker> lookupTracker(final WebTarget object) {
-        return getTracker(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +75,7 @@ public class RequestTracker {
      * @return tracker or null if the object doesn't support tracking
      */
     public static Optional<RequestTracker> lookupTracker(final Invocation.Builder object) {
-        return getTracker(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +87,7 @@ public class RequestTracker {
      * @return tracked target
      */
     public WebTarget track() {
-        return track((Runnable) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,9 +99,8 @@ public class RequestTracker {
      * @param preRequestAction action to execute before request execution (could be used to log changes)
      * @return tracked target
      */
-    public WebTarget track(final @Nullable Runnable preRequestAction) {
-        data = new RequestData(preRequestAction);
-        return new TargetTracker(this);
+    public WebTarget track(@Nullable final Runnable preRequestAction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +113,7 @@ public class RequestTracker {
      * @return tracked target
      */
     public WebTarget track(final WebTarget target) {
-        return track(target, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,13 +126,11 @@ public class RequestTracker {
      * @param preRequestAction action to execute before request execution (could be used to log changes)
      * @return tracked target
      */
-    public WebTarget track(final WebTarget target, final @Nullable Runnable preRequestAction) {
-        data = new RequestData(preRequestAction);
-        return new TargetTracker(this, target);
+    public WebTarget track(final WebTarget target, @Nullable final Runnable preRequestAction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------------ TRACKED DATA
-
     /**
      * {@link jakarta.ws.rs.client.WebTarget#queryParam(String, Object...)}.
      * <p>
@@ -143,10 +139,7 @@ public class RequestTracker {
      * @return applied query params
      */
     public Map<String, Object> getQueryParams() {
-        // map may contain nulls
-        final Map<String, Object> res = new HashMap<>();
-        data.getQueryParams().forEach((s, val) -> res.put(s, val.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,10 +150,7 @@ public class RequestTracker {
      * @return applied matric params
      */
     public Map<String, Object> getMatrixParams() {
-        // map may contain nulls
-        final Map<String, Object> res = new HashMap<>();
-        data.getMatrixParams().forEach((s, val) -> res.put(s, val.get()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,9 +161,7 @@ public class RequestTracker {
      * @return applied path params
      */
     public Map<String, Object> getPathParams() {
-        return data.getPathParams().stream()
-                .collect(Collectors.toMap(o -> o.get().getName(),
-                        o -> o.get().getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,8 +170,7 @@ public class RequestTracker {
      * @return applied headers
      */
     public Map<String, Object> getHeaders() {
-        return data.getHeaders().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,8 +179,7 @@ public class RequestTracker {
      * @return applied cookies
      */
     public Map<String, Cookie> getCookies() {
-        return data.getCookies().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,8 +189,7 @@ public class RequestTracker {
      * @return applied properties
      */
     public Map<String, Object> getProperties() {
-        return data.getProperties().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,9 +202,7 @@ public class RequestTracker {
      * @return applied extensions
      */
     public Map<Class<?>, Object> getExtensions() {
-        return data.getExtensions().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey,
-                        e -> e.getValue().get().getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +213,7 @@ public class RequestTracker {
      * @return applied paths
      */
     public List<String> getPaths() {
-        return data.getPaths().stream().map(SourceAwareValue::get).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,8 +223,7 @@ public class RequestTracker {
      * @return applied expected response types
      */
     public List<String> getAcceptHeader() {
-        return data.getAcceptHeader() == null ? Collections.emptyList()
-                : Arrays.asList(data.getAcceptHeader().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,8 +232,7 @@ public class RequestTracker {
      * @return applied expected languages
      */
     public List<String> getLanguageHeader() {
-        return data.getLanguageHeader() == null ? Collections.emptyList()
-                : Arrays.asList(data.getLanguageHeader().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,8 +241,7 @@ public class RequestTracker {
      * @return applied expected encodings
      */
     public List<String> getEncodingHeader() {
-        return data.getEncodingHeader() == null ? Collections.emptyList()
-                : Arrays.asList(data.getEncodingHeader().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,7 +251,7 @@ public class RequestTracker {
      * @see #getCacheHeader()
      */
     public CacheControl getCache() {
-        return data.getCache() == null ? null : data.getCache().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,9 +261,7 @@ public class RequestTracker {
      * @see #getCache()
      */
     public String getCacheHeader() {
-        final CacheControl cc = getCache();
-        return cc == null ? null
-                : RuntimeDelegate.getInstance().createHeaderDelegate(CacheControl.class).toString(cc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,7 +272,7 @@ public class RequestTracker {
      */
     @Nullable
     public String getHttpMethod() {
-        return data.getMethod() == null ? null : data.getMethod().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,7 +283,7 @@ public class RequestTracker {
      */
     @Nullable
     public Entity<?> getEntity() {
-        return data.getEntity() == null ? null : data.getEntity().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,7 +293,7 @@ public class RequestTracker {
      */
     @Nullable
     public Type getResultMapping() {
-        return data.getResultMapping() == null ? null : data.getResultMapping().get().getType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,7 +303,7 @@ public class RequestTracker {
      */
     @Nullable
     public Class<?> getResultMappingClass() {
-        return data.getResultMapping() == null ? null : data.getResultMapping().get().getRawType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,8 +313,7 @@ public class RequestTracker {
      */
     @Nullable
     public String getResultMappingString() {
-        return data.getResultMapping() == null ? null : TypeToStringUtils
-                .toStringType(data.getResultMapping().get().getType(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,7 +325,7 @@ public class RequestTracker {
      */
     @Nullable
     public String getUrl() {
-        return data.getUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -357,8 +334,7 @@ public class RequestTracker {
      * @return request modifications log (with source references)
      */
     public String getLog() {
-        final String log = data.getLog();
-        return "\n" + (log.isEmpty() ? "\tNo configurations" : log);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,7 +343,7 @@ public class RequestTracker {
      * @return raw collected data object
      */
     public RequestData getRawData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Optional<RequestTracker> getTracker(final Object object) {

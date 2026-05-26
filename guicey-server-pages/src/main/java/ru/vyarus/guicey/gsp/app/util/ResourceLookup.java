@@ -13,6 +13,7 @@ import ru.vyarus.guicey.gsp.views.template.TemplateNotFoundException;
  * @since 04.12.2018
  */
 public final class ResourceLookup {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ResourceLookup.class);
 
     private ResourceLookup() {
@@ -28,17 +29,8 @@ public final class ResourceLookup {
      * @return resource location path (first occurrence)
      * @throws TemplateNotFoundException if template not found
      */
-    public static String lookupOrFail(final String path, final AssetLookup assets)
-            throws TemplateNotFoundException {
-        final String lookup = assets.lookupPath(path);
-        if (lookup == null) {
-            final String err = String.format(
-                    "Template %s not found in locations: %s", path, assets.getMatchingLocations(path));
-            // logged here because exception most likely will be handled as 404 response
-            LOGGER.info(err);
-            throw new TemplateNotFoundException(err);
-        }
-        return lookup;
+    public static String lookupOrFail(final String path, final AssetLookup assets) throws TemplateNotFoundException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,11 +41,6 @@ public final class ResourceLookup {
      * @throws TemplateNotFoundException if template not found
      */
     public static void existsOrFail(final String path, final AssetLookup assets) throws TemplateNotFoundException {
-        if (assets.load(path) == null) {
-            final String err = String.format("Template not found on path %s", path);
-            // logged here because exception most likely will be handled as 404 response
-            LOGGER.info(err);
-            throw new TemplateNotFoundException(err);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

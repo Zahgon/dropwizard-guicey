@@ -8,9 +8,7 @@ import org.slf4j.MarkerFactory;
 import ru.vyarus.dropwizard.guice.bundle.lookup.PropertyBundleLookup;
 import ru.vyarus.dropwizard.guice.bundle.lookup.ServiceLoaderBundleLookup;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
-
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 
@@ -35,17 +33,16 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 public class DefaultBundleLookup implements GuiceyBundleLookup {
 
     private static final Marker MARKER = MarkerFactory.getMarker("bundle reporter");
+
     private final Logger logger = LoggerFactory.getLogger(DefaultBundleLookup.class);
+
     private final List<GuiceyBundleLookup> lookups = Lists.newArrayList();
 
     /**
      * Use predefined lookups.
      */
     public DefaultBundleLookup() {
-        this(
-                new PropertyBundleLookup(),
-                new ServiceLoaderBundleLookup()
-        );
+        this(new PropertyBundleLookup(), new ServiceLoaderBundleLookup());
     }
 
     /**
@@ -60,12 +57,7 @@ public class DefaultBundleLookup implements GuiceyBundleLookup {
 
     @Override
     public List<GuiceyBundle> lookup() {
-        final List<GuiceyBundle> res = Lists.newArrayList();
-        for (GuiceyBundleLookup lookup : lookups) {
-            res.addAll(lookup.lookup());
-        }
-        report(res);
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,20 +67,17 @@ public class DefaultBundleLookup implements GuiceyBundleLookup {
      * @return default lookup instance for chained calls
      */
     public DefaultBundleLookup addLookup(final GuiceyBundleLookup lookup) {
-        lookups.add(lookup);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void report(final List<GuiceyBundle> bundles) {
         if (bundles.isEmpty()) {
             return;
         }
-        final StringBuilder msg = new StringBuilder("guicey bundles lookup =")
-                .append(NEWLINE).append(NEWLINE);
+        final StringBuilder msg = new StringBuilder("guicey bundles lookup =").append(NEWLINE).append(NEWLINE);
         for (GuiceyBundle bundle : bundles) {
             msg.append(TAB).append(bundle.getClass().getName()).append(NEWLINE);
         }
         logger.info(MARKER, msg.toString());
     }
-
 }

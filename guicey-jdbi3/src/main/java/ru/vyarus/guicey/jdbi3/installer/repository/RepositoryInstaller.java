@@ -20,10 +20,8 @@ import ru.vyarus.guicey.jdbi3.tx.InTransaction;
 import ru.vyarus.guicey.jdbi3.tx.TransactionTemplate;
 import ru.vyarus.guicey.jdbi3.unit.UnitManager;
 import ru.vyarus.java.generics.resolver.GenericsResolver;
-
 import jakarta.inject.Provider;
 import jakarta.inject.Singleton;
-
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import java.util.HashSet;
@@ -57,79 +55,53 @@ public class RepositoryInstaller implements FeatureInstaller, BindingInstaller {
 
     @Override
     public boolean matches(final Class<?> type) {
-        final boolean res = type.getAnnotation(JdbiRepository.class) != null;
-        if (res) {
-            validateCorrectness(type);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bind(final Binder binder, final Class<?> type, final boolean lazy) {
-        Preconditions.checkState(!lazy, "@LazyBinding not supported");
-
-        generateRepository(binder, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> void manualBinding(final Binder binder, final Class<T> type, final Binding<T> binding) {
-        if (binding.getKey().getTypeLiteral().getRawType() == type) {
-            // bind(type) case - guice will fail in any case but this way the message would be better
-            // bind(type).to(impl) - extension could be still found by classpath scan and registered failing guice
-            // better use bindings override (more obvious)
-            throw new UnsupportedOperationException(String.format(
-                    "JDBI repository %s can't be installed from binding: %s",
-                    type.getSimpleName(), GuiceModelUtils.getDeclarationSource(binding).toString()));
-        } else {
-            // bind(something).to(type) - binding of something to repo (in this case additional binding could be
-            // added)
-            generateRepository(binder, type);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void extensionBound(final Stage stage, final Class<?> type) {
-        if (stage != Stage.TOOL) {
-            reporter.line(String.format("(%s)", type.getName()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("@" + JdbiRepository.class + " on class");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "checkstyle:Indentation", "PMD.UseDiamondOperator"})
+    @SuppressWarnings({ "unchecked", "checkstyle:Indentation", "PMD.UseDiamondOperator" })
     private void generateRepository(final Binder binder, final Class<?> type) {
         // avoid duplicate bindings from classpath scan and binding
         if (bound.contains(type)) {
             return;
         }
-
         // jdbi on demand proxy creator: laziness required to wait for global configuration complete
         // to let proxy factory create method configs with all global configurations (mappers)
         final SqlObjectProvider jdbiProxy = new SqlObjectProvider(type);
         binder.requestInjection(jdbiProxy);
-
         // collect proxies to be able to eagerly bootstrap them (and avoid slow first proxy execution)
-        Multibinder.newSetBinder(binder, SqlObjectProvider.class, Names.named("jdbi3.proxies"))
-                .addBinding().toInstance(jdbiProxy);
-
+        Multibinder.newSetBinder(binder, SqlObjectProvider.class, Names.named("jdbi3.proxies")).addBinding().toInstance(jdbiProxy);
         // prepare non abstract implementation class (instantiated by guice)
         final Class guiceType = DynamicClassGenerator.generate(type);
         binder.bind(type).to(guiceType).in(Singleton.class);
-
         // interceptor registered for each dao and redirect calls to actual jdbi proxy
         // (at this point all guice interceptors are already involved)
-        binder.bindInterceptor(Matchers.subclassesOf(type), NoSyntheticMatcher.instance(),
-                // exact class instead of compact lambda to make AOP report more informative
-                new JdbiProxyRedirect(jdbiProxy));
-
+        binder.bindInterceptor(Matchers.subclassesOf(type), NoSyntheticMatcher.instance(), // exact class instead of compact lambda to make AOP report more informative
+        new JdbiProxyRedirect(jdbiProxy));
         // without it, on reporting phase binding would be cached and not generated on real run
         if (binder.currentStage() != Stage.TOOL) {
             bound.add(type);
@@ -142,12 +114,7 @@ public class RepositoryInstaller implements FeatureInstaller, BindingInstaller {
         // also be registered as repositories and will ruin AOP appliance
         for (Class check : GenericsResolver.resolve(type).getGenericsInfo().getComposingTypes()) {
             if (!check.equals(type) && check.isAnnotationPresent(JdbiRepository.class)) {
-                throw new IllegalStateException(String.format(
-                        "Incorrect repository %s declaration: base interface %s is also annotated with @%s which may "
-                                + "break AOP mappings. Only root repository class must be annotated.",
-                        type.getSimpleName(),
-                        check.getSimpleName(),
-                        JdbiRepository.class.getSimpleName()));
+                throw new IllegalStateException(String.format("Incorrect repository %s declaration: base interface %s is also annotated with @%s which may " + "break AOP mappings. Only root repository class must be annotated.", type.getSimpleName(), check.getSimpleName(), JdbiRepository.class.getSimpleName()));
             }
         }
     }
@@ -170,12 +137,7 @@ public class RepositoryInstaller implements FeatureInstaller, BindingInstaller {
 
         @Override
         public Object invoke(final MethodInvocation invocation) throws Throwable {
-            try {
-                return invocation.getMethod().invoke(jdbiProxy.get(), invocation.getArguments());
-            } catch (InvocationTargetException th) {
-                // avoid exception wrapping (simpler to handle outside)
-                throw th.getCause();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

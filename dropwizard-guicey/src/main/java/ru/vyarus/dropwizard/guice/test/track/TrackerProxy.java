@@ -18,7 +18,9 @@ import ru.vyarus.dropwizard.guice.test.util.PrintUtils;
  * @param <T> bean type
  */
 public class TrackerProxy<T> implements MethodInterceptor {
+
     private final Tracker<T> tracker;
+
     private final int maxToString;
 
     /**
@@ -37,40 +39,11 @@ public class TrackerProxy<T> implements MethodInterceptor {
      * @return tracker instance
      */
     public Tracker<T> getTracker() {
-        return tracker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized Object invoke(final MethodInvocation methodInvocation) throws Throwable {
-        final long start = System.currentTimeMillis();
-        final Stopwatch timer = Stopwatch.createStarted();
-        // objects might be changed after or during method execution
-        final Object[] arguments = methodInvocation.getArguments();
-        final String[] args = PrintUtils.toStringArguments(arguments, maxToString);
-        final boolean[] stringMarkers = new boolean[args.length + 1];
-        for (int i = 0; i < args.length; i++) {
-            stringMarkers[i] = arguments[i] instanceof String;
-        }
-        Object result = null;
-        Throwable error = null;
-        try {
-            result = methodInvocation.proceed();
-            return result;
-        } catch (Throwable e) {
-            error = e;
-            throw e;
-        } finally {
-            stringMarkers[stringMarkers.length - 1] = result instanceof String;
-            tracker.add(methodInvocation.getMethod(),
-                    PrintUtils.identity(methodInvocation.getThis()),
-                    start,
-                    timer.elapsed(),
-                    arguments,
-                    args,
-                    result,
-                    error != null ? null : PrintUtils.toStringValue(result, maxToString),
-                    error,
-                    stringMarkers);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

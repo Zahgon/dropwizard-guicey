@@ -5,7 +5,6 @@ import com.codahale.metrics.Timer;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import ru.vyarus.dropwizard.guice.test.track.MethodTrack;
 import ru.vyarus.dropwizard.guice.test.util.PrintUtils;
-
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -23,11 +22,15 @@ import java.util.stream.Collectors;
 public class MethodSummary implements Comparable<MethodSummary> {
 
     private final Class<?> service;
+
     private final Method method;
+
     private final Set<String> instances = new HashSet<>();
 
     private int tracks;
+
     private int errors;
+
     private final Snapshot snapshot;
 
     /**
@@ -49,67 +52,63 @@ public class MethodSummary implements Comparable<MethodSummary> {
      * @param track track to append to summary
      */
     public void add(final MethodTrack track) {
-        tracks++;
-        if (!track.isSuccess()) {
-            errors++;
-        }
-        instances.add(track.getInstanceHash());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return method bean class
      */
     public Class<?> getService() {
-        return service;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return method itself
      */
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return registered tracks count
      */
     public int getTracks() {
-        return tracks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return failed calls count
      */
     public int getErrors() {
-        return errors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return metrics timer snapshot (for reporting)
      */
     public Snapshot getMetrics() {
-        return snapshot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return minimal method call duration (string representation)
      */
     public String getMin() {
-        return PrintUtils.formatMetric(snapshot.getMin());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return maximum method call duration (string representation)
      */
     public String getMax() {
-        return PrintUtils.formatMetric(snapshot.getMax());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return median method call duration (string representation)
      */
     public String getMedian() {
-        return PrintUtils.formatMetric(snapshot.getMedian());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,21 +118,21 @@ public class MethodSummary implements Comparable<MethodSummary> {
      * @return duration of 75% method calls (string representation)
      */
     public String get75thPercentile() {
-        return PrintUtils.formatMetric(snapshot.get75thPercentile());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return duration of 95% method calls (string representation)
      */
     public String get95thPercentile() {
-        return PrintUtils.formatMetric(snapshot.get95thPercentile());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return number of different bean instances used for method calls
      */
     public int getInstancesCount() {
-        return instances.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,19 +142,16 @@ public class MethodSummary implements Comparable<MethodSummary> {
      * @return string representation for method (with argument types, but without return type)
      */
     public String toStringMethod() {
-        return method.getName() + "("
-                + Arrays.stream(method.getParameterTypes()).map(Class::getSimpleName).collect(Collectors.joining(", "))
-                + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toStringMethod() + " called " + tracks + " times" + (errors > 0 ? " (" + errors + ")" : "")
-                + (instances.size() > 1 ? " (on " + instances.size() + " instances)" : "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(final MethodSummary o) {
-        return Double.compare(snapshot.getMedian(), o.snapshot.getMedian());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

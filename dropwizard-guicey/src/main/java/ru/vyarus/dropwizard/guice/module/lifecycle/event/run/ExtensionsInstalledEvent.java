@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.module.lifecycle.event.run;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.InjectorPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -25,8 +24,7 @@ public class ExtensionsInstalledEvent extends InjectorPhaseEvent {
      * @param context    event context
      * @param extensions installed extensions
      */
-    public ExtensionsInstalledEvent(final EventsContext context,
-                                    final List<Class<?>> extensions) {
+    public ExtensionsInstalledEvent(final EventsContext context, final List<Class<?>> extensions) {
         super(GuiceyLifecycle.ExtensionsInstalled, context);
         this.extensions = extensions;
     }
@@ -35,6 +33,6 @@ public class ExtensionsInstalledEvent extends InjectorPhaseEvent {
      * @return list of all installed extensions
      */
     public List<Class<?>> getExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

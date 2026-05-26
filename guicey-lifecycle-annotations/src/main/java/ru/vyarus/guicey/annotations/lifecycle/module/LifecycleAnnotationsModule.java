@@ -7,10 +7,8 @@ import ru.vyarus.guice.ext.core.method.AnnotatedMethodTypeListener;
 import ru.vyarus.guicey.annotations.lifecycle.PostStartup;
 import ru.vyarus.guicey.annotations.lifecycle.module.collector.MethodsCollector;
 import ru.vyarus.guicey.annotations.lifecycle.module.collector.SimpleAnnotationProcessor;
-
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
-
 import java.lang.annotation.Annotation;
 
 /**
@@ -24,6 +22,7 @@ import java.lang.annotation.Annotation;
 public class LifecycleAnnotationsModule extends AbstractModule {
 
     private final Matcher<? super TypeLiteral<?>> typeMatcher;
+
     private final MethodsCollector collector = new MethodsCollector();
 
     /**
@@ -41,16 +40,12 @@ public class LifecycleAnnotationsModule extends AbstractModule {
      * @return collector instance
      */
     public MethodsCollector getCollector() {
-        return collector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void configure() {
-        register(collector,
-                PostConstruct.class,
-                PostStartup.class,
-                PreDestroy.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,11 +53,9 @@ public class LifecycleAnnotationsModule extends AbstractModule {
      * @param annotations annotation types to search in beans
      */
     @SafeVarargs
-    private final void register(final MethodsCollector collector,
-                                final Class<? extends Annotation>... annotations) {
+    private final void register(final MethodsCollector collector, final Class<? extends Annotation>... annotations) {
         for (Class<? extends Annotation> ann : annotations) {
-            bindListener(typeMatcher, new AnnotatedMethodTypeListener<>(
-                    ann, new SimpleAnnotationProcessor<>(collector)));
+            bindListener(typeMatcher, new AnnotatedMethodTypeListener<>(ann, new SimpleAnnotationProcessor<>(collector)));
         }
     }
 }

@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.module.installer.feature.web.util;
 
 import com.google.common.base.Strings;
 import ru.vyarus.dropwizard.guice.module.installer.feature.web.AdminContext;
-
 import jakarta.servlet.Filter;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.annotation.WebServlet;
@@ -29,8 +28,7 @@ public final class WebUtils {
      * @return filter name or generated name if name not provided
      */
     public static String getFilterName(final WebFilter filter, final Class<? extends Filter> type) {
-        final String name = Strings.emptyToNull(filter.filterName());
-        return name != null ? name : generateName(type, "filter");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,8 +37,7 @@ public final class WebUtils {
      * @return servlet name or generated name if name not provided
      */
     public static String getServletName(final WebServlet servlet, final Class<? extends HttpServlet> type) {
-        final String name = Strings.emptyToNull(servlet.name());
-        return name != null ? name : generateName(type, "servlet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +45,7 @@ public final class WebUtils {
      * @return true if main context installation required, false otherwise
      */
     public static boolean isForMain(final AdminContext context) {
-        return context == null || context.andMain();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +53,7 @@ public final class WebUtils {
      * @return true if admin context installation required, false otherwise
      */
     public static boolean isForAdmin(final AdminContext context) {
-        return context != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,14 +65,7 @@ public final class WebUtils {
      */
     @SuppressWarnings("PMD.UseStringBufferForStringAppends")
     public static String getContextMarkers(final AdminContext context) {
-        String res = "";
-        if (isForAdmin(context)) {
-            if (isForMain(context)) {
-                res += "M";
-            }
-            res += "A";
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +73,7 @@ public final class WebUtils {
      * @return "async" string if filter support async and empty string otherwise
      */
     public static String getAsyncMarker(final WebFilter annotation) {
-        return getAsyncMarker(annotation.asyncSupported());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +81,7 @@ public final class WebUtils {
      * @return "async" string if servlet support async and empty string otherwise
      */
     public static String getAsyncMarker(final WebServlet annotation) {
-        return getAsyncMarker(annotation.asyncSupported());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getAsyncMarker(final boolean async) {

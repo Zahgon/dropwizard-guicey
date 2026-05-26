@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.module.installer.util;
 
 import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -24,7 +23,7 @@ public final class FeatureUtils {
      * @return true if annotation found on class or super class and type is not abstract, false otherwise
      */
     public static boolean hasAnnotation(final Class<?> type, final Class<? extends Annotation> annotation) {
-        return getAnnotation(type, annotation) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,7 +33,7 @@ public final class FeatureUtils {
      * false otherwise
      */
     public static boolean hasAnnotatedAnnotation(final Class<?> type, final Class<? extends Annotation> annotation) {
-        return getAnnotatedAnnotation(type, annotation) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,18 +43,7 @@ public final class FeatureUtils {
      * @return found annotation or null
      */
     public static <T extends Annotation> T getAnnotation(final Class<?> type, final Class<T> annotation) {
-        T res = null;
-        if (!Modifier.isAbstract(type.getModifiers())) {
-            Class<?> supertype = type;
-            while (supertype != null && Object.class != supertype) {
-                if (supertype.isAnnotationPresent(annotation)) {
-                    res = supertype.getAnnotation(annotation);
-                    break;
-                }
-                supertype = supertype.getSuperclass();
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,25 +52,8 @@ public final class FeatureUtils {
      * @param <T>        annotation type
      * @return annotation annotated with provided annotation type or null if not found
      */
-    public static <T extends Annotation> Annotation getAnnotatedAnnotation(
-            final Class<?> type, final Class<T> annotation) {
-        Annotation res = null;
-        if (!Modifier.isAbstract(type.getModifiers())) {
-            Class<?> supertype = type;
-            while (supertype != null && Object.class != supertype) {
-                for (Annotation ann : supertype.getAnnotations()) {
-                    if (ann.annotationType().isAnnotationPresent(annotation)) {
-                        res = ann;
-                        break;
-                    }
-                }
-                if (res != null) {
-                    break;
-                }
-                supertype = supertype.getSuperclass();
-            }
-        }
-        return res;
+    public static <T extends Annotation> Annotation getAnnotatedAnnotation(final Class<?> type, final Class<T> annotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +62,7 @@ public final class FeatureUtils {
      * @return if type implements interface or extends required type and type is not abstract
      */
     public static boolean is(final Class<?> type, final Class<?> required) {
-        return !Modifier.isAbstract(type.getModifiers()) && required.isAssignableFrom(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +72,7 @@ public final class FeatureUtils {
      * @return installer name to use in logs
      */
     public static String getInstallerExtName(final Class<? extends FeatureInstaller> installer) {
-        return installer.getSimpleName().replace("Installer", "").toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,12 +83,7 @@ public final class FeatureUtils {
      */
     @SafeVarargs
     public static Method findMethod(final Class<?> type, final String name, final Class<Object>... args) {
-        try {
-            return type.getMethod(name, args);
-        } catch (NoSuchMethodException e) {
-            throw new IllegalStateException(String.format("Failed to obtain method '%s#%s(%s)' of class ",
-                    type, name, Arrays.toString(args)), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,16 +95,7 @@ public final class FeatureUtils {
      */
     @SuppressWarnings("unchecked")
     public static <T> T invokeMethod(final Method method, final Object instance, final Object... args) {
-        final boolean acc = method.canAccess(instance);
-        method.setAccessible(true);
-        try {
-            return (T) method.invoke(instance, args);
-        } catch (Exception e) {
-            throw new IllegalStateException(String.format("Failed to invoke method '%s#%s(%s)'",
-                    method.getDeclaringClass(), method.getName(), Arrays.toString(args)), e);
-        } finally {
-            method.setAccessible(acc);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +107,6 @@ public final class FeatureUtils {
      */
     @SuppressWarnings("unchecked")
     public static <T> Class<T> getInstanceClass(final T object) {
-        final Class cls = object.getClass();
-        return cls.getName().contains("$$EnhancerByGuice") ? (Class<T>) cls.getSuperclass() : cls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

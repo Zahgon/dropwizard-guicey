@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.test.client.builder.util;
 
 import com.google.common.base.Preconditions;
 import jakarta.ws.rs.core.Response;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +22,7 @@ import java.util.List;
 public class TestClientResponseCleanup implements AutoCloseable {
 
     private final List<Response> responses = new ArrayList<>();
+
     private boolean closed;
 
     /**
@@ -31,18 +31,11 @@ public class TestClientResponseCleanup implements AutoCloseable {
      * @param response response to cleanup
      */
     public void add(final Response response) {
-        // should be unreachable because client is closed after test and so it would be impossible to call resource
-        // after the application shutdown
-        Preconditions.checkState(!closed, "Application already closed");
-        // just in case, cleanup references on each new addition (for cases when state shutdown never called)
-        responses.removeIf(Response::isClosed);
-        responses.add(response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws Exception {
-        responses.forEach(Response::close);
-        responses.clear();
-        closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

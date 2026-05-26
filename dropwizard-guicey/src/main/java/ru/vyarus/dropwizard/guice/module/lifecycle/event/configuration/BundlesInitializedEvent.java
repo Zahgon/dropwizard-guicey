@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.ConfigurationPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -21,7 +20,9 @@ import java.util.List;
 public class BundlesInitializedEvent extends ConfigurationPhaseEvent {
 
     private final List<GuiceyBundle> bundles;
+
     private final List<GuiceyBundle> disabled;
+
     private final List<GuiceyBundle> ignored;
 
     /**
@@ -32,10 +33,7 @@ public class BundlesInitializedEvent extends ConfigurationPhaseEvent {
      * @param disabled disabled bundles
      * @param ignored  ignored bundles (duplicate registrations)
      */
-    public BundlesInitializedEvent(final EventsContext context,
-                                   final List<GuiceyBundle> bundles,
-                                   final List<GuiceyBundle> disabled,
-                                   final List<GuiceyBundle> ignored) {
+    public BundlesInitializedEvent(final EventsContext context, final List<GuiceyBundle> bundles, final List<GuiceyBundle> disabled, final List<GuiceyBundle> ignored) {
         super(GuiceyLifecycle.BundlesInitialized, context);
         this.bundles = bundles;
         this.disabled = disabled;
@@ -47,20 +45,20 @@ public class BundlesInitializedEvent extends ConfigurationPhaseEvent {
      * bundles were not used at all
      */
     public List<GuiceyBundle> getBundles() {
-        return bundles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of all disabled bundles or empty list
      */
     public List<GuiceyBundle> getDisabled() {
-        return disabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of ignored bundles (duplicates) or empty list
      */
     public List<GuiceyBundle> getIgnored() {
-        return ignored;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

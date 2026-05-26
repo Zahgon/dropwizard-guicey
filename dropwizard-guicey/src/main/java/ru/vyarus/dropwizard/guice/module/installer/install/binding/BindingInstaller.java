@@ -65,7 +65,7 @@ public interface BindingInstaller {
      * for errors reporting
      */
     default <T> void manualBinding(final Binder binder, final Class<T> type, final Binding<T> binding) {
-        // no actions by default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,6 +79,6 @@ public interface BindingInstaller {
      * @param type  extension class
      */
     default void extensionBound(final Stage stage, final Class<?> type) {
-        // no actions by default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

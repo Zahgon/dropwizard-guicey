@@ -10,6 +10,6 @@ public class Some3rdPatyModule extends AbstractModule {
 
     @Override
     protected void configure() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

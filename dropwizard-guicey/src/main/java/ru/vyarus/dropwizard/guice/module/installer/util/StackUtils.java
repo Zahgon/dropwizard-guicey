@@ -6,7 +6,6 @@ import ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBootstrap;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyEnvironment;
 import ru.vyarus.dropwizard.guice.module.support.DropwizardAwareModule;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -20,13 +19,8 @@ import java.util.Optional;
 public final class StackUtils {
 
     private static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
-    private static final List<Class<?>> SHARED_STATE_INFRA = ImmutableList.of(
-            SharedConfigurationState.class,
-            GuiceyBootstrap.class,
-            GuiceyEnvironment.class,
-            DropwizardAwareModule.class,
-            Optional.class
-    );
+
+    private static final List<Class<?>> SHARED_STATE_INFRA = ImmutableList.of(SharedConfigurationState.class, GuiceyBootstrap.class, GuiceyEnvironment.class, DropwizardAwareModule.class, Optional.class);
 
     private StackUtils() {
     }
@@ -37,17 +31,7 @@ public final class StackUtils {
      */
     @SuppressWarnings("checkstyle:BooleanExpressionComplexity")
     public static Optional<StackWalker.StackFrame> getCaller(final List<Class<?>> skip) {
-        return WALKER.walk(stream ->
-                stream.dropWhile(frame -> {
-                    final Class<?> type = frame.getDeclaringClass();
-                    return type.equals(StackUtils.class)
-                            || type.getPackageName().startsWith("java.")
-                            || type.getPackageName().startsWith("jakarta.")
-                            || type.getPackage().getName().startsWith("org.codehaus.groovy.vmplugin")
-                            || skip.contains(type)
-                            || skip.contains(type.getEnclosingClass());
-                }).findFirst()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,15 +39,13 @@ public final class StackUtils {
      * @return formatted caller source
      */
     public static String getCallerSource(final List<Class<?>> skip) {
-        final StackWalker.StackFrame frame = getCaller(skip).orElse(null);
-        return "at " + (frame != null ? RenderUtils.renderPackage(frame.getDeclaringClass())
-                + ".(" + frame.getFileName() + ":" + frame.getLineNumber() + ")" : "unknown source");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return shared state calling source
      */
     public static String getSharedStateSource() {
-        return getCallerSource(SHARED_STATE_INFRA);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

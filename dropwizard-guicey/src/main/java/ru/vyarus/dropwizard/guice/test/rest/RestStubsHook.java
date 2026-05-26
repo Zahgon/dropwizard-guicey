@@ -15,7 +15,6 @@ import ru.vyarus.dropwizard.guice.module.installer.feature.jersey.ResourceInstal
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.jersey.ApplicationStartingEvent;
 import ru.vyarus.dropwizard.guice.test.rest.support.GuiceyJerseyTest;
-
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.function.Predicate;
@@ -77,7 +76,9 @@ import java.util.function.Predicate;
 public class RestStubsHook implements GuiceyConfigurationHook {
 
     private final StubRestConfig config;
+
     private GuiceyJerseyTest jerseyStub;
+
     private RestClient restClient;
 
     /**
@@ -93,58 +94,31 @@ public class RestStubsHook implements GuiceyConfigurationHook {
      * @return builder to configure rest
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-        builder
-                // disable guice filter (it wouldn't work anyway)
-                .option(GuiceyOptions.GuiceFilterRegistration, EnumSet.noneOf(DispatcherType.class))
-                // disable all web extensions not working with test rest (they are just ignored - disabling only
-                // to indicate)
-                .disable(Disables.webExtension().and(Disables.jerseyExtension().negate()))
-
-                // started just before lifecycle startup (even if managed beans processing will be disabled,
-                // lifecycle events will work). Important to run before ApplicationStarted even which is often
-                // used by reporters
-                .listen(event -> {
-                    if (event.getType().equals(GuiceyLifecycle.ApplicationStarting)) {
-                        final ApplicationStartingEvent evt = (ApplicationStartingEvent) event;
-
-                        // manual registration required to reproduce production environment
-                        registerDropwizardExtensions(evt.getEnvironment(),
-                                config.isDisableDropwizardExceptionMappers());
-
-                        start(config, evt.getEnvironment());
-                    }
-                })
-                .onApplicationShutdown(injector -> stop())
-                // store in shared state to grant access for rest client and jersey test
-                .withSharedState(state -> state.put(RestStubsHook.class, this));
-
-        disableResources(config, builder);
-        disableJerseyExtensions(config, builder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return jersey test instance
      */
     public GuiceyJerseyTest getJerseyStub() {
-        return jerseyStub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return rest client, configured to call stubbed rest
      */
     public RestClient getRestClient() {
-        return restClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // manual registration required to reproduce production environment see
     // io.dropwizard.testing.common.DropwizardTestResourceConfig.DropwizardTestResourceConfig
-    private void registerDropwizardExtensions(final Environment environment,
-                                              final boolean disableExceptionMappers) {
+    private void registerDropwizardExtensions(final Environment environment, final boolean disableExceptionMappers) {
         // it might be more convenient to verify exceptions directly, instead of 500 responses
         if (!disableExceptionMappers) {
             environment.jersey().register(new ExceptionMapperBinder(false));
@@ -154,7 +128,6 @@ public class RestStubsHook implements GuiceyConfigurationHook {
     }
 
     private void start(final StubRestConfig config, final Environment environment) {
-
         jerseyStub = GuiceyJerseyTest.create(environment, config.getContainer(), config.isLogRequests());
         try {
             jerseyStub.setUp();
@@ -180,12 +153,10 @@ public class RestStubsHook implements GuiceyConfigurationHook {
         Predicate<? extends ItemInfo> resourcesDisable = null;
         if (!config.getResources().isEmpty()) {
             // disable all except declared types
-            resourcesDisable = Disables.installedBy(ResourceInstaller.class)
-                    .and(Disables.type(config.getResources().toArray(Class[]::new)).negate());
+            resourcesDisable = Disables.installedBy(ResourceInstaller.class).and(Disables.type(config.getResources().toArray(Class[]::new)).negate());
         } else if (!config.getDisableResources().isEmpty()) {
             // disable declared
-            resourcesDisable = Disables.installedBy(ResourceInstaller.class)
-                    .and(Disables.type(config.getDisableResources().toArray(Class[]::new)));
+            resourcesDisable = Disables.installedBy(ResourceInstaller.class).and(Disables.type(config.getDisableResources().toArray(Class[]::new)));
         }
         if (resourcesDisable != null) {
             builder.disable(resourcesDisable);
@@ -196,9 +167,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
         Predicate<? extends ItemInfo> extDisable = null;
         if (!config.getJerseyExtensions().isEmpty()) {
             // disable all except declared types
-            extDisable = Disables.jerseyExtension().and(Disables.installedBy(ResourceInstaller.class).negate())
-                    .and(Disables.type(config.getJerseyExtensions().toArray(Class[]::new)).negate());
-
+            extDisable = Disables.jerseyExtension().and(Disables.installedBy(ResourceInstaller.class).negate()).and(Disables.type(config.getJerseyExtensions().toArray(Class[]::new)).negate());
         } else if (config.isDisableAllJerseyExtensions() || !config.getDisableJerseyExtensions().isEmpty()) {
             extDisable = Disables.jerseyExtension().and(Disables.installedBy(ResourceInstaller.class).negate());
             if (!config.isDisableAllJerseyExtensions()) {
@@ -214,6 +183,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
      * Rest stubs configuration builder.
      */
     public static class Builder {
+
         private final StubRestConfig config = new StubRestConfig();
 
         /**
@@ -224,8 +194,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @see #disableResources(Class[]) to disable some default resources
          */
         public Builder resources(final Class<?>... resources) {
-            Collections.addAll(config.getResources(), resources);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -240,8 +209,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder disableResources(final Class<?>... disableResources) {
-            Collections.addAll(config.getDisableResources(), disableResources);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -255,8 +223,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder jerseyExtensions(final Class<?>... jerseyExtensions) {
-            Collections.addAll(config.getJerseyExtensions(), jerseyExtensions);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -270,8 +237,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder disableAllJerseyExtensions(final boolean disableAllJerseyExtensions) {
-            config.setDisableAllJerseyExtensions(disableAllJerseyExtensions);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -282,8 +248,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder disableDropwizardExceptionMappers(final boolean disableDropwizardExceptionMappers) {
-            config.setDisableDropwizardExceptionMappers(disableDropwizardExceptionMappers);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -298,8 +263,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder disableJerseyExtensions(final Class<?>... disableJerseyExtensions) {
-            Collections.addAll(config.getDisableJerseyExtensions(), disableJerseyExtensions);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -309,8 +273,7 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder logRequests(final boolean logRequests) {
-            config.setLogRequests(logRequests);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -321,15 +284,14 @@ public class RestStubsHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder container(final TestContainerPolicy policy) {
-            config.setContainer(policy);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return configured hook
          */
         public RestStubsHook build() {
-            return new RestStubsHook(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

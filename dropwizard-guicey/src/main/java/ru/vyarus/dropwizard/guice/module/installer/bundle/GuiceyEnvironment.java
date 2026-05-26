@@ -21,7 +21,6 @@ import ru.vyarus.dropwizard.guice.module.installer.bundle.listener.GuiceyStartup
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycleListener;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigTreeBuilder;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
-
 import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Optional;
@@ -38,7 +37,7 @@ import java.util.function.Supplier;
  * @author Vyacheslav Rusakov
  * @since 13.06.2019
  */
-@SuppressWarnings({"PMD.TooManyMethods", "ClassFanOutComplexity", "PMD.CouplingBetweenObjects"})
+@SuppressWarnings({ "PMD.TooManyMethods", "ClassFanOutComplexity", "PMD.CouplingBetweenObjects" })
 public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnvironment> {
 
     private final ConfigurationContext context;
@@ -58,7 +57,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @SuppressWarnings("unchecked")
     public <T extends Configuration> T configuration() {
-        return (T) context.getConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +72,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @see #configurationTree() for custom configuration searches
      */
     public <T> T configuration(final String yamlPath) {
-        return configurationTree().valueByPath(yamlPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +100,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @see #configurationTree() for custom configuration searches
      */
     public <T, K extends T> K configuration(final Class<T> type) {
-        return configurationTree().valueByUniqueDeclaredType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +123,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @see #configurationTree() for custom configuration searches
      */
     public <T> List<? extends T> configurations(final Class<T> type) {
-        return configurationTree().valuesByType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +142,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @throws java.lang.IllegalStateException if multiple values found
      */
     protected <T> T annotatedConfiguration(final Annotation annotation) {
-        return configurationTree().annotatedValue(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +158,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @throws java.lang.IllegalStateException if multiple values found
      */
     protected <T> T annotatedConfiguration(final Class<? extends Annotation> qualifierType) {
-        return configurationTree().annotatedValue(qualifierType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,14 +176,14 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @see ru.vyarus.dropwizard.guice.module.yaml.bind.Config for available guice configuration bindings
      */
     public ConfigurationTree configurationTree() {
-        return context.getConfigurationTree();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return environment instance
      */
     public Environment environment() {
-        return context.getEnvironment();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -195,10 +194,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return environment instance for chained calls
      */
     public GuiceyEnvironment register(final Object... items) {
-        for (Object item : items) {
-            environment().jersey().register(item);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,10 +205,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return environment instance for chained calls
      */
     public GuiceyEnvironment register(final Class<?>... items) {
-        for (Class<?> item : items) {
-            environment().jersey().register(item);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,8 +217,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return environment instance for chained calls
      */
     public GuiceyEnvironment manage(final Managed managed) {
-        environment().lifecycle().manage(managed);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,7 +235,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return builder instance for chained calls
      */
     public <C extends Configuration> GuiceyEnvironment onGuiceyStartup(final GuiceyStartupListener<C> listener) {
-        return listen(new GuiceyStartupListenerAdapter<>(listener));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,7 +254,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return builder instance for chained calls
      */
     public GuiceyEnvironment onApplicationStartup(final ApplicationStartupListener listener) {
-        return listen(new ApplicationStartupListenerAdapter(listener));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +271,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return builder instance for chained calls
      */
     public GuiceyEnvironment onApplicationShutdown(final ApplicationShutdownListener listener) {
-        return listen(new ApplicationShutdownListenerAdapter(listener));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,8 +288,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return builder instance for chained calls
      */
     public GuiceyEnvironment listenServer(final ServerLifecycleListener listener) {
-        environment().lifecycle().addServerLifecycleListener(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,8 +307,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return builder instance for chained calls
      */
     public GuiceyEnvironment listenJetty(final LifeCycle.Listener listener) {
-        environment().lifecycle().addEventListener(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,19 +320,17 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      * @return builder instance for chained calls
      */
     public GuiceyEnvironment listenJersey(final ApplicationEventListener listener) {
-        environment().jersey().register(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------ COMMON METHODS
-
     /**
      * {@inheritDoc}
      */
     @Override
     @SuppressWarnings("unchecked")
     public <K extends Configuration> Bootstrap<K> bootstrap() {
-        return context.getBootstrap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,7 +339,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
     @Override
     @SuppressWarnings("unchecked")
     public <K extends Configuration> Application<K> application() {
-        return context.getBootstrap().getApplication();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +347,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public <V, K extends Enum<? extends Option> & Option> V option(final K option) {
-        return context.option(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,9 +355,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public GuiceyEnvironment modules(final Module... modules) {
-        Preconditions.checkState(modules.length > 0, "Specify at least one module");
-        context.registerModules(modules);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -377,8 +363,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public GuiceyEnvironment modulesOverride(final Module... modules) {
-        context.registerModulesOverride(modules);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,8 +371,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public GuiceyEnvironment extensions(final Class<?>... extensionClasses) {
-        context.registerExtensions(extensionClasses);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -395,8 +379,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public GuiceyEnvironment extensionsOptional(final Class<?>... extensionClasses) {
-        context.registerExtensionsOptional(extensionClasses);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -404,8 +387,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public GuiceyEnvironment disableExtensions(final Class<?>... extensions) {
-        context.disableExtensions(extensions);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,8 +396,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
     @Override
     @SafeVarargs
     public final GuiceyEnvironment disableModules(final Class<? extends Module>... modules) {
-        context.disableModules(modules);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,8 +404,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public GuiceyEnvironment listen(final GuiceyLifecycleListener... listeners) {
-        context.lifecycle().register(listeners);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -432,8 +412,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public <K> GuiceyEnvironment shareState(final Class<K> key, final K value) {
-        context.getSharedState().put(key, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -441,7 +420,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public <K> K sharedState(final Class<K> key, final Supplier<K> defaultValue) {
-        return context.getSharedState().get(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,7 +428,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public <K> Optional<K> sharedState(final Class<K> key) {
-        return Optional.ofNullable(context.getSharedState().get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -457,7 +436,7 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public <K> K sharedStateOrFail(final Class<K> key, final String message, final Object... args) {
-        return context.getSharedState().getOrFail(key, message, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -465,6 +444,6 @@ public class GuiceyEnvironment implements GuiceyCommonRegistration<GuiceyEnviron
      */
     @Override
     public <V> void whenSharedStateReady(final Class<V> key, final Consumer<V> action) {
-        context.getSharedState().whenReady(key, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

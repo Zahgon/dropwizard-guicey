@@ -59,6 +59,6 @@ public interface GuiceyConfigurationHook {
      * Register hook. Note that it must be called before guicey bundle creation, otherwise will never be called.
      */
     default void register() {
-        ConfigurationHooksSupport.register(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,7 +22,6 @@ import ru.vyarus.dropwizard.guice.module.context.ConfigItem;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 import ru.vyarus.dropwizard.guice.module.context.info.ModuleItemInfo;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -66,11 +65,17 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
     private static final String REMOVED = "REMOVED";
 
     private final Injector injector;
+
     private final List<Module> modules;
+
     private final List<Module> overridden;
+
     private final List<Class<Object>> extensions;
+
     private final List<Class<Object>> disabled;
+
     private final List<Class<Module>> modulesDisabled;
+
     private final boolean analysisEnabled;
 
     /**
@@ -81,12 +86,8 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
     public GuiceBindingsRenderer(final Injector injector) {
         this.injector = injector;
         final GuiceyConfigurationInfo info = injector.getInstance(GuiceyConfigurationInfo.class);
-        this.modules = info.getNormalModuleIds().stream()
-                .map(it -> info.getData().<ModuleItemInfo>getInfo(it).getInstance())
-                .collect(Collectors.toList());
-        this.overridden = info.getOverridingModuleIds().stream()
-                .map(it -> info.getData().<ModuleItemInfo>getInfo(it).getInstance())
-                .collect(Collectors.toList());
+        this.modules = info.getNormalModuleIds().stream().map(it -> info.getData().<ModuleItemInfo>getInfo(it).getInstance()).collect(Collectors.toList());
+        this.overridden = info.getOverridingModuleIds().stream().map(it -> info.getData().<ModuleItemInfo>getInfo(it).getInstance()).collect(Collectors.toList());
         // important to highlight all extensions, including disabled
         this.extensions = ItemId.typesOnly(info.getData().getItems(ConfigItem.Extension));
         this.disabled = info.getExtensionsDisabled();
@@ -97,56 +98,21 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
 
     @Override
     public String renderReport(final GuiceConfig config) {
-        // analyze modules
-        final List<ModuleDeclaration> moduleItems = filter(
-                GuiceModelParser.parse(injector, Elements.getElements(Stage.TOOL, modules)), config);
-        final Map<Key, BindingDeclaration> moduleBindings = GuiceModelUtils.index(moduleItems);
-
-        // don't show extensions if no guice module analysis actually performed
-        if (analysisEnabled) {
-            markExtensions(moduleBindings);
-        }
-
-        // analyze overrides
-        final List<ModuleDeclaration> overrideItems = filter(overridden.isEmpty()
-                ? Collections.emptyList() : GuiceModelParser.parse(injector,
-                Elements.getElements(Stage.TOOL, overridden)), config);
-        final Map<Key, BindingDeclaration> overrideBindings = GuiceModelUtils.index(overrideItems);
-
-        markOverrides(moduleBindings, overrideBindings);
-
-        final StringBuilder res = new StringBuilder();
-        res.append(Reporter.NEWLINE).append(Reporter.NEWLINE);
-
-        // put all known bindings together for remaining reports
-        renderModules(res, moduleItems, moduleBindings);
-        renderOverrides(res, overrideItems, overrideBindings);
-        moduleBindings.putAll(overrideBindings);
-
-        renderJitBindings(res, moduleBindings, config, extensions);
-        renderBindingChains(res, moduleBindings);
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void renderModules(final StringBuilder res,
-                               final List<ModuleDeclaration> moduleItems,
-                               final Map<Key, BindingDeclaration> moduleBindings) {
+    private void renderModules(final StringBuilder res, final List<ModuleDeclaration> moduleItems, final Map<Key, BindingDeclaration> moduleBindings) {
         // never empty because of guicey module
-        final TreeNode root = new TreeNode("%s MODULES with %s bindings",
-                GuiceModelUtils.getModules(moduleItems).size(), moduleBindings.size());
-
+        final TreeNode root = new TreeNode("%s MODULES with %s bindings", GuiceModelUtils.getModules(moduleItems).size(), moduleBindings.size());
         for (ModuleDeclaration mod : moduleItems) {
             render(root, mod);
         }
         root.render(res);
     }
 
-    private void renderOverrides(final StringBuilder res,
-                                 final List<ModuleDeclaration> overrideItems,
-                                 final Map<Key, BindingDeclaration> overrideBindings) {
+    private void renderOverrides(final StringBuilder res, final List<ModuleDeclaration> overrideItems, final Map<Key, BindingDeclaration> overrideBindings) {
         if (!overrideItems.isEmpty()) {
-            final TreeNode root = new TreeNode("%s OVERRIDING MODULES with %s bindings",
-                    GuiceModelUtils.getModules(overrideItems).size(), overrideBindings.size());
+            final TreeNode root = new TreeNode("%s OVERRIDING MODULES with %s bindings", GuiceModelUtils.getModules(overrideItems).size(), overrideBindings.size());
             for (ModuleDeclaration mod : overrideItems) {
                 render(root, mod);
             }
@@ -158,10 +124,7 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
     }
 
     @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_INFERRED")
-    private void renderJitBindings(final StringBuilder res,
-                                   final Map<Key, BindingDeclaration> moduleBindings,
-                                   final GuiceConfig config,
-                                   final List<Class<Object>> extensions) {
+    private void renderJitBindings(final StringBuilder res, final Map<Key, BindingDeclaration> moduleBindings, final GuiceConfig config, final List<Class<Object>> extensions) {
         // all bindings contains not only all declared + pure jit bindings, but also second sides for providerkey
         // and linkkey bindings. providerkeys are filtered automatically and link key removed below
         final Map<Key<?>, Binding<?>> jitBindings = new HashMap<>(injector.getAllBindings());
@@ -194,9 +157,7 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
                         // this could be constant conversion bindings, which should be shown in chains report
                         moduleBindings.put(dec.getKey(), dec);
                     }
-                    root.child(String.format("%-28s %-26s", renderElement(dec),
-                            RenderUtils.brackets(RenderUtils.renderPackage(dec.getKey().getTypeLiteral().getRawType())))
-                    );
+                    root.child(String.format("%-28s %-26s", renderElement(dec), RenderUtils.brackets(RenderUtils.renderPackage(dec.getKey().getTypeLiteral().getRawType()))));
                 }
                 if (root.hasChildren()) {
                     res.append(Reporter.NEWLINE).append(Reporter.NEWLINE);
@@ -207,13 +168,11 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
     }
 
     @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_INFERRED")
-    private void renderBindingChains(final StringBuilder res,
-                                     final Map<Key, BindingDeclaration> bindings) {
+    private void renderBindingChains(final StringBuilder res, final Map<Key, BindingDeclaration> bindings) {
         final List<BindingDeclaration> chains = new ArrayList<>();
         final List<Key> targetKeys = new ArrayList<>();
         for (BindingDeclaration dec : bindings.values()) {
             // do not ignore disabled bindings to show entire removed chains
-
             // select only links because direct providers are easily visible on main tree
             if (dec.getTarget() != null) {
                 chains.add(dec);
@@ -224,7 +183,6 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
         }
         // filter middle elements
         chains.removeIf(it -> targetKeys.contains(it.getKey()));
-
         final List<String> lines = renderChainLines(chains, bindings);
         if (!lines.isEmpty()) {
             // sort by name
@@ -233,15 +191,13 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
             for (String line : lines) {
                 root.child(line);
             }
-
             res.append(Reporter.NEWLINE).append(Reporter.NEWLINE);
             root.render(res);
         }
     }
 
     private List<ModuleDeclaration> filter(final List<ModuleDeclaration> modules, final GuiceConfig config) {
-        modules.removeIf(it -> config.getIgnoreModules().contains(it.getType())
-                || (!it.isJitModule() && filter(it.getType().getName(), config.getIgnorePackages())));
+        modules.removeIf(it -> config.getIgnoreModules().contains(it.getType()) || (!it.isJitModule() && filter(it.getType().getName(), config.getIgnorePackages())));
         for (ModuleDeclaration mod : modules) {
             if (modulesDisabled.contains(mod.getType())) {
                 // ignore removed module's subtree
@@ -249,8 +205,7 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
                 mod.getMarkers().add(REMOVED);
                 mod.getChildren().clear();
             } else {
-                mod.getDeclarations().removeIf(it -> it.getKey() != null && filter(
-                        it.getKey().getTypeLiteral().getRawType().getName(), config.getIgnorePackages()));
+                mod.getDeclarations().removeIf(it -> it.getKey() != null && filter(it.getKey().getTypeLiteral().getRawType().getName(), config.getIgnorePackages()));
             }
             filter(mod.getChildren(), config);
         }
@@ -266,8 +221,7 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
         return false;
     }
 
-    private void markOverrides(final Map<Key, BindingDeclaration> moduleBindings,
-                               final Map<Key, BindingDeclaration> overrideBindings) {
+    private void markOverrides(final Map<Key, BindingDeclaration> moduleBindings, final Map<Key, BindingDeclaration> overrideBindings) {
         if (!overrideBindings.isEmpty()) {
             for (Map.Entry<Key, BindingDeclaration> entry : overrideBindings.entrySet()) {
                 final Key key = entry.getKey();
@@ -291,34 +245,26 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
     @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_INFERRED")
     private void render(final TreeNode root, final ModuleDeclaration mod) {
         final TreeNode next = root.child(RenderUtils.renderClassLine(mod.getType(), mod.getMarkers()));
-
         for (BindingDeclaration dec : mod.getDeclarations()) {
             if (analysisEnabled && isDisabledBinding(dec)) {
                 dec.getMarkers().add(REMOVED);
             }
-            final String type = dec.getType().isRuntimeBinding()
-                    ? dec.getType().name().toLowerCase() : "<" + dec.getType().name().toLowerCase() + ">";
-            final StringBuilder msg = new StringBuilder(String.format("%-20s %-16s %-45s",
-                    type,
-                    dec.getScope() != null ? "[@" + dec.getScope().getSimpleName() + "]" : "",
-                    renderElement(dec)));
+            final String type = dec.getType().isRuntimeBinding() ? dec.getType().name().toLowerCase() : "<" + dec.getType().name().toLowerCase() + ">";
+            final StringBuilder msg = new StringBuilder(String.format("%-20s %-16s %-45s", type, dec.getScope() != null ? "[@" + dec.getScope().getSimpleName() + "]" : "", renderElement(dec)));
             msg.append("   at ").append(dec.getSource());
             if (!dec.getMarkers().isEmpty()) {
                 msg.append(' ').append(RenderUtils.markers(dec.getMarkers()));
             }
             next.child(msg.toString());
         }
-
         for (ModuleDeclaration child : mod.getChildren()) {
             render(next, child);
         }
     }
 
     private boolean isDisabledBinding(final BindingDeclaration dec) {
-        return (dec.getKey() != null && disabled.contains(dec.getKey().getTypeLiteral().getRawType()))
-                // linked keys may be disabled by target too
-                || (dec.getType() == DeclarationType.LinkedKey
-                && disabled.contains(dec.getTarget().getTypeLiteral().getRawType()));
+        return (dec.getKey() != null && disabled.contains(dec.getKey().getTypeLiteral().getRawType())) || // linked keys may be disabled by target too
+        (dec.getType() == DeclarationType.LinkedKey && disabled.contains(dec.getTarget().getTypeLiteral().getRawType()));
     }
 
     @SuppressWarnings("PMD.UseStringBufferForStringAppends")
@@ -326,10 +272,7 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
         String res;
         if (declaration.getKey() == null && declaration.getSpecial() != null) {
             // special binding without key (listeners, scopes)
-            res = declaration.getSpecial().stream()
-                    .map(it -> RenderUtils.getClassName(it.getClass()))
-                    .collect(Collectors.joining(","));
-
+            res = declaration.getSpecial().stream().map(it -> RenderUtils.getClassName(it.getClass())).collect(Collectors.joining(","));
         } else {
             res = GuiceModelUtils.renderKey(declaration.getKey());
             // for linked key important to show target (more obvious)
@@ -337,16 +280,14 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
                 res += " --> " + GuiceModelUtils.renderKey(declaration.getTarget());
             }
             if (declaration.getSpecial() != null) {
-                res += " (" + declaration.getSpecial()
-                        .stream().map(Object::toString).collect(Collectors.joining(", ")) + ")";
+                res += " (" + declaration.getSpecial().stream().map(Object::toString).collect(Collectors.joining(", ")) + ")";
             }
         }
         return res;
     }
 
-    @SuppressWarnings({"unchecked", "PMD.CognitiveComplexity"})
-    private List<String> renderChainLines(final List<BindingDeclaration> roots,
-                                          final Map<Key, BindingDeclaration> bindings) {
+    @SuppressWarnings({ "unchecked", "PMD.CognitiveComplexity" })
+    private List<String> renderChainLines(final List<BindingDeclaration> roots, final Map<Key, BindingDeclaration> bindings) {
         final List<String> lines = new ArrayList<>();
         for (BindingDeclaration dec : roots) {
             final StringBuilder line = new StringBuilder(GuiceModelUtils.renderKey(dec.getKey()));
@@ -354,13 +295,11 @@ public class GuiceBindingsRenderer implements ReportRenderer<GuiceConfig> {
             while (curr != null && (curr.getTarget() != null || curr.getProvidedBy() != null)) {
                 final Key link = curr.getTarget();
                 if (link != null) {
-                    final String tag = curr.getType() == DeclarationType.ConvertedConstant
-                            ? "converted" : "linked";
+                    final String tag = curr.getType() == DeclarationType.ConvertedConstant ? "converted" : "linked";
                     line.append("  --[").append(tag).append("]-->  ").append(GuiceModelUtils.renderKey(link));
                 } else {
                     line.append("  --[provided]-->  ").append(curr.getProvidedBy());
                 }
-
                 BindingDeclaration nextDec = null;
                 if (link != null) {
                     nextDec = bindings.get(link);

@@ -14,19 +14,18 @@ public class FakePetStoreServer {
 
     // IMPORTANT: paths in console would contain /pet/pet duplicate, but ACTUAL path matching would IGNORE
     // @Path("/pet") declared on ApiApi class, so such declaration is correct for runtime
-
     @Path("/pet")
     public Class<PetApi> getPetApi() {
-        return PetApi.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Path("/store")
     public Class<StoreApi> getStoreApi() {
-        return StoreApi.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Path("/user")
     public Class<UserApi> getUserApi() {
-        return UserApi.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

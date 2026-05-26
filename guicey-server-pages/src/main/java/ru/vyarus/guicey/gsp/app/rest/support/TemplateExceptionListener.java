@@ -8,7 +8,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.guicey.gsp.app.filter.redirect.TemplateRedirect;
 import ru.vyarus.guicey.gsp.views.template.TemplateContext;
-
 import jakarta.inject.Singleton;
 import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.ext.Provider;
@@ -26,48 +25,35 @@ import jakarta.ws.rs.ext.Provider;
 @Provider
 @Singleton
 public class TemplateExceptionListener implements ApplicationEventListener {
+
     /**
      * Quote.
      */
     public static final String QUOTE = "'";
+
     // use single instance
     private final RequestListener listener = new RequestListener();
 
     @Override
     public void onEvent(final ApplicationEvent event) {
-        // not needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RequestEventListener onRequest(final RequestEvent requestEvent) {
-        // apply request audit only under templates processing
-        return TemplateRedirect.templateContext() != null ? listener : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Jersey request listener used to detect exceptions.
      */
     private static final class RequestListener implements RequestEventListener {
+
         private final Logger logger = LoggerFactory.getLogger(TemplateExceptionListener.class);
 
         @Override
         public void onEvent(final RequestEvent event) {
-            // event may be called multiple times, but redirect will detect it and do nothing
-            if (event.getType() == RequestEvent.Type.ON_EXCEPTION
-                    && !DirectTemplateExceptionMapper.canHandle(event)) {
-                final Throwable exception = event.getException();
-                if (!(exception instanceof WebApplicationException)) {
-                    // most likely unexpected exception (dropwizard will log this stacktrace again)
-                    logger.error("Exception processing view rest path '"
-                            + event.getUriInfo().getPath() + QUOTE, exception);
-                } else if (logger.isDebugEnabled()) {
-                    logger.debug("View rest processing exception detected for path '"
-                            + event.getUriInfo().getPath() + QUOTE, exception);
-                }
-
-                // immediately perform redirect to error page (or do nothing)
-                TemplateContext.getInstance().redirectError(exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -7,7 +7,6 @@ import ru.vyarus.dropwizard.guice.url.model.param.ParameterSource;
 import ru.vyarus.java.generics.resolver.GenericsResolver;
 import ru.vyarus.java.generics.resolver.util.TypeToStringUtils;
 import ru.vyarus.java.generics.resolver.util.map.EmptyGenericsMap;
-
 import java.util.List;
 
 /**
@@ -32,7 +31,7 @@ public final class CallAnalysisReportBuilder {
      * @return rendered report
      */
     public static String buildDebugReport(final ResourceMethodInfo info) {
-        return buildDebugReport(info, "\t");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,29 +43,10 @@ public final class CallAnalysisReportBuilder {
      */
     @SuppressWarnings("PMD.UseStringBufferForStringAppends")
     public static String buildDebugReport(final ResourceMethodInfo info, final String prefix) {
-        final StringBuilder report = new StringBuilder();
-        String tab = prefix;
-
-        if (info.getSteps().isEmpty()) {
-            renderStep(info, tab, report, info.getFullPath());
-        } else {
-            final List<ResourceMethodInfo> steps = info.getSteps();
-            for (int i = 0; i < steps.size(); i++) {
-                final ResourceMethodInfo step = steps.get(i);
-                // Class @Path annotation is ignored for sub resources
-                final String path = i == 0 ? step.getFullPath() : step.getPath();
-                renderStep(step, tab, report, path);
-                tab = tab + "\t";
-            }
-        }
-        report.append('\n');
-        return report.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void renderStep(final ResourceMethodInfo info,
-                                   final String prefix,
-                                   final StringBuilder report,
-                                   final String path) {
+    private static void renderStep(final ResourceMethodInfo info, final String prefix, final StringBuilder report, final String path) {
         report.append('\n').append(prefix);
         // null could be for sub resource locator calls
         if (info.getHttpMethod() != null) {
@@ -80,16 +60,11 @@ public final class CallAnalysisReportBuilder {
             report.append(" [consumes: ").append(String.join(", ", info.getConsumes())).append(']');
         }
         report.append('\n');
-
         // in case if method params use generics
         String method = GenericsResolver.resolve(info.getResource()).method(info.getMethod()).toStringMethod();
         // cut off return type
         method = method.substring(method.indexOf(info.getMethod().getName()));
-        report.append(prefix)
-                .append(info.getResource().getSimpleName())
-                .append('.').append(method)
-                .append(":\n");
-
+        report.append(prefix).append(info.getResource().getSimpleName()).append('.').append(method).append(":\n");
         // skip if no parameters registered (e.g. no-arg method)
         if (!info.selectParameterSources(parameterSource -> true).isEmpty()) {
             renderParameters(info, report, prefix + "\t");
@@ -99,8 +74,7 @@ public final class CallAnalysisReportBuilder {
     private static void renderParameters(final ResourceMethodInfo info, final StringBuilder report, final String tab) {
         for (int i = 0; i < info.getMethod().getParameters().length; i++) {
             final int finalI = i;
-            final List<ParameterSource> sources = info.selectParameterSources(
-                    source -> source.getArgumentPosition() == finalI);
+            final List<ParameterSource> sources = info.selectParameterSources(source -> source.getArgumentPosition() == finalI);
             if (!sources.isEmpty()) {
                 boolean first = true;
                 for (ParameterSource source : sources) {
@@ -111,14 +85,10 @@ public final class CallAnalysisReportBuilder {
                     } else {
                         report.append("    ");
                     }
-
                     report.append(String.format("%8s ", source.getType()));
                     if (source.isBeanParam()) {
                         final BeanParameterSource beanParam = (BeanParameterSource) source;
-                        report.append(String.format(" %-20s ", "("
-                                + TypeToStringUtils.toStringType(beanParam.getParameter().getType(),
-                                EmptyGenericsMap.getInstance()) + " "
-                                + beanParam.getField().getName() + ")"));
+                        report.append(String.format(" %-20s ", "(" + TypeToStringUtils.toStringType(beanParam.getParameter().getType(), EmptyGenericsMap.getInstance()) + " " + beanParam.getField().getName() + ")"));
                     }
                     report.append("\t ").append(renderValue(info, source)).append('\n');
                 }

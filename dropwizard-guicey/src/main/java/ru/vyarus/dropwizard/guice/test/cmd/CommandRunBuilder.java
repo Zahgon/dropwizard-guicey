@@ -4,7 +4,6 @@ import com.google.common.base.MoreObjects;
 import io.dropwizard.core.Application;
 import io.dropwizard.core.Configuration;
 import ru.vyarus.dropwizard.guice.test.builder.BaseBuilder;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +24,7 @@ import java.util.List;
 public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, CommandRunBuilder<C>> {
 
     private String[] inputs;
+
     private final List<CommandListener<C>> listeners = new ArrayList<>();
 
     /**
@@ -43,8 +43,7 @@ public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, C
      * @return builder instance for chained calls
      */
     public CommandRunBuilder<C> consoleInputs(final String... inputs) {
-        this.inputs = inputs;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,8 +53,7 @@ public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, C
      * @return builder instance for chained calls
      */
     public CommandRunBuilder<C> listen(final CommandListener<C> listener) {
-        this.listeners.add(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +63,7 @@ public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, C
      * @return execution result
      */
     public CommandResult<C> runApp() {
-        return run("server");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,17 +84,7 @@ public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, C
      * @return command execution result
      */
     public CommandResult<C> run(final String... args) {
-        for (CommandListener<C> listener : listeners) {
-            listener.setup(args);
-        }
-
-        final CommandResult<C> result = inputs == null ? build().run(args)
-                : build().run(inputs, args);
-
-        for (CommandListener<C> listener : listeners) {
-            listener.cleanup(result);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CommandTestSupport<C> build() {
@@ -108,11 +96,9 @@ public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, C
             support = new CommandTestSupport<>(app, configObject);
         } else {
             final String prefix = MoreObjects.firstNonNull(propertyPrefix, "dw.");
-            support = new CommandTestSupport<>(app, configPath, configSourceProvider,
-                    prefix, prepareOverrides(prefix));
+            support = new CommandTestSupport<>(app, configPath, configSourceProvider, prefix, prepareOverrides(prefix));
         }
         support.configModifiers(modifiers);
-
         return support;
     }
 
@@ -130,7 +116,7 @@ public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, C
          * @param args run arguments (without added configuration file) - exactly as specified in test
          */
         default void setup(final String... args) {
-            // empty
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -139,7 +125,7 @@ public class CommandRunBuilder<C extends Configuration> extends BaseBuilder<C, C
          * @param result command execution result
          */
         default void cleanup(final CommandResult<C> result) {
-            // empty
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

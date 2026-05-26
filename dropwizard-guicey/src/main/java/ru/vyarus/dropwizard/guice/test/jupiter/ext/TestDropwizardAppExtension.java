@@ -27,7 +27,6 @@ import ru.vyarus.dropwizard.guice.test.util.HooksUtil;
 import ru.vyarus.dropwizard.guice.test.util.RandomPortsListener;
 import ru.vyarus.dropwizard.guice.test.util.ReusableAppUtils;
 import ru.vyarus.dropwizard.guice.test.util.TestSetupUtils;
-
 import java.lang.reflect.AnnotatedElement;
 import java.util.Collections;
 import java.util.List;
@@ -106,74 +105,18 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
      * @return builder for extension configuration.
      */
     public static <C extends Configuration> Builder<C> forApp(final Class<? extends Application<C>> app) {
-        return new Builder<>(app);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ExtensionConfig getConfig(final ExtensionContext context) {
-        if (config == null) {
-            // Configure from annotation
-            // Note that it is impossible to have both manually build config and annotation because annotation
-            // will be processed first and manual registration will be simply ignored
-
-            final Optional<AnnotatedElement> element = context.getElement();
-            final TestDropwizardApp ann = AnnotationSupport
-                    // also search annotation inside other annotations (meta)
-                    .findAnnotation(element, TestDropwizardApp.class).orElse(null);
-
-            // catch incorrect usage by direct @ExtendWith(...)
-            Preconditions.checkNotNull(ann, "%s annotation not declared: can't work without configuration, "
-                            + "so either use annotation or extension with @%s for manual configuration",
-                    TestDropwizardApp.class.getSimpleName(),
-                    RegisterExtension.class.getSimpleName());
-
-            config = Config.parse(ann, tracker);
-            if (config.reuseApp) {
-                // identify annotation extension source (class) and validate declaration correctness
-                ReusableAppUtils.registerAnnotation(context.getRequiredTestClass(), ann, config);
-            }
-        }
-        if (config.reuseApp && config.reuseSource == null) {
-            // identify manual extension source (field) and validate declaration correctness
-            ReusableAppUtils.registerField(context.getRequiredTestClass(), this, config);
-        }
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings({"unchecked", "PMD.UseDiamondOperator"})
-    protected DropwizardTestSupport<?> prepareTestSupport(final String configPrefix,
-                                                          final ExtensionContext context,
-                                                          final List<TestEnvironmentSetup> setups) {
-        // setups from @EnableSetup fields go last
-        config.extensions.addAll(setups);
-        TestSetupUtils.executeSetup(config, context, listeners);
-        final Stopwatch timer = Stopwatch.createStarted();
-        HooksUtil.register(config.hooks);
-        tracker.performanceTrack(GuiceyTestTime.HooksRegistration, timer.elapsed());
-
-        timer.reset().start();
-        final Configuration manualConfig = config.getConfiguration(config.configPath);
-        if (manualConfig != null && config.restMapping != null && !config.restMapping.isEmpty()) {
-            // rest mapping can't be applied with config override in case of a raw config object,
-            // so need to use modifier instead
-            config.configModifiers.add(conf -> ((AbstractServerFactory) conf.getServerFactory())
-                    .setJerseyRootPath(ConfigOverrideUtils.formatRestMapping(config.restMapping)));
-        }
-        final DropwizardTestSupport support = manualConfig == null
-                ? new DropwizardTestSupport(config.app,
-                config.configPath,
-                null,
-                configPrefix,
-                createCommandFactory(),
-                buildConfigOverrides(configPrefix, context))
-                : new DropwizardTestSupport(config.app, manualConfig, createCommandFactory());
-        tracker.performanceTrack(GuiceyTestTime.DropwizardTestSupport, timer.elapsed());
-
-        if (config.randomPorts) {
-            support.addListener(new RandomPortsListener<>());
-        }
-        return support;
+    @SuppressWarnings({ "unchecked", "PMD.UseDiamondOperator" })
+    protected DropwizardTestSupport<?> prepareTestSupport(final String configPrefix, final ExtensionContext context, final List<TestEnvironmentSetup> setups) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -182,21 +125,13 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
     }
 
     @SuppressWarnings("unchecked")
-    private <T extends ConfigOverride & ConfigurablePrefix> ConfigOverride[] buildConfigOverrides(
-            final String prefix, final ExtensionContext context) {
+    private <T extends ConfigOverride & ConfigurablePrefix> ConfigOverride[] buildConfigOverrides(final String prefix, final ExtensionContext context) {
         ConfigOverride[] overrides = ConfigOverrideUtils.convert(prefix, config.configOverrides);
         if (!Strings.isNullOrEmpty(config.restMapping)) {
-            overrides = ConfigOverrideUtils.merge(overrides,
-                    ConfigOverrideUtils.overrideRestMapping(prefix, config.restMapping));
+            overrides = ConfigOverrideUtils.merge(overrides, ConfigOverrideUtils.overrideRestMapping(prefix, config.restMapping));
         }
-        return config.configOverrideObjects.isEmpty() ? overrides
-                : ConfigOverrideUtils.merge(overrides,
-                ConfigOverrideUtils.prepareExtensionOverrides(
-                        ConfigOverrideUtils.prepareOverrides(prefix, (List<T>) (List<?>) config.configOverrideObjects),
-                        context
-                ));
+        return config.configOverrideObjects.isEmpty() ? overrides : ConfigOverrideUtils.merge(overrides, ConfigOverrideUtils.prepareExtensionOverrides(ConfigOverrideUtils.prepareOverrides(prefix, (List<T>) (List<?>) config.configOverrideObjects), context));
     }
-
 
     /**
      * Builder used for manual extension registration ({@link #forApp(Class)}).
@@ -222,8 +157,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          * @return builder instance for chained calls
          */
         public Builder<C> config(final String configPath) {
-            cfg.configPath = configPath;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -233,8 +167,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          * @return builder instance for chained calls
          */
         public Builder<C> randomPorts(final boolean randomPorts) {
-            cfg.randomPorts = randomPorts;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -243,7 +176,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          * @return builder instance for chained calls
          */
         public Builder<C> randomPorts() {
-            return randomPorts(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -253,8 +186,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          * @return builder instance for chained calls
          */
         public Builder<C> restMapping(final String mapping) {
-            cfg.restMapping = mapping;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -277,8 +209,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          */
         @SafeVarargs
         public final Builder<C> setup(final Class<? extends TestEnvironmentSetup>... support) {
-            cfg.extensionsClasses(support);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -299,8 +230,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          * @return builder instance for chained calls
          */
         public Builder<C> setup(final TestEnvironmentSetup... support) {
-            cfg.extensionInstances(support);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -312,7 +242,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          * @return extension instance
          */
         public TestDropwizardAppExtension create() {
-            return new TestDropwizardAppExtension(cfg);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -321,9 +251,13 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
      */
     @SuppressWarnings("checkstyle:VisibilityModifier")
     private static class Config extends ExtensionConfig {
+
         Class<? extends Application> app;
+
         String configPath = "";
+
         boolean randomPorts;
+
         String restMapping = "";
 
         Config() {
@@ -335,14 +269,12 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
         }
 
         final void extensionInstances(final TestEnvironmentSetup... exts) {
-            Collections.addAll(extensions, exts);
-            tracker.extensionInstances(exts);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SafeVarargs
         final void extensionsClasses(final Class<? extends TestEnvironmentSetup>... exts) {
-            extensions.addAll(TestSetupUtils.create(exts));
-            tracker.extensionClasses(exts);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -352,25 +284,7 @@ public class TestDropwizardAppExtension extends GuiceyExtensionsSupport {
          * @return configuration instance
          */
         static Config parse(final TestDropwizardApp ann, final TestExtensionsTracker tracker) {
-            final Config res = new Config(tracker);
-            res.app = ann.value();
-            res.configPath = ann.config();
-            res.configOverrides = ann.configOverride();
-            res.randomPorts = ann.randomPorts();
-            res.restMapping = ann.restMapping();
-            res.configModifiersFromAnnotation(ann.annotationType(), ann.configModifiers());
-            res.hooksFromAnnotation(ann.annotationType(), ann.hooks());
-            res.extensionsFromAnnotation(ann.annotationType(), ann.setup());
-            res.injectOnce = ann.injectOnce();
-            res.tracker.debug = ann.debug();
-            res.reuseApp = ann.reuseApplication();
-            res.defaultExtensionsEnabled = ann.useDefaultExtensions();
-            if (ann.apacheClient()) {
-                res.clientFactory(ApacheTestClientFactory.class);
-            } else {
-                res.clientFactory(ann.clientFactory());
-            }
-            return res;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

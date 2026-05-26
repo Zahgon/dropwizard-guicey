@@ -4,7 +4,6 @@ import com.google.inject.Stage;
 import io.dropwizard.core.ConfiguredBundle;
 import io.dropwizard.core.setup.Bootstrap;
 import ru.vyarus.dropwizard.guice.module.context.option.Option;
-
 import jakarta.servlet.DispatcherType;
 import java.util.EnumSet;
 
@@ -37,7 +36,6 @@ public enum GuiceyOptions implements Option {
      * @see GuiceBundle.Builder#enableAutoConfig(String...)
      */
     ScanPackages(String[].class, new String[0]),
-
     /**
      * Enables package-private and protected (nested) classes acception by scanner (as extension).
      * By default, only public extension classes are searched.
@@ -47,7 +45,6 @@ public enum GuiceyOptions implements Option {
      * correct)
      */
     ScanProtectedClasses(Boolean.class, false),
-
     /**
      * Enables commands search in classpath and dynamic installation. Requires auto scan mode.
      * Disabled by default.
@@ -55,7 +52,6 @@ public enum GuiceyOptions implements Option {
      * @see GuiceBundle.Builder#searchCommands()
      */
     SearchCommands(Boolean.class, false),
-
     /**
      * Automatic {@linkplain ru.vyarus.dropwizard.guice.module.installer.CoreInstallersBundle core installers}
      * installation.
@@ -64,7 +60,6 @@ public enum GuiceyOptions implements Option {
      * @see GuiceBundle.Builder#noDefaultInstallers()
      */
     UseCoreInstallers(Boolean.class, true),
-
     /**
      * Introspect configuration object (using jackson serialization) and bind all internal values by path
      * ({@code @Inject @Config("path.to.value") Integer value}). Recognize unique sub configuration objects
@@ -83,7 +78,6 @@ public enum GuiceyOptions implements Option {
      * @see ru.vyarus.dropwizard.guice.module.yaml.bind.ConfigBindingModule
      */
     BindConfigurationByPath(Boolean.class, true),
-
     /**
      * Track transitive dropwizard bundles registration. Affects only dropwizard bundles registered through
      * guicey api ({@link GuiceBundle.Builder#dropwizardBundles(ConfiguredBundle[])} (direct registration) and
@@ -105,7 +99,6 @@ public enum GuiceyOptions implements Option {
      * Proxy object is not created if no dropwizard bundles registered through guicey api.
      */
     TrackDropwizardBundles(Boolean.class, true),
-
     /**
      * Search for extensions in supplied guice modules (registration from guice module). Overriding modules
      * are not taken into account. Also, removes disabled modules from inner module registrations (transitive
@@ -129,7 +122,6 @@ public enum GuiceyOptions implements Option {
      * existing bindings.
      */
     AnalyzeGuiceModules(Boolean.class, true),
-
     /**
      * Support private modules analysis: in private module only exposed services could be visible.
      * As guicey works with extension classes only (for simplicity), for private modules it might be required to
@@ -140,7 +132,6 @@ public enum GuiceyOptions implements Option {
      * covered. Disable this option in case of problems to avoid disabling analysis entirely.
      */
     AnalyzePrivateGuiceModules(Boolean.class, true),
-
     /**
      * Guice injector stage used for injector creation.
      * Production by default.
@@ -148,7 +139,6 @@ public enum GuiceyOptions implements Option {
      * @see GuiceBundle.Builder#build(Stage)
      */
     InjectorStage(Stage.class, Stage.PRODUCTION),
-
     /**
      * GuiceFilter registered for both contexts (application and admin) to provide guice
      * {@link com.google.inject.servlet.ServletModule} support and allow using request and session scopes.
@@ -170,7 +160,6 @@ public enum GuiceyOptions implements Option {
      * (it will work only with resources).
      */
     GuiceFilterRegistration(EnumSet.class, EnumSet.of(DispatcherType.REQUEST)),
-
     /**
      * Enables guice bridge for HK2 to allow HK2 services to see guice beans. This is not often required and
      * so disabled by default. For example, it could be required if
@@ -184,6 +173,7 @@ public enum GuiceyOptions implements Option {
     UseHkBridge(Boolean.class, false);
 
     private final Class<?> type;
+
     private final Object value;
 
     <T> GuiceyOptions(final Class<T> type, final T value) {
@@ -191,14 +181,13 @@ public enum GuiceyOptions implements Option {
         this.value = value;
     }
 
-
     @Override
     public Class<?> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getDefaultValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

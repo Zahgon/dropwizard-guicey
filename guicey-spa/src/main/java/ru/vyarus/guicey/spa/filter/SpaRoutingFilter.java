@@ -8,7 +8,6 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.IOException;
 import java.util.regex.Pattern;
 
@@ -28,6 +27,7 @@ import java.util.regex.Pattern;
 public class SpaRoutingFilter implements Filter {
 
     private final String target;
+
     private final Pattern noRedirect;
 
     /**
@@ -43,44 +43,27 @@ public class SpaRoutingFilter implements Filter {
 
     @Override
     public void init(final FilterConfig filterConfig) throws ServletException {
-        // not needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void doFilter(final ServletRequest servletRequest,
-                         final ServletResponse servletResponse,
-                         final FilterChain chain) throws IOException, ServletException {
-
-        final HttpServletRequest req = (HttpServletRequest) servletRequest;
-        final HttpServletResponse resp = (HttpServletResponse) servletResponse;
-
-        if (SpaUtils.isRootPage(req.getRequestURI(), target)) {
-            // direct call for index (no need to redirect)
-            SpaUtils.noCache(resp);
-            chain.doFilter(req, resp);
-        } else {
-            checkRedirect(req, resp, chain);
-        }
+    public void doFilter(final ServletRequest servletRequest, final ServletResponse servletResponse, final FilterChain chain) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        // not needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void checkRedirect(final HttpServletRequest req,
-                               final HttpServletResponse resp,
-                               final FilterChain chain) throws IOException, ServletException {
+    private void checkRedirect(final HttpServletRequest req, final HttpServletResponse resp, final FilterChain chain) throws IOException, ServletException {
         // wrap request to intercept errors
         chain.doFilter(req, resp);
-
         final int error = resp.getStatus();
-
         if (error != HttpServletResponse.SC_NOT_FOUND) {
             // nothing to do
             return;
         }
-
         if (SpaUtils.isSpaRoute(req, noRedirect)) {
             // redirect to root
             SpaUtils.doRedirect(req, resp, target);

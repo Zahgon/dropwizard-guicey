@@ -21,7 +21,6 @@ import ru.vyarus.dropwizard.guice.test.client.builder.track.impl.UriBuilderTrack
 import ru.vyarus.dropwizard.guice.test.client.builder.util.RequestModifierSource;
 import ru.vyarus.dropwizard.guice.test.client.util.SourceAwareValue;
 import ru.vyarus.java.generics.resolver.util.TypeToStringUtils;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -39,19 +38,11 @@ import java.util.stream.Collectors;
  * @author Vyacheslav Rusakov
  * @since 04.10.2025
  */
-@SuppressWarnings({"PMD.GodClass", "PMD.AvoidFieldNameMatchingMethodName", "PMD.TooManyMethods"})
+@SuppressWarnings({ "PMD.GodClass", "PMD.AvoidFieldNameMatchingMethodName", "PMD.TooManyMethods" })
 public class RequestData {
-    private static final List<Class<?>> INFRA = ImmutableList.of(
-            TestClientRequestBuilder.class,
-            TestClientDefaults.class,
-            TestClient.class,
-            ResourceClient.class,
-            RequestModifierSource.class,
-            TargetTracker.class,
-            BuilderTracker.class,
-            UriBuilderTracker.class,
-            RequestData.class
-    );
+
+    private static final List<Class<?>> INFRA = ImmutableList.of(TestClientRequestBuilder.class, TestClientDefaults.class, TestClient.class, ResourceClient.class, RequestModifierSource.class, TargetTracker.class, BuilderTracker.class, UriBuilderTracker.class, RequestData.class);
+
     private static final String DBL_TAB = "\t\t";
 
     private final Runnable preRequestAction;
@@ -60,21 +51,33 @@ public class RequestData {
     private final StringBuilder log = new StringBuilder();
 
     private final Map<String, SourceAwareValue<Object>> queryParams = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Object>> matrixParams = new LinkedHashMap<>();
+
     private final List<SourceAwareValue<PathParam>> pathParams = new ArrayList<>();
+
     private final Map<String, SourceAwareValue<Object>> headers = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Cookie>> cookies = new LinkedHashMap<>();
+
     private final Map<String, SourceAwareValue<Object>> properties = new LinkedHashMap<>();
+
     private final Map<Class<?>, SourceAwareValue<Extension>> extensions = new LinkedHashMap<>();
+
     private final List<SourceAwareValue<String>> paths = new ArrayList<>();
 
     private SourceAwareValue<String[]> acceptHeader;
+
     private SourceAwareValue<String[]> languageHeader;
+
     private SourceAwareValue<String[]> encodingHeader;
+
     private SourceAwareValue<CacheControl> cache;
 
     private SourceAwareValue<String> method;
+
     private SourceAwareValue<Entity<?>> entity;
+
     private SourceAwareValue<GenericType<?>> resultMapping;
 
     private String url;
@@ -89,16 +92,13 @@ public class RequestData {
     }
 
     // -------------------------------------------------------------- SETTERS
-
     /**
      * Record path configuration {@link jakarta.ws.rs.client.WebTarget#path(String)}.
      *
      * @param path provided path
      */
     public void path(final String path) {
-        final SourceAwareValue<String> value = value(path);
-        paths.add(value);
-        trace("Path", path, value.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,12 +110,8 @@ public class RequestData {
      * @param encodeSlashInPath true if slash encoding required
      * @param encoded           true if value already encoded
      */
-    public void resolveTemplate(final String name, final Object value,
-                                final boolean encodeSlashInPath, final boolean encoded) {
-        final SourceAwareValue<PathParam> valueSource = value(new PathParam(name, value, encodeSlashInPath, encoded));
-        pathParams.add(valueSource);
-        trace("Resolve template", "(encodeSlashInPath=" + encodeSlashInPath
-                + " encoded=" + encoded + ")\n\t\t" + name + "=" + value, valueSource.getSource());
+    public void resolveTemplate(final String name, final Object value, final boolean encodeSlashInPath, final boolean encoded) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,13 +122,8 @@ public class RequestData {
      * @param encodeSlashInPath true if slash encoding required
      * @param encoded           true if values already encoded
      */
-    public void resolveTemplates(final Map<String, Object> value, final boolean encodeSlashInPath,
-                                 final boolean encoded) {
-        final String source = getCallSource();
-        value.forEach((s, o) -> pathParams.add(
-                new SourceAwareValue<>(() -> new PathParam(s, o, encodeSlashInPath, encoded), source)));
-        trace("Resolve template", "(encodeSlashInPath=" + encodeSlashInPath + " encoded=" + encoded + ")\n"
-                + toStringMap(value, DBL_TAB), source);
+    public void resolveTemplates(final Map<String, Object> value, final boolean encodeSlashInPath, final boolean encoded) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,10 +133,7 @@ public class RequestData {
      * @param value param values
      */
     public void matrixParam(final String name, final Object... value) {
-        final SourceAwareValue<Object> valueSource = value(value.length == 1 ? value[0] : value);
-        matrixParams.put(name, valueSource);
-        trace("Matrix param", name + "=" + (value.length == 1 ? value[0] : Arrays.toString(value)),
-                valueSource.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,10 +143,7 @@ public class RequestData {
      * @param value param values
      */
     public void queryParam(final String name, final Object... value) {
-        final SourceAwareValue<Object> valueSource = value(value.length == 1 ? value[0] : value);
-        queryParams.put(name, valueSource);
-        trace("Query param", name + "=" + (value.length == 1 ? value[0] : Arrays.toString(value)),
-                valueSource.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,8 +153,7 @@ public class RequestData {
      * @param value response types
      */
     public void accept(final String... value) {
-        acceptHeader = value(value);
-        trace("Accept", Arrays.toString(value), acceptHeader.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,9 +164,7 @@ public class RequestData {
      * @param value property value
      */
     public void property(final String name, final Object value) {
-        final SourceAwareValue<Object> valueSource = value(value);
-        properties.put(name, valueSource);
-        trace("Property", name + "=" + value, valueSource.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,18 +175,7 @@ public class RequestData {
      * @param contracts constracts
      */
     public void register(final Object value, final int priority, final Class<?>... contracts) {
-        final Class<?> ext = value instanceof Class ? (Class<?>) value : value.getClass();
-        final SourceAwareValue<Extension> valueSource = value(new Extension(ext, value, priority, contracts));
-        extensions.put(ext, valueSource);
-        final String pr = priority > 0 ? "priority=" + priority : "";
-        final String ctr = contracts.length > 0 ? " contracts=\n" + Arrays.stream(contracts)
-                .map(aClass -> "\t\t\t\t" + RenderUtils
-                        .renderClassLine(aClass)).collect(Collectors.joining("\n")) : "";
-        String dop = pr + ctr;
-        if (!dop.isEmpty()) {
-            dop = "\n\t\t\t" + dop;
-        }
-        trace("Register", RenderUtils.renderClassLine(ext) + dop, valueSource.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,11 +185,7 @@ public class RequestData {
      * @param contracts contracts with priority
      */
     public void register(final Object value, final Map<Class<?>, Integer> contracts) {
-        final Class<?> ext = value instanceof Class ? (Class<?>) value : value.getClass();
-        final SourceAwareValue<Extension> valueSource = value(new Extension(ext, value, contracts));
-        extensions.put(ext, valueSource);
-        final String ctr = contracts != null ? "\n\t\t\tcontracts=\n" + toStringMap(contracts, "\t\t\t\t") : "";
-        trace("Register", RenderUtils.renderClassLine(ext) + ctr, valueSource.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,8 +195,8 @@ public class RequestData {
      * @param method http method
      * @param entity entity
      */
-    public void method(final String method, final @Nullable Entity<?> entity) {
-        method(method, entity, (GenericType<?>) null);
+    public void method(final String method, @Nullable final Entity<?> entity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,9 +207,8 @@ public class RequestData {
      * @param entity       entity
      * @param responseType requested response mapping
      */
-    public void method(final String method, final @Nullable Entity<?> entity,
-                       final @Nullable Class<?> responseType) {
-        method(method, entity, responseType != null ? new GenericType<>(responseType) : null);
+    public void method(final String method, @Nullable final Entity<?> entity, @Nullable final Class<?> responseType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,18 +219,8 @@ public class RequestData {
      * @param entity       entity
      * @param responseType requested response mapping
      */
-    public void method(final String method, final @Nullable Entity<?> entity,
-                       final @Nullable GenericType<?> responseType) {
-        this.method = value(method);
-        this.entity = entity != null ? value(entity) : null;
-        this.resultMapping = responseType != null ? value(responseType) : null;
-        trace("Method", method + (responseType != null ? " type=" + TypeToStringUtils
-                .toStringType(responseType.getType(), null) : "")
-                + (entity != null ? " entity=" + entity : ""), this.method.getSource());
-        // this is the last point where configuration could be recorded
-        // NOTE: invocation is not tracked, so in case of .buildGet().invoke(Some.class) class mapping
-        // would not be tracked (should not be a problem)
-        beforeRequest();
+    public void method(final String method, @Nullable final Entity<?> entity, @Nullable final GenericType<?> responseType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,8 +229,7 @@ public class RequestData {
      * @param value required languages
      */
     public void language(final String... value) {
-        languageHeader = value(value);
-        trace("Accept Language", Arrays.toString(value), languageHeader.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,8 +238,7 @@ public class RequestData {
      * @param value required encodings
      */
     public void encoding(final String... value) {
-        encodingHeader = value(value);
-        trace("Accept Encoding", Arrays.toString(value), encodingHeader.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -293,10 +247,7 @@ public class RequestData {
      * @param value cookie
      */
     public void cookie(final Cookie value) {
-        final SourceAwareValue<Cookie> valueSource = value(value);
-        cookies.put(value.getName(), valueSource);
-        trace("Cookie", RuntimeDelegate.getInstance().createHeaderDelegate(Cookie.class).toString(value),
-                valueSource.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,9 +257,7 @@ public class RequestData {
      * @param value cache control
      */
     public void cacheControl(final CacheControl value) {
-        cache = value(value);
-        trace("Cache", RuntimeDelegate.getInstance()
-                .createHeaderDelegate(CacheControl.class).toString(value), cache.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,9 +267,7 @@ public class RequestData {
      * @param value header value
      */
     public void header(final String name, final Object value) {
-        final SourceAwareValue<Object> valueSource = value(value);
-        headers.put(name, valueSource);
-        trace("Header", name + "=" + value, valueSource.getSource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,10 +277,7 @@ public class RequestData {
      * @param value headers
      */
     public void headers(final MultivaluedMap<String, Object> value) {
-        final String source = getCallSource();
-        value.forEach((s, o) -> headers
-                .put(s, new SourceAwareValue<>(() -> o.size() == 1 ? o.get(0) : o, source)));
-        trace("Headers", toStringMap(value, DBL_TAB), source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,66 +286,64 @@ public class RequestData {
      * @param url url
      */
     public void url(final String url) {
-        this.url = url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------- GETTERS
-
-
     /**
      * @return query params
      */
     public Map<String, SourceAwareValue<Object>> getQueryParams() {
-        return queryParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return matric params
      */
     public Map<String, SourceAwareValue<Object>> getMatrixParams() {
-        return matrixParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return path params
      */
     public List<SourceAwareValue<PathParam>> getPathParams() {
-        return pathParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return headers
      */
     public Map<String, SourceAwareValue<Object>> getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return cookies
      */
     public Map<String, SourceAwareValue<Cookie>> getCookies() {
-        return cookies;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return properties
      */
     public Map<String, SourceAwareValue<Object>> getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return extensions
      */
     public Map<Class<?>, SourceAwareValue<Extension>> getExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return paths
      */
     public List<SourceAwareValue<String>> getPaths() {
-        return paths;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -409,7 +351,7 @@ public class RequestData {
      */
     @Nullable
     public SourceAwareValue<String[]> getAcceptHeader() {
-        return acceptHeader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,7 +359,7 @@ public class RequestData {
      */
     @Nullable
     public SourceAwareValue<String[]> getLanguageHeader() {
-        return languageHeader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,7 +367,7 @@ public class RequestData {
      */
     @Nullable
     public SourceAwareValue<String[]> getEncodingHeader() {
-        return encodingHeader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -433,7 +375,7 @@ public class RequestData {
      */
     @Nullable
     public SourceAwareValue<CacheControl> getCache() {
-        return cache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -441,7 +383,7 @@ public class RequestData {
      */
     @Nullable
     public SourceAwareValue<String> getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,7 +391,7 @@ public class RequestData {
      */
     @Nullable
     public SourceAwareValue<Entity<?>> getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -460,7 +402,7 @@ public class RequestData {
      */
     @Nullable
     public SourceAwareValue<GenericType<?>> getResultMapping() {
-        return resultMapping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -468,14 +410,14 @@ public class RequestData {
      */
     @Nullable
     public String getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return modifications log
      */
     public String getLog() {
-        return log.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getCallSource() {
@@ -484,18 +426,11 @@ public class RequestData {
 
     @SuppressFBWarnings("VA_FORMAT_STRING_USES_NEWLINE")
     private void trace(final String title, final String value, final String source) {
-        log.append(String.format("\t%-40s  %s\n\t\t%s\n\n", title, source == null ? "" : source,
-                value.startsWith(DBL_TAB) ? value.substring(2) : value));
+        log.append(String.format("\t%-40s  %s\n\t\t%s\n\n", title, source == null ? "" : source, value.startsWith(DBL_TAB) ? value.substring(2) : value));
     }
 
     private String toStringMap(final Map<?, ?> map, final String prefix) {
-        return map.entrySet().stream().map(entry ->
-                        String.format("%s%s=%s", prefix,
-                                entry.getKey() instanceof Class
-                                        ? RenderUtils.renderClassLine((Class<?>) entry.getKey())
-                                        : entry.getKey(),
-                                entry.getValue()))
-                .collect(Collectors.joining("\n"));
+        return map.entrySet().stream().map(entry -> String.format("%s%s=%s", prefix, entry.getKey() instanceof Class ? RenderUtils.renderClassLine((Class<?>) entry.getKey()) : entry.getKey(), entry.getValue())).collect(Collectors.joining("\n"));
     }
 
     private <T> SourceAwareValue<T> value(final T supplier) {
@@ -512,9 +447,13 @@ public class RequestData {
      * Path parameter.
      */
     public static class PathParam {
+
         private final String name;
+
         private final Object value;
+
         private final boolean encodeSlashInPath;
+
         private final boolean encoded;
 
         /**
@@ -525,8 +464,7 @@ public class RequestData {
          * @param encodeSlashInPath true to encode slashes
          * @param encoded           true if value is already encoded
          */
-        public PathParam(final String name, final Object value,
-                         final boolean encodeSlashInPath, final boolean encoded) {
+        public PathParam(final String name, final Object value, final boolean encodeSlashInPath, final boolean encoded) {
             this.name = name;
             this.value = value;
             this.encodeSlashInPath = encodeSlashInPath;
@@ -537,28 +475,28 @@ public class RequestData {
          * @return param name
          */
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return param value
          */
         public Object getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return true if slashes encoding is required
          */
         public boolean isEncodeSlashInPath() {
-            return encodeSlashInPath;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return true if value already encoded
          */
         public boolean isEncoded() {
-            return encoded;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -566,8 +504,11 @@ public class RequestData {
      * Extension info.
      */
     public static class Extension {
+
         private final Class<?> type;
+
         private final Object value;
+
         private final Map<Class<?>, Integer> contracts;
 
         /**
@@ -604,21 +545,21 @@ public class RequestData {
          * @return extension class
          */
         public Class<?> getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return extension instance or class
          */
         public Object getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return extension contracts with priority
          */
         public Map<Class<?>, Integer> getContracts() {
-            return contracts;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

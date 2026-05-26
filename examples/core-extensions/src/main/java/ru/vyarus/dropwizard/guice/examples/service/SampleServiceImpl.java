@@ -11,6 +11,6 @@ public class SampleServiceImpl implements SampleService {
 
     @Override
     public String foo() {
-        return "foo";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.examples.service;
 import io.dropwizard.lifecycle.Managed;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import jakarta.inject.Singleton;
 
 /**
@@ -12,15 +11,16 @@ import jakarta.inject.Singleton;
  */
 @Singleton
 public class SampleBootstrap implements Managed {
+
     private final Logger logger = LoggerFactory.getLogger(SampleBootstrap.class);
 
     @Override
     public void start() throws Exception {
-        logger.info("Starting some resource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() throws Exception {
-        logger.info("Shutting down some resource");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

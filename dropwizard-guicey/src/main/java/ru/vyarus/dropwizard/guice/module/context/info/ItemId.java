@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.module.context.info;
 
 import com.google.common.base.Preconditions;
-
 import java.util.*;
 
 /**
@@ -31,6 +30,7 @@ import java.util.*;
 public final class ItemId<T> {
 
     private final Class<T> type;
+
     private final String id;
 
     @SuppressWarnings("unchecked")
@@ -43,19 +43,19 @@ public final class ItemId<T> {
      * @return type
      */
     public Class<T> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return object instance hash or null
      */
     public String getIdentity() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return type.getSimpleName() + (id == null ? "" : "@" + id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +66,7 @@ public final class ItemId<T> {
      * @return identity string (hash)
      */
     public static String identity(final Object instance) {
-        return Integer.toHexString(System.identityHashCode(instance));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,9 +78,7 @@ public final class ItemId<T> {
      * @return type key
      */
     public static <T> ItemId<T> from(final Object instance) {
-        return instance instanceof Class
-                ? from((Class) instance)
-                : new ItemId<>(instance.getClass(), identity(instance));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +89,7 @@ public final class ItemId<T> {
      * @return type key
      */
     public static <T> ItemId<T> from(final Class<?> type) {
-        return new ItemId<>(type, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,40 +101,17 @@ public final class ItemId<T> {
      * @return list of classes from provided ids
      */
     public static <T> List<Class<T>> typesOnly(final Collection<ItemId<T>> items) {
-        if (items.isEmpty()) {
-            return Collections.emptyList();
-        }
-        final List<Class<T>> res = new ArrayList<>();
-        for (ItemId<T> item : items) {
-            // all instance ids are merged into one type (positioned on first occurrence)
-            if (!res.contains(item.getType())) {
-                res.add(item.getType());
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings({"checkstyle:NeedBraces", "PMD.ControlStatementBraces"})
+    @SuppressWarnings({ "checkstyle:NeedBraces", "PMD.ControlStatementBraces" })
     public boolean equals(final Object o) {
-        if (this == o) return true;
-        if (!(o instanceof ItemId)) return false;
-
-        final ItemId key = (ItemId) o;
-
-        if (!type.equals(key.type)) return false;
-        // identity ignore is allowed for type only searches so pure class id is equal to any instance id
-        return Objects.equals(id, key.id) || id == null || key.getIdentity() == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        // IMPORTANT: items of the same class will produce THE SAME hash codes
-        // This is important for proper equals work in cases when instance items must be matched by class item
-        // Without this behaviour would be inconsistent between different structures
-        // (for example, for ArrayList(with instance ids).contains(class id) will correctly match and
-        // LinkedHashMap will not match at all (because it relies on hash first;
-        // The same problem with HashMaps)
-        return type.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

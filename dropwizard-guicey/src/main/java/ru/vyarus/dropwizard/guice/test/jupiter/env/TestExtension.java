@@ -10,7 +10,6 @@ import ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.ExtensionBuilder;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.ExtensionConfig;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.field.AnnotatedField;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.field.TestFieldUtils;
-
 import java.lang.annotation.Annotation;
 import java.util.List;
 
@@ -24,7 +23,9 @@ import java.util.List;
 public class TestExtension extends ExtensionBuilder<Configuration, TestExtension, ExtensionConfig> {
 
     private final ExtensionContext context;
+
     private final ListenersSupport listeners;
+
     private TestExecutionListenerLambdaAdapter listenerAdapter;
 
     /**
@@ -34,9 +35,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @param context   junit context
      * @param listeners listeners support
      */
-    public TestExtension(final ExtensionConfig cfg,
-                         final ExtensionContext context,
-                         final ListenersSupport listeners) {
+    public TestExtension(final ExtensionConfig cfg, final ExtensionContext context, final ListenersSupport listeners) {
         super(cfg);
         this.context = context;
         this.listeners = listeners;
@@ -48,7 +47,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return true if debug is enabled on guicey extension
      */
     public boolean isDebug() {
-        return cfg.tracker.debug;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +56,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return true if application started once per test class, false if application started for each test method
      */
     public boolean isApplicationStartedForClass() {
-        return getJunitContext().getTestMethod().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +72,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return test extension context
      */
     public ExtensionContext getJunitContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,8 +88,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension listen(final TestExecutionListener listener) {
-        listeners.addListener(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,8 +103,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onApplicationStarting(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.Starting, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,8 +118,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onApplicationStart(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.Started, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,8 +133,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onBeforeAll(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.BeforeAll, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,8 +148,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onBeforeEach(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.BeforeEach, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,8 +163,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onAfterEach(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.AfterEach, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,8 +178,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onAfterAll(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.AfterAll, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,8 +193,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onApplicationStopping(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.Stopping, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,8 +208,7 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @return builder instance for chained calls
      */
     public TestExtension onApplicationStop(final LambdaTestListener listener) {
-        registerListener(ListenerEvent.Stopped, listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,10 +220,8 @@ public class TestExtension extends ExtensionBuilder<Configuration, TestExtension
      * @param <T>               required filed minimal type
      * @return annotated test fields (including fields from base test class).
      */
-    public <A extends Annotation, T> List<AnnotatedField<A, T>> findAnnotatedFields(
-            final Class<A> annotation,
-            final Class<T> requiredFieldType) {
-        return TestFieldUtils.findAnnotatedFields(context.getRequiredTestClass(), annotation, requiredFieldType);
+    public <A extends Annotation, T> List<AnnotatedField<A, T>> findAnnotatedFields(final Class<A> annotation, final Class<T> requiredFieldType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void registerListener(final ListenerEvent event, final LambdaTestListener listener) {

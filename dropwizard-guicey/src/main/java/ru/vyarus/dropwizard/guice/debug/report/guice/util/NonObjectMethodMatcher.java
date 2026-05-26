@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.debug.report.guice.util;
 
 import com.google.inject.matcher.Matcher;
-
 import java.lang.reflect.Method;
 
 /**
@@ -14,6 +13,6 @@ public class NonObjectMethodMatcher implements Matcher<Method> {
 
     @Override
     public boolean matches(final Method o) {
-        return !Object.class.equals(o.getDeclaringClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

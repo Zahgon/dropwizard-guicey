@@ -2,7 +2,6 @@ package ru.vyarus.guicey.gsp.views.template;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.dropwizard.views.common.View;
-
 import jakarta.annotation.Nullable;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -23,7 +22,6 @@ import java.nio.charset.StandardCharsets;
 public class TemplateView extends View {
 
     private final TemplateContext context;
-
 
     /**
      * Template obtained from {@link Template} annotation on resource.
@@ -61,7 +59,6 @@ public class TemplateView extends View {
      */
     @JsonIgnore
     public TemplateContext getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

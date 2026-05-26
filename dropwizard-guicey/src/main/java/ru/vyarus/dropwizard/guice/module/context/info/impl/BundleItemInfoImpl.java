@@ -4,7 +4,6 @@ import com.google.common.collect.Sets;
 import ru.vyarus.dropwizard.guice.module.context.ConfigItem;
 import ru.vyarus.dropwizard.guice.module.context.info.BundleItemInfo;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
-
 import java.util.Set;
 
 /**
@@ -40,11 +39,11 @@ public abstract class BundleItemInfoImpl<T> extends InstanceItemInfoImpl<T> impl
 
     @Override
     public Set<ItemId> getDisabledBy() {
-        return disabledBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return disabledBy.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

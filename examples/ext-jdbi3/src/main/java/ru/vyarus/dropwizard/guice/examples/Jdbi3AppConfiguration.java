@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.examples;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.dropwizard.core.Configuration;
 import io.dropwizard.db.DataSourceFactory;
-
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
@@ -19,6 +18,6 @@ public class Jdbi3AppConfiguration extends Configuration {
     private DataSourceFactory database = new DataSourceFactory();
 
     public DataSourceFactory getDatabase() {
-        return database;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

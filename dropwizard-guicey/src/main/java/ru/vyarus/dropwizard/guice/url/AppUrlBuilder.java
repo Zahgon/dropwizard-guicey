@@ -8,7 +8,6 @@ import org.glassfish.jersey.internal.inject.InjectionManager;
 import ru.vyarus.dropwizard.guice.injector.lookup.GuiceBeanProvider;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
 import ru.vyarus.dropwizard.guice.url.util.AppPathUtils;
-
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -44,8 +43,11 @@ import java.util.function.Supplier;
 public class AppUrlBuilder {
 
     private final Supplier<Environment> environment;
+
     private final Provider<InjectionManager> injectorProvider;
+
     private final String host;
+
     private final boolean proxied;
 
     /**
@@ -93,7 +95,7 @@ public class AppUrlBuilder {
      * @return builder instance
      */
     public AppUrlBuilder forHost(final String host) {
-        return new AppUrlBuilder(environment, host, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,12 +108,10 @@ public class AppUrlBuilder {
      * @return builder instance
      */
     public AppUrlBuilder forProxy(final String proxy) {
-        return new AppUrlBuilder(environment, proxy, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     // ----------------------------------------------------------------------------------- BUILDER METHODS
-
     /**
      * Build url relative to application root ("/"). No server configurations applied in this case.
      * <p>
@@ -124,9 +124,7 @@ public class AppUrlBuilder {
      * @return application path url
      */
     public String root(final String path, final Object... args) {
-        final String root = proxied ? host
-                : AppPathUtils.getRooUrl(host, environment.get());
-        return PathUtils.path(root, String.format(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +139,7 @@ public class AppUrlBuilder {
      * @see #rest(Class) for class-based resource url declaration
      */
     public String rest(final String path, final Object... args) {
-        return PathUtils.path(baseRest(), String.format(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +171,7 @@ public class AppUrlBuilder {
      * @return resource path builder
      */
     public <K> RestPathBuilder<K> rest(final Class<K> resource) {
-        return new RestPathBuilder<>(baseRest(), injectorProvider, resource, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,10 +183,7 @@ public class AppUrlBuilder {
      * @return resource path builder
      */
     public <K> RestPathBuilder<K> rest(final Consumer<UriBuilder> path, final Class<K> resource) {
-        final UriBuilder builder = UriBuilder.newInstance();
-        path.accept(builder);
-        // resource Path annotation is ignored
-        return new RestPathBuilder<>(rest(builder.toString()), injectorProvider, resource, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,10 +196,7 @@ public class AppUrlBuilder {
      * @return application path url
      */
     public String app(final String path, final Object... args) {
-        final String main = proxied
-                ? PathUtils.path(host, getAppContextPath())
-                : AppPathUtils.getAppUrl(host, environment.get());
-        return PathUtils.path(main, String.format(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,14 +209,10 @@ public class AppUrlBuilder {
      * @return application path url
      */
     public String admin(final String path, final Object... args) {
-        final String admin = proxied
-                ? PathUtils.path(host, getAdminContextPath())
-                : AppPathUtils.getAdminUrl(host, environment.get());
-        return PathUtils.path(admin, String.format(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ----------------------------------------------------------------------------------- UTILS
-
     /**
      * Get main application context port.
      *
@@ -232,7 +220,7 @@ public class AppUrlBuilder {
      * closed.
      */
     public int getAppPort() {
-        return AppPathUtils.getAppPort(environment.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +230,7 @@ public class AppUrlBuilder {
      * closed.
      */
     public int getAdminPort() {
-        return AppPathUtils.getAdminPort(environment.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,7 +242,7 @@ public class AppUrlBuilder {
      * @return rest context (with a context path), relative to the server root path
      */
     public String getRestContextPath() {
-        return AppPathUtils.getRestContextPath(environment.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,7 +251,7 @@ public class AppUrlBuilder {
      * @return main context (with a context path), relative to the server root path
      */
     public String getAppContextPath() {
-        return AppPathUtils.getAppContextPath(environment.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,13 +261,10 @@ public class AppUrlBuilder {
      * @return main context (with a context path), relative to the server root path
      */
     public String getAdminContextPath() {
-        return AppPathUtils.getAdminContextPath(environment.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String baseRest() {
-        return proxied
-                ? PathUtils.path(host, getRestContextPath())
-                : AppPathUtils.getRestUrl(host, environment.get());
+        return proxied ? PathUtils.path(host, getRestContextPath()) : AppPathUtils.getRestUrl(host, environment.get());
     }
-
 }

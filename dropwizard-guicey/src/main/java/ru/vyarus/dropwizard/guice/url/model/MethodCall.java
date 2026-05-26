@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.url.model;
 
 import org.jspecify.annotations.Nullable;
-
 import java.lang.reflect.Method;
 
 /**
@@ -13,9 +12,13 @@ import java.lang.reflect.Method;
  * @since 25.09.2025
  */
 public class MethodCall {
+
     private final Class<?> resource;
+
     private final Method method;
+
     private final Object[] args;
+
     private MethodCall subCall;
 
     /**
@@ -35,14 +38,14 @@ public class MethodCall {
      * @return resource class where method was called
      */
     public Class<?> getResource() {
-        return resource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return method instance
      */
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +53,7 @@ public class MethodCall {
      */
     @SuppressWarnings("PMD.MethodReturnsInternalArray")
     public Object[] getArgs() {
-        return args;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +61,7 @@ public class MethodCall {
      */
     @Nullable
     public MethodCall getSubCall() {
-        return subCall;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,6 +70,6 @@ public class MethodCall {
      * @param subCall sub method call
      */
     public void setSubCall(final MethodCall subCall) {
-        this.subCall = subCall;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

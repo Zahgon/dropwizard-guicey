@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import ru.vyarus.dropwizard.guice.module.context.option.Option;
-
 import java.util.Map;
 import java.util.Set;
 
@@ -32,11 +31,7 @@ public final class OptionsSupport<T extends Enum<? extends Option> & Option> {
      * @throws IllegalArgumentException for value incompatible with option type
      */
     public void set(final T option, final Object value) {
-        Preconditions.checkNotNull(value, "Null value provided for option %s", option);
-        Preconditions.checkArgument(option.getType().isAssignableFrom(value.getClass()),
-                "Bad value provided for option %s: %s", option, value);
-
-        getOrCreateHolder(option).setValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +40,7 @@ public final class OptionsSupport<T extends Enum<? extends Option> & Option> {
      * @return defined or default option value
      */
     public <P> P get(final T option) {
-        return (P) getOrCreateHolder(option).getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,9 +49,7 @@ public final class OptionsSupport<T extends Enum<? extends Option> & Option> {
      * @throws IllegalArgumentException if option is not registered (not used)
      */
     public OptionHolder getHolder(final T option) {
-        final OptionHolder holder = options.get(option);
-        Preconditions.checkArgument(holder != null, "Option %s was not used", option);
-        return holder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,14 +57,14 @@ public final class OptionsSupport<T extends Enum<? extends Option> & Option> {
      * @return true if option registered (was used or set), false otherwise
      */
     public boolean containsOption(final T option) {
-        return options.containsKey(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return set with all used options
      */
     public Set<T> getOptions() {
-        return Sets.newHashSet(options.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private OptionHolder getOrCreateHolder(final T option) {

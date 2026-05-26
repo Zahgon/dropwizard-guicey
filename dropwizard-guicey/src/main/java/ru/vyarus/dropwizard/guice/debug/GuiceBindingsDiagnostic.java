@@ -21,6 +21,7 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.jersey.ApplicationStart
 public class GuiceBindingsDiagnostic extends UniqueGuiceyLifecycleListener {
 
     private final Logger logger = LoggerFactory.getLogger(GuiceBindingsDiagnostic.class);
+
     private final GuiceConfig config;
 
     /**
@@ -34,7 +35,6 @@ public class GuiceBindingsDiagnostic extends UniqueGuiceyLifecycleListener {
 
     @Override
     protected void applicationStarted(final ApplicationStartedEvent event) {
-        final String report = new GuiceBindingsRenderer(event.getInjector()).renderReport(config);
-        logger.info("Guice bindings = {}", report);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,7 +11,6 @@ import ru.vyarus.dropwizard.guice.url.model.param.BeanParameterSource;
 import ru.vyarus.dropwizard.guice.url.model.param.DeclarationSource;
 import ru.vyarus.dropwizard.guice.url.model.param.ParameterSource;
 import ru.vyarus.dropwizard.guice.url.util.MultipartParamsSupport;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -45,38 +44,34 @@ public final class MethodParametersAnalyzer {
      * @param info      method info aggregation object
      * @param multipart multipart fields aggregation object
      */
-    public static void analyze(final Class<?> resource, final Method method, final Object[] args,
-                               final ResourceMethodInfo info, final Multimap<String, Object> multipart) {
-        // use jersey parameters parsing mechanism
-        final List<Parameter> methodParams = org.glassfish.jersey.server.model.Parameter
-                .create(resource, method.getDeclaringClass(), method, resource.isAnnotationPresent(Encoded.class));
-        final Context methodContext = new Context(resource, method);
-        for (int i = 0; i < methodParams.size(); i++) {
-            final Object value = args[i];
-            final Parameter param = methodParams.get(i);
-            // ignore parameters without user-provided value (nothing to process)
-            if (value != null) {
-                analyzeParam(param, methodContext.paramContext(i, value), info, multipart);
-            }
-        }
+    public static void analyze(final Class<?> resource, final Method method, final Object[] args, final ResourceMethodInfo info, final Multimap<String, Object> multipart) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("checkstyle:CyclomaticComplexity")
-    private static void analyzeParam(final Parameter param, final Context context,
-                                     final ResourceMethodInfo info, final Multimap<String, Object> multipart) {
+    private static void analyzeParam(final Parameter param, final Context context, final ResourceMethodInfo info, final Multimap<String, Object> multipart) {
         // list because multipart declarations may span multiple parameters
-        final List<ParameterSource> source = switch (param.getSource()) {
-            case PATH -> handlePathParam(param, context, info);
-            case QUERY -> handleQueryParam(param, context, info);
-            case HEADER -> handleHeaderParam(param, context, info);
-            case MATRIX -> handleMatrixParam(param, context, info);
-            case COOKIE -> handleCookieParam(param, context, info);
-            case FORM -> handleFormParam(param, context, info);
-            case ENTITY -> handleEntityParam(param, context, info);
-            case BEAN_PARAM -> handleBeanParam(param, context, info, multipart);
-            case UNKNOWN -> handleUnknown(param, context, info, multipart);
-            default -> throw new IllegalArgumentException("Unsupported parameter type: " + param.getSource()
-                    + " (" + param + ")");
+        final List<ParameterSource> source = switch(param.getSource()) {
+            case PATH ->
+                handlePathParam(param, context, info);
+            case QUERY ->
+                handleQueryParam(param, context, info);
+            case HEADER ->
+                handleHeaderParam(param, context, info);
+            case MATRIX ->
+                handleMatrixParam(param, context, info);
+            case COOKIE ->
+                handleCookieParam(param, context, info);
+            case FORM ->
+                handleFormParam(param, context, info);
+            case ENTITY ->
+                handleEntityParam(param, context, info);
+            case BEAN_PARAM ->
+                handleBeanParam(param, context, info, multipart);
+            case UNKNOWN ->
+                handleUnknown(param, context, info, multipart);
+            default ->
+                throw new IllegalArgumentException("Unsupported parameter type: " + param.getSource() + " (" + param + ")");
         };
         // no source name could be for BeanParam (no need to store bean param itself)
         if (source != null) {
@@ -85,8 +80,7 @@ public final class MethodParametersAnalyzer {
         }
     }
 
-    private static List<ParameterSource> handlePathParam(final Parameter param, final Context context,
-                                                         final ResourceMethodInfo info) {
+    private static List<ParameterSource> handlePathParam(final Parameter param, final Context context, final ResourceMethodInfo info) {
         // path segments could be used for matrix params declaration in the middle
         if (!(context.value instanceof PathSegment)) {
             info.getPathParams().put(param.getSourceName(), context.value);
@@ -95,53 +89,41 @@ public final class MethodParametersAnalyzer {
         return null;
     }
 
-    private static List<ParameterSource> handleQueryParam(final Parameter param, final Context context,
-                                                          final ResourceMethodInfo info) {
+    private static List<ParameterSource> handleQueryParam(final Parameter param, final Context context, final ResourceMethodInfo info) {
         info.getQueryParams().put(param.getSourceName(), context.value);
         return Collections.singletonList(source(param, context));
     }
 
-    private static List<ParameterSource> handleHeaderParam(final Parameter param, final Context context,
-                                                           final ResourceMethodInfo info) {
+    private static List<ParameterSource> handleHeaderParam(final Parameter param, final Context context, final ResourceMethodInfo info) {
         info.getHeaderParams().put(param.getSourceName(), context.value);
         return Collections.singletonList(source(param, context));
     }
 
-    private static List<ParameterSource> handleMatrixParam(final Parameter param, final Context context,
-                                                           final ResourceMethodInfo info) {
+    private static List<ParameterSource> handleMatrixParam(final Parameter param, final Context context, final ResourceMethodInfo info) {
         info.getMatrixParams().put(param.getSourceName(), context.value);
         return Collections.singletonList(source(param, context));
     }
 
-    private static List<ParameterSource> handleCookieParam(final Parameter param, final Context context,
-                                                           final ResourceMethodInfo info) {
+    private static List<ParameterSource> handleCookieParam(final Parameter param, final Context context, final ResourceMethodInfo info) {
         info.getCookieParams().put(param.getSourceName(), context.value);
         return Collections.singletonList(source(param, context));
     }
 
-    private static List<ParameterSource> handleFormParam(final Parameter param, final Context context,
-                                                         final ResourceMethodInfo info) {
+    private static List<ParameterSource> handleFormParam(final Parameter param, final Context context, final ResourceMethodInfo info) {
         info.getFormParams().put(param.getSourceName(), context.value);
         return Collections.singletonList(source(param, context));
     }
 
-    private static List<ParameterSource> handleEntityParam(final Parameter param, final Context context,
-                                                           final ResourceMethodInfo info) {
+    private static List<ParameterSource> handleEntityParam(final Parameter param, final Context context, final ResourceMethodInfo info) {
         // assume it is a method body (e.g. POST entity).
         // The logic: if used provided not null value then it should be used in request
-        Preconditions.checkState(info.getEntity() == null, "Multiple entity arguments detected: \n\t%s\n\t%s",
-                info.getEntity(), context.value);
+        Preconditions.checkState(info.getEntity() == null, "Multiple entity arguments detected: \n\t%s\n\t%s", info.getEntity(), context.value);
         info.setEntity(context.value);
         return Collections.singletonList(source(param, context));
     }
 
-    private static List<ParameterSource> handleBeanParam(final Parameter param,
-                                                         final Context context,
-                                                         final ResourceMethodInfo info,
-                                                         final Multimap<String, Object> multipart) {
-        final org.glassfish.jersey.server.model.Parameter.BeanParameter bean =
-                (org.glassfish.jersey.server.model.Parameter.BeanParameter) param;
-
+    private static List<ParameterSource> handleBeanParam(final Parameter param, final Context context, final ResourceMethodInfo info, final Multimap<String, Object> multipart) {
+        final org.glassfish.jersey.server.model.Parameter.BeanParameter bean = (org.glassfish.jersey.server.model.Parameter.BeanParameter) param;
         final Field[] fields = bean.getRawType().getDeclaredFields();
         final Iterator<org.glassfish.jersey.server.model.Parameter> paramIt = bean.getParameters().iterator();
         for (Field field : fields) {
@@ -159,8 +141,7 @@ public final class MethodParametersAnalyzer {
             }
             if (fieldValue != null) {
                 // bean class remembered because it might be a generic
-                analyzeParam(fieldParameter, context.fieldContext(bean.getRawType(), field, fieldValue),
-                        info, multipart);
+                analyzeParam(fieldParameter, context.fieldContext(bean.getRawType(), field, fieldValue), info, multipart);
             }
         }
         // no source for bean itself
@@ -168,9 +149,7 @@ public final class MethodParametersAnalyzer {
     }
 
     @SuppressWarnings("checkstyle:ReturnCount")
-    private static List<ParameterSource> handleUnknown(final Parameter param, final Context context,
-                                                       final ResourceMethodInfo info,
-                                                       final Multimap<String, Object> multipart) {
+    private static List<ParameterSource> handleUnknown(final Parameter param, final Context context, final ResourceMethodInfo info, final Multimap<String, Object> multipart) {
         // most likely, unknown parameter would be a multipart declaration
         final boolean formData = "FormDataParam".equals(param.getSourceAnnotation().annotationType().getSimpleName());
         final Object value = context.value;
@@ -185,8 +164,7 @@ public final class MethodParametersAnalyzer {
         } else if ("org.glassfish.jersey.media.multipart.FormDataMultiPart".equals(param.getRawType().getName())) {
             final List<ParameterSource> sources = new ArrayList<>();
             // case: method parameter accepts entire multipart (without direct fields mapping)
-            MultipartParamsSupport.configureFromMultipart(multipart, value).forEach(
-                    (name, val) -> sources.add(declarationSource(param, context, name)));
+            MultipartParamsSupport.configureFromMultipart(multipart, value).forEach((name, val) -> sources.add(declarationSource(param, context, name)));
             return sources.isEmpty() ? null : sources;
         } else if (value instanceof MultivaluedMap<?, ?> map) {
             final List<ParameterSource> sources = new ArrayList<>();
@@ -194,17 +172,14 @@ public final class MethodParametersAnalyzer {
             map.forEach((o, objects) -> {
                 final String name = String.valueOf(o);
                 info.getFormParams().put(name, objects.size() == 1 ? objects.get(0) : objects);
-                        sources.add(declarationSource(param, context, name));
-                    }
-            );
+                sources.add(declarationSource(param, context, name));
+            });
             return sources.isEmpty() ? null : sources;
         } else {
             // edge case: if POST/PUT entity declared as parameter with validation annotation (NotNull) - it would
             // not be detected as ENTITY, but as UNKNOWN.
-            Preconditions.checkState(info.getEntity() == null, "Multiple entity arguments detected: \n\t%s\n\t%s",
-                    info.getEntity(), value);
+            Preconditions.checkState(info.getEntity() == null, "Multiple entity arguments detected: \n\t%s\n\t%s", info.getEntity(), value);
             info.setEntity(value);
-
             return Collections.singletonList(sourceOverride(param, context, Parameter.Source.ENTITY));
         }
     }
@@ -213,52 +188,50 @@ public final class MethodParametersAnalyzer {
     private static void verify(final Parameter parameter, final Field field) {
         for (Annotation ann : field.getAnnotations()) {
             // make sure all field annotations present in parameter declaration
-            Preconditions.checkState(parameter.getAnnotation(ann.annotationType()).equals(ann),
-                    "Incorrect parameter selected for bean field %s: %s", field, parameter);
+            Preconditions.checkState(parameter.getAnnotation(ann.annotationType()).equals(ann), "Incorrect parameter selected for bean field %s: %s", field, parameter);
         }
     }
 
     // for multipart parameters or urlencoded Multimap
-    private static ParameterSource declarationSource(final Parameter parameter, final Context context,
-                                                     final String name) {
-        final Parameter subst = CustomParameter.overrideSource(
-                (org.glassfish.jersey.server.model.Parameter) parameter, Parameter.Source.FORM, name);
-        return new DeclarationSource(subst, context.value, context.resource, context.method,
-                context.position, name);
+    private static ParameterSource declarationSource(final Parameter parameter, final Context context, final String name) {
+        final Parameter subst = CustomParameter.overrideSource((org.glassfish.jersey.server.model.Parameter) parameter, Parameter.Source.FORM, name);
+        return new DeclarationSource(subst, context.value, context.resource, context.method, context.position, name);
     }
 
-    private static ParameterSource sourceOverride(final Parameter parameter, final Context context,
-                                                  final Parameter.Source source) {
+    private static ParameterSource sourceOverride(final Parameter parameter, final Context context, final Parameter.Source source) {
         // note: this also substitutes parameter NAME which is wrong!
-        final Parameter subst = CustomParameter.overrideSource(
-                (org.glassfish.jersey.server.model.Parameter) parameter, source, null);
+        final Parameter subst = CustomParameter.overrideSource((org.glassfish.jersey.server.model.Parameter) parameter, source, null);
         return source(subst, context);
     }
 
     private static ParameterSource source(final Parameter parameter, final Context context) {
         // original value preserved to be able to track value changes (e.g. multipart value is always processed)
         if (context.field != null) {
-            return new BeanParameterSource(parameter, context.value, context.resource, context.method,
-                    context.position, context.beanClass, context.field);
+            return new BeanParameterSource(parameter, context.value, context.resource, context.method, context.position, context.beanClass, context.field);
         } else {
             return new ParameterSource(parameter, context.value, context.resource, context.method, context.position);
         }
     }
 
     private static final class Context {
+
         private final Class<?> resource;
+
         private final Method method;
+
         private final int position;
+
         private final Class<?> beanClass;
+
         private final Field field;
+
         private final Object value;
 
         private Context(final Class<?> resource, final Method method) {
             this(resource, method, 0, null, null, null);
         }
 
-        private Context(final Class<?> resource, final Method method,
-                        final int position, final Class<?> beanClass, final Field field, final Object value) {
+        private Context(final Class<?> resource, final Method method, final int position, final Class<?> beanClass, final Field field, final Object value) {
             this.resource = resource;
             this.method = method;
             this.position = position;
@@ -268,21 +241,16 @@ public final class MethodParametersAnalyzer {
         }
 
         public Context paramContext(final int position, final Object value) {
-            return new Context(resource, method, position, null, null, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Context fieldContext(final Class<?> beanClass, final Field field, final Object value) {
-            return new Context(resource, method, position, beanClass, field, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            String res = resource.getSimpleName() + "." + method.getName() + " ([" + position + "] "
-                    + method.getParameterTypes()[position].getSimpleName() + ")";
-            if (field != null) {
-                res += " " + beanClass.getSimpleName() + "." + field.getName();
-            }
-            return res;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

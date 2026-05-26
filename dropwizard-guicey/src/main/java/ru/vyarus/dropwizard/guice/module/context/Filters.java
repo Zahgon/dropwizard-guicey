@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.module.context.info.*;
 import ru.vyarus.dropwizard.guice.module.context.info.sign.DisableSupport;
 import ru.vyarus.dropwizard.guice.module.context.info.sign.ScanSupport;
 import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
@@ -26,7 +25,6 @@ public final class Filters {
     }
 
     // --------------------------------------------------------------------------- GENERIC
-
     /**
      * Filter for enabled items. Not all items support disable ({@link DisableSupport}).
      * Items not supporting disable considered enabled (so it's safe to apply filter for
@@ -36,7 +34,7 @@ public final class Filters {
      * @return enabled items filter
      */
     public static <T extends ItemInfo> Predicate<T> enabled() {
-        return input -> !(input instanceof DisableSupport) || ((DisableSupport) input).isEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +47,7 @@ public final class Filters {
      */
     @SuppressWarnings("unchecked")
     public static <T extends ItemInfo> Predicate<T> disabled() {
-        return ((Predicate<T>) enabled()).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +60,7 @@ public final class Filters {
      * @return items disabled in scope filter
      */
     public static <T extends ItemInfo> Predicate<T> disabledBy(final ItemId scope) {
-        return input -> input instanceof DisableSupport && ((DisableSupport) input).getDisabledBy().contains(scope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +71,7 @@ public final class Filters {
      * @return items disabled in scope filter
      */
     public static <T extends ItemInfo> Predicate<T> disabledBy(final Class<?> type) {
-        return disabledBy(ItemId.from(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +83,7 @@ public final class Filters {
      * @return items from classpath scan filter
      */
     public static <T extends ItemInfo> Predicate<T> fromScan() {
-        return input -> input instanceof ScanSupport && ((ScanSupport) input).isFromScan();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +106,7 @@ public final class Filters {
      * @see ConfigScope for the list of all special scopes
      */
     public static <T extends ItemInfo> Predicate<T> registrationScope(final ItemId scope) {
-        return input -> scope.equals(input.getRegistrationScope());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +117,7 @@ public final class Filters {
      * @return items registered in specified context filter
      */
     public static <T extends ItemInfo> Predicate<T> registrationScope(final ConfigScope specialScope) {
-        return registrationScope(specialScope.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +131,7 @@ public final class Filters {
      * @return items registered in specified context filter
      */
     public static <T extends ItemInfo> Predicate<T> registrationScope(final Class<?> type) {
-        return registrationScope(ItemId.from(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +144,7 @@ public final class Filters {
      * @see ConfigScope for the list of all special scopes
      */
     public static <T extends ItemInfo> Predicate<T> registeredBy(final ItemId scope) {
-        return input -> input.getRegisteredBy().contains(scope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +155,7 @@ public final class Filters {
      * @return items registered in specified context filter
      */
     public static <T extends ItemInfo> Predicate<T> registeredBy(final ConfigScope specialScope) {
-        return registeredBy(specialScope.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +166,7 @@ public final class Filters {
      * @return items registered in specified context filter
      */
     public static <T extends ItemInfo> Predicate<T> registeredBy(final Class<?> type) {
-        return registeredBy(ItemId.from(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,8 +179,7 @@ public final class Filters {
      * @return items of type filter
      */
     public static <T extends ItemInfo> Predicate<T> type(final ConfigItem... types) {
-        final List<ConfigItem> target = Arrays.asList(types);
-        return input -> target.contains(input.getItemType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,18 +190,17 @@ public final class Filters {
      * @return items of class filter
      */
     public static <T extends ItemInfo> Predicate<T> type(final Class<?> type) {
-        return input -> input.getType().equals(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- BUNDLES
-
     /**
      * Filter for bundles resolved by lookup mechanism. Use only for {@link ConfigItem#Bundle} items.
      *
      * @return bundles resolved by lookup filter
      */
     public static Predicate<GuiceyBundleItemInfo> lookupBundles() {
-        return GuiceyBundleItemInfo::isFromLookup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +210,7 @@ public final class Filters {
      * @return transitive bundled filter
      */
     public static Predicate<BundleItemInfo> transitiveBundles() {
-        return BundleItemInfo::isTransitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,30 +220,29 @@ public final class Filters {
      * @return bundle predicate (guicey or dropwizard)
      */
     public static <T extends BundleItemInfo> Predicate<T> bundles() {
-        return Filters.<T>type(ConfigItem.Bundle).or(type(ConfigItem.DropwizardBundle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guicey bundles predicate
      */
     public static Predicate<GuiceyBundleItemInfo> guiceyBundles() {
-        return type(ConfigItem.Bundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return dropwizard bundles predicate
      */
     public static Predicate<GuiceyBundleItemInfo> dropwizardBundles() {
-        return type(ConfigItem.DropwizardBundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- EXTENSIONS
-
     /**
      * @return extensions predicate
      */
     public static Predicate<ExtensionItemInfo> extensions() {
-        return type(ConfigItem.Extension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,7 +252,7 @@ public final class Filters {
      * @return extensions installed by specified installer filter
      */
     public static Predicate<ExtensionItemInfo> installedBy(final Class<? extends FeatureInstaller> type) {
-        return input -> type.equals(input.getInstalledBy());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,7 +261,7 @@ public final class Filters {
      * @return extensions resolved from binding filter
      */
     public static Predicate<ExtensionItemInfo> fromBinding() {
-        return ExtensionItemInfo::isGuiceBinding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,7 +271,7 @@ public final class Filters {
      * @return web extensions matcher
      */
     public static Predicate<ExtensionItemInfo> webExtension() {
-        return ExtensionItemInfo::isWebExtension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,16 +280,15 @@ public final class Filters {
      * @return jersey extensions matcher
      */
     public static Predicate<ExtensionItemInfo> jerseyExtension() {
-        return ExtensionItemInfo::isJerseyExtension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- MODULES
-
     /**
      * @return guice modules predicate
      */
     public static Predicate<ModuleItemInfo> modules() {
-        return type(ConfigItem.Module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,15 +297,14 @@ public final class Filters {
      * @return overriding modules filter
      */
     public static Predicate<ModuleItemInfo> overridingModule() {
-        return ModuleItemInfo::isOverriding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- INSTALLERS
-
     /**
      * @return installers predicate
      */
     public static Predicate<InstallerItemInfo> installers() {
-        return type(ConfigItem.Installer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

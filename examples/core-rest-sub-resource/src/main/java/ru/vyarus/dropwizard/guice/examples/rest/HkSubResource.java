@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.rest;
 
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PathParam;
 
@@ -15,6 +14,7 @@ import jakarta.ws.rs.PathParam;
  * @since 27.07.2017
  */
 public class HkSubResource {
+
     private String id;
 
     private SampleService service;
@@ -26,6 +26,6 @@ public class HkSubResource {
 
     @GET
     public String handle() {
-        return "hk " + service.applyState(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

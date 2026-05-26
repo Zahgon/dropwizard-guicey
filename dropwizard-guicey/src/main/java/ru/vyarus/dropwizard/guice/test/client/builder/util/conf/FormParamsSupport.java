@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.test.client.builder.util.conf;
 import com.fasterxml.jackson.databind.util.StdDateFormat;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.reflect.Array;
 import java.text.DateFormat;
 import java.time.format.DateTimeFormatter;
@@ -27,9 +26,7 @@ public final class FormParamsSupport {
      */
     // StdDateFormat is thread safe
     @SuppressFBWarnings("STCAL_STATIC_SIMPLE_DATE_FORMAT_INSTANCE")
-    public static final DateFormat DEFAULT_DATE_FORMAT = new StdDateFormat()
-            .withTimeZone(TimeZone.getTimeZone("UTC"))
-            .withColonInTimeZone(true);
+    public static final DateFormat DEFAULT_DATE_FORMAT = new StdDateFormat().withTimeZone(TimeZone.getTimeZone("UTC")).withColonInTimeZone(true);
 
     /**
      * Default java.time dates formatter.
@@ -58,7 +55,7 @@ public final class FormParamsSupport {
      * @return Object in string format
      */
     public static String parameterToString(final Object param) {
-        return parameterToString(param, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,38 +76,7 @@ public final class FormParamsSupport {
      * @return Object in string format
      */
     @SuppressWarnings("checkstyle:ReturnCount")
-    public static String parameterToString(final Object param,
-                                           final @Nullable DateFormat dateFormat,
-                                           final @Nullable DateTimeFormatter dateTimeFormat) {
-        final DateFormat format1 = dateFormat == null ? DEFAULT_DATE_FORMAT : dateFormat;
-        final DateTimeFormatter format2 = dateTimeFormat == null ? DEFAULT_DATE_TIME_FORMAT : dateTimeFormat;
-
-        if (param == null) {
-            return "";
-            // date, timestamp
-        } else if (param instanceof Date) {
-            return format1.format((Date) param);
-            // localdate, offsetdatetime etc.
-        } else if (param instanceof TemporalAccessor) {
-            return format2.format((TemporalAccessor) param);
-        } else if (param instanceof Collection<?>) {
-            final StringBuilder b = new StringBuilder();
-            ((Collection<?>) param).forEach(val -> {
-                if (!b.isEmpty()) {
-                    b.append(',');
-                }
-                b.append(parameterToString(val));
-            });
-            return b.toString();
-        } else if (param.getClass().isArray()) {
-            final int length = Array.getLength(param);
-            final List<Object> params = new ArrayList<>();
-            for (int i = 0; i < length; i++) {
-                params.add(Array.get(param, i));
-            }
-            return parameterToString(params, format1, format2);
-        } else {
-            return String.valueOf(param);
-        }
+    public static String parameterToString(final Object param, @Nullable final DateFormat dateFormat, @Nullable final DateTimeFormatter dateTimeFormat) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

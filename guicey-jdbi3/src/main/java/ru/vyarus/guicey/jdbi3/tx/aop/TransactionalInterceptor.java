@@ -8,7 +8,6 @@ import ru.vyarus.guicey.jdbi3.tx.TransactionTemplate;
 import ru.vyarus.guicey.jdbi3.tx.TxConfig;
 import ru.vyarus.guicey.jdbi3.tx.aop.config.TxConfigFactory;
 import ru.vyarus.guicey.jdbi3.tx.aop.config.TxConfigSupport;
-
 import jakarta.inject.Inject;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
@@ -30,13 +29,14 @@ public class TransactionalInterceptor implements MethodInterceptor {
 
     private static final ReentrantLock LOCK = new ReentrantLock();
 
-    private final Map<Class<? extends Annotation>, Class<? extends TxConfigFactory>> txConfigFactories
-            = new HashMap<>();
+    private final Map<Class<? extends Annotation>, Class<? extends TxConfigFactory>> txConfigFactories = new HashMap<>();
+
     // cache used to avoid annotations introspection on each call
     private final Map<String, TxConfig> methodCache = new HashMap<>();
 
     @Inject
     private TransactionTemplate template;
+
     @Inject
     private Injector injector;
 
@@ -52,15 +52,7 @@ public class TransactionalInterceptor implements MethodInterceptor {
     @Override
     @SuppressWarnings("PMD.AvoidThrowingRawExceptionTypes")
     public Object invoke(final MethodInvocation invocation) throws Throwable {
-        final TxConfig config = checkTxConfig(invocation.getMethod());
-        return template.inTransaction(config, handle -> {
-            try {
-                return invocation.proceed();
-            } catch (Throwable throwable) {
-                Throwables.throwIfUnchecked(throwable);
-                throw new RuntimeException(throwable);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void findConfigurableAnnotations(final List<Class<? extends Annotation>> txAnnotations) {
@@ -97,12 +89,10 @@ public class TransactionalInterceptor implements MethodInterceptor {
         if (!txConfigFactories.isEmpty()) {
             // search on method first
             Annotation txAnn = findAnnotation(method, txConfigFactories.keySet());
-
             if (txAnn == null) {
                 // look on type
                 txAnn = findAnnotation(method.getDeclaringClass(), txConfigFactories.keySet());
             }
-
             if (txAnn != null) {
                 final TxConfigFactory factory = injector.getInstance(txConfigFactories.get(txAnn.annotationType()));
                 res = factory.build(txAnn);
@@ -112,8 +102,7 @@ public class TransactionalInterceptor implements MethodInterceptor {
         return res == null ? new TxConfig() : res;
     }
 
-    private Annotation findAnnotation(final AnnotatedElement obj,
-                                      final Collection<Class<? extends Annotation>> anns) {
+    private Annotation findAnnotation(final AnnotatedElement obj, final Collection<Class<? extends Annotation>> anns) {
         for (Class<? extends Annotation> ann : anns) {
             if (obj.isAnnotationPresent(ann)) {
                 return obj.getAnnotation(ann);

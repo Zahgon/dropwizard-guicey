@@ -15,13 +15,11 @@ public class ExampleApp extends Application<ExampleConfig> {
 
     @Override
     public void initialize(Bootstrap<ExampleConfig> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                .bundles(new PetStoreBundle())
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(ExampleConfig config, Environment environment) throws Exception {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

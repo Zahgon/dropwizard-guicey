@@ -12,7 +12,6 @@ import ru.vyarus.dropwizard.guice.module.installer.option.InstallerOptionsSuppor
 import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.order.Ordered;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
-
 import jakarta.servlet.ServletContextAttributeListener;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.ServletRequestAttributeListener;
@@ -24,7 +23,6 @@ import jakarta.servlet.http.HttpSessionListener;
 import java.util.Collections;
 import java.util.EventListener;
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.DenySessionListenersWithoutSession;
 
 /**
@@ -52,27 +50,13 @@ import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.Deny
  * @since 06.08.2016
  */
 @Order(110)
-public class WebListenerInstaller extends InstallerOptionsSupport
-        implements FeatureInstaller, InstanceInstaller<EventListener>, Ordered, WebInstaller {
+public class WebListenerInstaller extends InstallerOptionsSupport implements FeatureInstaller, InstanceInstaller<EventListener>, Ordered, WebInstaller {
 
-    private static final List<Class<? extends EventListener>> CONTEXT_LISTENERS = ImmutableList.of(
-            ServletContextListener.class,
-            ServletContextAttributeListener.class,
-            ServletRequestListener.class,
-            ServletRequestAttributeListener.class
-    );
+    private static final List<Class<? extends EventListener>> CONTEXT_LISTENERS = ImmutableList.of(ServletContextListener.class, ServletContextAttributeListener.class, ServletRequestListener.class, ServletRequestAttributeListener.class);
 
-    private static final List<Class<? extends EventListener>> SESSION_LISTENERS = ImmutableList.of(
-            HttpSessionListener.class,
-            HttpSessionAttributeListener.class,
-            HttpSessionIdListener.class
-    );
+    private static final List<Class<? extends EventListener>> SESSION_LISTENERS = ImmutableList.of(HttpSessionListener.class, HttpSessionAttributeListener.class, HttpSessionIdListener.class);
 
-    private static final List<Class<? extends EventListener>> SUPPORTED = ImmutableList
-            .<Class<? extends EventListener>>builder()
-            .addAll(CONTEXT_LISTENERS)
-            .addAll(SESSION_LISTENERS)
-            .build();
+    private static final List<Class<? extends EventListener>> SUPPORTED = ImmutableList.<Class<? extends EventListener>>builder().addAll(CONTEXT_LISTENERS).addAll(SESSION_LISTENERS).build();
 
     private final ListenerReporter reporter = new ListenerReporter();
 
@@ -80,38 +64,20 @@ public class WebListenerInstaller extends InstallerOptionsSupport
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.is(type, EventListener.class)
-                && FeatureUtils.hasAnnotation(type, WebListener.class)
-                && hasMatch(type, SUPPORTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final Environment environment, final EventListener instance) {
-        final Class<? extends EventListener> extType = FeatureUtils.getInstanceClass(instance);
-        final boolean isContextListener = hasMatch(extType, CONTEXT_LISTENERS);
-        final boolean isSessionListener = hasMatch(extType, SESSION_LISTENERS);
-        final AdminContext context = FeatureUtils.getAnnotation(extType, AdminContext.class);
-        reporter.listener(extType, WebUtils.getContextMarkers(context));
-        // lazy init delayed listeners processing
-        if (isSessionListener && support == null) {
-            support = new SessionListenersSupport(option(DenySessionListenersWithoutSession));
-            environment.lifecycle().manage(support);
-        }
-        if (WebUtils.isForMain(context)) {
-            configure(environment.getApplicationContext(), instance, isContextListener, isSessionListener);
-        }
-        if (WebUtils.isForAdmin(context)) {
-            configure(environment.getAdminContext(), instance, isContextListener, isSessionListener);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void configure(final MutableServletContextHandler environment, final EventListener listener,
-                           final boolean context, final boolean session) {
+    private void configure(final MutableServletContextHandler environment, final EventListener listener, final boolean context, final boolean session) {
         if (session) {
             support.add(environment, listener);
         }
@@ -133,7 +99,6 @@ public class WebListenerInstaller extends InstallerOptionsSupport
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("implements " + EventListener.class.getSimpleName()
-                + " + @" + WebListener.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

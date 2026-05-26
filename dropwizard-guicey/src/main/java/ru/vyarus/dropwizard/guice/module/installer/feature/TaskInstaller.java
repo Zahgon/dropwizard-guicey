@@ -6,7 +6,6 @@ import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.install.InstanceInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -22,21 +21,21 @@ public class TaskInstaller implements FeatureInstaller, InstanceInstaller<Task> 
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.is(type, Task.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final Environment environment, final Task instance) {
-        environment.admin().addTask(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        // dropwizard logs installed tasks
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("extends " + Task.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

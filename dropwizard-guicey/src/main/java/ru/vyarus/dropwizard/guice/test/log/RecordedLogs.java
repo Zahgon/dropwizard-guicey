@@ -48,13 +48,13 @@ public class RecordedLogs extends LogsSelector {
      * Clear collected recordings.
      */
     public void clear() {
-        recorder.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return recorder object, used to attach and detach log handlers.
      */
     public Recorder getRecorder() {
-        return recorder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

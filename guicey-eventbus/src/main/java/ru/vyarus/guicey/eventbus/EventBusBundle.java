@@ -40,7 +40,9 @@ import ru.vyarus.guicey.eventbus.service.EventSubscribersInfo;
 public class EventBusBundle extends UniqueGuiceyBundle {
 
     private final EventBus eventbus;
+
     private Matcher<? super TypeLiteral<?>> typeMatcher = Matchers.any();
+
     private boolean report = true;
 
     /**
@@ -73,8 +75,7 @@ public class EventBusBundle extends UniqueGuiceyBundle {
      * @return bundle instance for chained calls
      */
     public EventBusBundle withMatcher(final Matcher<? super Class<?>> classMatcher) {
-        this.typeMatcher = new TypeLiteralAdapterMatcher(classMatcher);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,21 +87,11 @@ public class EventBusBundle extends UniqueGuiceyBundle {
      * @return bundle instance for chained calls
      */
     public EventBusBundle noReport() {
-        report = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final GuiceyEnvironment environment) {
-        environment.modules(new EventBusModule(eventbus, typeMatcher));
-
-        if (report) {
-            // report after application startup to count events, resolved from JIT-created services (not declared)
-            environment.onApplicationStartup(injector -> {
-                new EventSubscribersReporter(
-                        injector.getInstance(EventSubscribersInfo.class))
-                        .report();
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

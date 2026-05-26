@@ -16,10 +16,6 @@ public class AdminResourceFilter implements ContainerRequestFilter {
 
     @Override
     public void filter(final ContainerRequestContext requestContext) throws IOException {
-        final Boolean isAdmin = (Boolean) requestContext.getProperty(AdminRestServlet.ADMIN_PROPERTY);
-        if (isAdmin == null || !isAdmin) {
-            // 404 - resource not exists for outer world
-            throw new NotFoundException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

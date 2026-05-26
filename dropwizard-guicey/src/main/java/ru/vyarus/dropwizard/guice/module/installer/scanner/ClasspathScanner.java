@@ -9,12 +9,10 @@ import org.slf4j.LoggerFactory;
 import ru.vyarus.dropwizard.guice.module.context.stat.StatTimer;
 import ru.vyarus.dropwizard.guice.module.context.stat.StatsTracker;
 import ru.vyarus.dropwizard.guice.module.installer.scanner.util.OReflectionHelper;
-
 import java.lang.reflect.Modifier;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
-
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.ScanClassesCount;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.ScanTime;
 
@@ -30,6 +28,7 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.ScanTime;
  */
 @SuppressFBWarnings("CT_CONSTRUCTOR_THROW")
 public class ClasspathScanner {
+
     private static final int SCAN_THRESHOLD = 1000;
 
     private final Logger logger = LoggerFactory.getLogger(ClasspathScanner.class);
@@ -37,7 +36,9 @@ public class ClasspathScanner {
     private final StatsTracker tracker;
 
     private final Set<String> packages;
+
     private final boolean acceptProtectedClasses;
+
     private List<Class> scanned;
 
     /**
@@ -57,9 +58,7 @@ public class ClasspathScanner {
      * @param acceptProtectedClasses look protected classes
      * @param tracker                tracker instance
      */
-    public ClasspathScanner(final Set<String> packages,
-                            final boolean acceptProtectedClasses,
-                            final StatsTracker tracker) {
+    public ClasspathScanner(final Set<String> packages, final boolean acceptProtectedClasses, final StatsTracker tracker) {
         this.packages = validate(packages);
         this.acceptProtectedClasses = acceptProtectedClasses;
         this.tracker = tracker;
@@ -73,19 +72,14 @@ public class ClasspathScanner {
      * @param visitor visitor to investigate found classes
      */
     public void scan(final ClassVisitor visitor) {
-        if (scanned == null) {
-            performScan();
-        }
-        for (Class<?> cls : scanned) {
-            visitor.visit(cls);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Should be called to flush scanner cache.
      */
     public void cleanup() {
-        scanned = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,10 +94,7 @@ public class ClasspathScanner {
             final String path = pkg.get(i);
             for (int j = i + 1; j < pkg.size(); j++) {
                 final String path2 = pkg.get(j);
-                Preconditions.checkState(!path2.startsWith(path + "."),
-                        "Autoscan path '%s' is already covered by '%s' and may lead "
-                                + "to duplicate instances in runtime",
-                        path2, path);
+                Preconditions.checkState(!path2.startsWith(path + "."), "Autoscan path '%s' is already covered by '%s' and may lead " + "to duplicate instances in runtime", path2, path);
             }
         }
         return packages;
@@ -116,8 +107,7 @@ public class ClasspathScanner {
         for (String pkg : packages) {
             final List<Class<?>> found;
             try {
-                found = OReflectionHelper.getClassesFor(
-                        pkg, Thread.currentThread().getContextClassLoader(), acceptProtectedClasses);
+                found = OReflectionHelper.getClassesFor(pkg, Thread.currentThread().getContextClassLoader(), acceptProtectedClasses);
             } catch (ClassNotFoundException e) {
                 throw new IllegalStateException("Failed to scan classpath", e);
             }
@@ -131,8 +121,7 @@ public class ClasspathScanner {
             }
         }
         if (count > SCAN_THRESHOLD) {
-            logger.warn("{} classes were loaded while scanning '{}' packages. Reduce packages to scan "
-                    + "to increase efficiency.", count, Joiner.on(',').join(packages));
+            logger.warn("{} classes were loaded while scanning '{}' packages. Reduce packages to scan " + "to increase efficiency.", count, Joiner.on(',').join(packages));
         }
         if (timer != null) {
             timer.stop();

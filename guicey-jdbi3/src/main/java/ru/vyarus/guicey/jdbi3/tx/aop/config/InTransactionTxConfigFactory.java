@@ -2,7 +2,6 @@ package ru.vyarus.guicey.jdbi3.tx.aop.config;
 
 import ru.vyarus.guicey.jdbi3.tx.InTransaction;
 import ru.vyarus.guicey.jdbi3.tx.TxConfig;
-
 import jakarta.inject.Singleton;
 
 /**
@@ -16,8 +15,6 @@ public class InTransactionTxConfigFactory implements TxConfigFactory<InTransacti
 
     @Override
     public TxConfig build(final InTransaction annotation) {
-        return new TxConfig()
-                .level(annotation.value())
-                .readOnly(annotation.readOnly());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

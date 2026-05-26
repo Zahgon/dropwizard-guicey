@@ -15,7 +15,6 @@ import ru.vyarus.dropwizard.guice.test.rest.RestClient;
 import ru.vyarus.dropwizard.guice.test.rest.RestStubsHook;
 import ru.vyarus.dropwizard.guice.test.rest.StubRestConfig;
 import ru.vyarus.dropwizard.guice.test.rest.support.ExtensionsSelector;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -40,11 +39,12 @@ import java.util.Optional;
  * @author Vyacheslav Rusakov
  * @since 20.02.2025
  */
-public class RestStubFieldsSupport extends AnnotatedTestFieldSetup<StubRest, RestClient>
-        implements GuiceyConfigurationHook {
+public class RestStubFieldsSupport extends AnnotatedTestFieldSetup<StubRest, RestClient> implements GuiceyConfigurationHook {
 
     private static final String TEST_RESOURCES_FIELD = "TEST_RESOURCES";
+
     private static final String STUB_REST_CLIENT_KEY = "STUB_REST_CLIENT_KEY";
+
     private RestStubsHook restStubs;
 
     /**
@@ -64,113 +64,53 @@ public class RestStubFieldsSupport extends AnnotatedTestFieldSetup<StubRest, Res
      * @return rest client or null if not registered or requested too early
      */
     public static Optional<RestClient> lookupRestClient(final ExtensionContext context) {
-        return Optional.ofNullable((RestClient) context
-                .getStore(ExtensionContext.Namespace.create(RestStubFieldsSupport.class))
-                .get(STUB_REST_CLIENT_KEY));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-        builder.onGuiceyStartup((config, env, injector) ->
-                Preconditions.checkState(!new EventContext(setupContext, false).isWebStarted(),
-                        "Resources stubbing is useless when application is fully started. Use it with @"
-                                + TestGuiceyApp.class.getSimpleName() + " where web services not started in "
-                                + "order to start lightweight container with rest services."));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void registerHooks(final TestExtension extension) {
-        Preconditions.checkState(fields.size() == 1, "Multiple @" + StubRest.class.getSimpleName()
-                + " fields declared. To avoid confusion with the configuration, only one field is supported.");
-
-        // client debug activated automatically with extension debug
-        restStubs = new RestStubsHook(getConfig(fields.get(0).getAnnotation(), extension.isDebug()));
-
-        extension.hooks(restStubs, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void fieldDetected(final ExtensionContext context,
-                                 final AnnotatedField<StubRest, RestClient> field) {
-        // not used
+    protected void fieldDetected(final ExtensionContext context, final AnnotatedField<StubRest, RestClient> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <K> void initializeField(final AnnotatedField<StubRest, RestClient> field, final RestClient userValue) {
-        // not used
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeValueInjection(final EventContext context,
-                                        final AnnotatedField<StubRest, RestClient> field) {
-        context.getJunitContext().getStore(ExtensionContext.Namespace.create(RestStubFieldsSupport.class))
-                .put(STUB_REST_CLIENT_KEY, restStubs.getRestClient());
+    protected void beforeValueInjection(final EventContext context, final AnnotatedField<StubRest, RestClient> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected RestClient injectFieldValue(final EventContext context,
-                                          final AnnotatedField<StubRest, RestClient> field) {
-        // inject rest client as value
-        return Preconditions.checkNotNull(restStubs.getRestClient(), "Rest stub is required");
+    protected RestClient injectFieldValue(final EventContext context, final AnnotatedField<StubRest, RestClient> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings({"PMD.SystemPrintln", "MultipleStringLiterals", "PMD.ConsecutiveLiteralAppends"})
-    protected void report(final EventContext context,
-                          final List<AnnotatedField<StubRest, RestClient>> annotatedFields) {
-
-        final StringBuilder report = new StringBuilder(500);
-        report.append("REST stub (@").append(StubRest.class.getSimpleName())
-                .append(") started on ").append(setupContextName).append(":\n")
-
-                .append("\n\tJersey test container factory: ")
-                .append(restStubs.getJerseyStub().getTestContainerFactory().getClass().getName())
-                .append("\n\tDropwizard exception mappers: ")
-                .append(annotatedFields.get(0).getAnnotation().disableDropwizardExceptionMappers()
-                        ? "DISABLED" : "ENABLED").append('\n');
-
-        final ExtensionsSelector selector = new ExtensionsSelector(context.getBean(GuiceyConfigurationInfo.class));
-        final List<Class<?>> resources = selector.getResources();
-
-        report.append("\n\t").append(resources.size()).append(" resources");
-        final int disabledResources = selector.getDisabledResourcesCount();
-        if (disabledResources > 0) {
-            report.append(" (disabled ").append(disabledResources).append(')');
-        }
-        report.append(":\n");
-        resources.forEach(resource -> report.append(
-                String.format("\t\t%s%n", RenderUtils.renderClassLine(resource))));
-
-
-        final List<Class<?>> extensions = selector.getExtensions();
-        report.append("\n\t").append(extensions.size()).append(" jersey extensions");
-        final int disabledExtensions = selector.getDisabledExtensionsCount();
-        if (disabledExtensions > 0) {
-            report.append(" (disabled ").append(disabledExtensions).append(')');
-        }
-        report.append(":\n");
-
-        extensions.forEach(resource -> report.append(
-                String.format("\t\t%s%n", RenderUtils.renderClassLine(resource))));
-        report.append("\n\tUse .printJerseyConfig() report to see ALL registered jersey extensions "
-                + "(including dropwizard)\n");
-
-        System.out.println(report);
+    @SuppressWarnings({ "PMD.SystemPrintln", "MultipleStringLiterals", "PMD.ConsecutiveLiteralAppends" })
+    protected void report(final EventContext context, final List<AnnotatedField<StubRest, RestClient>> annotatedFields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeTest(final EventContext context,
-                              final AnnotatedField<StubRest, RestClient> field, final RestClient value) {
-        // not used
+    protected void beforeTest(final EventContext context, final AnnotatedField<StubRest, RestClient> field, final RestClient value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void afterTest(final EventContext context,
-                             final AnnotatedField<StubRest, RestClient> field, final RestClient value) {
-        // reset client defaults
-        if (field.getAnnotation().autoReset()) {
-            value.reset();
-        }
+    protected void afterTest(final EventContext context, final AnnotatedField<StubRest, RestClient> field, final RestClient value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StubRestConfig getConfig(final StubRest annotation, final boolean debug) {
@@ -186,5 +126,4 @@ public class RestStubFieldsSupport extends AnnotatedTestFieldSetup<StubRest, Res
         config.setDebug(debug);
         return config;
     }
-
 }

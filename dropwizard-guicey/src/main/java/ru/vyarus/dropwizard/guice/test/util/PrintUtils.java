@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.test.util;
 
 import org.junit.jupiter.api.extension.ExtensionContext;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Duration;
@@ -20,6 +19,7 @@ import java.util.concurrent.TimeUnit;
 public final class PrintUtils {
 
     private static final String DURATION_FORMATION = "%2.3f %s";
+
     private static final String VALUE_FORMATION = "%2.3f";
 
     private PrintUtils() {
@@ -32,7 +32,7 @@ public final class PrintUtils {
      * @return object identity string
      */
     public static String identity(final Object object) {
-        return Integer.toHexString(System.identityHashCode(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,11 +43,7 @@ public final class PrintUtils {
      * @return string representation of incoming arguments
      */
     public static String[] toStringArguments(final Object[] args, final int maxLength) {
-        final String[] arguments = new String[args.length];
-        for (int i = 0; i < args.length; i++) {
-            arguments[i] = toStringValue(args[i], maxLength);
-        }
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,25 +58,7 @@ public final class PrintUtils {
      * @return string representation for the object
      */
     public static String toStringValue(final Object value, final int maxLength) {
-        if (value == null) {
-            return "null";
-        }
-        String res;
-        if (value instanceof String) {
-            res = (String) value;
-            if (res.length() > maxLength) {
-                res = res.substring(0, maxLength) + "...";
-            }
-        } else if (value.getClass().isPrimitive() || value instanceof Number || value instanceof Boolean) {
-            res = value.toString();
-        } else if (value instanceof Collection) {
-            res = toStringCollection((Collection<?>) value, maxLength);
-        } else if (value.getClass().isArray()) {
-            res = toStringArray((Object[]) value, maxLength);
-        } else {
-            res = value.getClass().getSimpleName() + "@" + identity(value);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,8 +69,7 @@ public final class PrintUtils {
      * @return string representation for suration
      */
     public static String renderTime(final Duration overall, final Duration increase) {
-        return overall == null ? "--" : (ms(overall)
-                + (increase != null && increase.toNanos() > 0 ? (" ( + " + ms(increase) + ")") : ""));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +79,7 @@ public final class PrintUtils {
      * @return string representation
      */
     public static String ms(final Duration duration) {
-        return ms(duration.toNanos());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,23 +87,7 @@ public final class PrintUtils {
      * @return string representation
      */
     public static String ms(final long nanos) {
-        final long millis = Math.round((double) nanos / 1_000_000);
-        final String res;
-        if (millis > 10) {
-            res = millis + " ms";
-        } else if (nanos < 10) {
-            res = "0.00 ms";
-        } else if (nanos < 100) {
-            // bigger precision for too small numbers (to avoid confusion by showing raw nanos)
-            res = formatMs(nanos, 5);
-        } else if (nanos < 1000) {
-            res = formatMs(nanos, 4);
-        } else if (nanos < 10_000) {
-            res = formatMs(nanos, 3);
-        } else {
-            res = formatMs(nanos, 2);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,10 +98,7 @@ public final class PrintUtils {
      * @return formatted value
      */
     public static String formatMs(final long nanos, final int precision) {
-        final String format = "%." + precision + "f ms";
-        return String.format(format, new BigDecimal(nanos)
-                .divide(BigDecimal.valueOf(1_000_000), precision, RoundingMode.HALF_UP)
-                .doubleValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +108,7 @@ public final class PrintUtils {
      * @return string representation (in ms)
      */
     public static String formatMetric(final double time) {
-        return formatMetric(time, TimeUnit.MILLISECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,11 +119,7 @@ public final class PrintUtils {
      * @return string representation (in selected unit)
      */
     public static String formatMetric(final double time, final TimeUnit unit) {
-        if (unit == null) {
-            return String.format(VALUE_FORMATION, time);
-        } else {
-            return String.format(DURATION_FORMATION, convertDuration(time, unit), toStringUnit(unit));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,11 +129,7 @@ public final class PrintUtils {
      * @return performance report header
      */
     public static String getPerformanceReportSeparator(final ExtensionContext context) {
-        String inst = "---------------------------------\n";
-        if (context.getTestInstance().isPresent()) {
-            inst = "/ test instance = " + identity(context.getTestInstance().get()) + " /\n";
-        }
-        return "\n\\\\\\------------------------------------------------------------" + inst;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String toStringCollection(final Collection<?> list, final int maxLength) {
@@ -200,7 +150,6 @@ public final class PrintUtils {
         if (!list.isEmpty()) {
             builder.append(' ');
         }
-
         return builder.append(']').toString();
     }
 
@@ -208,11 +157,10 @@ public final class PrintUtils {
         return toStringCollection(Arrays.asList(array), maxLength);
     }
 
-
     @SuppressWarnings("PMD.ExhaustiveSwitchHasDefault")
     private static String toStringUnit(final TimeUnit unit) {
         final String res;
-        switch (unit) {
+        switch(unit) {
             case NANOSECONDS:
                 res = "ns";
                 break;

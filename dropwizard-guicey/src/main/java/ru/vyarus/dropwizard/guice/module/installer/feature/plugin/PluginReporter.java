@@ -4,9 +4,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import java.util.Iterator;
-
 import static java.lang.String.format;
 
 /**
@@ -16,12 +14,17 @@ import static java.lang.String.format;
  * @since 12.10.2014
  */
 public class PluginReporter extends Reporter {
+
     private static final String NAMED_KEY = "Map<%s, %s>";
+
     private static final String NAMED_LINE = TAB + "%-10s %s";
+
     private static final String KEY = "Set<%s>";
+
     private static final String LINE = TAB + "%s";
 
     private final Multimap<String, String> namedPlugins = HashMultimap.create();
+
     private final Multimap<String, String> plugins = HashMultimap.create();
 
     /**
@@ -41,9 +44,7 @@ public class PluginReporter extends Reporter {
      * @return reporter itself
      */
     public PluginReporter named(final Class keyType, final Class extType, final Object key, final Class extension) {
-        namedPlugins.put(format(NAMED_KEY, keyType.getSimpleName(), extType.getSimpleName()),
-                format(NAMED_LINE, key, RenderUtils.renderClassLine(extension)));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,19 +55,12 @@ public class PluginReporter extends Reporter {
      * @return reporter itself
      */
     public PluginReporter simple(final Class extType, final Class extension) {
-        plugins.put(format(KEY, extType.getSimpleName()), format(LINE, RenderUtils.renderClassLine(extension)));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        printAll(plugins);
-        if (!plugins.isEmpty() && !namedPlugins.isEmpty()) {
-            emptyLine();
-        }
-        printAll(namedPlugins);
-
-        super.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void printAll(final Multimap<String, String> map) {

@@ -6,10 +6,8 @@ import ru.vyarus.dropwizard.guice.module.GuiceyConfigurationInfo;
 import ru.vyarus.dropwizard.guice.debug.report.ReportRenderer;
 import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 import ru.vyarus.dropwizard.guice.module.context.option.OptionsInfo;
-
 import java.util.Arrays;
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 
@@ -53,9 +51,7 @@ public class OptionsRenderer implements ReportRenderer<OptionsConfig> {
      */
     @Override
     public String renderReport(final OptionsConfig config) {
-        final StringBuilder res = new StringBuilder();
-        render(config, res);
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void render(final OptionsConfig config, final StringBuilder res) {
@@ -65,9 +61,7 @@ public class OptionsRenderer implements ReportRenderer<OptionsConfig> {
             final String optionsRender = renderOptions(group, config);
             // to avoid empty groups
             if (!optionsRender.isEmpty()) {
-                res.append(NEWLINE).append(NEWLINE).append(TAB)
-                        .append(String.format("%-25s (%s)", groupName(group), RenderUtils.renderClass(group)))
-                        .append(NEWLINE).append(optionsRender);
+                res.append(NEWLINE).append(NEWLINE).append(TAB).append(String.format("%-25s (%s)", groupName(group), RenderUtils.renderClass(group))).append(NEWLINE).append(optionsRender);
             }
         }
     }
@@ -86,9 +80,7 @@ public class OptionsRenderer implements ReportRenderer<OptionsConfig> {
                 if (config.isShowNotUsedMarker() && !options.isUsed(option)) {
                     markers.add("NOT_USED");
                 }
-                res.append(TAB).append(TAB)
-                        .append(String.format("%-30s = %-30s %s", option.name(),
-                                valueToString(options.getValue(option)), RenderUtils.markers(markers))).append(NEWLINE);
+                res.append(TAB).append(TAB).append(String.format("%-30s = %-30s %s", option.name(), valueToString(options.getValue(option)), RenderUtils.markers(markers))).append(NEWLINE);
             }
         }
         return res.toString();
@@ -103,9 +95,7 @@ public class OptionsRenderer implements ReportRenderer<OptionsConfig> {
     }
 
     private boolean isHidden(final Enum option, final OptionsConfig config) {
-        return config.getHiddenOptions().contains(option)
-                || !info.getOptions().knowsOption(option)
-                || (!config.isShowNotDefinedOptions() && !info.getOptions().isSet(option));
+        return config.getHiddenOptions().contains(option) || !info.getOptions().knowsOption(option) || (!config.isShowNotDefinedOptions() && !info.getOptions().isSet(option));
     }
 
     @SuppressWarnings("unchecked")

@@ -25,10 +25,6 @@ public class ResponseInterceptorModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        final ResponseInterceptorFilter filter = new ResponseInterceptorFilter(interceptErrors);
-        bind(ResponseInterceptorFilter.class).toInstance(filter);
-
-        final ModelTracker tracker = new ModelTracker(filter);
-        bind(ModelTracker.class).toInstance(tracker);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

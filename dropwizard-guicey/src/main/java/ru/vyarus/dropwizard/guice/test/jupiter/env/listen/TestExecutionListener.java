@@ -28,7 +28,7 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void starting(final EventContext context) throws Exception {
-        // default empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void started(final EventContext context) throws Exception {
-        // empty default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +63,7 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void beforeAll(final EventContext context) throws Exception {
-        // empty default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +75,7 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void beforeEach(final EventContext context) throws Exception {
-        // empty default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +87,7 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void afterEach(final EventContext context) throws Exception {
-        // empty default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +104,7 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void afterAll(final EventContext context) throws Exception {
-        // empty default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +123,7 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void stopping(final EventContext context) throws Exception {
-        // empty default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,6 +142,6 @@ public interface TestExecutionListener {
      * @throws java.lang.Exception on error
      */
     default void stopped(final EventContext context) throws Exception {
-        // empty default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

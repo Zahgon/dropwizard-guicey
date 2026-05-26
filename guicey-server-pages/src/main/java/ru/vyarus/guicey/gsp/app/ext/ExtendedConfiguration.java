@@ -13,9 +13,13 @@ import ru.vyarus.guicey.gsp.app.rest.mapping.ViewRestSources;
  * @since 26.12.2019
  */
 public class ExtendedConfiguration {
+
     private final String name;
+
     private final AssetSources assets = new AssetSources();
+
     private final ViewRestSources views = new ViewRestSources();
+
     private DelayedConfigurationCallback delayedConfigCallback;
 
     /**
@@ -31,9 +35,7 @@ public class ExtendedConfiguration {
      * @param callback delayed configuration callback
      */
     public void setDelayedCallback(final DelayedConfigurationCallback callback) {
-        Preconditions.checkArgument(this.delayedConfigCallback == null,
-                "Only one delayed configuration could be registered");
-        this.delayedConfigCallback = callback;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,29 +44,27 @@ public class ExtendedConfiguration {
      * @param environment environment
      */
     public void configure(final GuiceyEnvironment environment) {
-        if (delayedConfigCallback != null) {
-            delayedConfigCallback.configure(environment, assets, views);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return target application name
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return assets extensions
      */
     public AssetSources getAssets() {
-        return assets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return views extensions
      */
     public ViewRestSources getViews() {
-        return views;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

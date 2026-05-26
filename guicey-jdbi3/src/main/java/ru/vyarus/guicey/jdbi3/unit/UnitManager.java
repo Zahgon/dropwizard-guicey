@@ -6,7 +6,6 @@ import org.jdbi.v3.core.Jdbi;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.guicey.jdbi3.tx.TransactionTemplate;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Provider;
 import jakarta.inject.Singleton;
@@ -30,6 +29,7 @@ public class UnitManager implements Provider<Handle> {
     private final Logger logger = LoggerFactory.getLogger(UnitManager.class);
 
     private final Jdbi jdbi;
+
     private final ThreadLocal<Handle> unit = new ThreadLocal<>();
 
     /**
@@ -44,15 +44,14 @@ public class UnitManager implements Provider<Handle> {
 
     @Override
     public Handle get() {
-        Preconditions.checkState(isUnitStarted(), "Unit of work not started yet");
-        return unit.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if unit of work started (and handle could be obtained), false otherwise
      */
     public boolean isUnitStarted() {
-        return unit.get() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,10 +60,7 @@ public class UnitManager implements Provider<Handle> {
      * @throws IllegalStateException if unit of work already started
      */
     public void beginUnit() {
-        Preconditions.checkState(!isUnitStarted(), "Unit of work already started");
-        final Handle handle = jdbi.open();
-        unit.set(handle);
-        logger.trace("Transaction start");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,17 +69,6 @@ public class UnitManager implements Provider<Handle> {
      * @throws IllegalStateException when no opened unit of work
      */
     public void endUnit() {
-        Preconditions.checkState(isUnitStarted(), "Stop called outside of unit of work");
-        final Handle handle = unit.get();
-        // first remove handle to avoid stale handles in any case
-        unit.remove();
-        try {
-            handle.close();
-        } catch (Exception ex) {
-            // not entire stacktrace to avoid confusion: it may appear here only because of connection damage
-            // and so there will already be logged traces indicating connection problem
-            logger.warn("JDBI handle close error ({})", ex.getMessage());
-        }
-        logger.trace("Transaction end");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

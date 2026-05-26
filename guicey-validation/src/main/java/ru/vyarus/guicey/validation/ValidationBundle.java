@@ -10,7 +10,6 @@ import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyEnvironment;
 import ru.vyarus.guice.validator.ValidationModule;
 import ru.vyarus.guice.validator.aop.DeclaredMethodMatcher;
 import ru.vyarus.guicey.validation.util.RestMethodMatcher;
-
 import jakarta.validation.Validator;
 import jakarta.validation.executable.ValidateOnExecution;
 import jakarta.ws.rs.Path;
@@ -40,17 +39,18 @@ import java.lang.reflect.Method;
  * @since 26.12.2019
  */
 public class ValidationBundle extends UniqueGuiceyBundle {
+
     private final Logger logger = LoggerFactory.getLogger(ValidationBundle.class);
 
     // most resources annotated directly
     private Matcher<? super Class> typeMatcher = Matchers.not(Matchers.annotatedWith(Path.class));
 
     // in complex declaration cases, avoid methods with @GET, @POST, etc. annotations
-    private Matcher<? super Method> methodMatcher = new DeclaredMethodMatcher()
-            .and(Matchers.not(new RestMethodMatcher()));
-    private Class<? extends Annotation> targetAnnotation;
-    private boolean strictGroups;
+    private Matcher<? super Method> methodMatcher = new DeclaredMethodMatcher().and(Matchers.not(new RestMethodMatcher()));
 
+    private Class<? extends Annotation> targetAnnotation;
+
+    private boolean strictGroups;
 
     /**
      * Customize target classes to apply validation on. By default, it would be all classes not annotated
@@ -65,8 +65,7 @@ public class ValidationBundle extends UniqueGuiceyBundle {
      * @return bundle instance
      */
     public ValidationBundle targetClasses(final Matcher<? super Class> matcher) {
-        typeMatcher = matcher;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,8 +89,7 @@ public class ValidationBundle extends UniqueGuiceyBundle {
      * @return bundle instance
      */
     public ValidationBundle targetMethods(final Matcher<? super Method> matcher) {
-        methodMatcher = matcher;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +101,7 @@ public class ValidationBundle extends UniqueGuiceyBundle {
      * @return bundle instance
      */
     public ValidationBundle validateAnnotatedOnly() {
-        return validateAnnotatedOnly(ValidateOnExecution.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,8 +113,7 @@ public class ValidationBundle extends UniqueGuiceyBundle {
      * @return bundle instance
      */
     public ValidationBundle validateAnnotatedOnly(final Class<? extends Annotation> annotation) {
-        this.targetAnnotation = annotation;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,40 +126,16 @@ public class ValidationBundle extends UniqueGuiceyBundle {
      * @return bundle instance
      */
     public ValidationBundle strictGroupsDeclaration() {
-        this.strictGroups = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(final GuiceyBootstrap bootstrap) {
-        // excluding rest beans because dropwizard already applies validation support there
-        final ValidationModule module = new ValidationModule(bootstrap.bootstrap().getValidatorFactory())
-                .targetClasses(typeMatcher)
-                .targetMethods(methodMatcher);
-
-        if (targetAnnotation != null) {
-            module.validateAnnotatedOnly(targetAnnotation);
-        }
-
-        if (strictGroups) {
-            module.strictGroupsDeclaration();
-        }
-
-        bootstrap.modules(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final GuiceyEnvironment environment) throws Exception {
-        // substitute dropwizard validator with guice-aware validator in order to be able
-        // to use custom (guice-aware) validators in resources
-        environment.onGuiceyStartup((config, env, injector) -> {
-            env.setValidator(injector.getInstance(Validator.class));
-            if (targetAnnotation == null) {
-                logger.info("Validation annotations support enabled on guice beans");
-            } else {
-                logger.info("Validation annotations support enabled on guice beans and methods, "
-                        + "annotated with @{}", targetAnnotation.getSimpleName());
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

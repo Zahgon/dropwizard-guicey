@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.module.context.stat;
 
 import com.google.common.base.Preconditions;
 import com.google.common.base.Stopwatch;
-
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -39,18 +38,16 @@ public final class StatsInfo {
      * @throws IllegalStateException if provided stat is not time stat
      */
     public long time(final Stat name) {
-        return duration(name).toMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /***
+    /**
      * @param name statistic name
      * @return collected time duration or 0 (if stat value is not available)
      * @throws IllegalStateException if provided stat is not time stat
      */
     public Duration duration(final Stat name) {
-        name.requiresTimer();
-        final Stopwatch stopwatch = tracker.getTimers().get(name);
-        return stopwatch == null ? Duration.ZERO : stopwatch.elapsed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,10 +58,7 @@ public final class StatsInfo {
      * @throws IllegalStateException if provided stat is not time stat
      */
     public String humanTime(final Stat name) {
-        name.requiresTimer();
-        Preconditions.checkState(name.isTimer(), "Stat %s is not timer stat", name);
-        final Stopwatch stopwatch = tracker.getTimers().get(name);
-        return stopwatch == null ? "0" : stopwatch.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,16 +67,14 @@ public final class StatsInfo {
      * @throws IllegalStateException if provided stat is not count stat
      */
     public int count(final Stat name) {
-        name.requiresCounter();
-        final Integer value = tracker.getCounters().get(name);
-        return value == null ? 0 : value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guice injector creation logs (intercepted)
      */
     public List<String> getGuiceStats() {
-        return tracker.getGuiceStats().getMessages();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,6 +84,6 @@ public final class StatsInfo {
      * @return all collected detailed stats of type
      */
     public Map<Class<?>, Duration> getDetailedStats(final DetailStat stat) {
-        return tracker.getDetails(stat);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

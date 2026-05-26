@@ -9,7 +9,6 @@ import ru.vyarus.dropwizard.guice.url.resource.ResourceAnalyzer;
 import ru.vyarus.dropwizard.guice.url.resource.ResourceParamsBuilder;
 import ru.vyarus.dropwizard.guice.url.resource.params.ResourceParametersConverter;
 import ru.vyarus.dropwizard.guice.url.util.Caller;
-
 import java.lang.reflect.Method;
 
 /**
@@ -33,6 +32,7 @@ import java.lang.reflect.Method;
 public class RestPathBuilder<T> extends ResourceParamsBuilder {
 
     private final Class<T> resource;
+
     private final Provider<InjectionManager> injectorProvider;
 
     /**
@@ -46,9 +46,7 @@ public class RestPathBuilder<T> extends ResourceParamsBuilder {
      * @param resource         target resource
      * @param subResource      true if it is a sub resource (important because {@code @Path} annotation must be ignored)
      */
-    public RestPathBuilder(final @Nullable String basePath,
-                           final @Nullable Provider<InjectionManager> injectorProvider,
-                           final Class<T> resource, final boolean subResource) {
+    public RestPathBuilder(@Nullable final String basePath, @Nullable final Provider<InjectionManager> injectorProvider, final Class<T> resource, final boolean subResource) {
         super(basePath);
         this.resource = resource;
         this.injectorProvider = injectorProvider;
@@ -76,10 +74,7 @@ public class RestPathBuilder<T> extends ResourceParamsBuilder {
      * @return builder for sub-resource
      */
     public <K> RestPathBuilder<K> subResource(final String path, final Class<K> subResource, final Object... args) {
-        builder.path(String.format(path, args));
-        final RestPathBuilder<K> sub = new RestPathBuilder<>(builder.toString(), injectorProvider, subResource, true);
-        sub.pathParams.putAll(pathParams);
-        return sub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,11 +89,7 @@ public class RestPathBuilder<T> extends ResourceParamsBuilder {
      * @return builder for sub-resource
      */
     public <K> RestPathBuilder<K> subResource(final Caller<T> caller, final Class<K> subResource) {
-        final String path = RestCallAnalyzer.getSubResourcePath(resource, caller);
-        builder.path(path);
-        final RestPathBuilder<K> sub = new RestPathBuilder<>(builder.toString(), injectorProvider, subResource, true);
-        sub.pathParams.putAll(pathParams);
-        return sub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,8 +103,7 @@ public class RestPathBuilder<T> extends ResourceParamsBuilder {
      * @see #method(ru.vyarus.dropwizard.guice.url.util.Caller)
      */
     public ResourceParamsBuilder path(final String path, final Object... args) {
-        applyPath(path, args);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,12 +119,7 @@ public class RestPathBuilder<T> extends ResourceParamsBuilder {
      * @see #method(ru.vyarus.dropwizard.guice.url.util.Caller)
      */
     public ResourceParamsBuilder method(final String methodName, final Class<?>... parameters) {
-        if (parameters.length == 0) {
-            builder.path(ResourceAnalyzer.getMethodPath(resource, methodName));
-            return this;
-        } else {
-            return method(ResourceAnalyzer.findMethod(resource, methodName, parameters));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,9 +130,7 @@ public class RestPathBuilder<T> extends ResourceParamsBuilder {
      * @see #method(ru.vyarus.dropwizard.guice.url.util.Caller)
      */
     public ResourceParamsBuilder method(final Method method) {
-        ResourceAnalyzer.validateResourceMethod(resource, method);
-        builder.path(ResourceAnalyzer.getMethodPath(method));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,15 +144,6 @@ public class RestPathBuilder<T> extends ResourceParamsBuilder {
      * @return parameters builder to specify path and query parameters
      */
     public ResourceParamsBuilder method(final Caller<T> caller) {
-        final ResourceMethodInfo info = ResourceAnalyzer.analyzeMethodCall(resource, caller);
-        if (injectorProvider != null) {
-            // apply registered ParamConverters for parameters conversion toString
-            ResourceParametersConverter.convertParameters(info, injectorProvider.get());
-        }
-        builder.path(info.getPath());
-        pathParams.putAll(info.getPathParams());
-        info.getQueryParams().forEach(builder::queryParam);
-        info.getMatrixParams().forEach(builder::matrixParam);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

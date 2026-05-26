@@ -1,6 +1,5 @@
 package ru.vyarus.dropwizard.guice.module.installer.feature.eager;
 
-
 import com.google.common.base.Preconditions;
 import com.google.inject.Binder;
 import com.google.inject.Binding;
@@ -13,7 +12,6 @@ import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.util.BindingUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import jakarta.inject.Singleton;
 import java.lang.annotation.Annotation;
 import java.util.Collections;
@@ -34,55 +32,40 @@ import java.util.Set;
  */
 @Order(50)
 public class EagerSingletonInstaller implements FeatureInstaller, BindingInstaller {
+
     private static final GuiceScopingVisitor VISITOR = new GuiceScopingVisitor();
 
     private final Reporter reporter = new Reporter(EagerSingletonInstaller.class, "eager singletons =");
+
     private final Set<String> prerender = new LinkedHashSet<>();
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.hasAnnotation(type, EagerSingleton.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bind(final Binder binder, final Class<?> type, final boolean lazy) {
-        Preconditions.checkArgument(!lazy, "Eager bean can't be annotated as lazy: %s", type.getName());
-        binder.bind(type).asEagerSingleton();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> void manualBinding(final Binder binder, final Class<T> type, final Binding<T> binding) {
-        // we can only validate existing binding here (actually entire extension is pretty useless in case of manual
-        // binding)
-        final Class<? extends Annotation> scope = VISITOR.performDetection(binding);
-        // in production, all services will work as eager singletons, for report (TOOL stage) consider also valid
-        Preconditions.checkArgument(scope.equals(EagerSingleton.class)
-                        || (binder.currentStage() != Stage.DEVELOPMENT
-                        && scope.equals(Singleton.class)),
-                // intentionally no "at" before stacktrtace because idea may hide error in some cases
-                "Eager bean, declared manually is not marked .asEagerSingleton(): %s (%s)",
-                type.getName(), BindingUtils.getDeclarationSource(binding));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void extensionBound(final Stage stage, final Class<?> type) {
-        if (stage != Stage.TOOL) {
-            // may be called multiple times if bindings report enabled, but log must be counted just once
-            prerender.add(String.format("%s", RenderUtils.renderClassLine(type)));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        for (String line : prerender) {
-            reporter.line(line);
-        }
-        prerender.clear();
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("@" + EagerSingleton.class.getSimpleName() + " on class");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

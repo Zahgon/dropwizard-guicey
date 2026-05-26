@@ -7,7 +7,6 @@ import ru.vyarus.dropwizard.guice.test.jupiter.env.field.AnnotatedField;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.field.AnnotatedTestFieldSetup;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.listen.EventContext;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.rest.RestStubFieldsSupport;
-
 import java.util.List;
 
 /**
@@ -19,6 +18,7 @@ import java.util.List;
  * @since 17.10.2025
  */
 public class WebResourceClientFieldsSupport extends AnnotatedTestFieldSetup<WebResourceClient, ResourceClient> {
+
     private static final String TEST_REST_CLIENT_FIELDS = "TEST_REST_CLIENT_FIELDS";
 
     /**
@@ -29,69 +29,42 @@ public class WebResourceClientFieldsSupport extends AnnotatedTestFieldSetup<WebR
     }
 
     @Override
-    protected void fieldDetected(final ExtensionContext context,
-                                 final AnnotatedField<WebResourceClient, ResourceClient> field) {
-        final Class<?> generic = field.getTypeParameters().get(0);
-        if (Object.class.equals(generic)) {
-            throw new IllegalStateException("Target resource class must be specified"
-                    + " as generic (ResourceClient<RestClass>) in field: " + field.toStringField());
-        }
+    protected void fieldDetected(final ExtensionContext context, final AnnotatedField<WebResourceClient, ResourceClient> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void registerHooks(final TestExtension extension) {
-        // nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected <K> void initializeField(final AnnotatedField<WebResourceClient, ResourceClient> field,
-                                       final ResourceClient userValue) {
-        // nothing
+    protected <K> void initializeField(final AnnotatedField<WebResourceClient, ResourceClient> field, final ResourceClient userValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeValueInjection(final EventContext context,
-                                        final AnnotatedField<WebResourceClient, ResourceClient> field) {
-        // not used
+    protected void beforeValueInjection(final EventContext context, final AnnotatedField<WebResourceClient, ResourceClient> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected ResourceClient injectFieldValue(final EventContext context,
-                                              final AnnotatedField<WebResourceClient, ResourceClient> field) {
-        final Class<?> resource = field.getTypeParameters().get(0);
-        if (context.isWebStarted()) {
-            // integration test
-            return context.getClient().restClient(resource);
-        } else {
-            // rest stubs test
-            return RestStubFieldsSupport.lookupRestClient(context.getJunitContext())
-                    .orElseThrow(() -> new IllegalStateException(String.format(
-                            "Resource client can't be used under lightweight guicey test without @StubRest: "
-                                    + field.toStringField())))
-                    .restClient(resource);
-        }
+    protected ResourceClient injectFieldValue(final EventContext context, final AnnotatedField<WebResourceClient, ResourceClient> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void report(final EventContext context,
-                          final List<AnnotatedField<WebResourceClient, ResourceClient>> annotatedFields) {
-        // not needed
+    protected void report(final EventContext context, final List<AnnotatedField<WebResourceClient, ResourceClient>> annotatedFields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeTest(final EventContext context,
-                              final AnnotatedField<WebResourceClient, ResourceClient> field,
-                              final ResourceClient value) {
-        // nothing
+    protected void beforeTest(final EventContext context, final AnnotatedField<WebResourceClient, ResourceClient> field, final ResourceClient value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void afterTest(final EventContext context,
-                             final AnnotatedField<WebResourceClient, ResourceClient> field,
-                             final ResourceClient value) {
-        // reset client defaults
-        if (field.getAnnotation().autoReset()) {
-            value.reset();
-        }
+    protected void afterTest(final EventContext context, final AnnotatedField<WebResourceClient, ResourceClient> field, final ResourceClient value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

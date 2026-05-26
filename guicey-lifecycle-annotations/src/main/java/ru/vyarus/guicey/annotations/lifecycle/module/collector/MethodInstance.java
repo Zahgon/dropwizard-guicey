@@ -2,7 +2,6 @@ package ru.vyarus.guicey.annotations.lifecycle.module.collector;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.lang.reflect.Method;
 
 /**
@@ -12,9 +11,11 @@ import java.lang.reflect.Method;
  * @since 27.11.2018
  */
 public class MethodInstance {
+
     private final Logger logger = LoggerFactory.getLogger(MethodInstance.class);
 
     private final Object instance;
+
     private final Method method;
 
     /**
@@ -34,17 +35,11 @@ public class MethodInstance {
      * If method execution fails, exception is propagated.
      */
     public void call() {
-        try {
-            logger.debug("Executing method {}", this);
-            method.invoke(instance);
-        } catch (Exception ex) {
-            throw new IllegalStateException("Failed to execute method " + this, ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return instance.getClass().getSimpleName() + "." + method.getName()
-                + " of instance " + instance.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

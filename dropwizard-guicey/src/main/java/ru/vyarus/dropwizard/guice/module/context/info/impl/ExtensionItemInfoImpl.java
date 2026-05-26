@@ -10,7 +10,6 @@ import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.install.JerseyInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.install.WebInstaller;
-
 import java.util.Set;
 
 /**
@@ -22,12 +21,18 @@ import java.util.Set;
 public class ExtensionItemInfoImpl extends ClassItemInfoImpl implements ExtensionItemInfo {
 
     private Class<? extends FeatureInstaller> installedBy;
+
     private boolean lazy;
+
     private boolean jerseyManaged;
+
     private Binding manualBinding;
+
     private final Set<ItemId> disabledBy = Sets.newLinkedHashSet();
+
     // little hack used to preserve installer reference during initialization
     private FeatureInstaller installer;
+
     private boolean optional;
 
     /**
@@ -43,102 +48,100 @@ public class ExtensionItemInfoImpl extends ClassItemInfoImpl implements Extensio
 
     @Override
     public Set<ItemId> getDisabledBy() {
-        return disabledBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return disabledBy.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends FeatureInstaller> getInstalledBy() {
-        return installedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFromScan() {
-        return getRegisteredBy().contains(ConfigScope.ClasspathScan.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLazy() {
-        return lazy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isJerseyManaged() {
-        return jerseyManaged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isGuiceBinding() {
-        return manualBinding != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOptional() {
-        return optional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param lazy lazy extension
      */
     public void setLazy(final boolean lazy) {
-        this.lazy = lazy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param jerseyManaged jersey managed extension
      */
     public void setJerseyManaged(final boolean jerseyManaged) {
-        this.jerseyManaged = jerseyManaged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param manualBinding manually declared guice binding
      */
     public void setManualBinding(final Binding manualBinding) {
-        this.manualBinding = manualBinding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return manually declared guice binding
      */
     public Binding getManualBinding() {
-        return manualBinding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return installer recognized extension
      */
     public FeatureInstaller getInstaller() {
-        return installer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param installer installer recognized extension
      */
     public void setInstaller(final FeatureInstaller installer) {
-        this.installer = installer;
-        this.installedBy = installer.getClass();
-        this.complete = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param optional optional extension
      */
     public void setOptional(final boolean optional) {
-        this.optional = optional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWebExtension() {
-        return WebInstaller.class.isAssignableFrom(Preconditions.checkNotNull(installedBy));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isJerseyExtension() {
-        return JerseyInstaller.class.isAssignableFrom(Preconditions.checkNotNull(installedBy));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

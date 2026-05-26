@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.url.model.param;
 
 import org.glassfish.jersey.model.Parameter;
-
 import java.lang.reflect.Method;
 
 /**
@@ -30,15 +29,13 @@ public class DeclarationSource extends ParameterSource {
      * @param argumentPosition argument position (for bean param - bean position)
      * @param name             parameter name
      */
-    public DeclarationSource(final Parameter parameter, final Object value,
-                             final Class<?> resource, final Method method, final int argumentPosition,
-                             final String name) {
+    public DeclarationSource(final Parameter parameter, final Object value, final Class<?> resource, final Method method, final int argumentPosition, final String name) {
         super(parameter, value, resource, method, argumentPosition);
         this.name = name;
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.injector.lookup;
 import com.google.inject.Injector;
 import io.dropwizard.core.Application;
 import jakarta.inject.Provider;
-
 import java.util.function.Supplier;
 
 /**
@@ -18,6 +17,7 @@ import java.util.function.Supplier;
 public class InjectorProvider implements Provider<Injector> {
 
     private final Supplier<Application<?>> application;
+
     private Injector injector;
 
     /**
@@ -40,9 +40,6 @@ public class InjectorProvider implements Provider<Injector> {
 
     @Override
     public Injector get() {
-        if (injector == null) {
-            injector = InjectorLookup.getInjector(application.get()).get();
-        }
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

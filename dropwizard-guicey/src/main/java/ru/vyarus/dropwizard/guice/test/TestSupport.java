@@ -15,7 +15,6 @@ import ru.vyarus.dropwizard.guice.test.cmd.CommandRunBuilder;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.track.TestExtensionsTracker;
 import ru.vyarus.dropwizard.guice.test.util.RunResult;
 import ru.vyarus.dropwizard.guice.test.util.io.EchoStream;
-
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -55,7 +54,7 @@ public final class TestSupport {
      * @return test support object builder
      */
     public static <C extends Configuration> TestSupportBuilder<C> build(final Class<? extends Application<C>> app) {
-        return new TestSupportBuilder<>(app);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,9 +79,8 @@ public final class TestSupport {
      * @param <C> configuration type
      * @return builder to configure command execution
      */
-    public static <C extends Configuration> CommandRunBuilder<C> buildCommandRunner(
-            final Class<? extends Application<C>> app) {
-        return new CommandRunBuilder<>(app);
+    public static <C extends Configuration> CommandRunBuilder<C> buildCommandRunner(final Class<? extends Application<C>> app) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +92,7 @@ public final class TestSupport {
      * @throws java.lang.IllegalStateException if context support object is not registered for the current thread
      */
     public static <C extends Configuration> DropwizardTestSupport<C> getContext() {
-        return TestSupportHolder.getContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +103,7 @@ public final class TestSupport {
      * @throws java.lang.IllegalStateException if context support object is not registered for the current thread
      */
     public static ClientSupport getContextClient() {
-        return TestSupportHolder.getClient();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,14 +121,8 @@ public final class TestSupport {
      * @param <C>        configuration type
      * @return dropwizard test support instance
      */
-    public static <C extends Configuration> DropwizardTestSupport<C> webApp(
-            final Class<? extends Application<C>> appClass,
-            @Nullable final String configPath,
-            final String... overrides) {
-        return build(appClass)
-                .config(configPath)
-                .configOverrides(overrides)
-                .buildWeb();
+    public static <C extends Configuration> DropwizardTestSupport<C> webApp(final Class<? extends Application<C>> appClass, @Nullable final String configPath, final String... overrides) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,14 +139,8 @@ public final class TestSupport {
      * @param <C>        configuration type
      * @return guicey test support instance
      */
-    public static <C extends Configuration> GuiceyTestSupport<C> coreApp(
-            final Class<? extends Application<C>> appClass,
-            @Nullable final String configPath,
-            final String... overrides) {
-        return build(appClass)
-                .config(configPath)
-                .configOverrides(overrides)
-                .buildCore();
+    public static <C extends Configuration> GuiceyTestSupport<C> coreApp(final Class<? extends Application<C>> appClass, @Nullable final String configPath, final String... overrides) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +155,7 @@ public final class TestSupport {
      * @return client support instance
      */
     public static ClientSupport webClient(final DropwizardTestSupport<?> support) {
-        return new ClientSupport(support);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,7 +168,7 @@ public final class TestSupport {
      * @return client support instance
      */
     public static ClientSupport webClient(final DropwizardTestSupport<?> support, final TestClientFactory factory) {
-        return new ClientSupport(support, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,8 +176,7 @@ public final class TestSupport {
      * @return application injector instance
      */
     public static Injector getInjector(final DropwizardTestSupport<?> support) {
-        return InjectorLookup.getInjector(support.getApplication())
-                .orElseThrow(() -> new IllegalStateException("Guice injector not available"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +188,7 @@ public final class TestSupport {
      * @return bean instance
      */
     public static <T> T getBean(final DropwizardTestSupport<?> support, final Class<T> type) {
-        return getBean(support, Key.get(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +200,7 @@ public final class TestSupport {
      * @return bean instance
      */
     public static <T> T getBean(final DropwizardTestSupport<?> support, final Key<T> key) {
-        return getInjector(support).getInstance(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,9 +212,7 @@ public final class TestSupport {
      * @return injection duration (could be useful for slow injection detection)
      */
     public static Duration injectBeans(final DropwizardTestSupport<?> support, final Object target) {
-        final Stopwatch timer = Stopwatch.createStarted();
-        getInjector(support).injectMembers(target);
-        return timer.elapsed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,7 +226,7 @@ public final class TestSupport {
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
     public static <C extends Configuration> RunResult<C> run(final DropwizardTestSupport<C> support) throws Exception {
-        return run(support, injector -> new RunResult<>(getContext(), injector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,11 +241,9 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <T> T run(final DropwizardTestSupport<?> support,
-                            @Nullable final RunCallback<T> callback) throws Exception {
-        return run(support, null, callback);
+    public static <T> T run(final DropwizardTestSupport<?> support, @Nullable final RunCallback<T> callback) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Normally, {@link DropwizardTestSupport#before()} and {@link DropwizardTestSupport#after()} methods are called
@@ -277,17 +258,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <T> T run(final DropwizardTestSupport<?> support,
-                            @Nullable final TestClientFactory clientFactory,
-                            @Nullable final RunCallback<T> callback) throws Exception {
-        try {
-            TestSupportHolder.setContext(support, clientFactory);
-            support.before();
-            return callback != null ? callback.run(getInjector(support)) : null;
-        } finally {
-            support.after();
-            TestSupportHolder.reset();
-        }
+    public static <T> T run(final DropwizardTestSupport<?> support, @Nullable final TestClientFactory clientFactory, @Nullable final RunCallback<T> callback) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,9 +271,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <C extends Configuration> RunResult<C> runWebApp(
-            final Class<? extends Application<C>> appClass) throws Exception {
-        return runWebApp(appClass, (String) null);
+    public static <C extends Configuration> RunResult<C> runWebApp(final Class<? extends Application<C>> appClass) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,10 +286,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <T, C extends Configuration> T runWebApp(
-            final Class<? extends Application<C>> appClass,
-            @Nullable final RunCallback<T> callback) throws Exception {
-        return runWebApp(appClass, null, callback);
+    public static <T, C extends Configuration> T runWebApp(final Class<? extends Application<C>> appClass, @Nullable final RunCallback<T> callback) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,11 +301,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <C extends Configuration> RunResult<C> runWebApp(
-            final Class<? extends Application<C>> appClass,
-            @Nullable final String configPath,
-            final String... overrides) throws Exception {
-        return run(webApp(appClass, configPath, overrides));
+    public static <C extends Configuration> RunResult<C> runWebApp(final Class<? extends Application<C>> appClass, @Nullable final String configPath, final String... overrides) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,11 +319,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <T, C extends Configuration> T runWebApp(final Class<? extends Application<C>> appClass,
-                                                           @Nullable final String configPath,
-                                                           @Nullable final RunCallback<T> callback,
-                                                           final String... overrides) throws Exception {
-        return run(webApp(appClass, configPath, overrides), callback);
+    public static <T, C extends Configuration> T runWebApp(final Class<? extends Application<C>> appClass, @Nullable final String configPath, @Nullable final RunCallback<T> callback, final String... overrides) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,9 +332,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <C extends Configuration> RunResult<C> runCoreApp(
-            final Class<? extends Application<C>> appClass) throws Exception {
-        return runCoreApp(appClass, (String) null);
+    public static <C extends Configuration> RunResult<C> runCoreApp(final Class<? extends Application<C>> appClass) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,10 +347,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <T, C extends Configuration> T runCoreApp(
-            final Class<? extends Application<C>> appClass,
-            @Nullable final RunCallback<T> callback) throws Exception {
-        return runCoreApp(appClass, null, callback);
+    public static <T, C extends Configuration> T runCoreApp(final Class<? extends Application<C>> appClass, @Nullable final RunCallback<T> callback) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -403,11 +363,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <C extends Configuration> RunResult<C> runCoreApp(
-            final Class<? extends Application<C>> appClass,
-            @Nullable final String configPath,
-            final String... overrides) throws Exception {
-        return run(coreApp(appClass, configPath, overrides));
+    public static <C extends Configuration> RunResult<C> runCoreApp(final Class<? extends Application<C>> appClass, @Nullable final String configPath, final String... overrides) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -424,11 +381,8 @@ public final class TestSupport {
      * @throws Exception any appeared exception (throws may easily be added directly to test method and, without
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
-    public static <T, C extends Configuration> T runCoreApp(final Class<? extends Application<C>> appClass,
-                                                            @Nullable final String configPath,
-                                                            @Nullable final RunCallback<T> callback,
-                                                            final String... overrides) throws Exception {
-        return run(coreApp(appClass, configPath, overrides), callback);
+    public static <T, C extends Configuration> T runCoreApp(final Class<? extends Application<C>> appClass, @Nullable final String configPath, @Nullable final RunCallback<T> callback, final String... overrides) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,7 +392,7 @@ public final class TestSupport {
      * Alternatively, debug could be enabled on extension directly with debug option.
      */
     public static void debugExtensions() {
-        System.setProperty(TestExtensionsTracker.GUICEY_EXTENSIONS_DEBUG, "true");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -453,21 +407,7 @@ public final class TestSupport {
      * @throws java.lang.Exception on action errors (exceptions bypassed)
      */
     public static String captureOutput(final OutputCallback action) throws Exception {
-        final PrintStream originalOut = System.out;
-        final PrintStream originalErr = System.err;
-
-        final EchoStream stdOut = new EchoStream(originalOut);
-        final EchoStream stdErr = new EchoStream(stdOut);
-        System.setOut(new PrintStream(stdOut, false, StandardCharsets.UTF_8));
-        System.setErr(new PrintStream(stdErr, false, StandardCharsets.UTF_8));
-
-        try {
-            action.run();
-            return stdOut.toString();
-        } finally {
-            System.setOut(originalOut);
-            System.setErr(originalErr);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

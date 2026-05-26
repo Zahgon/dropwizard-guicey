@@ -10,6 +10,7 @@ import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
  * @since 05.12.2019
  */
 public class HiddenViewPath extends MappedViewPath {
+
     private final String overridingMapping;
 
     /**
@@ -20,10 +21,7 @@ public class HiddenViewPath extends MappedViewPath {
      * @param prefix            rest prefix
      * @param overridingMapping mapping, overriding this path
      */
-    public HiddenViewPath(final ViewPath path,
-                          final String mapping,
-                          final String prefix,
-                          final String overridingMapping) {
+    public HiddenViewPath(final ViewPath path, final String mapping, final String prefix, final String overridingMapping) {
         super(path, mapping, prefix);
         this.overridingMapping = overridingMapping;
     }
@@ -34,31 +32,21 @@ public class HiddenViewPath extends MappedViewPath {
      * @return hiding mapping (sub url)
      */
     public String getOverridingMapping() {
-        return overridingMapping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return super.toString() + " hidden by " + PathUtils.leadingSlash(overridingMapping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof MappedViewPath)) {
-            return false;
-        }
-
-        // same REWRITTEN(!) urls with the same target endpoint are THE SAME!
-        final MappedViewPath that = (MappedViewPath) o;
-
-        return getMappedUrl().equals(that.getMappedUrl()) && getPath().getMethod().equals(that.getPath().getMethod());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return getMappedUrl().hashCode() + 31 * getPath().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,8 +28,11 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
 public abstract class GuiceyLifecycleEvent {
 
     private final GuiceyLifecycle type;
+
     private final StatsInfo stats;
+
     private final Options options;
+
     private final SharedConfigurationState sharedState;
 
     /**
@@ -38,10 +41,8 @@ public abstract class GuiceyLifecycleEvent {
      * @param type    event type
      * @param context event context
      */
-    public GuiceyLifecycleEvent(final GuiceyLifecycle type,
-                                final EventsContext context) {
-        Preconditions.checkState(type.getType().equals(getClass()),
-                "Wrong event type %s used for class %s", type, getClass().getSimpleName());
+    public GuiceyLifecycleEvent(final GuiceyLifecycle type, final EventsContext context) {
+        Preconditions.checkState(type.getType().equals(getClass()), "Wrong event type %s used for class %s", type, getClass().getSimpleName());
         this.type = type;
         this.stats = new StatsInfo(context.getTracker());
         this.options = context.getOptions();
@@ -54,7 +55,7 @@ public abstract class GuiceyLifecycleEvent {
      * @return type of event
      */
     public GuiceyLifecycle getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,14 +65,14 @@ public abstract class GuiceyLifecycleEvent {
      * @return defined options
      */
     public Options getOptions() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return tracked stats
      */
     public StatsInfo getStats() {
-        return stats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,6 +80,6 @@ public abstract class GuiceyLifecycleEvent {
      * @see SharedConfigurationState
      */
     public SharedConfigurationState getSharedState() {
-        return sharedState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

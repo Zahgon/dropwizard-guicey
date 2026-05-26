@@ -16,7 +16,6 @@ import org.glassfish.jersey.test.spi.TestContainerFactory;
 import ru.vyarus.dropwizard.guice.test.client.DefaultTestClientFactory;
 import ru.vyarus.dropwizard.guice.test.client.util.MultipartCheck;
 import ru.vyarus.dropwizard.guice.test.rest.TestContainerPolicy;
-
 import java.net.URI;
 import java.util.logging.Level;
 import java.util.stream.StreamSupport;
@@ -45,7 +44,9 @@ import java.util.stream.StreamSupport;
 public class GuiceyJerseyTest extends JerseyTest {
 
     private static Environment environment;
+
     private static TestContainerPolicy policy;
+
     private final boolean logRequests;
 
     /**
@@ -56,7 +57,6 @@ public class GuiceyJerseyTest extends JerseyTest {
      */
     protected GuiceyJerseyTest(final boolean logRequests) {
         this.logRequests = logRequests;
-
         // allow restricted headers by default
         // https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest/client.html#d0e5292
         System.setProperty("sun.net.http.allowRestrictedHeaders", "true");
@@ -69,80 +69,28 @@ public class GuiceyJerseyTest extends JerseyTest {
      * @return jersey test instance
      */
     @SuppressFBWarnings("EI_EXPOSE_STATIC_REP2")
-    public static GuiceyJerseyTest create(final Environment environment,
-                                          final TestContainerPolicy policy,
-                                          final boolean logRequests) {
-        synchronized (GuiceyJerseyTest.class) {
-            // have to use static variable because environment requested from super constructor!
-            GuiceyJerseyTest.environment = environment;
-            GuiceyJerseyTest.policy = policy;
-            return new GuiceyJerseyTest(logRequests);
-        }
+    public static GuiceyJerseyTest create(final Environment environment, final TestContainerPolicy policy, final boolean logRequests) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("PMD.ExhaustiveSwitchHasDefault")
     public TestContainerFactory getTestContainerFactory() {
-        final TestContainerFactory res;
-        switch (policy) {
-            case DEFAULT:
-                res = super.getTestContainerFactory();
-                break;
-            case IN_MEMORY:
-                res = new InMemoryTestContainerFactory();
-                break;
-            case GRIZZLY:
-                // use service loader to load available factories
-                res = StreamSupport.stream(ServiceFinder
-                                .find(TestContainerFactory.class).spliterator(), false)
-                        .filter(factory ->
-                                "org.glassfish.jersey.test.grizzly.GrizzlyTestContainerFactory"
-                                        .equals(factory.getClass().getName()))
-                        .findFirst().orElseThrow(() -> new IllegalStateException(
-                                "org.glassfish.jersey.test.grizzly.GrizzlyTestContainerFactory is not available in "
-                                        + "classpath. Add `org.glassfish.jersey.test-framework.providers:jersey-test-"
-                                        + "framework-provider-grizzly2` dependency (version managed by dropwizard BOM)"
-                        ));
-                break;
-            default:
-                throw new IllegalStateException("Unsupported policy: " + policy);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected URI getBaseUri() {
-        // can't be in constructor - too late
-        forceSet(TestProperties.CONTAINER_PORT, "0");
-        return super.getBaseUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DeploymentContext configureDeployment() {
-        // NOTE: called from super constructor and so can't see variables!
-        return ServletDeploymentContext
-                // use application config (almost the same as with normal startup)
-                .builder(environment.jersey().getResourceConfig())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void configureClient(final ClientConfig clientConfig) {
-        // log everything to simplify debug
-        if (logRequests) {
-            clientConfig.register(LoggingFeature.builder()
-                    .withLogger(new DefaultTestClientFactory.ConsoleLogger())
-                    .verbosity(LoggingFeature.Verbosity.PAYLOAD_ANY)
-                    .level(Level.INFO)
-                    .build());
-        }
-        // prevent infinite loading
-        clientConfig.property(ClientProperties.CONNECT_TIMEOUT, 1000);
-        clientConfig.property(ClientProperties.READ_TIMEOUT, 5000);
-        // https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest/client.html#d0e5292
-        clientConfig.property(HttpUrlConnectorProvider.SET_METHOD_WORKAROUND, true);
-
-        // when dropwizard-forms used, automatically register multipart feature
-        MultipartCheck.getMultipartFeatureClass().ifPresent(clientConfig::register);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

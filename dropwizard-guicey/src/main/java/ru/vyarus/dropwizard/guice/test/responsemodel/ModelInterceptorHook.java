@@ -49,6 +49,7 @@ import ru.vyarus.dropwizard.guice.test.responsemodel.intercept.ResponseIntercept
 public class ModelInterceptorHook implements GuiceyConfigurationHook {
 
     private final boolean interceptErrors;
+
     private ModelTracker tracker;
 
     /**
@@ -62,16 +63,7 @@ public class ModelInterceptorHook implements GuiceyConfigurationHook {
 
     @Override
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-        // filter intercepts view response before writer to extract raw model object
-        builder.modules(new ResponseInterceptorModule(interceptErrors))
-                // ResponseInterceptorFilter extension is bound in module and will be installed from bindings
-                .onGuiceyStartup((config, env, injector) -> {
-                    // when disabled extensions not searched in modules
-                    Preconditions.checkState(injector.getInstance(Options.class).get(GuiceyOptions.AnalyzeGuiceModules),
-                            "%s option is disabled, but it's required for extension to work properly",
-                            GuiceyOptions.AnalyzeGuiceModules.name());
-                    tracker = injector.getInstance(ModelTracker.class);
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,6 +73,6 @@ public class ModelInterceptorHook implements GuiceyConfigurationHook {
      * @return tracker, containing all intercepted models
      */
     public ModelTracker getTracker() {
-        return Preconditions.checkNotNull(tracker, "Tracker not initialized yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

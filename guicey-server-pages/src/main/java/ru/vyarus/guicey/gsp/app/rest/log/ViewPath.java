@@ -4,7 +4,6 @@ import com.google.common.collect.ComparisonChain;
 import com.google.common.collect.Ordering;
 import org.glassfish.jersey.server.model.Resource;
 import org.glassfish.jersey.server.model.ResourceMethod;
-
 import java.util.Comparator;
 
 /**
@@ -16,8 +15,11 @@ import java.util.Comparator;
 public class ViewPath implements Comparable<ViewPath> {
 
     private final ResourceMethod method;
+
     private final Resource resource;
+
     private final Class<?> resourceType;
+
     private final String url;
 
     /**
@@ -28,10 +30,7 @@ public class ViewPath implements Comparable<ViewPath> {
      * @param resourceType resource class
      * @param url          url
      */
-    public ViewPath(final ResourceMethod method,
-                    final Resource resource,
-                    final Class<?> resourceType,
-                    final String url) {
+    public ViewPath(final ResourceMethod method, final Resource resource, final Class<?> resourceType, final String url) {
         this.method = method;
         this.resource = resource;
         this.resourceType = resourceType;
@@ -42,57 +41,47 @@ public class ViewPath implements Comparable<ViewPath> {
      * @return resource method
      */
     public ResourceMethod getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return resource
      */
     public Resource getResource() {
-        return resource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return resource class
      */
     public Class<?> getResourceType() {
-        return resourceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return rest mapping url
      */
     public String getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return method.getHttpMethod() + " " + url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(final ViewPath o) {
-        return ComparisonChain.start()
-                .compare(url, o.url)
-                .compare(method.getHttpMethod(), o.method.getHttpMethod(), Comparator.nullsLast(Ordering.natural()))
-                .result();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ViewPath)) {
-            return false;
-        }
-        final ViewPath that = (ViewPath) o;
-        return method.equals(that.method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return method.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

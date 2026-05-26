@@ -15,14 +15,11 @@ public abstract class UniqueGuiceyLifecycleListener extends GuiceyLifecycleAdapt
 
     @Override
     public boolean equals(final Object obj) {
-        // only one bundle instance allowed
-        // intentionally check by class name to also detect instances from different class loaders
-        return obj != null && getClass().getName().equals(obj.getClass().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        // for data structures relying on hash first, all equal instances must have the same hash to avoid side effects
-        return getClass().getName().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

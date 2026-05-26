@@ -3,10 +3,8 @@ package ru.vyarus.guicey.gsp.app.filter.redirect;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.guicey.spa.filter.SpaUtils;
-
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.util.regex.Pattern;
 
 /**
@@ -22,14 +20,18 @@ import java.util.regex.Pattern;
  * @since 16.01.2019
  */
 public class SpaSupport {
+
     private static final String SPA_ROUTE_POSSIBILITY = "SpaRedirect.SPA_ROUTE_POSSIBILITY";
 
     private final Logger logger = LoggerFactory.getLogger(SpaSupport.class);
 
     private final boolean enabled;
+
     // application root path, but not index page! (assets filter will navigate this route to index page implicitly)
     private final String rootMapping;
+
     private final String target;
+
     private final Pattern noRedirect;
 
     /**
@@ -40,10 +42,7 @@ public class SpaSupport {
      * @param target          root uri
      * @param noRedirectRegex assets regexp (to avoid redirection to the index page)
      */
-    public SpaSupport(final boolean enabled,
-                      final String rootMapping,
-                      final String target,
-                      final String noRedirectRegex) {
+    public SpaSupport(final boolean enabled, final String rootMapping, final String target, final String noRedirectRegex) {
         this.enabled = enabled;
         this.rootMapping = rootMapping;
         this.target = target;
@@ -58,17 +57,7 @@ public class SpaSupport {
      * @param res response instance
      */
     public void markPossibleSpaRoute(final HttpServletRequest req, final HttpServletResponse res) {
-        if (!enabled) {
-            return;
-        }
-        final String requestURI = req.getRequestURI();
-        if (SpaUtils.isRootPage(requestURI, rootMapping)) {
-            // index page must be not cacheable
-            SpaUtils.noCache(res);
-        } else {
-            req.setAttribute(SPA_ROUTE_POSSIBILITY, true);
-            logger.debug("Request {} could be a SPA route", requestURI);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,25 +76,6 @@ public class SpaSupport {
      * @return true if redirection performed, false otherwise (SPA route not recognized)
      */
     public boolean redirect(final HttpServletRequest req, final HttpServletResponse res, final int code) {
-        if (enabled
-                && code == 404
-                && req.getAttribute(SPA_ROUTE_POSSIBILITY) != null
-                && SpaUtils.isSpaRoute(req, noRedirect)) {
-
-            // redirect to root
-            try {
-                logger.debug("Perform SPA route redirect: {} => {}", req.getRequestURI(), target);
-                // to avoid possible consequent spa checks in this request
-                // and prevent spa loop on root page rendering errors
-                req.removeAttribute(SPA_ROUTE_POSSIBILITY);
-                SpaUtils.doRedirect(req, res, target);
-                return true;
-            } catch (Exception ex) {
-                // there should be proper error page showing, but its too complex so just ignore failed spa logic
-                logger.error("Failed to perform SPA redirect for " + req.getRequestURI(), ex);
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

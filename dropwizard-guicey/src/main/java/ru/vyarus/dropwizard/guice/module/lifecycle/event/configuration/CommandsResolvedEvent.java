@@ -4,7 +4,6 @@ import io.dropwizard.core.cli.Command;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.ConfigurationPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -33,6 +32,6 @@ public class CommandsResolvedEvent extends ConfigurationPhaseEvent {
      * @return list of registered commands
      */
     public List<Command> getCommands() {
-        return commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

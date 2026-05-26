@@ -21,12 +21,19 @@ package ru.vyarus.dropwizard.guice.debug.report.diagnostic;
 public final class DiagnosticConfig {
 
     private boolean commands;
+
     private boolean bundles;
+
     private boolean installers;
+
     private boolean notUsedInstallers;
+
     private boolean showInstallerInterfaces;
+
     private boolean disabled;
+
     private boolean extensions;
+
     private boolean modules;
 
     /**
@@ -34,64 +41,63 @@ public final class DiagnosticConfig {
      */
     @SuppressWarnings("checkstyle:BooleanExpressionComplexity")
     public boolean isEmptyConfig() {
-        return !(commands || bundles || installers || notUsedInstallers
-                || disabled || extensions || modules);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if commands logging enabled
      */
     public boolean isPrintCommands() {
-        return commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if bundles logging enabled
      */
     public boolean isPrintBundles() {
-        return bundles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if installers logging enabled
      */
     public boolean isPrintInstallers() {
-        return installers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if disabled items logging enabled
      */
     public boolean isPrintDisabledItems() {
-        return disabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if not used installers (without extensions) logging enabled
      */
     public boolean isPrintNotUsedInstallers() {
-        return notUsedInstallers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to show additional installer markers indicating implemented interfaces
      */
     public boolean isPrintInstallerInterfaceMarkers() {
-        return showInstallerInterfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if extensions logging enabled
      */
     public boolean isPrintExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if guice modules logging enabled
      */
     public boolean isPrintModules() {
-        return modules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,8 +106,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printCommands() {
-        commands = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,8 +115,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printBundles() {
-        bundles = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,8 +134,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printInstallers() {
-        installers = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,8 +144,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printDisabledItems() {
-        disabled = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,8 +153,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printNotUsedInstallers() {
-        notUsedInstallers = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,8 +163,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printInstallerInterfaceMarkers() {
-        showInstallerInterfaces = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,8 +173,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printExtensions() {
-        extensions = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,8 +182,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printModules() {
-        modules = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,10 +191,7 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printAll() {
-        printDefaults();
-        printDisabledItems();
-        printNotUsedInstallers();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,11 +200,6 @@ public final class DiagnosticConfig {
      * @return config instance for chained calls
      */
     public DiagnosticConfig printDefaults() {
-        printCommands();
-        printBundles();
-        printInstallers();
-        printExtensions();
-        printModules();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

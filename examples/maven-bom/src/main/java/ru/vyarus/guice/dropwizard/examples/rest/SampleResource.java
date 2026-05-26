@@ -22,7 +22,6 @@ public class SampleResource {
     @GET
     @Path("/")
     public Response ask() {
-        final String ip = requestProvider.get().getRemoteAddr();
-        return Response.ok(ip).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

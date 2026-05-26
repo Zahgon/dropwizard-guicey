@@ -8,16 +8,13 @@ import io.dropwizard.core.cli.Command;
 import io.dropwizard.configuration.ConfigurationSourceProvider;
 import io.dropwizard.testing.ConfigOverride;
 import io.dropwizard.testing.DropwizardTestSupport;
-
 import jakarta.annotation.Nullable;
 import ru.vyarus.dropwizard.guice.test.util.ConfigModifier;
 import ru.vyarus.dropwizard.guice.test.util.RunResult;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
-
 
 /**
  * An alternative to {@link DropwizardTestSupport} which does not run jetty (web part) allowing to test only guice
@@ -39,9 +36,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @param configPath       configuration file path
      * @param configOverrides  configuration overrides
      */
-    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass,
-                             @Nullable final String configPath,
-                             final ConfigOverride... configOverrides) {
+    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass, @Nullable final String configPath, final ConfigOverride... configOverrides) {
         this(applicationClass, configPath, (String) null, configOverrides);
     }
 
@@ -53,10 +48,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @param configSourceProvider configuration source provider (optional)
      * @param configOverrides      configuration overrides
      */
-    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass,
-                             @Nullable final String configPath,
-                             @Nullable final ConfigurationSourceProvider configSourceProvider,
-                             final ConfigOverride... configOverrides) {
+    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass, @Nullable final String configPath, @Nullable final ConfigurationSourceProvider configSourceProvider, final ConfigOverride... configOverrides) {
         this(applicationClass, configPath, configSourceProvider, null, configOverrides);
     }
 
@@ -69,13 +61,8 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @param customPropertyPrefix configuration overrides prefix
      * @param configOverrides      configuration overrides
      */
-    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass,
-                             @Nullable final String configPath,
-                             @Nullable final ConfigurationSourceProvider configSourceProvider,
-                             @Nullable final String customPropertyPrefix,
-                             final ConfigOverride... configOverrides) {
-        super(applicationClass, configPath, configSourceProvider, customPropertyPrefix,
-                new CmdProvider<>(), configOverrides);
+    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass, @Nullable final String configPath, @Nullable final ConfigurationSourceProvider configSourceProvider, @Nullable final String customPropertyPrefix, final ConfigOverride... configOverrides) {
+        super(applicationClass, configPath, configSourceProvider, customPropertyPrefix, new CmdProvider<>(), configOverrides);
     }
 
     /**
@@ -86,10 +73,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @param customPropertyPrefix configuration overrides prefix
      * @param configOverrides      configuration overrides
      */
-    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass,
-                             @Nullable final String configPath,
-                             @Nullable final String customPropertyPrefix,
-                             final ConfigOverride... configOverrides) {
+    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass, @Nullable final String configPath, @Nullable final String customPropertyPrefix, final ConfigOverride... configOverrides) {
         super(applicationClass, configPath, customPropertyPrefix, new CmdProvider<>(), configOverrides);
     }
 
@@ -99,8 +83,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @param applicationClass application class
      * @param configuration    manual configuration instance
      */
-    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass,
-                             final C configuration) {
+    public GuiceyTestSupport(final Class<? extends Application<C>> applicationClass, final C configuration) {
         super(applicationClass, configuration, new CmdProvider<>());
     }
 
@@ -114,8 +97,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @return test support instance for chained calls
      */
     public GuiceyTestSupport<C> disableManagedLifecycle() {
-        ((CmdProvider<C>) this.commandInstantiator).disableManagedSimulation();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +108,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      */
     @SafeVarargs
     public final GuiceyTestSupport<C> configModifiers(final ConfigModifier<C>... modifiers) {
-        return configModifiers(Arrays.asList(modifiers));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,8 +118,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @return support object instance for chained calls
      */
     public GuiceyTestSupport<C> configModifiers(final List<ConfigModifier<C>> modifiers) {
-        ((CmdProvider<C>) this.commandInstantiator).configModifiers(modifiers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +132,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @throws Exception any appeared exception
      */
     public <T> T run(@Nullable final TestSupport.RunCallback<T> callback) throws Exception {
-        return TestSupport.run(this, callback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +144,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @throws Exception any appeared exception
      */
     public RunResult<C> run() throws Exception {
-        return TestSupport.run(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +155,7 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @return bean instance
      */
     public <T> T getBean(final Class<T> type) {
-        return TestSupport.getBean(this, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,40 +166,34 @@ public class GuiceyTestSupport<C extends Configuration> extends DropwizardTestSu
      * @return bean instance
      */
     public <T> T getBean(final Key<T> key) {
-        return TestSupport.getBean(this, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void after() {
-        super.after();
-        final TestCommand<C> cmd = ((CmdProvider<C>) commandInstantiator).command;
-        if (cmd != null) {
-            cmd.stop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("checkstyle:VisibilityModifier")
     static class CmdProvider<C extends Configuration> implements Function<Application<C>, Command> {
 
         public TestCommand<C> command;
+
         private boolean simulateManaged = true;
+
         private final List<ConfigModifier<C>> modifiers = new ArrayList<>();
 
         public void disableManagedSimulation() {
-            Preconditions.checkState(command == null, "Command already initialized");
-            simulateManaged = false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void configModifiers(final List<ConfigModifier<C>> modifiers) {
-            Preconditions.checkState(command == null, "Command already initialized");
-            this.modifiers.addAll(modifiers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Command apply(final Application<C> application) {
-            Preconditions.checkState(command == null, "Command already created");
-            command = new TestCommand<>(application, simulateManaged, modifiers);
-            return command;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

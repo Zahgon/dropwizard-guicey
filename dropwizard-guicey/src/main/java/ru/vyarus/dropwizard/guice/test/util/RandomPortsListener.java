@@ -14,17 +14,9 @@ import io.dropwizard.testing.DropwizardTestSupport;
  * @param <C> configuration type
  */
 public class RandomPortsListener<C extends Configuration> extends DropwizardTestSupport.ServiceListener<C> {
+
     @Override
-    public void onRun(final C configuration,
-                      final Environment environment,
-                      final DropwizardTestSupport<C> rule) throws Exception {
-        final ServerFactory server = configuration.getServerFactory();
-        if (server instanceof SimpleServerFactory) {
-            ((HttpConnectorFactory) ((SimpleServerFactory) server).getConnector()).setPort(0);
-        } else {
-            final DefaultServerFactory dserv = (DefaultServerFactory) server;
-            ((HttpConnectorFactory) dserv.getApplicationConnectors().get(0)).setPort(0);
-            ((HttpConnectorFactory) dserv.getAdminConnectors().get(0)).setPort(0);
-        }
+    public void onRun(final C configuration, final Environment environment, final DropwizardTestSupport<C> rule) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

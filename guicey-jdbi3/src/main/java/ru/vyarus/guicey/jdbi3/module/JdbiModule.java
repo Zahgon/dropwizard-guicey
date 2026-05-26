@@ -16,7 +16,6 @@ import ru.vyarus.guicey.jdbi3.tx.InTransaction;
 import ru.vyarus.guicey.jdbi3.tx.TransactionTemplate;
 import ru.vyarus.guicey.jdbi3.tx.aop.TransactionalInterceptor;
 import ru.vyarus.guicey.jdbi3.unit.UnitManager;
-
 import java.lang.annotation.Annotation;
 import java.util.List;
 
@@ -35,7 +34,9 @@ import java.util.List;
  * @since 31.08.2018
  */
 public class JdbiModule extends AbstractModule {
+
     private final Jdbi jdbi;
+
     private final List<Class<? extends Annotation>> txAnnotations;
 
     /**
@@ -45,37 +46,14 @@ public class JdbiModule extends AbstractModule {
      * @param txAnnotations transaction annotations
      */
     public JdbiModule(final Jdbi jdbi, final List<Class<? extends Annotation>> txAnnotations) {
-        Preconditions.checkState(!txAnnotations.isEmpty(),
-                "Provide at least one transactional annotation");
+        Preconditions.checkState(!txAnnotations.isEmpty(), "Provide at least one transactional annotation");
         this.jdbi = jdbi;
         this.txAnnotations = txAnnotations;
     }
 
     @Override
     protected void configure() {
-        // avoid handlers registration under tool stage execution - could lead to NPEs
-        if (binder().currentStage() != Stage.TOOL) {
-            // allow using guice beans inside proxies with getters, annotated by @Inject
-            final InjectionHandlerFactory gettersInjector = new InjectionHandlerFactory();
-            requestInjection(gettersInjector);
-            jdbi.getConfig(Extensions.class).registerHandlerFactory(gettersInjector);
-        }
-
-        bind(Jdbi.class).toInstance(jdbi);
-
-        // init empty collection for case when no mappers registered
-        Multibinder.newSetBinder(binder(), RowMapper.class);
-        bind(MapperBinder.class).asEagerSingleton();
-
-        // unit of work support
-        bind(UnitManager.class);
-        bind(Handle.class).toProvider(UnitManager.class);
-        // transactions support
-        //      supplier provides correct handler into jdbi sql proxies
-        bind(TransactionalHandleSupplier.class);
-        bind(TransactionTemplate.class);
-
-        bindAnnotationsSupport();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void bindAnnotationsSupport() {

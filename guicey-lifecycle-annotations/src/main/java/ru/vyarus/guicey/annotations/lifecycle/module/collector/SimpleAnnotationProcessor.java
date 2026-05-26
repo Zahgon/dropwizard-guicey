@@ -2,7 +2,6 @@ package ru.vyarus.guicey.annotations.lifecycle.module.collector;
 
 import ru.vyarus.guice.ext.core.method.MethodPostProcessor;
 import ru.vyarus.guice.ext.core.util.Utils;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 
@@ -28,7 +27,6 @@ public class SimpleAnnotationProcessor<T extends Annotation> implements MethodPo
 
     @Override
     public void process(final T annotation, final Method method, final Object instance) throws Exception {
-        Utils.checkNoParams(method);
-        collector.register(annotation.annotationType(), instance, method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

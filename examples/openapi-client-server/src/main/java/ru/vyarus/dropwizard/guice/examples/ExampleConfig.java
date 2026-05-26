@@ -9,13 +9,14 @@ import io.dropwizard.core.Configuration;
 public class ExampleConfig extends Configuration {
 
     private String petStoreUrl;
+
     private boolean startFakeStore;
 
     public String getPetStoreUrl() {
-        return petStoreUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStartFakeStore() {
-        return startFakeStore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

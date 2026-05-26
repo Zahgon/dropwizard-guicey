@@ -51,46 +51,8 @@ public final class RestCallAnalyzer {
      * @return pre-configured builder
      */
     @SuppressWarnings("PMD.SystemPrintln")
-    public static <T> TestClientRequestBuilder configure(final ResourceClient<T> client,
-                                                         final @Nullable Provider<Injector> injectorProvider,
-                                                         final Caller<T> method,
-                                                         final @Nullable Object body,
-                                                         final boolean debug) {
-        final ResourceMethodInfo info = ResourceAnalyzer.analyzeMethodCall(client.getResourceType(), method);
-        if (injectorProvider != null) {
-            // apply registered ParamConverters for toString conversion
-            ResourceParametersConverter.convertParameters(info,
-                    injectorProvider.get().getInstance(InjectionManager.class));
-        }
-        if (debug) {
-            System.out.println("Resource method analysis:\n" + info.getAnalysisReport());
-        }
-        Object actualBody = body;
-        if (actualBody == null && info.getEntity() != null) {
-            // use provided argument without annotations as body
-            // NOTE: both entity and form params are impossible
-            actualBody = Entity.json(info.getEntity());
-        }
-        if (actualBody == null && !info.getFormParams().isEmpty()) {
-            // build form entity
-            final FormBuilder params = client.buildForm(info.getPath())
-                    .params(info.getFormParams());
-            // NOTE: GET method can't declare @FormParam so all form data would be declared as @QueryParam
-            // force multipart form creation, even if there are no multipart values
-            if (!info.getConsumes().isEmpty() && info.getConsumes().contains(MediaType.MULTIPART_FORM_DATA)) {
-                params.forceMultipart();
-            }
-            // assume POST
-            actualBody = params.buildEntity();
-        }
-
-        Preconditions.checkState(info.getHttpMethod() != null, "Called method lacks http method annotation");
-        return client.build(info.getHttpMethod(), info.getPath(), actualBody)
-                .pathParams(info.getPathParams())
-                .queryParams(info.getQueryParams())
-                .matrixParams(info.getMatrixParams())
-                .headers(info.getHeaderParams())
-                .cookies(info.getCookieParams());
+    public static <T> TestClientRequestBuilder configure(final ResourceClient<T> client, @Nullable final Provider<Injector> injectorProvider, final Caller<T> method, @Nullable final Object body, final boolean debug) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +64,6 @@ public final class RestCallAnalyzer {
      * @return lookup method path
      */
     public static <T> String getSubResourcePath(final Class<T> type, final Caller<T> method) {
-        final ResourceMethodInfo info = ResourceAnalyzer.analyzeMethodCall(type, method);
-        return info.getPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

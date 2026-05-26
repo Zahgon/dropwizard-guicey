@@ -5,7 +5,6 @@ import com.google.inject.Module;
 import ru.vyarus.dropwizard.guice.module.context.ConfigItem;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 import ru.vyarus.dropwizard.guice.module.context.info.ModuleItemInfo;
-
 import java.util.Set;
 
 /**
@@ -19,6 +18,7 @@ public class ModuleItemInfoImpl extends InstanceItemInfoImpl<Module> implements 
     private static ThreadLocal<Boolean> override = new ThreadLocal<>();
 
     private final Set<ItemId> disabledBy = Sets.newLinkedHashSet();
+
     private final boolean overriding;
 
     /**
@@ -43,17 +43,17 @@ public class ModuleItemInfoImpl extends InstanceItemInfoImpl<Module> implements 
 
     @Override
     public Set<ItemId> getDisabledBy() {
-        return disabledBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return disabledBy.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOverriding() {
-        return overriding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,11 +64,6 @@ public class ModuleItemInfoImpl extends InstanceItemInfoImpl<Module> implements 
      * @param action registration action
      */
     public static void overrideScope(final Runnable action) {
-        override.set(true);
-        try {
-            action.run();
-        } finally {
-            override.remove();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -6,7 +6,6 @@ import com.google.inject.Provider;
 import com.google.inject.Singleton;
 import ru.vyarus.dropwizard.guice.GuiceBundle;
 import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -39,17 +38,15 @@ import java.util.Map;
 public class StubsHook implements GuiceyConfigurationHook {
 
     private final Map<Class<?>, Object> stubs = new HashMap<>();
+
     // used for lifecycle support implementation in guice-managed stubs
     private final Map<Class<?>, Provider<?>> stubProviders = new HashMap<>();
+
     private boolean initialized;
 
     @Override
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-        if (!stubs.isEmpty()) {
-            builder.modulesOverride(binder ->
-                    stubs.forEach((aClass, o) -> bindStub(binder, aClass, o)));
-        }
-        initialized = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,11 +64,7 @@ public class StubsHook implements GuiceyConfigurationHook {
      * @param <T>  service type
      */
     public <T> void stub(final Class<T> type, final Class<? extends T> stub) {
-        Preconditions.checkState(!initialized, "Too late. Spies already applied.");
-        Preconditions.checkState(!type.equals(stub), "Stub must have a different type.");
-        Preconditions.checkState(!stubs.containsKey(type), "Stub object for type %s is already registered.",
-                type.getSimpleName());
-        stubs.put(type, stub);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,11 +77,7 @@ public class StubsHook implements GuiceyConfigurationHook {
      * @param <T>   service type
      */
     public <T> void stub(final Class<T> type, final T value) {
-        Preconditions.checkState(!initialized, "Too late. Spies already applied.");
-        Preconditions.checkNotNull(value, "Stub cannot be null");
-        Preconditions.checkState(!stubs.containsKey(type), "Stub object for type %s is already registered.",
-                type.getSimpleName());
-        stubs.put(type, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +85,7 @@ public class StubsHook implements GuiceyConfigurationHook {
      * For example, it could be called before each test.
      */
     public void before() {
-        lifecycle(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +93,7 @@ public class StubsHook implements GuiceyConfigurationHook {
      * For example, it could be called after each test.
      */
     public void after() {
-        lifecycle(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void lifecycle(final boolean before) {
@@ -130,10 +119,7 @@ public class StubsHook implements GuiceyConfigurationHook {
      */
     @SuppressWarnings("unchecked")
     public <T, P extends T> P getStub(final Class<T> type) {
-        final Object stub = Preconditions.checkNotNull(stubs.get(type),
-                "Stub not registered for type %s", type.getSimpleName());
-        // stub instance might be guice-managed
-        return (P) (stub instanceof Class ? stubProviders.get(type).get() : stub);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")

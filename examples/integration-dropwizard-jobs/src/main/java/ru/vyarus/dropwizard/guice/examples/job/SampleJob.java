@@ -4,7 +4,6 @@ import io.dropwizard.jobs.Job;
 import io.dropwizard.jobs.annotations.Every;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
-
 import jakarta.inject.Singleton;
 
 /**
@@ -21,6 +20,6 @@ public class SampleJob extends Job {
 
     @Override
     public void doJob(JobExecutionContext context) throws JobExecutionException {
-        iDidIt = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

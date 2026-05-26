@@ -15,14 +15,6 @@ public class PetStoreApiModule extends DropwizardAwareModule<ExampleConfig> {
 
     @Override
     protected void configure() {
-        ApiClient apiClient = new ApiClient();
-        apiClient.setBasePath(configuration().getPetStoreUrl());
-        // optional
-        apiClient.setDebugging(true);
-
-        bind(ApiClient.class).toInstance(apiClient);
-        bind(PetApi.class).toInstance(new PetApi(apiClient));
-        bind(StoreApi.class).toInstance(new StoreApi(apiClient));
-        bind(UserApi.class).toInstance(new UserApi(apiClient));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

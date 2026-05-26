@@ -9,7 +9,6 @@ package ru.vyarus.dropwizard.guice.examples.service;
 public class RandomNameGenerator {
 
     public String generateName() {
-        // implementation doesn't matter
-        return "test" + Math.round(1000 * Math.random());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

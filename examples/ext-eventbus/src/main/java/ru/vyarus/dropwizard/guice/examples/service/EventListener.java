@@ -16,36 +16,35 @@ public class EventListener {
     private Logger logger = LoggerFactory.getLogger(EventListener.class);
 
     private int base;
+
     private int foo;
+
     private int bar;
 
     @Subscribe
     public void foo(FooEvent event) {
-        foo++;
-        logger.info("Foo event {} received: {}", foo, event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     public void bar(BarEvent event) {
-        bar++;
-        logger.info("Bar event {} received: {}", bar, event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     public void base(BaseEvent event) {
-        base++;
-        logger.info("Base event {} received: {}", base, event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBaseCalls() {
-        return base;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getFooCalls() {
-        return foo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBarCalls() {
-        return bar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

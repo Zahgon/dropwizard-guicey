@@ -19,7 +19,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.java.generics.resolver.GenericsResolver;
 import ru.vyarus.java.generics.resolver.context.GenericsContext;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Type;
@@ -57,28 +56,23 @@ import java.util.Set;
  */
 @SuppressWarnings("PMD.GodClass")
 public final class ConfigTreeBuilder {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ConfigTreeBuilder.class);
 
     /**
      * Packages to stop types introspection on (for sure non custom pojo types).
      */
-    private static final Set<String> INTROSPECTION_STOP_PACKAGES = ImmutableSet.of(
-            "java.", "groovy.", "com.google.common.collect", "sun."
-    );
+    private static final Set<String> INTROSPECTION_STOP_PACKAGES = ImmutableSet.of("java.", "groovy.", "com.google.common.collect", "sun.");
 
     /**
      * Classes indicating final values (to stop introspection on).
      */
-    private static final Set<Class> INTROSPECTION_STOP_TYPES = ImmutableSet.of(
-            Iterable.class, Optional.class, Duration.class, DataSize.class
-    );
+    private static final Set<Class> INTROSPECTION_STOP_TYPES = ImmutableSet.of(Iterable.class, Optional.class, Duration.class, DataSize.class);
 
     /**
      * Lower bounds for value types declarations (to use instead of actual implementation for constant declaration).
      */
-    private static final Set<Class> COMMON_VALUE_TYPES = ImmutableSet.of(
-            List.class, Set.class, Map.class, Multimap.class
-    );
+    private static final Set<Class> COMMON_VALUE_TYPES = ImmutableSet.of(List.class, Set.class, Map.class, Multimap.class);
 
     private ConfigTreeBuilder() {
     }
@@ -90,9 +84,8 @@ public final class ConfigTreeBuilder {
      * @param configuration configuration instance
      * @return parsed configuration info
      */
-    public static ConfigurationTree build(final Bootstrap bootstrap,
-                                          final Configuration configuration) {
-        return build(bootstrap, configuration, true);
+    public static ConfigurationTree build(final Bootstrap bootstrap, final Configuration configuration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,23 +97,8 @@ public final class ConfigTreeBuilder {
      *                      sub configurations
      * @return parsed configuration info
      */
-    public static ConfigurationTree build(final Bootstrap bootstrap,
-                                          final Configuration configuration,
-                                          final boolean introspect) {
-        final List<Class> roots = resolveRootTypes(new ArrayList<>(), configuration.getClass());
-        if (introspect) {
-            final List<ConfigPath> content = resolvePaths(
-                    bootstrap.getObjectMapper().getSerializationConfig(),
-                    null,
-                    new ArrayList<>(),
-                    configuration.getClass(),
-                    configuration,
-                    GenericsResolver.resolve(configuration.getClass()));
-            final List<ConfigPath> uniqueContent = resolveUniqueTypePaths(content);
-            return new ConfigurationTree(roots, content, uniqueContent);
-        } else {
-            return new ConfigurationTree(roots);
-        }
+    public static ConfigurationTree build(final Bootstrap bootstrap, final Configuration configuration, final boolean introspect) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,16 +140,8 @@ public final class ConfigTreeBuilder {
      * @return all configuration paths values
      */
     @SuppressWarnings("checkstyle:CyclomaticComplexity")
-    private static List<ConfigPath> resolvePaths(final SerializationConfig config,
-                                                 final ConfigPath root,
-                                                 final List<ConfigPath> content,
-                                                 final Class type,
-                                                 final Object object,
-                                                 final GenericsContext genericsContext) {
-        final BeanDescription description = config.introspect(
-                config.constructType(type)
-        );
-
+    private static List<ConfigPath> resolvePaths(final SerializationConfig config, final ConfigPath root, final List<ConfigPath> content, final Class type, final Object object, final GenericsContext genericsContext) {
+        final BeanDescription description = config.introspect(config.constructType(type));
         for (BeanPropertyDefinition prop : description.findProperties()) {
             // ignore write-only or groovy special property
             if (!prop.couldSerialize() || "metaClass".equals(prop.getName())) {
@@ -183,27 +153,19 @@ public final class ConfigTreeBuilder {
             try {
                 value = readValue(prop.getAccessor(), object);
             } catch (Exception ex) {
-                LOGGER.warn("Can't bind configuration path '{}' due to {}: {}. Enable debug logs to see "
-                                + "complete stack trace or use @JsonIgnore on property getter.",
-                        fullPath(root, prop), ex.getClass().getSimpleName(), ex.getMessage());
+                LOGGER.warn("Can't bind configuration path '{}' due to {}: {}. Enable debug logs to see " + "complete stack trace or use @JsonIgnore on property getter.", fullPath(root, prop), ex.getClass().getSimpleName(), ex.getMessage());
                 LOGGER.debug("Complete error: ", ex);
                 continue;
             }
-
             final ConfigPath item = createItem(root, prop, value, genericsContext);
             content.add(item);
             if (root != null) {
                 root.getChildren().add(item);
             }
-
             if (item.isCustomType() && !detectRecursion(item)) {
                 // build generics context for actual value type (if not null)
-                final GenericsContext subContext = prop.getGetter() != null
-                        ? genericsContext.method(prop.getGetter().getAnnotated()).returnTypeAs(item.getValueType())
-                        : genericsContext.fieldTypeAs(prop.getField().getAnnotated(), item.getValueType());
-
-                resolvePaths(config, item, content, item.getValueType(),
-                        item.getValue(), subContext);
+                final GenericsContext subContext = prop.getGetter() != null ? genericsContext.method(prop.getGetter().getAnnotated()).returnTypeAs(item.getValueType()) : genericsContext.fieldTypeAs(prop.getField().getAnnotated(), item.getValueType());
+                resolvePaths(config, item, content, item.getValueType(), item.getValue(), subContext);
             }
         }
         if (root != null) {
@@ -258,17 +220,11 @@ public final class ConfigTreeBuilder {
      * @param genericsContext generics context
      * @return path item object
      */
-    private static ConfigPath createItem(final ConfigPath root,
-                                         final BeanPropertyDefinition prop,
-                                         final Object value,
-                                         final GenericsContext genericsContext) {
+    private static ConfigPath createItem(final ConfigPath root, final BeanPropertyDefinition prop, final Object value, final GenericsContext genericsContext) {
         // need generified type to resolve generics manually because jackson's generics resolution
         // couldn't handle all required cases
-        final Type type = prop.getGetter() != null
-                ? prop.getGetter().getAnnotated().getGenericReturnType()
-                : prop.getField().getAnnotated().getGenericType();
+        final Type type = prop.getGetter() != null ? prop.getGetter().getAnnotated().getGenericReturnType() : prop.getField().getAnnotated().getGenericType();
         final Class typeClass = Primitives.wrap(genericsContext.resolveClass(type));
-
         // upper possible known type (for introspection): ideally type of actually used configuration value
         // note that even when value is null upper type could be different from lower type due to collection projection
         final Class upperType = value == null ? typeClass : value.getClass();
@@ -276,25 +232,10 @@ public final class ConfigTreeBuilder {
         // either class declaration or value type (in both cases could be projected to collection interface)
         final boolean objectDeclared = Object.class.equals(typeClass);
         final Class lowerType = correctValueType(objectDeclared ? upperType : typeClass, customType);
-
-        final List<Type> lowerGenerics =
-                resolveLowerGenerics(genericsContext, type, typeClass, objectDeclared, lowerType);
-        final List<Type> upperGenerics = lowerType.equals(upperType) ? lowerGenerics
-                : resolveUpperGenerics(genericsContext, type, objectDeclared, upperType);
-
-        return new ConfigPath(
-                root,
-                prop.getAccessor().getDeclaringClass(),
-                lowerType,
-                // as an example, enum constant type could lead to anonymous class
-                upperType.isAnonymousClass() ? lowerType : upperType,
-                lowerGenerics,
-                upperGenerics,
-                fullPath(root, prop),
-                value,
-                customType,
-                objectDeclared,
-                findQualifier(prop));
+        final List<Type> lowerGenerics = resolveLowerGenerics(genericsContext, type, typeClass, objectDeclared, lowerType);
+        final List<Type> upperGenerics = lowerType.equals(upperType) ? lowerGenerics : resolveUpperGenerics(genericsContext, type, objectDeclared, upperType);
+        return new ConfigPath(root, prop.getAccessor().getDeclaringClass(), lowerType, // as an example, enum constant type could lead to anonymous class
+        upperType.isAnonymousClass() ? lowerType : upperType, lowerGenerics, upperGenerics, fullPath(root, prop), value, customType, objectDeclared, findQualifier(prop));
     }
 
     /**
@@ -312,11 +253,7 @@ public final class ConfigTreeBuilder {
      * @param lowerType       selected type from declaration (maybe lower then declared or comletely taken from value)
      * @return lower type generics or empty list
      */
-    private static List<Type> resolveLowerGenerics(final GenericsContext genericsContext,
-                                                   final Type type,
-                                                   final Class typeClass,
-                                                   final boolean objectDeclared,
-                                                   final Class lowerType) {
+    private static List<Type> resolveLowerGenerics(final GenericsContext genericsContext, final Type type, final Class typeClass, final boolean objectDeclared, final Class lowerType) {
         final List<Type> res;
         if (!objectDeclared && !lowerType.equals(typeClass)) {
             // case: collection declared, but not interface.. going to lower type
@@ -344,10 +281,7 @@ public final class ConfigTreeBuilder {
      *                        lowerType in case of collection)
      * @return upper type generics or empty list
      */
-    private static List<Type> resolveUpperGenerics(final GenericsContext genericsContext,
-                                                   final Type type,
-                                                   final boolean objectDeclared,
-                                                   final Class upperType) {
+    private static List<Type> resolveUpperGenerics(final GenericsContext genericsContext, final Type type, final boolean objectDeclared, final Class upperType) {
         final List<Type> res;
         if (objectDeclared) {
             // no generics declared in class - use raw generics (from type declaration)
@@ -408,15 +342,11 @@ public final class ConfigTreeBuilder {
      * @return true if type is data class (could be introspected further), false otherwise
      */
     private static boolean isCustomType(final Class type) {
-        boolean res = !type.isPrimitive()
-                && !type.isEnum()
-                && !type.isArray();
-
+        boolean res = !type.isPrimitive() && !type.isEnum() && !type.isArray();
         if (res) {
             // check by package (package could indicate final value to stop introspection)
             res = !isInStopPackage(type);
         }
-
         if (res) {
             // check if type matches one of indicator types to stop introspection (for sure non custom type)
             res = findMatchingType(type, INTROSPECTION_STOP_TYPES) == null;
@@ -433,9 +363,7 @@ public final class ConfigTreeBuilder {
                 res = Primitives.wrap(type);
             } else {
                 // use minimal type to simplify binding
-                res = MoreObjects.firstNonNull(
-                        findMatchingType(type, COMMON_VALUE_TYPES),
-                        res);
+                res = MoreObjects.firstNonNull(findMatchingType(type, COMMON_VALUE_TYPES), res);
             }
         }
         return res;
@@ -493,7 +421,6 @@ public final class ConfigTreeBuilder {
         if (ann == null && prop.getGetter() != null) {
             ann = findQualifierAnnotation(prop.getGetter().getAllAnnotations().annotations());
         }
-
         return ann;
     }
 

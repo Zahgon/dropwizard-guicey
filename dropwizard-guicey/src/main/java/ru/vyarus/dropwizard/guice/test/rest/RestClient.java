@@ -9,7 +9,6 @@ import org.glassfish.jersey.test.JerseyTest;
 import ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState;
 import ru.vyarus.dropwizard.guice.test.client.TestClient;
 import ru.vyarus.dropwizard.guice.test.rest.support.GuiceyJerseyTest;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -56,10 +55,7 @@ public class RestClient extends TestClient<RestClient> {
      * @return rest client instance
      */
     public static RestClient lookup(final Application<?> application) {
-        return SharedConfigurationState
-                .getOrFail(application, "No shared state found for application")
-                .getOrFail(RestStubsHook.class, "No rest stubs hook found")
-                .getRestClient();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,12 +64,12 @@ public class RestClient extends TestClient<RestClient> {
      * @return the {@link JerseyTest} configured {@link jakarta.ws.rs.client.Client}
      */
     public Client client() {
-        return getJerseyTest().client();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected WebTarget getRoot() {
-        return getJerseyTest().target();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GuiceyJerseyTest getJerseyTest() {

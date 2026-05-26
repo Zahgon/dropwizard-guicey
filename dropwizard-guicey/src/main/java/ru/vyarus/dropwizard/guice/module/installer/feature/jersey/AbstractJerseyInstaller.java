@@ -10,7 +10,6 @@ import ru.vyarus.dropwizard.guice.module.installer.install.JerseyInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.install.binding.LazyBinding;
 import ru.vyarus.dropwizard.guice.module.installer.option.InstallerOptionsSupport;
 import ru.vyarus.dropwizard.guice.module.installer.util.BindingUtils;
-
 import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.ForceSingletonForJerseyExtensions;
 import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.JerseyExtensionsManagedByGuice;
 import static ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding.isJerseyManaged;
@@ -22,9 +21,7 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding.isJ
  * @author Vyacheslav Rusakov
  * @since 28.04.2018
  */
-public abstract class AbstractJerseyInstaller<T> extends InstallerOptionsSupport implements
-        FeatureInstaller,
-        JerseyInstaller<T> {
+public abstract class AbstractJerseyInstaller<T> extends InstallerOptionsSupport implements FeatureInstaller, JerseyInstaller<T> {
 
     /**
      * Shared logger.
@@ -40,12 +37,7 @@ public abstract class AbstractJerseyInstaller<T> extends InstallerOptionsSupport
      * @return lazy marker if guice managed type and false when hk managed.
      */
     protected boolean isLazy(final Class<?> type, final boolean lazy) {
-        if (isJerseyExtension(type) && lazy) {
-            logger.warn("@{} is ignored, because @{} set: {}",
-                    LazyBinding.class.getSimpleName(), JerseyManaged.class.getSimpleName(), type.getName());
-            return false;
-        }
-        return lazy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +45,7 @@ public abstract class AbstractJerseyInstaller<T> extends InstallerOptionsSupport
      * @return true if extension should be managed by hk, false to manage by guice
      */
     protected boolean isJerseyExtension(final Class<?> type) {
-        return isJerseyManaged(type, option(JerseyExtensionsManagedByGuice));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,11 +57,7 @@ public abstract class AbstractJerseyInstaller<T> extends InstallerOptionsSupport
      * @param type   extension type
      */
     protected void bindInGuice(final Binder binder, final Class<?> type) {
-        final AnnotatedBindingBuilder<?> binding = binder.bind(type);
-        if (isForceSingleton(type, false)) {
-            // force singleton only if no explicit scope annotation present
-            binding.in(Singleton.class);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +68,7 @@ public abstract class AbstractJerseyInstaller<T> extends InstallerOptionsSupport
      * @return true to force singleton bindings for hk extensions (resources, filters etc), false otherwise
      */
     protected boolean isForceSingleton(final Class<?> type, final boolean hkManaged) {
-        return ((Boolean) option(ForceSingletonForJerseyExtensions)) && !hasScopeAnnotation(type, hkManaged);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

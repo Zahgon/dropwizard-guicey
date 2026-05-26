@@ -14,26 +14,16 @@ import ru.vyarus.guicey.gsp.ServerPagesBundle;
 public class GspApplication extends Application<Configuration> {
 
     public static void main(String[] args) throws Exception {
-        new GspApplication().run(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                .enableAutoConfig()
-                .bundles(
-                        // global views support
-                        ServerPagesBundle.builder().build(),
-                        // application registration
-                        ServerPagesBundle.app("app", "/app/", "/")
-                                // rest path as index page
-                                .indexPage("person/")
-                                .build())
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,6 +28,7 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
 public abstract class InjectorPhaseEvent extends RunPhaseEvent {
 
     private final Injector injector;
+
     private final ReportRenderer reportRenderer = new ReportRenderer();
 
     /**
@@ -36,8 +37,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
      * @param type    event type
      * @param context event context
      */
-    public InjectorPhaseEvent(final GuiceyLifecycle type,
-                              final EventsContext context) {
+    public InjectorPhaseEvent(final GuiceyLifecycle type, final EventsContext context) {
         super(type, context);
         this.injector = context.getInjector();
     }
@@ -46,14 +46,14 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
      * @return guice injector instance
      */
     public Injector getInjector() {
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guicey configuration information
      */
     public GuiceyConfigurationInfo getConfigurationInfo() {
-        return getInjector().getInstance(GuiceyConfigurationInfo.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +64,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
      * configuration bindings report
      */
     public ReportRenderer getReportRenderer() {
-        return reportRenderer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +81,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
          * @return rendered report as string
          */
         public String renderConfigurationSummary(final DiagnosticConfig config) {
-            return new DiagnosticRenderer(getConfigurationInfo()).renderReport(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -91,7 +91,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
          * @return rendered report as string
          */
         public String renderConfigurationTree(final ContextTreeConfig config) {
-            return new ContextTreeRenderer(getConfigurationInfo()).renderReport(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -101,7 +101,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
          * @return rendered report as string
          */
         public String renderOptions(final OptionsConfig config) {
-            return new OptionsRenderer(getConfigurationInfo()).renderReport(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -111,7 +111,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
          * @return rendered report as string
          */
         public String renderStats(final boolean hideTiny) {
-            return new StatsRenderer(getConfigurationInfo()).renderReport(hideTiny);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -121,7 +121,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
          * @return rendered report as string
          */
         public String renderGuiceBindings(final GuiceConfig config) {
-            return new GuiceBindingsRenderer(getInjector()).renderReport(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -131,7 +131,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
          * @return rendered report as string
          */
         public String renderGuiceAop(final GuiceAopConfig config) {
-            return new GuiceAopMapRenderer(getInjector()).renderReport(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -141,7 +141,7 @@ public abstract class InjectorPhaseEvent extends RunPhaseEvent {
          * @return rendered report as string
          */
         public String renderWebMappings(final MappingsConfig config) {
-            return new WebMappingsRenderer(getEnvironment(), getConfigurationInfo()).renderReport(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

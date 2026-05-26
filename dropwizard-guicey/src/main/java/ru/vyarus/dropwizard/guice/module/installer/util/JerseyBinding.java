@@ -15,7 +15,6 @@ import ru.vyarus.dropwizard.guice.module.jersey.support.LazyGuiceFactory;
 import ru.vyarus.java.generics.resolver.GenericsResolver;
 import ru.vyarus.java.generics.resolver.context.GenericsContext;
 import ru.vyarus.java.generics.resolver.context.container.ParameterizedTypeImpl;
-
 import jakarta.annotation.Priority;
 import jakarta.inject.Provider;
 import jakarta.inject.Singleton;
@@ -38,12 +37,7 @@ public final class JerseyBinding {
      * @return true if HK2 bridge is available in classpath, false otherwise
      */
     public static boolean isBridgeAvailable() {
-        try {
-            Class.forName("org.jvnet.hk2.guice.bridge.api.GuiceBridge");
-            return true;
-        } catch (ClassNotFoundException ex) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,9 +58,7 @@ public final class JerseyBinding {
      * @see GuiceManaged
      */
     public static boolean isJerseyManaged(final Class<?> type, final boolean guiceFirstMode) {
-        return guiceFirstMode
-                ? type.isAnnotationPresent(JerseyManaged.class)
-                : !type.isAnnotationPresent(GuiceManaged.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,21 +72,8 @@ public final class JerseyBinding {
      * @param singleton     true to force singleton scope
      * @see ru.vyarus.dropwizard.guice.module.jersey.support.GuiceComponentFactory
      */
-    public static void bindComponent(final AbstractBinder binder, final Injector injector, final Class<?> type,
-                                     final boolean jerseyManaged, final boolean singleton) {
-        if (jerseyManaged) {
-            optionalSingleton(
-                    binder.bindAsContract(type),
-                    singleton);
-        } else {
-            // default case: simple service registered directly (including resource)
-            optionalSingleton(
-                    // mirror @Priority annotation just in case
-                    prioritize(
-                            binder.bindFactory(new GuiceComponentFactory<>(injector, type)).to(type),
-                            false, type),
-                    singleton);
-        }
+    public static void bindComponent(final AbstractBinder binder, final Injector injector, final Class<?> type, final boolean jerseyManaged, final boolean singleton) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,21 +93,8 @@ public final class JerseyBinding {
      * @see ru.vyarus.dropwizard.guice.module.jersey.support.GuiceComponentFactory
      */
     @SuppressWarnings("unchecked")
-    public static <T> void bindFactory(final AbstractBinder binder, final Injector injector, final Class<?> type,
-                                       final boolean jerseyManaged, final boolean singleton) {
-        // resolve Factory<T> actual type to bind properly
-        final Class<T> res = (Class<T>) GenericsResolver.resolve(type).type(Supplier.class).generic(0);
-        if (jerseyManaged) {
-            optionalSingleton(singleton
-                            ? binder.bindFactory((Class<Supplier<T>>) type, Singleton.class).to(type).to(res)
-                            : binder.bindFactory((Class<Supplier<T>>) type).to(type).to(res),
-                    singleton);
-        } else {
-            binder.bindFactory(new LazyGuiceFactory(injector, type)).to(res);
-            // binding factory type to be able to autowire factory by name
-            optionalSingleton(binder.bindFactory(new GuiceComponentFactory<>(injector, type)).to(type),
-                    singleton);
-        }
+    public static <T> void bindFactory(final AbstractBinder binder, final Injector injector, final Class<?> type, final boolean jerseyManaged, final boolean singleton) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,34 +116,8 @@ public final class JerseyBinding {
      *                             initialization specifics)
      */
     @SuppressWarnings("checkstyle:ParameterNumber")
-    public static void bindSpecificComponent(final AbstractBinder binder,
-                                             final Injector injector,
-                                             final Class<?> type,
-                                             final Class<?> specificType,
-                                             final boolean jerseyManaged,
-                                             final boolean singleton,
-                                             final boolean autoQualify,
-                                             final boolean instanceGuiceBinding) {
-        // resolve generics of specific type
-        final GenericsContext context = GenericsResolver.resolve(type).type(specificType);
-        final List<Type> genericTypes = context.genericTypes();
-        final Type[] generics = genericTypes.toArray(new Type[0]);
-        final Type bindingType = generics.length > 0 ? new ParameterizedTypeImpl(specificType, generics)
-                : specificType;
-        if (jerseyManaged) {
-            optionalSingleton(
-                    binder.bind(type).to(type).to(bindingType),
-                    singleton);
-        } else {
-            optionalSingleton(
-                    // @Priority mirroring is very important for providers
-                    prioritize(
-                            (instanceGuiceBinding ? binder.bind(injector.getInstance(type))
-                                    : binder.bindFactory(new GuiceComponentFactory<>(injector, type)))
-                                    .to(type).to(bindingType),
-                            autoQualify, type),
-                    singleton);
-        }
+    public static void bindSpecificComponent(final AbstractBinder binder, final Injector injector, final Class<?> type, final Class<?> specificType, final boolean jerseyManaged, final boolean singleton, final boolean autoQualify, final boolean instanceGuiceBinding) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,14 +132,11 @@ public final class JerseyBinding {
      * @return scoped binder object to optionally define binding scope.
      * @see ru.vyarus.dropwizard.guice.injector.lookup.InjectorProvider
      */
-    public static <T> ScopedBindingBuilder bindJerseyComponent(final Binder binder, final Provider<Injector> provider,
-                                                               final Class<T> type) {
-        return binder.bind(type).toProvider(new JerseyComponentProvider<>(provider, type));
+    public static <T> ScopedBindingBuilder bindJerseyComponent(final Binder binder, final Provider<Injector> provider, final Class<T> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static Binding<?, ?> prioritize(final Binding<?, ?> binding,
-                                            final boolean autoQualify,
-                                            final Class<?> type) {
+    private static Binding<?, ?> prioritize(final Binding<?, ?> binding, final boolean autoQualify, final Class<?> type) {
         if (autoQualify || FeatureUtils.hasAnnotation(type, Custom.class)) {
             // Jersey performs this by default when register provider directly (env.jersey().register())
             // this prioritize user providers (see org.glassfish.jersey.internal.inject.Providers.getAllServiceHolders)
@@ -220,5 +157,4 @@ public final class JerseyBinding {
             binding.in(Singleton.class);
         }
     }
-
 }

@@ -5,7 +5,6 @@ import com.google.common.collect.Multimap;
 import org.glassfish.jersey.uri.internal.JerseyUriBuilder;
 import org.jspecify.annotations.Nullable;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
-
 import java.net.URI;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -17,10 +16,12 @@ import java.util.Map;
  * methods).
  */
 public abstract class ResourceParamsBuilder {
+
     /**
      * Path builder.
      */
     protected final JerseyUriBuilder builder = new JerseyUriBuilder();
+
     /**
      * Path parameters map.
      */
@@ -32,7 +33,7 @@ public abstract class ResourceParamsBuilder {
      * @param basePath optional base path (to prepend)
      */
     @SuppressWarnings("PMD.ConstructorCallsOverridableMethod")
-    public ResourceParamsBuilder(final @Nullable String basePath) {
+    public ResourceParamsBuilder(@Nullable final String basePath) {
         if (basePath != null) {
             applyPath(PathUtils.normalizeAbsolutePath(basePath));
         }
@@ -46,8 +47,7 @@ public abstract class ResourceParamsBuilder {
      * @return builder instance for chained calls
      */
     public ResourceParamsBuilder pathParam(final String name, final Object value) {
-        pathParams.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,8 +61,7 @@ public abstract class ResourceParamsBuilder {
      * @return builder instance for chained calls
      */
     public ResourceParamsBuilder queryParam(final String name, final Object... values) {
-        builder.queryParam(name, values);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,23 +75,21 @@ public abstract class ResourceParamsBuilder {
      * @return builder instance for chained calls
      */
     public ResourceParamsBuilder matrixParam(final String name, final Object... values) {
-        builder.matrixParam(name, values);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return path with preserved path parameters placeholders
      */
     public String buildTemplate() {
-        return builder.toTemplate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return path with resolved path parameters
      */
     public String build() {
-        return pathParams.isEmpty() ? builder.toString()
-                : builder.resolveTemplatesFromEncoded(pathParams).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,12 +98,7 @@ public abstract class ResourceParamsBuilder {
      * @return uri from configured path (with resolved variables)
      */
     public URI buildUri() {
-        final String res = build();
-        try {
-            return new URI(res);
-        } catch (Exception e) {
-            throw new IllegalStateException("Failed to build URI from: " + res, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,20 +109,6 @@ public abstract class ResourceParamsBuilder {
      * @param args optional path parameters placeholders (String.format() arguments)
      */
     protected void applyPath(final String path, final Object... args) {
-        // manually parse query params because otherwise ? would be encoded
-        final int idx = path.indexOf('?');
-        final String result = String.format(path, args);
-        String target = result;
-        final Multimap<String, Object> params = LinkedHashMultimap.create();
-        if (idx > 0) {
-            target = result.substring(0, idx);
-            final String query = result.substring(idx + 1);
-            Arrays.stream(query.split("&")).forEach(s -> {
-                final String[] pair = s.split("=");
-                params.put(pair[0], pair.length == 1 ? "" : pair[1]);
-            });
-        }
-        builder.path(target);
-        params.keySet().forEach(s -> queryParam(s, params.get(s).toArray(new Object[0])));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,10 +2,8 @@ package ru.vyarus.guicey.eventbus.service;
 
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.SubscriptionIntrospector;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
-
 import java.util.Set;
 
 /**
@@ -17,6 +15,7 @@ import java.util.Set;
  */
 @Singleton
 public class EventSubscribersInfo {
+
     private final SubscriptionIntrospector introspector;
 
     /**
@@ -29,7 +28,6 @@ public class EventSubscribersInfo {
         this.introspector = new SubscriptionIntrospector(eventbus);
     }
 
-
     /**
      * May return not just event types, because method could listen for events abstract type or
      * {@link Object} to receive all events.
@@ -37,7 +35,7 @@ public class EventSubscribersInfo {
      * @return set of events with known subscribers or empty set
      */
     public Set<Class> getListenedEvents() {
-        return introspector.getListenedEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +46,7 @@ public class EventSubscribersInfo {
      * @return collection of classes listening for event type, or empty list
      */
     public Set<Class> getListenerTypes(final Class<?> event) {
-        return introspector.getSubscriberTypes(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,6 +57,6 @@ public class EventSubscribersInfo {
      * @return collection of instances listening for event type, or empty list
      */
     public Set<Object> getListeners(final Class<?> event) {
-        return introspector.getSubscribers(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

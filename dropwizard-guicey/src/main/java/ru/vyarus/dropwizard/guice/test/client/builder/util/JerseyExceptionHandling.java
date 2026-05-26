@@ -30,7 +30,7 @@ import org.glassfish.jersey.client.internal.LocalizationMessages;
  * @author Vyacheslav Rusakov
  * @since 19.09.2025
  */
-@SuppressWarnings({"checkstyle:ClassDataAbstractionCoupling", "checkstyle:CyclomaticComplexity"})
+@SuppressWarnings({ "checkstyle:ClassDataAbstractionCoupling", "checkstyle:CyclomaticComplexity" })
 public final class JerseyExceptionHandling {
 
     private JerseyExceptionHandling() {
@@ -44,14 +44,7 @@ public final class JerseyExceptionHandling {
      * @throws ProcessingException for not successful request
      */
     public static void throwIfNotSuccess(final Response response) throws ProcessingException {
-        if (response.getStatusInfo().getFamily() != Response.Status.Family.SUCCESSFUL) {
-            final ProcessingException ex = convertToException(response);
-            if (ex.getCause() instanceof WebApplicationException) {
-                throw (WebApplicationException) ex.getCause();
-            } else {
-                throw ex;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,51 +54,19 @@ public final class JerseyExceptionHandling {
      * @return specialized exception (according to response status)
      */
     public static ProcessingException convertToException(final Response response) {
-        final int statusCode = response.getStatus();
-
-        try {
-            // Buffer and close entity input stream (if any) to prevent
-            // leaking connections (see JERSEY-2157).
-            response.bufferEntity();
-
-            final WebApplicationException webAppException;
-            final Response.Status status = Response.Status.fromStatusCode(statusCode);
-
-            if (status == null) {
-                final Response.Status.Family statusFamily = response.getStatusInfo().getFamily();
-                webAppException = createExceptionForFamily(response, statusFamily);
-            } else {
-                webAppException = switch (status) {
-                    case BAD_REQUEST -> new BadRequestException(response);
-                    case UNAUTHORIZED -> new NotAuthorizedException(response);
-                    case FORBIDDEN -> new ForbiddenException(response);
-                    case NOT_FOUND -> new NotFoundException(response);
-                    case METHOD_NOT_ALLOWED -> new NotAllowedException(response);
-                    case NOT_ACCEPTABLE -> new NotAcceptableException(response);
-                    case UNSUPPORTED_MEDIA_TYPE -> new NotSupportedException(response);
-                    case INTERNAL_SERVER_ERROR -> new InternalServerErrorException(response);
-                    case SERVICE_UNAVAILABLE -> new ServiceUnavailableException(response);
-                    default -> {
-                        final Response.Status.Family statusFamily = response.getStatusInfo().getFamily();
-                        yield createExceptionForFamily(response, statusFamily);
-                    }
-                };
-            }
-
-            return new ResponseProcessingException(response, webAppException);
-        } catch (final Throwable t) {
-            return new ResponseProcessingException(response,
-                    LocalizationMessages.RESPONSE_TO_EXCEPTION_CONVERSION_FAILED(), t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static WebApplicationException createExceptionForFamily(final Response response,
-                                                                    final Response.Status.Family statusFamily) {
-        return switch (statusFamily) {
-            case REDIRECTION -> new RedirectionException(response);
-            case CLIENT_ERROR -> new ClientErrorException(response);
-            case SERVER_ERROR -> new ServerErrorException(response);
-            default -> new WebApplicationException(response);
+    private static WebApplicationException createExceptionForFamily(final Response response, final Response.Status.Family statusFamily) {
+        return switch(statusFamily) {
+            case REDIRECTION ->
+                new RedirectionException(response);
+            case CLIENT_ERROR ->
+                new ClientErrorException(response);
+            case SERVER_ERROR ->
+                new ServerErrorException(response);
+            default ->
+                new WebApplicationException(response);
         };
     }
 }

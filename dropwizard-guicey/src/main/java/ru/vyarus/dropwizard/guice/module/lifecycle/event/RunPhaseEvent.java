@@ -18,7 +18,9 @@ import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
 public abstract class RunPhaseEvent extends ConfigurationPhaseEvent {
 
     private final Configuration configuration;
+
     private final ConfigurationTree configurationTree;
+
     private final Environment environment;
 
     /**
@@ -27,8 +29,7 @@ public abstract class RunPhaseEvent extends ConfigurationPhaseEvent {
      * @param type    event type
      * @param context event context
      */
-    public RunPhaseEvent(final GuiceyLifecycle type,
-                         final EventsContext context) {
+    public RunPhaseEvent(final GuiceyLifecycle type, final EventsContext context) {
         super(type, context);
         this.configuration = context.getConfiguration();
         this.configurationTree = context.getConfigurationTree();
@@ -41,21 +42,21 @@ public abstract class RunPhaseEvent extends ConfigurationPhaseEvent {
      */
     @SuppressWarnings("unchecked")
     public <T extends Configuration> T getConfiguration() {
-        return (T) configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return introspected configuration object
      */
     public ConfigurationTree getConfigurationTree() {
-        return configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return environment object
      */
     public Environment getEnvironment() {
-        return environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,6 +67,6 @@ public abstract class RunPhaseEvent extends ConfigurationPhaseEvent {
      * @see InjectorPhaseEvent#getReportRenderer() for configuration reports (available later in lifecycle)
      */
     public String renderConfigurationBindings(final BindingsConfig config) {
-        return new ConfigBindingsRenderer(configurationTree).renderReport(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

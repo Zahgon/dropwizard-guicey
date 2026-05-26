@@ -9,35 +9,29 @@ import ru.vyarus.dropwizard.guice.debug.report.web.model.WebElementType;
 /**
  * Visitor for guice servlet and filter bindings detection.
  */
-public class ServletVisitor extends DefaultBindingTargetVisitor<Object, WebElementModel>
-        implements ServletModuleTargetVisitor<Object, WebElementModel> {
+public class ServletVisitor extends DefaultBindingTargetVisitor<Object, WebElementModel> implements ServletModuleTargetVisitor<Object, WebElementModel> {
 
     @Override
     public WebElementModel visit(final LinkedFilterBinding binding) {
-        return fillModel(binding, new WebElementModel(WebElementType.FILTER,
-                binding.getLinkedKey(), false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebElementModel visit(final InstanceFilterBinding binding) {
-        return fillModel(binding, new WebElementModel(WebElementType.FILTER,
-                Key.get(binding.getFilterInstance().getClass()), true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebElementModel visit(final LinkedServletBinding binding) {
-        return fillModel(binding, new WebElementModel(WebElementType.SERVLET,
-                binding.getLinkedKey(), false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebElementModel visit(final InstanceServletBinding binding) {
-        return fillModel(binding, new WebElementModel(WebElementType.SERVLET,
-                Key.get(binding.getServletInstance().getClass()), true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private WebElementModel fillModel(final ServletModuleBinding binding,
-                                      final WebElementModel model) {
+    private WebElementModel fillModel(final ServletModuleBinding binding, final WebElementModel model) {
         model.setPattern(binding.getPattern());
         model.setPatternType(binding.getUriPatternType());
         return model;

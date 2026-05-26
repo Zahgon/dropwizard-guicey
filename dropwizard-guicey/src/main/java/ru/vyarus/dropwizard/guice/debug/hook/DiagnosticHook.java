@@ -19,11 +19,6 @@ public class DiagnosticHook implements GuiceyConfigurationHook {
 
     @Override
     public void configure(final GuiceBundle.Builder builder) {
-        builder.printDiagnosticInfo()
-                .printLifecyclePhasesDetailed()
-                .printCustomConfigurationBindings()
-                .printGuiceBindings()
-                .printWebMappings()
-                .printJerseyConfig();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,67 +11,73 @@ import java.lang.reflect.Method;
  * @since 05.12.2025
  */
 public class ResponseModel {
+
     private String httpMethod;
+
     private String resourcePath;
+
     private Class<?> resourceClass;
+
     private Method resourceMethod;
+
     private Object model;
+
     private int statusCode;
 
     /**
      * @return resource path relative to the rest context
      */
     public String getResourcePath() {
-        return resourcePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param resourcePath resource path
      */
     public void setResourcePath(final String resourcePath) {
-        this.resourcePath = resourcePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return HTTP method
      */
     public String getHttpMethod() {
-        return httpMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param httpMethod HTTP method
      */
     public void setHttpMethod(final String httpMethod) {
-        this.httpMethod = httpMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return resource class
      */
     public Class<?> getResourceClass() {
-        return resourceClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param resourceClass resource class
      */
     public void setResourceClass(final Class<?> resourceClass) {
-        this.resourceClass = resourceClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return resource method
      */
     public Method getResourceMethod() {
-        return resourceMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param resourceMethod resource method
      */
     public void setResourceMethod(final Method resourceMethod) {
-        this.resourceMethod = resourceMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,14 +87,14 @@ public class ResponseModel {
      */
     @SuppressWarnings("unchecked")
     public <T> T getModel() {
-        return (T) model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param model entity returned from resource method
      */
     public void setModel(final Object model) {
-        this.model = model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,19 +105,18 @@ public class ResponseModel {
      * @return response status code
      */
     public int getStatusCode() {
-        return statusCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param statusCode response status code
      */
     public void setStatusCode(final int statusCode) {
-        this.statusCode = statusCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return httpMethod + " " + statusCode + " " + resourcePath + " (" + resourceClass.getSimpleName()
-                + "#" + resourceMethod.getName() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

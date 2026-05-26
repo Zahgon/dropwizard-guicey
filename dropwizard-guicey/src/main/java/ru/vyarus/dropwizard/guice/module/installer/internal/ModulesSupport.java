@@ -30,7 +30,6 @@ import ru.vyarus.dropwizard.guice.module.support.ConfigurationAwareModule;
 import ru.vyarus.dropwizard.guice.module.support.ConfigurationTreeAwareModule;
 import ru.vyarus.dropwizard.guice.module.support.EnvironmentAwareModule;
 import ru.vyarus.dropwizard.guice.module.support.OptionsAwareModule;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -44,7 +43,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.AnalyzeGuiceModules;
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.InjectorStage;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.InstallersTime;
@@ -56,7 +54,7 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.ModulesProcess
  * @author Vyacheslav Rusakov
  * @since 25.04.2018
  */
-@SuppressWarnings({"PMD.ExcessiveImports", "PMD.GodClass", "ClassFanOutComplexity", "PMD.CouplingBetweenObjects"})
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GodClass", "ClassFanOutComplexity", "PMD.CouplingBetweenObjects" })
 public final class ModulesSupport {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ModulesSupport.class);
@@ -71,23 +69,7 @@ public final class ModulesSupport {
      */
     @SuppressWarnings("unchecked")
     public static void configureModules(final ConfigurationContext context) {
-        for (Module mod : context.getEnabledModules()) {
-            if (mod instanceof BootstrapAwareModule) {
-                ((BootstrapAwareModule) mod).setBootstrap(context.getBootstrap());
-            }
-            if (mod instanceof ConfigurationAwareModule) {
-                ((ConfigurationAwareModule) mod).setConfiguration(context.getConfiguration());
-            }
-            if (mod instanceof ConfigurationTreeAwareModule) {
-                ((ConfigurationTreeAwareModule) mod).setConfigurationTree(context.getConfigurationTree());
-            }
-            if (mod instanceof EnvironmentAwareModule) {
-                ((EnvironmentAwareModule) mod).setEnvironment(context.getEnvironment());
-            }
-            if (mod instanceof OptionsAwareModule) {
-                ((OptionsAwareModule) mod).setOptions(context.optionsReadOnly());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,15 +79,7 @@ public final class ModulesSupport {
      * @return modules for injector creation
      */
     public static Iterable<Module> prepareModules(final ConfigurationContext context) {
-        final StatTimer timer = context.stat().timer(ModulesProcessingTime);
-        final List<Module> overridingModules = context.getOverridingModules();
-        // repackage normal modules to reveal all guice extensions
-        final List<Module> normalModules = analyzeModules(context, timer);
-
-        final Iterable<Module> res = overridingModules.isEmpty() ? normalModules
-                : Collections.singletonList(Modules.override(normalModules).with(overridingModules));
-        timer.stop();
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,8 +95,7 @@ public final class ModulesSupport {
      * @param modulesTimer modules processing timer
      * @return list of repackaged modules to use
      */
-    private static List<Module> analyzeModules(final ConfigurationContext context,
-                                               final StatTimer modulesTimer) {
+    private static List<Module> analyzeModules(final ConfigurationContext context, final StatTimer modulesTimer) {
         List<Module> modules = context.getNormalModules();
         final Boolean configureFromGuice = context.option(AnalyzeGuiceModules);
         // one module mean no user modules registered
@@ -132,24 +105,19 @@ public final class ModulesSupport {
             try {
                 // find extensions and remove bindings if required (disabled extensions)
                 final StatTimer gtime = context.stat().timer(Stat.BindingsResolutionTime);
-                final List<Element> elements = new ArrayList<>(
-                        Elements.getElements(context.option(InjectorStage), modules));
+                final List<Element> elements = new ArrayList<>(Elements.getElements(context.option(InjectorStage), modules));
                 gtime.stop();
-
                 // exclude analysis time from modules processing time (it's installer time)
                 modulesTimer.stop();
                 analyzeAndFilterBindings(context, modules, elements);
                 modulesTimer.start();
-
                 // wrap raw elements into module to avoid duplicate work on guice startup and put back bootstrap
                 modules = Arrays.asList(Elements.getModule(elements), bootstrap);
             } catch (Exception ex) {
                 // better show meaningful message then just fail entire startup with ambiguous message
                 // NOTE if guice configuration is not OK it will fail here too, but user will see injector creation
                 // error as last error in logs.
-                LOGGER.error("Failed to analyze guice bindings - skipping this step. Note that configuration"
-                        + " from bindings may be switched off with " + GuiceyOptions.class.getSimpleName() + "."
-                        + AnalyzeGuiceModules.name() + " option.", ex);
+                LOGGER.error("Failed to analyze guice bindings - skipping this step. Note that configuration" + " from bindings may be switched off with " + GuiceyOptions.class.getSimpleName() + "." + AnalyzeGuiceModules.name() + " option.", ex);
                 // recover and use original modules
                 modules.add(bootstrap);
                 if (!modulesTimer.isRunning()) {
@@ -160,24 +128,19 @@ public final class ModulesSupport {
         return modules;
     }
 
-    private static void analyzeAndFilterBindings(final ConfigurationContext context,
-                                                 final List<Module> analyzedModules,
-                                                 final List<Element> elements) {
+    private static void analyzeAndFilterBindings(final ConfigurationContext context, final List<Module> analyzedModules, final List<Element> elements) {
         final StatTimer itimer = context.stat().timer(InstallersTime);
         final StatTimer timer = context.stat().timer(Stat.ExtensionsRecognitionTime);
         final StatTimer analysisTimer = context.stat().timer(Stat.BindingsAnalysisTime);
         final List<String> disabledModules = prepareDisabledModules(context);
-
         final AnalysisResult result = analyzeElements(context, elements, disabledModules, null);
-
         if (!result.actuallyDisabledModules.isEmpty()) {
             LOGGER.debug("Removed inner guice modules: {}", result.actuallyDisabledModules);
         }
         // must be triggered only once (at the end of overall analysis)
         context.stat().count(Stat.RemovedInnerModules, result.actuallyDisabledModules.size());
         context.stat().count(Stat.RemovedBindingsCount, result.removedBindings.size());
-        context.lifecycle().modulesAnalyzed(analyzedModules, result.extensions,
-                toModuleClasses(result.actuallyDisabledModules), result.removedBindings);
+        context.lifecycle().modulesAnalyzed(analyzedModules, result.extensions, toModuleClasses(result.actuallyDisabledModules), result.removedBindings);
         analysisTimer.stop();
         timer.stop();
         itimer.stop();
@@ -196,19 +159,14 @@ public final class ModulesSupport {
      *                        accepted)
      * @return analysis report (with found extensions and removed bindings)
      */
-    private static AnalysisResult analyzeElements(final ConfigurationContext context,
-                                                  final List<Element> elements,
-                                                  final List<String> disabledModules,
-                                                  final Predicate<Key> privateFilter) {
+    private static AnalysisResult analyzeElements(final ConfigurationContext context, final List<Element> elements, final List<String> disabledModules, final Predicate<Key> privateFilter) {
         context.stat().count(Stat.BindingsCount, elements.size());
-
         final Set<String> actuallyDisabledModules = new HashSet<>();
         final List<Binding> removedBindings = new ArrayList<>();
         final List<Class<?>> extensions = new ArrayList<>();
         // extension may be recognized by linked key and linked keys may need to be removed too
         // linked key -> binding
         final Multimap<Key, LinkedKeyBinding> linkedBindings = LinkedHashMultimap.create();
-
         final Iterator<Element> it = elements.iterator();
         while (it.hasNext()) {
             final Element element = it.next();
@@ -219,18 +177,14 @@ public final class ModulesSupport {
                 continue;
             }
             // filter constants, listeners, aop etc.
-            if (element instanceof Binding
-                    && detectExtensionAndRemoveBindingIfDisabled(context, (Binding) element,
-                    extensions, linkedBindings, privateFilter)) {
+            if (element instanceof Binding && detectExtensionAndRemoveBindingIfDisabled(context, (Binding) element, extensions, linkedBindings, privateFilter)) {
                 it.remove();
                 removedBindings.add((Binding) element);
-            } else if (element instanceof PrivateElements
-                    // no need to analyze private modules inside private modules - no services could be exposed
-                    && privateFilter == null && (boolean) context.option(GuiceyOptions.AnalyzePrivateGuiceModules)) {
+            } else if (element instanceof PrivateElements && // no need to analyze private modules inside private modules - no services could be exposed
+            privateFilter == null && (boolean) context.option(GuiceyOptions.AnalyzePrivateGuiceModules)) {
                 // private module is a child injector with only some bindings exposed to the parent - processing it
                 // as a separate process (private moduel is an independent set of bindings)
-                final AnalysisResult result = analyzePrivateModule((PrivateElements) element,
-                        context, disabledModules);
+                final AnalysisResult result = analyzePrivateModule((PrivateElements) element, context, disabledModules);
                 extensions.addAll(result.extensions);
                 removedBindings.addAll(result.removedBindings);
                 actuallyDisabledModules.addAll(result.actuallyDisabledModules);
@@ -239,8 +193,7 @@ public final class ModulesSupport {
         }
         // Recognize extensions in linked bindings and remove bindings for disabled extensions (entire chains)
         // Could not be done earlier as entire chains must be analyzed
-        for (Binding binding : detectExtensionsInLinkedBindingsAndRemoveDisabled(
-                context, extensions, linkedBindings, privateFilter)) {
+        for (Binding binding : detectExtensionsInLinkedBindingsAndRemoveDisabled(context, extensions, linkedBindings, privateFilter)) {
             elements.remove(binding);
             removedBindings.add(binding);
         }
@@ -262,19 +215,12 @@ public final class ModulesSupport {
      * @param privateFilter  extension fileter for private module (because only exposed bindings could be analyzed)
      * @return true if binding was removed (for disabled extension), false otherwise
      */
-    private static boolean detectExtensionAndRemoveBindingIfDisabled(
-            final ConfigurationContext context,
-            final Binding binding,
-            final List<Class<?>> extensions,
-            final Multimap<Key, LinkedKeyBinding> linkedBindings,
-            final Predicate<Key> privateFilter) {
+    private static boolean detectExtensionAndRemoveBindingIfDisabled(final ConfigurationContext context, final Binding binding, final List<Class<?>> extensions, final Multimap<Key, LinkedKeyBinding> linkedBindings, final Predicate<Key> privateFilter) {
         final Key key = binding.getKey();
         if (isPossibleExtension(key, privateFilter)) {
             context.stat().count(Stat.AnalyzedBindingsCount, 1);
             final Class type = key.getTypeLiteral().getRawType();
-            if (context.isAcceptableAutoScanClass(type)
-                    && ExtensionsSupport.registerExtensionBinding(context, type,
-                    binding, BindingUtils.getTopDeclarationModule(binding))) {
+            if (context.isAcceptableAutoScanClass(type) && ExtensionsSupport.registerExtensionBinding(context, type, binding, BindingUtils.getTopDeclarationModule(binding))) {
                 LOGGER.debug("Extension detected from guice binding: {}", type.getSimpleName());
                 extensions.add(type);
                 return !context.isExtensionEnabled(type);
@@ -292,19 +238,13 @@ public final class ModulesSupport {
 
     private static boolean isPossibleExtension(final Key key, final Predicate<Key> filter) {
         // extension bindings may be only unqualified
-        return key.getAnnotation() == null
-                // class only (no generified types)
-                && key.getTypeLiteral().getType() instanceof Class
-                // additional filter to check for other conditions (used for private modules)
-                && (filter == null || filter.test(key));
+        return key.getAnnotation() == null && // class only (no generified types)
+        key.getTypeLiteral().getType() instanceof Class && // additional filter to check for other conditions (used for private modules)
+        (filter == null || filter.test(key));
     }
 
     // links map is: linked type (end) -> binding
-    private static List<LinkedKeyBinding> detectExtensionsInLinkedBindingsAndRemoveDisabled(
-            final ConfigurationContext context,
-            final List<Class<?>> extensions,
-            final Multimap<Key, LinkedKeyBinding> links,
-            final Predicate<Key> privateFilter) {
+    private static List<LinkedKeyBinding> detectExtensionsInLinkedBindingsAndRemoveDisabled(final ConfigurationContext context, final List<Class<?>> extensions, final Multimap<Key, LinkedKeyBinding> links, final Predicate<Key> privateFilter) {
         // try to recognize extensions in links
         for (Map.Entry<Key, LinkedKeyBinding> entry : links.entries()) {
             final Key key = entry.getKey();
@@ -314,19 +254,13 @@ public final class ModulesSupport {
                 continue;
             }
             // try to detect extension in linked type (binding already analyzed so no need to count)
-            if (!extensions.contains(type)
-                    && context.isAcceptableAutoScanClass(type)
-                    && ExtensionsSupport.registerExtensionBinding(context, type,
-                    binding, BindingUtils.getTopDeclarationModule(binding))) {
+            if (!extensions.contains(type) && context.isAcceptableAutoScanClass(type) && ExtensionsSupport.registerExtensionBinding(context, type, binding, BindingUtils.getTopDeclarationModule(binding))) {
                 LOGGER.debug("Extension detected from guice linked binding: {}", type.getSimpleName());
                 extensions.add(type);
             }
         }
         // remove linked bindings for disabled extensions (entire chains)
-        final List<Key> removedExtensions = extensions.stream()
-                .filter(it -> !context.isExtensionEnabled(it))
-                .map(Key::get)
-                .collect(Collectors.toList());
+        final List<Key> removedExtensions = extensions.stream().filter(it -> !context.isExtensionEnabled(it)).map(Key::get).collect(Collectors.toList());
         return removeChains(removedExtensions, links);
     }
 
@@ -342,11 +276,9 @@ public final class ModulesSupport {
      * @param bindings all linked bindings (actually without links with recognized extension in left part)
      * @return list of bindings to remove
      */
-    private static List<LinkedKeyBinding> removeChains(final List<Key> removed,
-                                                       final Multimap<Key, LinkedKeyBinding> bindings) {
+    private static List<LinkedKeyBinding> removeChains(final List<Key> removed, final Multimap<Key, LinkedKeyBinding> bindings) {
         final List<Key> newlyRemoved = new ArrayList<>();
         final List<LinkedKeyBinding> res = new ArrayList<>();
-
         for (Key removedKey : removed) {
             // remove all links ending on removed key
             for (LinkedKeyBinding bnd : bindings.get(removedKey)) {
@@ -354,7 +286,6 @@ public final class ModulesSupport {
                 newlyRemoved.add(bnd.getKey());
             }
         }
-
         // continue removing chains
         if (!newlyRemoved.isEmpty()) {
             res.addAll(removeChains(newlyRemoved, bindings));
@@ -388,42 +319,32 @@ public final class ModulesSupport {
      * @param disabledModules disabled modules
      * @return module analysis report (all findings must be added to the main analysis report)
      */
-    private static AnalysisResult analyzePrivateModule(final PrivateElements privateModule,
-                                                       final ConfigurationContext context,
-                                                       final List<String> disabledModules) {
+    private static AnalysisResult analyzePrivateModule(final PrivateElements privateModule, final ConfigurationContext context, final List<String> disabledModules) {
         final PrivateElementsImpl module = (PrivateElementsImpl) privateModule;
-
         final PrivateExposedFilter filter = new PrivateExposedFilter(module);
-
         // IMPORTANT using mutable elements to be able to modify bindings (100% legal - gucie do it internally)
         // After getElements() call, all further mutable collection changes would be ignored!
         // Another moment: it would be possible to remove sub-modules (no matter that they are private)
         final AnalysisResult result = analyzeElements(context, module.getElementsMutable(), disabledModules, filter);
-
         // missed bindings (not directly exposed extensions)
         final List<Class> toExpose = new ArrayList<>();
         for (Class<?> ext : result.extensions) {
             // do not expose disabled extensions
             if (context.isExtensionEnabled(ext)) {
-                final Key expose = Preconditions.checkNotNull(filter.detected.get(ext),
-                        "Exposed key not found for detected extension : %s", ext.getName());
+                final Key expose = Preconditions.checkNotNull(filter.detected.get(ext), "Exposed key not found for detected extension : %s", ext.getName());
                 if (!expose.getTypeLiteral().getRawType().equals(ext)) {
-                    LOGGER.debug(
-                            "Extension {} is indirectly exposed from private module by key {}. Adding direct expose",
-                            ext, expose);
+                    LOGGER.debug("Extension {} is indirectly exposed from private module by key {}. Adding direct expose", ext, expose);
                     toExpose.add(ext);
                 }
             }
         }
         exposeIndirectPrivateModuleExtensions(toExpose, filter.boundKeys, result.removedBindings, module);
-
         return result;
     }
 
     // registering additional expose keys, so extensions become available by class directly (required)
     // Implementation hack: have to override existing immutable map with reflection
     // (note that new exposures would not be visible in the report because it analyzes modules!)
-
     /**
      * <code>
      * bind(Iface.class).to(Ext.class)
@@ -444,13 +365,9 @@ public final class ModulesSupport {
      */
     @SuppressWarnings("unchecked")
     @SuppressFBWarnings("REC_CATCH_EXCEPTION")
-    private static void exposeIndirectPrivateModuleExtensions(final List<Class> notExposed,
-                                                              final Set<Key<?>> boundKeys,
-                                                              final List<Binding> removedBindings,
-                                                              final PrivateElementsImpl module) {
+    private static void exposeIndirectPrivateModuleExtensions(final List<Class> notExposed, final Set<Key<?>> boundKeys, final List<Binding> removedBindings, final PrivateElementsImpl module) {
         // need to add expose and untargetted bindings to be able to access extension by extension class directly
         try {
-
             // exposed bindings field (can't access it in a "normal way" at this stage)
             final Field exposedKeysField = PrivateElementsImpl.class.getDeclaredField("exposedKeysToSources");
             exposedKeysField.setAccessible(true);
@@ -462,25 +379,19 @@ public final class ModulesSupport {
                     exposedKeys.remove(((LinkedKeyBinding<?>) binding).getLinkedKey());
                 }
             }
-
             // package private - no way to use directly
-            final Constructor ctor = Class.forName("com.google.inject.internal.UntargettedBindingImpl")
-                    .getDeclaredConstructor(Object.class, Key.class, Scoping.class);
+            final Constructor ctor = Class.forName("com.google.inject.internal.UntargettedBindingImpl").getDeclaredConstructor(Object.class, Key.class, Scoping.class);
             ctor.setAccessible(true);
-
             // add missed keys
             for (Class ext : notExposed) {
-                LOGGER.debug("Registering synthetic bindings for private module to expose extension: {}",
-                        ext.getName());
+                LOGGER.debug("Registering synthetic bindings for private module to expose extension: {}", ext.getName());
                 final Key key = MoreTypes.canonicalizeKey(Key.get(ext));
                 if (!boundKeys.contains(key)) {
                     // add required untargetted binding for added expose
-                    module.getElementsMutable().add((UntargettedBinding) ctor.newInstance(
-                            "Synthetic binding to expose extension directly: " + ext.getName(), key, Scoping.UNSCOPED));
+                    module.getElementsMutable().add((UntargettedBinding) ctor.newInstance("Synthetic binding to expose extension directly: " + ext.getName(), key, Scoping.UNSCOPED));
                 }
                 exposedKeys.put(key, "Synthetic exposure for extension: " + ext.getName());
             }
-
             exposedKeysField.set(module, ImmutableMap.copyOf(exposedKeys));
             exposedKeysField.setAccessible(false);
             ctor.setAccessible(false);
@@ -497,9 +408,7 @@ public final class ModulesSupport {
      * @param exposedKeys    all exposed keys in private module
      * @return exposed key (could be provided key itself) or null if key unreachable outside private module
      */
-    private static Key findExposed(final Key key,
-                                   final Multimap<Key, LinkedKeyBinding> linkedBindings,
-                                   final Set<Key<?>> exposedKeys) {
+    private static Key findExposed(final Key key, final Multimap<Key, LinkedKeyBinding> linkedBindings, final Set<Key<?>> exposedKeys) {
         Key res = exposedKeys.contains(key) ? key : null;
         if (res == null) {
             for (LinkedKeyBinding target : linkedBindings.get(key)) {
@@ -521,9 +430,7 @@ public final class ModulesSupport {
         return res;
     }
 
-    private static boolean isInDisabledModule(final Element element,
-                                              final List<String> disabled,
-                                              final Set<String> actuallyDisabled) {
+    private static boolean isInDisabledModule(final Element element, final List<String> disabled, final Set<String> actuallyDisabled) {
         if (!disabled.isEmpty()) {
             final List<String> modules = BindingUtils.getModules(element);
             // need to check from top modules to lower, otherwise removed modules list will be incorrect
@@ -554,13 +461,14 @@ public final class ModulesSupport {
      */
     @SuppressWarnings("VisibilityModifier")
     private static class AnalysisResult {
+
         public final List<Class<?>> extensions;
+
         public final List<Binding> removedBindings;
+
         public final Set<String> actuallyDisabledModules;
 
-        AnalysisResult(final List<Class<?>> extensions,
-                       final List<Binding> removedBindings,
-                       final Set<String> actuallyDisabledModules) {
+        AnalysisResult(final List<Class<?>> extensions, final List<Binding> removedBindings, final Set<String> actuallyDisabledModules) {
             this.extensions = extensions;
             this.removedBindings = removedBindings;
             this.actuallyDisabledModules = actuallyDisabledModules;
@@ -583,12 +491,14 @@ public final class ModulesSupport {
     private static class PrivateExposedFilter implements Predicate<Key> {
 
         public final Set<Key<?>> boundKeys;
+
         // collect exposure keys for extension (important for not directly exposed extensions detection)
         public final Map<Class, Key> detected = new HashMap<>();
 
         // all linked bindings in private module so we could track the entire chains
         // linked key - binding (to easily go in backwards direction)
         private final Multimap<Key, LinkedKeyBinding> linkedBindings;
+
         // all exposed keys
         private final Set<Key<?>> exposedKeys;
 
@@ -610,11 +520,7 @@ public final class ModulesSupport {
 
         @Override
         public boolean test(final Key key) {
-            final Key exposed = findExposed(key, linkedBindings, exposedKeys);
-            if (exposed != null) {
-                detected.put(key.getTypeLiteral().getRawType(), exposed);
-            }
-            return exposed != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,7 +18,6 @@ import org.slf4j.LoggerFactory;
 import ru.vyarus.dropwizard.guice.module.context.option.Options;
 import ru.vyarus.dropwizard.guice.module.installer.util.StackUtils;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
-
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -72,8 +71,9 @@ import java.util.function.Supplier;
  * @author Vyacheslav Rusakov
  * @since 26.09.2019
  */
-@SuppressWarnings({"rawtypes", "PMD.CouplingBetweenObjects", "PMD.GodClass", "PMD.TooManyMethods"})
+@SuppressWarnings({ "rawtypes", "PMD.CouplingBetweenObjects", "PMD.GodClass", "PMD.TooManyMethods" })
 public class SharedConfigurationState {
+
     /**
      * Attribute name used to store application instance in application context attributes.
      */
@@ -95,13 +95,17 @@ public class SharedConfigurationState {
 
     // put calls
     private final Map<String, String> statePopulationTrack = new LinkedHashMap<>();
+
     // get calls (including misses)
     private final Multimap<String, String> stateAccessTrack = LinkedHashMultimap.create();
+
     // listener registration (to show state delayed access correctly)
     private final Map<Consumer, String> listenersTrack = new LinkedHashMap<>();
+
     // reactive values
     // NOTE: no validation for not called listeners to allow optional reactive states
     private final Multimap<String, Consumer> listeners = LinkedHashMultimap.create();
+
     private Application application;
 
     /**
@@ -121,7 +125,7 @@ public class SharedConfigurationState {
      * @return value or null
      */
     public <V> V get(final Class<V> key) {
-        return get(key.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,9 +137,7 @@ public class SharedConfigurationState {
      */
     @SuppressWarnings("unchecked")
     public <V> V get(final String key) {
-        final V v = (V) state.get(key);
-        stateAccessTrack.put(key, (v == null ? "MISS " : "GET  ") + StackUtils.getSharedStateSource());
-        return v;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,10 +149,7 @@ public class SharedConfigurationState {
      * @return stored or default (just stored) value
      */
     public <V> V get(final Class<V> key, final Supplier<V> defaultValue) {
-        if (!state.containsKey(key.getName())) {
-            put(key, defaultValue.get());
-        }
-        return get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,11 +164,7 @@ public class SharedConfigurationState {
      * @throws IllegalStateException if value isn't set
      */
     public <V> V getOrFail(final Class<V> key, final String message, final Object... args) {
-        final V res = get(key);
-        if (res == null) {
-            throw new IllegalStateException(Strings.lenientFormat(message, args));
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,24 +178,17 @@ public class SharedConfigurationState {
      * @param <V>    value type
      */
     public <V> void whenReady(final Class<V> key, final Consumer<V> action) {
-        final String name = key.getName();
-        if (state.containsKey(name)) {
-            action.accept(get(name));
-        } else {
-            listeners.put(name, action);
-            listenersTrack.put(action, StackUtils.getSharedStateSource());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ---- providers for common objects
-
     /**
      * Options access object is always available.
      *
      * @return options access object
      */
     public Options getOptions() {
-        return Preconditions.checkNotNull(get(Options.class), "Options object not yet available");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,7 +200,7 @@ public class SharedConfigurationState {
      */
     @SuppressWarnings("unchecked")
     public <C extends Configuration> Provider<Bootstrap<C>> getBootstrap() {
-        return () -> Preconditions.checkNotNull(get(Bootstrap.class), "Bootstrap object not yet available");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,9 +211,7 @@ public class SharedConfigurationState {
      */
     @SuppressWarnings("unchecked")
     public <C extends Configuration> Provider<Application<C>> getApplication() {
-        return () -> Optional.ofNullable(get(Bootstrap.class))
-                .map(b -> (Application<C>) b.getApplication())
-                .orElseThrow(() -> new NullPointerException("Application instance is not yet available"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,8 +220,7 @@ public class SharedConfigurationState {
      * @return environment instance provider (would fail if called too early)
      */
     public Provider<Environment> getEnvironment() {
-        return () -> Preconditions.checkNotNull(get(Environment.class),
-                "Environment is not yet available");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,8 +231,7 @@ public class SharedConfigurationState {
      */
     @SuppressWarnings("unchecked")
     public <C extends Configuration> Provider<C> getConfiguration() {
-        return () -> (C) Preconditions.checkNotNull(get(Configuration.class),
-                "Configuration is not yet available");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,8 +240,7 @@ public class SharedConfigurationState {
      * @return configuration tree instance provider (would fail if called too early)
      */
     public Provider<ConfigurationTree> getConfigurationTree() {
-        return () -> Preconditions.checkNotNull(get(ConfigurationTree.class),
-                "ConfigurationTree is not yet available");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,12 +250,10 @@ public class SharedConfigurationState {
      * @see ru.vyarus.dropwizard.guice.injector.lookup.InjectorLookup for simpler lookup method
      */
     public Provider<Injector> getInjector() {
-        return () -> Preconditions.checkNotNull(get(Injector.class),
-                "Injector is not yet available");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ---- end of common object providers
-
     /**
      * Assumed to be used to store some configuration during startup. For example, if multiple bundle instances
      * should know of each other - they could use shared state to communicate.
@@ -289,18 +270,7 @@ public class SharedConfigurationState {
      */
     @SuppressWarnings("unchecked")
     public <V> void put(final Class<V> key, final V value) {
-        Preconditions.checkArgument(key != null, "Shared state key can't be null");
-        // just to avoid dummy mistakes
-        Preconditions.checkArgument(value != null, "Shared state does not accept null values");
-        final String name = key.getName();
-        Preconditions.checkState(!state.containsKey(name), "Shared state for key %s already defined", name);
-        state.put(name, value);
-        statePopulationTrack.put(name, StackUtils.getSharedStateSource());
-        // processed one time
-        listeners.removeAll(name).forEach(consumer -> {
-            consumer.accept(value);
-            stateAccessTrack.put(name, "GET " + listenersTrack.get(consumer));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,7 +279,7 @@ public class SharedConfigurationState {
      * @return all available keys
      */
     public Set<String> getKeys() {
-        return new HashSet<>(state.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,24 +290,12 @@ public class SharedConfigurationState {
      */
     @VisibleForTesting
     public void shutdown() {
-        getKeys().forEach(key -> {
-            final Object res = get(key);
-            if (res instanceof AutoCloseable) {
-                try {
-                    ((AutoCloseable) res).close();
-                } catch (Exception ex) {
-                    logger.warn("Problem closing object '" + key + "' in shared state", ex);
-                }
-            }
-        });
-        if (application != null) {
-            STATE.remove(application);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Shared state with " + state.size() + " objects: " + String.join(", ", getKeys());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,10 +305,7 @@ public class SharedConfigurationState {
      * @param application application instance
      */
     protected void assignTo(final Application application) {
-        this.application = application;
-        Preconditions.checkState(!STATE.containsKey(application),
-                "Shared state already associated with application %s", application.getClass().getName());
-        STATE.put(application, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,9 +314,7 @@ public class SharedConfigurationState {
      * @param environment environment object
      */
     protected void listen(final Environment environment) {
-        // storing application reference in context attributes (to be able to reference shared state by environment)
-        environment.getApplicationContext().setAttribute(CONTEXT_APPLICATION_PROPERTY, application);
-        environment.lifecycle().manage(new RegistryShutdown(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,7 +323,7 @@ public class SharedConfigurationState {
      * application or environment instances and resolve state with them).
      */
     protected void forgetStartupInstance() {
-        STARTUP_INSTANCE.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,10 +339,7 @@ public class SharedConfigurationState {
      *                                        registration (too early).
      */
     public static SharedConfigurationState getStartupInstance() {
-        return Preconditions.checkNotNull(STARTUP_INSTANCE.get(),
-                "Shared state startup instance is not available: either you try to access it from different thread"
-                        + "or trying to obtain instance after application startup (in later case, use lookup by "
-                        + "application or environment objects instead).");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,7 +351,7 @@ public class SharedConfigurationState {
      * @return value optional
      */
     public static <V> Optional<V> lookup(final Application application, final Class<V> key) {
-        return get(application).map(value -> value.get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,7 +363,7 @@ public class SharedConfigurationState {
      * @return value optional
      */
     public static <V> Optional<V> lookup(final Environment environment, final Class<V> key) {
-        return get(environment).map(value -> value.get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -427,12 +377,8 @@ public class SharedConfigurationState {
      * @return value (never null)
      * @throws IllegalStateException if value not available
      */
-    public static <V> V lookupOrFail(final Application application,
-                                     final Class<V> key,
-                                     final String message,
-                                     final Object... args) {
-        return lookup(application, key)
-                .orElseThrow(() -> new IllegalStateException(Strings.lenientFormat(message, args)));
+    public static <V> V lookupOrFail(final Application application, final Class<V> key, final String message, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -446,12 +392,8 @@ public class SharedConfigurationState {
      * @return value (never null)
      * @throws IllegalStateException if value not available
      */
-    public static <V> V lookupOrFail(final Environment environment,
-                                     final Class<V> key,
-                                     final String message,
-                                     final Object... args) {
-        return lookup(environment, key)
-                .orElseThrow(() -> new IllegalStateException(Strings.lenientFormat(message, args)));
+    public static <V> V lookupOrFail(final Environment environment, final Class<V> key, final String message, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,10 +406,8 @@ public class SharedConfigurationState {
      * @return value (never null)
      * @throws IllegalStateException if value not available
      */
-    public static <V> V lookupOrCreate(final Application application,
-                                       final Class<V> key,
-                                       final Supplier<V> defSupplier) {
-        return getOrFail(application, "State is not available yet").get(key, defSupplier);
+    public static <V> V lookupOrCreate(final Application application, final Class<V> key, final Supplier<V> defSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,10 +420,8 @@ public class SharedConfigurationState {
      * @return value (never null)
      * @throws IllegalStateException if value not available
      */
-    public static <V> V lookupOrCreate(final Environment environment,
-                                       final Class<V> key,
-                                       final Supplier<V> defSupplier) {
-        return getOrFail(environment, "State is not available yet").get(key, defSupplier);
+    public static <V> V lookupOrCreate(final Environment environment, final Class<V> key, final Supplier<V> defSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,7 +432,7 @@ public class SharedConfigurationState {
      */
     @SuppressWarnings("checkstyle:OverloadMethodsDeclarationOrder")
     public static Optional<SharedConfigurationState> get(final Application application) {
-        return Optional.ofNullable(STATE.get(application));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -504,9 +442,7 @@ public class SharedConfigurationState {
      * @return optional of application registry (may be empty if called too early or too late)
      */
     public static Optional<SharedConfigurationState> get(final Environment environment) {
-        final Application application = (Application) environment.getApplicationContext()
-                .getAttribute(CONTEXT_APPLICATION_PROPERTY);
-        return application == null ? Optional.empty() : get(application);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,11 +455,8 @@ public class SharedConfigurationState {
      * @throws IllegalStateException if no state is associated with application yet
      */
     @SuppressWarnings("checkstyle:OverloadMethodsDeclarationOrder")
-    public static SharedConfigurationState getOrFail(final Application application,
-                                                     final String message,
-                                                     final Object... args) {
-        return get(application)
-                .orElseThrow(() -> new IllegalStateException(Strings.lenientFormat(message, args)));
+    public static SharedConfigurationState getOrFail(final Application application, final String message, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -536,11 +469,8 @@ public class SharedConfigurationState {
      * @throws IllegalStateException if no state is associated with application yet
      */
     @SuppressWarnings("checkstyle:OverloadMethodsDeclarationOrder")
-    public static SharedConfigurationState getOrFail(final Environment environment,
-                                                     final String message,
-                                                     final Object... args) {
-        return get(environment)
-                .orElseThrow(() -> new IllegalStateException(Strings.lenientFormat(message, args)));
+    public static SharedConfigurationState getOrFail(final Environment environment, final String message, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -553,8 +483,7 @@ public class SharedConfigurationState {
      */
     @VisibleForTesting
     public static void clear() {
-        STATE.values().forEach(SharedConfigurationState::shutdown);
-        STATE.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -564,7 +493,7 @@ public class SharedConfigurationState {
      */
     @VisibleForTesting
     public static int statesCount() {
-        return STATE.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -573,42 +502,7 @@ public class SharedConfigurationState {
      * @return shared state usage report
      */
     public String getAccessReport() {
-        final StringBuilder report = new StringBuilder(200);
-        boolean blankLineAdded = false;
-        for (Map.Entry<String, String> entry : statePopulationTrack.entrySet()) {
-            final String k = entry.getKey();
-            final String value = entry.getValue();
-            final Collection<String> gets = stateAccessTrack.get(k);
-            report.append(!blankLineAdded && (report.isEmpty() || !gets.isEmpty()) ? "\n" : "").append("\tSET ")
-                    .append(String.format("%-80s\t %s%n", renderKey(k), value));
-            blankLineAdded = false;
-            gets.forEach(s -> report.append("\t\t").append(s).append('\n'));
-            if (!gets.isEmpty()) {
-                report.append('\n');
-                blankLineAdded = true;
-            }
-        }
-
-        final Set<String> notset = new LinkedHashSet<>(stateAccessTrack.keySet());
-        notset.removeAll(statePopulationTrack.keySet());
-        notset.forEach(key -> {
-            report.append("\n\tNEVER SET ").append(renderKey(key)).append('\n');
-            stateAccessTrack.get(key).forEach(s -> report.append("\t\t").append(s).append('\n'));
-            // never called listeners
-            listeners.get(key).forEach(consumer ->
-                    report.append("\t\tMISS ").append(listenersTrack.get(consumer)).append('\n'));
-        });
-
-        // listeners-only missed access
-        listeners.keySet().forEach(key -> {
-            if (!notset.contains(key)) {
-                report.append("\n\tNEVER SET ").append(renderKey(key)).append('\n');
-                listeners.get(key).forEach(consumer ->
-                        report.append("\t\tMISS ").append(listenersTrack.get(consumer)).append('\n'));
-            }
-        });
-
-        return report.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String renderKey(final String key) {
@@ -622,6 +516,7 @@ public class SharedConfigurationState {
      * this hook).
      */
     private static class RegistryShutdown implements Managed {
+
         private final SharedConfigurationState state;
 
         protected RegistryShutdown(final SharedConfigurationState state) {
@@ -630,7 +525,7 @@ public class SharedConfigurationState {
 
         @Override
         public void stop() throws Exception {
-            state.shutdown();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

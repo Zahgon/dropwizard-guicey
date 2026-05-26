@@ -6,7 +6,6 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.JerseyPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.configuration.InstallersResolvedEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -29,6 +28,7 @@ import java.util.List;
 public class JerseyExtensionsInstalledByEvent extends JerseyPhaseEvent {
 
     private final Class<? extends FeatureInstaller> installer;
+
     private final List<Class<?>> installed;
 
     /**
@@ -38,9 +38,7 @@ public class JerseyExtensionsInstalledByEvent extends JerseyPhaseEvent {
      * @param installer installer type
      * @param installed installed extensions
      */
-    public JerseyExtensionsInstalledByEvent(final EventsContext context,
-                                            final Class<? extends FeatureInstaller> installer,
-                                            final List<Class<?>> installed) {
+    public JerseyExtensionsInstalledByEvent(final EventsContext context, final Class<? extends FeatureInstaller> installer, final List<Class<?>> installed) {
         super(GuiceyLifecycle.JerseyExtensionsInstalledBy, context);
         this.installer = installer;
         this.installed = installed;
@@ -50,13 +48,13 @@ public class JerseyExtensionsInstalledByEvent extends JerseyPhaseEvent {
      * @return installer type
      */
     public Class<? extends FeatureInstaller> getInstaller() {
-        return installer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return installed extensions type
      */
     public List<Class<?>> getInstalled() {
-        return installed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

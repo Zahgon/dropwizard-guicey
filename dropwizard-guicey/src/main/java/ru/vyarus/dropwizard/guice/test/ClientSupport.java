@@ -74,8 +74,11 @@ import ru.vyarus.dropwizard.guice.url.AppUrlBuilder;
 public class ClientSupport extends TestClient<ClientSupport> implements AutoCloseable {
 
     private final DropwizardTestSupport<?> support;
+
     private final AppUrlBuilder urlBuilder;
+
     private final TestClientFactory factory;
+
     private JerseyClient client;
 
     /**
@@ -93,8 +96,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @param support dropwizard test support
      * @param factory custom client factory
      */
-    public ClientSupport(final DropwizardTestSupport<?> support,
-                         final @Nullable TestClientFactory factory) {
+    public ClientSupport(final DropwizardTestSupport<?> support, @Nullable final TestClientFactory factory) {
         this(support, factory, null);
     }
 
@@ -105,9 +107,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @param factory custom client factory
      * @param defaults defaults for all clients (could be overridden by the client-specific defaults)
      */
-    public ClientSupport(final DropwizardTestSupport<?> support,
-                         final @Nullable TestClientFactory factory,
-                         final @Nullable TestRequestConfig defaults) {
+    public ClientSupport(final DropwizardTestSupport<?> support, @Nullable final TestClientFactory factory, @Nullable final TestRequestConfig defaults) {
         super(new InjectorProvider(support::getApplication), defaults);
         this.support = support;
         this.urlBuilder = new AppUrlBuilder(support::getEnvironment);
@@ -120,12 +120,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @return client instance
      */
     public JerseyClient getClient() {
-        synchronized (this) {
-            if (client == null) {
-                client = factory.create(support);
-            }
-            return client;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,8 +136,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @return client based on apache connector
      */
     public ClientSupport apacheClient() {
-        return factory instanceof ApacheTestClientFactory ? this
-                : new ClientSupport(support, new ApacheTestClientFactory(), defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,18 +152,16 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @return client based on apache connector
      */
     public ClientSupport urlconnectorClient() {
-        return factory instanceof DefaultTestClientFactory ? this
-                : new ClientSupport(support, new DefaultTestClientFactory(), defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------- SERVER PATHS
-
     /**
      * @return app context port
      * @throws NullPointerException for guicey test (when web not started)
      */
     public int getPort() {
-        return support.getLocalPort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +169,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @throws NullPointerException for guicey test (when web not started)
      */
     public int getAdminPort() {
-        return support.getAdminPort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +180,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @throws NullPointerException for guicey test (when web not started)
      */
     public String basePathRoot() {
-        return urlBuilder.root("/");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +205,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @see #appClient()
      */
     public String basePathApp() {
-        return urlBuilder.app("/");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +222,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @see #adminClient()
      */
     public String basePathAdmin() {
-        return urlBuilder.admin("/");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,11 +240,10 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @see #restClient(Class)
      */
     public String basePathRest() {
-        return urlBuilder.rest("/");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ----------------------------------------------------------------------- PURE JERSEY API
-
     /**
      * Create a jersey {@link WebTarget} for a path, relative to application root (e.g.
      * "http://localhost:8080/" + provided path)".
@@ -278,10 +269,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      */
     @Override
     public WebTarget target(final String path, final Object... args) {
-        if (isHttp(path)) {
-            return getClient().target(String.format(path, args));
-        }
-        return super.target(path, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,7 +306,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @see #appClient()
      */
     public WebTarget targetApp(final String path, final Object... args) {
-        return target(urlBuilder.app(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,7 +330,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @see #adminClient()
      */
     public WebTarget targetAdmin(final String path, final Object... args) {
-        return target(urlBuilder.admin(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,11 +354,10 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @see #restClient()
      */
     public WebTarget targetRest(final String path, final Object... args) {
-        return target(urlBuilder.rest(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------------------ CLIENTS
-
     /**
      * Construct a rest client. Client would be configured with the current rest path root
      * (@link {@link #basePathRest()}), so requests would need to use only relative paths.
@@ -382,8 +369,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @return rest client
      */
     public TestClient<?> restClient() {
-        // client INHERITS support defaults
-        return new TestClient<>(injectorProvider, () -> getClient().target(basePathRest()), defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,10 +388,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      */
     @Override
     public <K> ResourceClient<K> restClient(final Class<K> resource) {
-        final String target = UriBuilder.newInstance().path(resource).toTemplate();
-        // client INHERITS support defaults
-        return new ResourceClient<>(injectorProvider,
-                () -> getClient().target(basePathRest()).path(target), defaults, resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -421,8 +404,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @return app client
      */
     public TestClient<?> appClient() {
-        // client INHERITS support defaults
-        return new TestClient<>(injectorProvider, () -> getClient().target(basePathApp()), defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,8 +416,7 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @return admin client
      */
     public TestClient<?> adminClient() {
-        // client INHERITS support defaults
-        return new TestClient<>(injectorProvider, () -> getClient().target(basePathAdmin()), defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -450,24 +431,17 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
      * @return client for the given external url
      */
     public TestClient<?> externalClient(final String url, final Object... args) {
-        checkHttp(url);
-        // custom external client - no defaults inherited (on injector - registered converters useless)
-        return new TestClient<>(null, () -> getClient().target(String.format(url, args)), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws Exception {
-        synchronized (this) {
-            if (client != null) {
-                client.close();
-                client = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected WebTarget getRoot() {
-        return getClient().target(basePathRoot());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isHttp(final String path) {
@@ -475,7 +449,6 @@ public class ClientSupport extends TestClient<ClientSupport> implements AutoClos
     }
 
     private void checkHttp(final String host) {
-        Preconditions.checkState(isHttp(host),
-                "Host must include target server protocol and the host name (like http://myhost.com)");
+        Preconditions.checkState(isHttp(host), "Host must include target server protocol and the host name (like http://myhost.com)");
     }
 }

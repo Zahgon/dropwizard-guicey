@@ -14,7 +14,6 @@ import ru.vyarus.dropwizard.guice.test.util.ConfigOverrideExtensionValue;
 import ru.vyarus.dropwizard.guice.test.util.ConfigOverrideUtils;
 import ru.vyarus.dropwizard.guice.test.util.ConfigOverrideValue;
 import ru.vyarus.dropwizard.guice.test.util.ConfigurablePrefix;
-
 import java.util.Collections;
 import java.util.function.Supplier;
 
@@ -30,9 +29,7 @@ import java.util.function.Supplier;
  * @author Vyacheslav Rusakov
  * @since 12.05.2022
  */
-public abstract class ExtensionBuilder<K extends Configuration,
-        T extends ExtensionBuilder<K, T, C>,
-        C extends ExtensionConfig> {
+public abstract class ExtensionBuilder<K extends Configuration, T extends ExtensionBuilder<K, T, C>, C extends ExtensionConfig> {
 
     /**
      * Configuration instance.
@@ -56,12 +53,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T with(final ThrowingConsumer<T> action) {
-        try {
-            action.accept(self());
-        } catch (Throwable e) {
-            throw new IllegalStateException("Test configuration failed", e);
-        }
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,9 +65,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T config(final ThrowingSupplier<K> configProvider) {
-        Preconditions.checkState(cfg.confInstance == null, "Manual configuration instance already set");
-        cfg.confInstance = configProvider;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,8 +82,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @see #configModifiers(ru.vyarus.dropwizard.guice.test.util.ConfigModifier[])
      */
     public T configOverrides(final String... values) {
-        cfg.configOverrides = ConfigOverrideUtils.mergeRaw(cfg.configOverrides, values);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,8 +105,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      */
     @SafeVarargs
     public final <K extends ConfigOverride & ConfigurablePrefix> T configOverrides(final K... values) {
-        Collections.addAll(cfg.configOverrideObjects, values);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,8 +119,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T configOverride(final String key, final String value) {
-        configOverrides(key + ":" + value);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,8 +135,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @see #configModifiers(ru.vyarus.dropwizard.guice.test.util.ConfigModifier[])
      */
     public T configOverride(final String key, final Supplier<String> supplier) {
-        configOverrides(new ConfigOverrideValue(key, supplier));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +149,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @see #configModifiers(ru.vyarus.dropwizard.guice.test.util.ConfigModifier[])
      */
     public T configOverrideByExtension(final ExtensionContext.Namespace namespace, final String key) {
-        return configOverrideByExtension(namespace, key, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,11 +178,8 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      * @see #configModifiers(ru.vyarus.dropwizard.guice.test.util.ConfigModifier[])
      */
-    public T configOverrideByExtension(final ExtensionContext.Namespace namespace,
-                                       final String storageKey,
-                                       final String configPath) {
-        configOverrides(new ConfigOverrideExtensionValue(namespace, storageKey, configPath));
-        return self();
+    public T configOverrideByExtension(final ExtensionContext.Namespace namespace, final String storageKey, final String configPath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,8 +197,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      */
     @SafeVarargs
     public final T hooks(final Class<? extends GuiceyConfigurationHook>... hooks) {
-        cfg.hookClasses(hooks);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,8 +218,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T hooks(final GuiceyConfigurationHook... hooks) {
-        cfg.hookInstances(hooks);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,10 +237,9 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     @SafeVarargs
-    // generic required for cases when the configuration type is not provided (env. setup object)
-    public final <P extends K> T configModifiers(final ConfigModifier<P>... modifiers) {
-        cfg.configModifierInstances(modifiers);
-        return self();
+    public final <// generic required for cases when the configuration type is not provided (env. setup object)
+    P extends K> T configModifiers(final ConfigModifier<P>... modifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,8 +257,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      */
     @SafeVarargs
     public final T configModifiers(final Class<? extends ConfigModifier<? extends Configuration>>... modifiers) {
-        cfg.configModifierClasses(modifiers);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,8 +269,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T injectOnce() {
-        cfg.injectOnce = true;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,8 +294,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T debug() {
-        cfg.tracker.debug = true;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,8 +313,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T reuseApplication() {
-        cfg.reuseApp = true;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,8 +332,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T disableDefaultExtensions() {
-        cfg.defaultExtensionsEnabled = false;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,8 +342,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T clientFactory(final TestClientFactory factory) {
-        cfg.clientFactory = factory;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,7 +357,7 @@ public abstract class ExtensionBuilder<K extends Configuration,
      * @return builder instance for chained calls
      */
     public T apacheClient() {
-        return clientFactory(new ApacheTestClientFactory());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")

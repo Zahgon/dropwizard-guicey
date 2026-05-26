@@ -8,6 +8,7 @@ import ru.vyarus.guicey.gsp.views.template.TemplateView;
  * @since 23.10.2019
  */
 public class PersonView extends TemplateView {
+
     private final Person person;
 
     public PersonView(Person person) {
@@ -16,6 +17,6 @@ public class PersonView extends TemplateView {
     }
 
     public Person getPerson() {
-        return person;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

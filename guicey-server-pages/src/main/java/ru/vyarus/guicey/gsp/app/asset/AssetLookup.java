@@ -3,14 +3,12 @@ package ru.vyarus.guicey.gsp.app.asset;
 import com.google.common.base.CharMatcher;
 import com.google.common.collect.Multimap;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
-
 import java.io.Serializable;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.PathUtils.SLASH;
 
 /**
@@ -45,10 +43,12 @@ public class AssetLookup implements Serializable {
      * Primary location is important because assets servlet by default will compute path relative to it.
      */
     private final String primaryLocation;
+
     /**
      * Mapping of url to classpath package (implicitly sorted by keys).
      */
     private final Multimap<String, String> locations;
+
     /**
      * Mapping of package to class loader (implicitly sorted by keys).
      */
@@ -61,9 +61,7 @@ public class AssetLookup implements Serializable {
      * @param locations       other locations
      * @param loaders         asset loaders
      */
-    public AssetLookup(final String primaryLocation,
-                       final Multimap<String, String> locations,
-                       final Multimap<String, ClassLoader> loaders) {
+    public AssetLookup(final String primaryLocation, final Multimap<String, String> locations, final Multimap<String, ClassLoader> loaders) {
         // primary location without leading slash!
         this.primaryLocation = primaryLocation;
         // assume immutable map, properly built: keys sorted from longest to smaller (root locations last),
@@ -78,15 +76,14 @@ public class AssetLookup implements Serializable {
      * @return main application assets classpath path
      */
     public String getPrimaryLocation() {
-        return primaryLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return assets mapping paths
      */
     public Multimap<String, String> getLocations() {
-        // immutable
-        return locations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,8 +93,7 @@ public class AssetLookup implements Serializable {
      * @return classpath paths mapping to class loaders
      */
     public Multimap<String, ClassLoader> getLoaders() {
-        // immutable
-        return loaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,14 +108,7 @@ public class AssetLookup implements Serializable {
      * @return relative path (without primary location part if detected)
      */
     public String getRelativePath(final String path) {
-        String relativePath = CharMatcher.is('/').trimLeadingFrom(path);
-        if (path.startsWith(primaryLocation)) {
-            relativePath = path.substring(primaryLocation.length());
-        } else if (relativePath.length() == primaryLocation.length() - 1 && primaryLocation.startsWith(relativePath)) {
-            // provided path is primary path without trailing slash
-            relativePath = "";
-        }
-        return relativePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,8 +125,7 @@ public class AssetLookup implements Serializable {
      * @return matched asset or null if not found
      */
     public URL lookupUrl(final String url) {
-        final AssetLocation res = lookup(url);
-        return res == null ? null : res.getUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,8 +141,7 @@ public class AssetLookup implements Serializable {
      * @return matched absolute classpath path or null if not found
      */
     public String lookupPath(final String url) {
-        final AssetLocation res = lookup(url);
-        return res == null ? null : res.getPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,34 +157,7 @@ public class AssetLookup implements Serializable {
      * @return found resource or null
      */
     public URL load(final String assetPath) {
-        URL res;
-
-        // first, assume absolute path search (assumed to be already resolved to correct absolute classpath path)
-        // path above may not be prefixed with slash as, even absolute path must be normally searched without it
-        // so do more universal (forgiving) logic to reduce errors
-        final String path = CharMatcher.is('/').trimLeadingFrom(assetPath);
-        AssetLocation location = null;
-        // this might not be semantically correct in very complex mapping cases
-        for (ClassLoader loader : getMatchingLoaders(path)) {
-            location = find(path, loader);
-            if (location != null) {
-                break;
-            }
-        }
-        // look context class loader just in case
-        final ClassLoader contextLoader = Thread.currentThread().getContextClassLoader();
-        if (location == null && contextLoader != null) {
-            // an additional try with context loader
-            location = find(path, contextLoader);
-        }
-        res = location == null ? null : location.getUrl();
-
-        // relative search under all registered locations if absolute search failed
-        // only to catch some not quite correct usage scenarios
-        if (res == null && !assetPath.startsWith(SLASH)) {
-            res = lookupUrl(assetPath);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,26 +173,7 @@ public class AssetLookup implements Serializable {
      * @return matched location or null if not found
      */
     public AssetLocation lookup(final String path) {
-        final String relativePath = getRelativePath(path);
-        AssetLocation res = null;
-        final String assetPath = CharMatcher.is('/').trimLeadingFrom(relativePath);
-        for (String subUrl : locations.keySet()) {
-            if (assetPath.startsWith(subUrl)) {
-                // root locations path will go last and will be ''
-                final String targetPath = subUrl.length() > 0 ? assetPath.substring(subUrl.length()) : assetPath;
-                for (String pkg : locations.get(subUrl)) {
-                    // class loaders registered by root package so we can get all registered by the known root package
-                    res = find(pkg + targetPath, loaders.get(pkg));
-                    if (res != null) {
-                        break;
-                    }
-                }
-                if (res != null) {
-                    break;
-                }
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,18 +183,7 @@ public class AssetLookup implements Serializable {
      * @return matching classpath locations (where resource may be found)
      */
     public List<String> getMatchingLocations(final String url) {
-        final List<String> matches = new ArrayList<>();
-        final String relativePath = getRelativePath(url);
-        final String assetPath = CharMatcher.is('/').trimLeadingFrom(relativePath);
-        for (String subUrl : locations.keySet()) {
-            if (assetPath.startsWith(subUrl)) {
-                for (String loc : locations.get(subUrl)) {
-                    // prefix with folder for better understanding context
-                    matches.add(PathUtils.trimSlashes(subUrl + loc).replace("/", "."));
-                }
-            }
-        }
-        return matches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,15 +198,7 @@ public class AssetLookup implements Serializable {
      * @return set (to avoid default classloader duplicates) of custom class loaders
      */
     public Set<ClassLoader> getMatchingLoaders(final String assetPath) {
-        // important to cut off leading slash
-        final String path = CharMatcher.is('/').trimLeadingFrom(assetPath);
-        final Set<ClassLoader> res = new LinkedHashSet<>();
-        for (String prefix : loaders.keySet()) {
-            if (path.startsWith(prefix)) {
-                res.addAll(loaders.get(prefix));
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AssetLocation find(final String path, final Iterable<ClassLoader> loaders) {
@@ -300,8 +222,11 @@ public class AssetLookup implements Serializable {
      * found). Object used to cover various situations: only target classpath path required or file itself.
      */
     public static class AssetLocation {
+
         private final String path;
+
         private final ClassLoader loader;
+
         private final URL url;
 
         /**
@@ -322,21 +247,21 @@ public class AssetLookup implements Serializable {
          * @return absolute asset classpath path
          */
         public String getPath() {
-            return path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return class loader containing asset
          */
         public ClassLoader getLoader() {
-            return loader;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return url to asset file
          */
         public URL getUrl() {
-            return url;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

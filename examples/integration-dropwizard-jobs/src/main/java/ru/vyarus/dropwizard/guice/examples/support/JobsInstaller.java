@@ -24,30 +24,28 @@ public class JobsInstaller implements FeatureInstaller, BindingInstaller {
 
     @Override
     public boolean matches(Class<?> type) {
-        return FeatureUtils.is(type, Job.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public void bind(Binder binder, Class<?> type, boolean lazy) {
-        Preconditions.checkArgument(!lazy, "Job bean can't be lazy: %s", type.getName());
-        registerJob(binder, (Class<? extends Job>) type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> void manualBinding(Binder binder, Class<T> type, Binding<T> binding) {
-        registerJob(binder, (Class<? extends Job>) type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void registerJob(final Binder binder, final Class<? extends Job> type) {
         Multibinder.newSetBinder(binder, Job.class).addBinding().to(type);
-
         // here we can also look for class annotations and show more info in console
         // (omitted for simplicity)
         reporter.line("(%s)", type.getName());

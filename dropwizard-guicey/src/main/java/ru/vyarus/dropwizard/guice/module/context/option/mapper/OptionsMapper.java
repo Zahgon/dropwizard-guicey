@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.module.context.option.mapper;
 
 import org.apache.commons.lang3.StringUtils;
 import ru.vyarus.dropwizard.guice.module.context.option.Option;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -59,9 +58,10 @@ public class OptionsMapper {
     private static final String PROP_PREFIX = "prop: ";
 
     private final Map<Enum<? extends Option>, Object> options = new HashMap<>();
-    private final Set<String> mappedProps = new HashSet<>();
-    private boolean print;
 
+    private final Set<String> mappedProps = new HashSet<>();
+
+    private boolean print;
 
     /**
      * Enable assignment logging (to system out, as loggers are not yet initialized).
@@ -69,8 +69,7 @@ public class OptionsMapper {
      * @return mapper instance for chained calls
      */
     public OptionsMapper printMappings() {
-        print = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +78,7 @@ public class OptionsMapper {
      * @return mapper instance for chained calls
      */
     public OptionsMapper props() {
-        return props("option.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,16 +96,7 @@ public class OptionsMapper {
      * @return mapper instance for chained calls
      */
     public <T extends Enum<? extends Option> & Option> OptionsMapper props(final String prefix) {
-        for (Object key : System.getProperties().keySet()) {
-            final String name = (String) key;
-            // don't look for directly mapped properties
-            if (!mappedProps.contains(name) && name.startsWith(prefix)) {
-                final String optionName = name.substring(prefix.length());
-                final T option = OptionParser.recognizeOption(optionName);
-                register(PROP_PREFIX + name, option, System.getProperty(name), null);
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +108,7 @@ public class OptionsMapper {
      * @return mapper instance for chained calls
      */
     public <T extends Enum<? extends Option> & Option> OptionsMapper prop(final String name, final T option) {
-        return prop(name, option, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,11 +124,8 @@ public class OptionsMapper {
      * @param <V>       value type
      * @return mapper instance for chained calls
      */
-    public <V, T extends Enum<? extends Option> & Option> OptionsMapper prop(final String name, final T option,
-                                                           final Function<String, V> converter) {
-        mappedProps.add(name);
-        register(PROP_PREFIX + name, option, System.getProperty(name), converter);
-        return this;
+    public <V, T extends Enum<? extends Option> & Option> OptionsMapper prop(final String name, final T option, final Function<String, V> converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +137,7 @@ public class OptionsMapper {
      * @return mapper instance for chained calls
      */
     public <T extends Enum<? extends Option> & Option> OptionsMapper env(final String name, final T option) {
-        return env(name, option, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,10 +150,8 @@ public class OptionsMapper {
      * @param <T>       helper option type
      * @return mapper instance for chained calls
      */
-    public <V, T extends Enum<? extends Option> & Option> OptionsMapper env(final String name, final T option,
-                                                          final Function<String, V> converter) {
-        register("env: " + name, option, System.getenv(name), converter);
-        return this;
+    public <V, T extends Enum<? extends Option> & Option> OptionsMapper env(final String name, final T option, final Function<String, V> converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +164,7 @@ public class OptionsMapper {
      * @return mapper instance for chained calls
      */
     public <V, T extends Enum<? extends Option> & Option> OptionsMapper string(final T option, final String value) {
-        return string(option, value, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,30 +177,23 @@ public class OptionsMapper {
      * @param <T>       helper option type
      * @return mapper instance for chained calls
      */
-    public <V, T extends Enum<? extends Option> & Option> OptionsMapper string(final T option, final String value,
-                                                             final Function<String, V> converter) {
-        register("", option, value, converter);
-        return this;
+    public <V, T extends Enum<? extends Option> & Option> OptionsMapper string(final T option, final String value, final Function<String, V> converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return map of resolved options
      */
     public Map<Enum<? extends Option>, Object> map() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.SystemPrintln")
-    private <T extends Enum<? extends Option> & Option> void register(final String source,
-                                                                      final T option,
-                                                                      final String value,
-                                                                      final Function<String, ?> converter) {
+    private <T extends Enum<? extends Option> & Option> void register(final String source, final T option, final String value, final Function<String, ?> converter) {
         if (StringUtils.isNotBlank(value)) {
-            options.put(option, converter == null ? OptionParser.parseValue(option, value)
-                    : converter.apply(value));
+            options.put(option, converter == null ? OptionParser.parseValue(option, value) : converter.apply(value));
             if (print) {
-                System.out.printf("\t%-25s  %s.%s = %s",
-                        source, option.getDeclaringClass().getSimpleName(), option.name(), value).println();
+                System.out.printf("\t%-25s  %s.%s = %s", source, option.getDeclaringClass().getSimpleName(), option.name(), value).println();
             }
         }
     }

@@ -1,10 +1,8 @@
 package ru.vyarus.dropwizard.guice.debug.report.guice.model;
 
-
 import com.google.common.base.Preconditions;
 import com.google.inject.Key;
 import ru.vyarus.dropwizard.guice.debug.report.guice.util.GuiceModelUtils;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,19 +17,29 @@ import java.util.Objects;
 public class BindingDeclaration {
 
     private final DeclarationType type;
+
     // not Element because extensions (servlets, multibindings) use different declaration types
     private final Object element;
+
     private Key key;
+
     private Key target;
+
     private String providedBy;
+
     // for scope bindings only scope set
     private Class<? extends Annotation> scope;
+
     private String source;
+
     private int sourceLine;
+
     // type listener, provision listener or aop interceptors declaration bindings (no other keys)
     // for other bindings contains strings with additional data (e.g. pattern for filters)
     private List<?> special;
+
     private final List<String> markers = new ArrayList<>();
+
     private String module;
 
     /**
@@ -41,9 +49,7 @@ public class BindingDeclaration {
      * @param element binding element
      */
     public BindingDeclaration(final DeclarationType type, final Object element) {
-        Preconditions.checkState(type.getType().isAssignableFrom(element.getClass()),
-                "%s requires %s, but %s binding provided", type.name(),
-                type.getType().getSimpleName(), element.getClass().getSimpleName());
+        Preconditions.checkState(type.getType().isAssignableFrom(element.getClass()), "%s requires %s, but %s binding provided", type.name(), type.getType().getSimpleName(), element.getClass().getSimpleName());
         this.type = type;
         this.element = element;
     }
@@ -52,98 +58,98 @@ public class BindingDeclaration {
      * @return binding type
      */
     public DeclarationType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return binding element
      */
     public Object getElement() {
-        return element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return binding key
      */
     public Key getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param key binding key
      */
     public void setKey(final Key key) {
-        this.key = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return target key for linked bindings or null
      */
     public Key getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param target target key
      */
     public void setTarget(final Key target) {
-        this.target = target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return provider key (render) or another provider identity, otherwise null
      */
     public String getProvidedBy() {
-        return providedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param providedBy rendered provider key or another provider identity
      */
     public void setProvidedBy(final String providedBy) {
-        this.providedBy = providedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return binding scope
      */
     public Class<? extends Annotation> getScope() {
-        return scope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param scope binding scope
      */
     public void setScope(final Class<? extends Annotation> scope) {
-        this.scope = scope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return binding declaration source
      */
     public String getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param source binding declaration source
      */
     public void setSource(final String source) {
-        this.source = source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return binding declaration source line
      */
     public int getSourceLine() {
-        return sourceLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param sourceLine binding declaration source line
      */
     public void setSourceLine(final int sourceLine) {
-        this.sourceLine = sourceLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,53 +157,49 @@ public class BindingDeclaration {
      * etc.)
      */
     public List<?> getSpecial() {
-        return special;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param special special binding data
      */
     public void setSpecial(final List<?> special) {
-        this.special = special;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return binding markers (OVERRIDE, OVERRIDDEN, EXTENSION, REMOVED)
      */
     public List<String> getMarkers() {
-        return markers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return module name
      */
     public String getModule() {
-        return module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param module module name
      */
     public void setModule(final String module) {
-        this.module = module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        String res = type.name().toLowerCase() + " " + GuiceModelUtils.renderKey(key);
-        if (module != null) {
-            res += " (from module " + module + ")";
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object o) {
-        return o instanceof BindingDeclaration && Objects.equals(element, ((BindingDeclaration) o).getElement());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return element.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

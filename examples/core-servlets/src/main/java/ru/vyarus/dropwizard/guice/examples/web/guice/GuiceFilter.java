@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.web.guice;
 
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.servlet.FilterChain;
@@ -23,7 +22,6 @@ public class GuiceFilter extends HttpFilter {
 
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws IOException, ServletException {
-        res.getWriter().write(service.filterPart() + " guice ");
-        chain.doFilter(req, res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

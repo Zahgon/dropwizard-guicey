@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.examples;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.dropwizard.jobs.JobConfiguration;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -16,6 +15,6 @@ public class JobsAppConfiguration extends JobConfiguration {
     private Map<String, String> quartz = new HashMap<>();
 
     public Map<String, String> getQuartzConfiguration() {
-        return quartz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

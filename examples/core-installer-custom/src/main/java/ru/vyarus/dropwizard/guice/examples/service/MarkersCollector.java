@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.service;
 
 import ru.vyarus.dropwizard.guice.examples.installer.Marker;
-
 import jakarta.inject.Singleton;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,10 +15,10 @@ public class MarkersCollector {
     private final List<Marker> markers = new ArrayList<>();
 
     public void register(Marker marker) {
-        markers.add(marker);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Marker> getMarkers() {
-        return markers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

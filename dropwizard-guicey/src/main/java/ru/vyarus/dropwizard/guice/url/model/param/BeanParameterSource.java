@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.url.model.param;
 
 import org.glassfish.jersey.model.Parameter;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
@@ -15,6 +14,7 @@ import java.lang.reflect.Method;
 public class BeanParameterSource extends ParameterSource {
 
     private final Class<?> beanClass;
+
     private final Field field;
 
     /**
@@ -28,9 +28,7 @@ public class BeanParameterSource extends ParameterSource {
      * @param beanClass        bean param class
      * @param field            parameter field
      */
-    public BeanParameterSource(final Parameter parameter, final Object value, final Class<?> resource,
-                               final Method method, final int argumentPosition,
-                               final Class<?> beanClass, final Field field) {
+    public BeanParameterSource(final Parameter parameter, final Object value, final Class<?> resource, final Method method, final int argumentPosition, final Class<?> beanClass, final Field field) {
         super(parameter, value, resource, method, argumentPosition);
         // class could be resolved from method, but it could be generic so rely on BeanParam type recognition
         this.beanClass = beanClass;
@@ -41,13 +39,13 @@ public class BeanParameterSource extends ParameterSource {
      * @return bean param class
      */
     public Class<?> getBeanClass() {
-        return beanClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return target field inside bean param object
      */
     public Field getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

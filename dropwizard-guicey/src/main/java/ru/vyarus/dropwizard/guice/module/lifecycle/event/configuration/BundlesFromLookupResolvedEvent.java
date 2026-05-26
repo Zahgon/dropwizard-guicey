@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.ConfigurationPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -26,8 +25,7 @@ public class BundlesFromLookupResolvedEvent extends ConfigurationPhaseEvent {
      * @param context event context
      * @param bundles guicey bundles
      */
-    public BundlesFromLookupResolvedEvent(final EventsContext context,
-                                          final List<GuiceyBundle> bundles) {
+    public BundlesFromLookupResolvedEvent(final EventsContext context, final List<GuiceyBundle> bundles) {
         super(GuiceyLifecycle.BundlesFromLookupResolved, context);
         this.bundles = bundles;
     }
@@ -36,6 +34,6 @@ public class BundlesFromLookupResolvedEvent extends ConfigurationPhaseEvent {
      * @return list of bundles found on lookup
      */
     public List<GuiceyBundle> getBundles() {
-        return bundles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

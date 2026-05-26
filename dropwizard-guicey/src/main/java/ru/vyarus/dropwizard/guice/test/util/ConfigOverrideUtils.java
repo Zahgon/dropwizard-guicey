@@ -11,7 +11,6 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.InstanceUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
-
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,15 +41,7 @@ public final class ConfigOverrideUtils {
      * @return unique properties prefix to use for this test
      */
     public static String createPrefix(final ExtensionContext context) {
-        // extension per-method support
-        final Optional<Method> method = context.getTestMethod();
-        String prefix = method.map(Method::getName)
-                .orElseGet(() -> RenderUtils.getClassName(context.getRequiredTestClass()));
-        // nested tests support
-        if (context.getParent().isPresent() && context.getParent().get().getTestClass().isPresent()) {
-            prefix = createPrefix(context.getParent().get()) + "." + prefix;
-        }
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,19 +50,7 @@ public final class ConfigOverrideUtils {
      * @return parsed configuration override objects
      */
     public static ConfigOverride[] convert(final String prefix, final String... props) {
-        ConfigOverride[] overrides = null;
-        if (props != null && props.length > 0) {
-            overrides = new ConfigOverride[props.length];
-            int i = 0;
-            for (String value : props) {
-                final int idx = value.indexOf(':');
-                Preconditions.checkState(idx > 0,
-                        "Incorrect configuration override declaration: must be 'key: value', but found '%s'", value);
-                overrides[i++] = ConfigOverride
-                        .config(prefix, value.substring(0, idx).trim(), value.substring(idx + 1).trim());
-            }
-        }
-        return overrides;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,16 +62,7 @@ public final class ConfigOverrideUtils {
      */
     @SuppressWarnings("checkstyle:ReturnCount")
     public static String[] mergeRaw(final String[] base, final String... addition) {
-        if (addition == null || addition.length == 0) {
-            return base;
-        }
-        if (base == null || base.length == 0) {
-            return addition;
-        }
-        final String[] res = new String[base.length + addition.length];
-        System.arraycopy(base, 0, res, 0, base.length);
-        System.arraycopy(addition, 0, res, base.length, addition.length);
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,16 +74,7 @@ public final class ConfigOverrideUtils {
      */
     @SuppressWarnings("checkstyle:ReturnCount")
     public static ConfigOverride[] merge(final ConfigOverride[] base, final ConfigOverride... addition) {
-        if (addition == null || addition.length == 0) {
-            return base;
-        }
-        if (base == null) {
-            return addition;
-        }
-        final ConfigOverride[] res = new ConfigOverride[base.length + addition.length];
-        System.arraycopy(base, 0, res, 0, base.length);
-        System.arraycopy(addition, 0, res, base.length, addition.length);
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,18 +85,8 @@ public final class ConfigOverrideUtils {
      * @param <T>    composite helper type
      * @return array of processed objects or null if nothing registered
      */
-    public static <T extends ConfigOverride & ConfigurablePrefix> ConfigOverride[] prepareOverrides(
-            final String prefix, final List<T> values) {
-        ConfigOverride[] res = null;
-        if (!values.isEmpty()) {
-            res = new ConfigOverride[values.size()];
-            int i = 0;
-            for (T value : values) {
-                value.setPrefix(prefix);
-                res[i++] = value;
-            }
-        }
-        return res;
+    public static <T extends ConfigOverride & ConfigurablePrefix> ConfigOverride[] prepareOverrides(final String prefix, final List<T> values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,16 +96,8 @@ public final class ConfigOverrideUtils {
      * @param context   extension contest to resolve storage from
      * @return same array
      */
-    public static ConfigOverride[] prepareExtensionOverrides(final ConfigOverride[] overrides,
-                                                             final ExtensionContext context) {
-        if (overrides != null) {
-            for (ConfigOverride override : overrides) {
-                if (override instanceof ConfigOverrideExtensionValue) {
-                    ((ConfigOverrideExtensionValue) override).resolveValue(context);
-                }
-            }
-        }
-        return overrides;
+    public static ConfigOverride[] prepareExtensionOverrides(final ConfigOverride[] overrides, final ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,11 +107,7 @@ public final class ConfigOverrideUtils {
      * @return formatted rest mapping (for using in configuration)
      */
     public static String formatRestMapping(final String restMapping) {
-        String mapping = PathUtils.leadingSlash(restMapping);
-        if (!mapping.endsWith(STAR)) {
-            mapping = PathUtils.trailingSlash(mapping) + STAR;
-        }
-        return mapping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,8 +119,7 @@ public final class ConfigOverrideUtils {
      * @return config override object
      */
     public static ConfigOverride overrideRestMapping(@Nullable final String prefix, final String restMapping) {
-        return ConfigOverride.config(prefix == null ? "dw." : prefix,
-                "server.rootPath", formatRestMapping(restMapping));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,18 +131,8 @@ public final class ConfigOverrideUtils {
      */
     @SafeVarargs
     @SuppressWarnings("unchecked")
-    public static <C extends Configuration> List<ConfigModifier<C>> createModifiers(
-            final Class<? extends ConfigModifier<?>>... modifiers) {
-        final List<ConfigModifier<C>> res = new ArrayList<>();
-        for (Class<? extends ConfigModifier<?>> modifier : modifiers) {
-            try {
-                res.add((ConfigModifier<C>) InstanceUtils.create(modifier));
-            } catch (Exception e) {
-                throw new IllegalStateException("Failed to instantiate configuration modifier: "
-                        + modifier.getSimpleName(), e);
-            }
-        }
-        return res;
+    public static <C extends Configuration> List<ConfigModifier<C>> createModifiers(final Class<? extends ConfigModifier<?>>... modifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,16 +144,8 @@ public final class ConfigOverrideUtils {
      * @throws java.lang.IllegalStateException if modifier fails to execute
      */
     @SuppressWarnings("unchecked")
-    public static <C extends Configuration> void runModifiers(
-            final C configuration, final List<ConfigModifier<C>> modifiers) {
-        for (final ConfigModifier modifier : modifiers) {
-            try {
-                modifier.modify(configuration);
-            } catch (Exception e) {
-                throw new IllegalStateException("Configuration modification failed for "
-                        + modifier.getClass().getName(), e);
-            }
-        }
+    public static <C extends Configuration> void runModifiers(final C configuration, final List<ConfigModifier<C>> modifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,10 +155,7 @@ public final class ConfigOverrideUtils {
      * @param <C>       configuration type (required to align input)
      * @return server command function with configuration modifiers support.
      */
-    public static <C extends Configuration> Function<Application<C>, Command> buildCommandFactory(
-            final List<ConfigModifier<C>> modifiers) {
-        return modifiers.isEmpty()
-                ? ServerCommand::new
-                : application -> new ConfigModifierServerCommand<>(application, modifiers);
+    public static <C extends Configuration> Function<Application<C>, Command> buildCommandFactory(final List<ConfigModifier<C>> modifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

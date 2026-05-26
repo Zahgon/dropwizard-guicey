@@ -10,7 +10,9 @@ import java.util.function.Supplier;
  * @since 03.10.2025
  */
 public class SourceAwareValue<V> implements Supplier<V> {
+
     private final Supplier<V> supplier;
+
     private final String source;
 
     /**
@@ -26,18 +28,18 @@ public class SourceAwareValue<V> implements Supplier<V> {
 
     @Override
     public V get() {
-        return supplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return registration source (for debug output)
      */
     public String getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Value from " + source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

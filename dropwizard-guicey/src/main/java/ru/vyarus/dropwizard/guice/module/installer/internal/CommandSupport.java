@@ -16,14 +16,12 @@ import ru.vyarus.dropwizard.guice.module.installer.scanner.ClassVisitor;
 import ru.vyarus.dropwizard.guice.module.installer.scanner.ClasspathScanner;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.InstanceUtils;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.CommandTime;
 
 /**
@@ -33,6 +31,7 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.CommandTime;
  * @since 01.09.2014
  */
 public final class CommandSupport {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(CommandSupport.class);
 
     private CommandSupport() {
@@ -48,14 +47,8 @@ public final class CommandSupport {
      * @param context   configuration context
      * @return list of installed commands
      */
-    public static List<Command> registerCommands(final Bootstrap bootstrap, final ClasspathScanner scanner,
-                                                 final ConfigurationContext context) {
-        final StatTimer timer = context.stat().timer(CommandTime);
-        final CommandClassVisitor visitor = new CommandClassVisitor(bootstrap, context.stat());
-        scanner.scan(visitor);
-        context.registerCommands(visitor.getCommands());
-        timer.stop();
-        return visitor.getCommandList();
+    public static List<Command> registerCommands(final Bootstrap bootstrap, final ClasspathScanner scanner, final ConfigurationContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,17 +60,8 @@ public final class CommandSupport {
      * @param injector guice injector object
      * @param tracker stats tracker
      */
-    public static void initCommands(final List<Command> commands, final Injector injector,
-                                    final StatsTracker tracker) {
-        if (commands != null) {
-            for (Command cmd : commands) {
-                if (cmd instanceof EnvironmentCommand) {
-                    final Stopwatch timer = tracker.detailTimer(DetailStat.Command, cmd.getClass());
-                    injector.injectMembers(cmd);
-                    timer.stop();
-                }
-            }
-        }
+    public static void initCommands(final List<Command> commands, final Injector injector, final StatsTracker tracker) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,10 +70,14 @@ public final class CommandSupport {
      * using constructor with {@link io.dropwizard.core.Application} argument.
      */
     private static class CommandClassVisitor implements ClassVisitor {
+
         private final Bootstrap bootstrap;
+
         private final StatsTracker stats;
+
         // sort commands to unify order on different environments
         private final Set<Class<Command>> commands = new TreeSet<>(Comparator.comparing(Class::getName));
+
         private final List<Command> commandList = new ArrayList<>();
 
         CommandClassVisitor(final Bootstrap bootstrap, final StatsTracker stats) {
@@ -100,39 +88,21 @@ public final class CommandSupport {
         @Override
         @SuppressWarnings("unchecked")
         public void visit(final Class<?> type) {
-            if (FeatureUtils.is(type, Command.class)) {
-                try {
-                    final Command cmd;
-                    final Stopwatch timer = stats.detailTimer(DetailStat.Command, type);
-                    if (EnvironmentCommand.class.isAssignableFrom(type)) {
-                        cmd = (Command) InstanceUtils.create(type, Application.class, bootstrap.getApplication());
-                    } else {
-                        cmd = (Command) InstanceUtils.create(type);
-                    }
-                    timer.stop();
-                    commands.add((Class<Command>) type);
-                    commandList.add(cmd);
-                    bootstrap.addCommand(cmd);
-                    LOGGER.debug("Command registered: {}", type.getSimpleName());
-                } catch (Exception e) {
-                    throw new IllegalStateException("Failed to instantiate command: "
-                            + type.getSimpleName(), e);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return list of installed commands or empty list
          */
         public List<Class<Command>> getCommands() {
-            return commands.isEmpty() ? Collections.emptyList() : new ArrayList<>(commands);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return list of registered command instances
          */
         public List<Command> getCommandList() {
-            return commandList;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -27,7 +27,6 @@ import ru.vyarus.dropwizard.guice.test.util.ConfigModifier;
 import ru.vyarus.dropwizard.guice.test.util.ConfigOverrideUtils;
 import ru.vyarus.dropwizard.guice.test.util.io.EchoStream;
 import ru.vyarus.dropwizard.guice.test.util.io.SystemInMock;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -74,34 +73,40 @@ import java.util.function.Consumer;
  * @author Vyacheslav Rusakov
  * @since 20.11.2023
  */
-@SuppressWarnings({"PMD.ExcessiveImports", "checkstyle:ClassFanOutComplexity",
-        "checkstyle:ClassDataAbstractionCoupling"})
+@SuppressWarnings({ "PMD.ExcessiveImports", "checkstyle:ClassFanOutComplexity", "checkstyle:ClassDataAbstractionCoupling" })
 public class CommandTestSupport<C extends Configuration> {
 
     private static final PrintStream SYS_OUT = System.out;
+
     private static final PrintStream SYS_ERR = System.err;
+
     private static final InputStream SYS_IN = System.in;
 
     /**
      * Application class.
      */
     protected final Class<? extends Application<C>> applicationClass;
+
     /**
      * Configuration file path.
      */
     protected final String configPath;
+
     /**
      * Configuration source provider.
      */
     protected final ConfigurationSourceProvider configSourceProvider;
+
     /**
      * Configuration overrides.
      */
     protected final Set<ConfigOverride> configOverrides;
+
     /**
      * Configuration modifiers.
      */
     protected final List<ConfigModifier<C>> modifiers = new ArrayList<>();
+
     /**
      * Configuration overrides prefix.
      */
@@ -113,22 +118,27 @@ public class CommandTestSupport<C extends Configuration> {
      * Needed because state of {@link #configuration} changes during lifecycle.
      */
     protected final boolean explicitConfig;
+
     /**
      * Configuration instance (used instead of file).
      */
     protected C configuration;
+
     /**
      * Environment instance.
      */
     protected Environment environment;
+
     /**
      * Injector instance.
      */
     protected Injector injector;
+
     /**
      * Application instance.
      */
     protected Application<C> application;
+
     /**
      * Bootstrap instance.
      */
@@ -136,9 +146,12 @@ public class CommandTestSupport<C extends Configuration> {
 
     // print all output to real console (to track execution and visually see hangs)
     private final EchoStream stdOut = new EchoStream(SYS_OUT);
+
     // err stream is merged in output and collected separately, just in case
     private final EchoStream stdErr = new EchoStream(stdOut);
+
     private final SystemInMock stdIn = new SystemInMock();
+
     private Cli cli;
 
     /**
@@ -166,17 +179,11 @@ public class CommandTestSupport<C extends Configuration> {
      * @param customPropertyPrefix config overrides prefix
      * @param configOverrides      config overrides
      */
-    public CommandTestSupport(final Class<? extends Application<C>> applicationClass,
-                              @Nullable final String configPath,
-                              @Nullable final ConfigurationSourceProvider configSourceProvider,
-                              @Nullable final String customPropertyPrefix,
-                              final ConfigOverride... configOverrides) {
+    public CommandTestSupport(final Class<? extends Application<C>> applicationClass, @Nullable final String configPath, @Nullable final ConfigurationSourceProvider configSourceProvider, @Nullable final String customPropertyPrefix, final ConfigOverride... configOverrides) {
         this.applicationClass = applicationClass;
         this.configPath = configPath;
         this.configSourceProvider = configSourceProvider;
-        this.configOverrides = Optional.ofNullable(configOverrides)
-                .map(Set::of)
-                .orElse(Set.of());
+        this.configOverrides = Optional.ofNullable(configOverrides).map(Set::of).orElse(Set.of());
         this.customPropertyPrefix = customPropertyPrefix;
         this.explicitConfig = false;
     }
@@ -190,7 +197,7 @@ public class CommandTestSupport<C extends Configuration> {
      */
     @SafeVarargs
     public final CommandTestSupport<C> configModifiers(final ConfigModifier<C>... modifier) {
-        return configModifiers(Arrays.asList(modifier));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,9 +208,7 @@ public class CommandTestSupport<C extends Configuration> {
      * @throws java.lang.IllegalStateException if called after application startup
      */
     public CommandTestSupport<C> configModifiers(final List<ConfigModifier<C>> modifiers) {
-        Preconditions.checkState(application == null, "Application is already created");
-        this.modifiers.addAll(modifiers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +229,7 @@ public class CommandTestSupport<C extends Configuration> {
      * @return command execution result
      */
     public CommandResult<C> run(final String... args) {
-        return run(null, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,46 +243,7 @@ public class CommandTestSupport<C extends Configuration> {
      * @return command execution result
      */
     public CommandResult<C> run(@Nullable final String[] input, final String... args) {
-        if (input != null) {
-            stdIn.provideText(input);
-        }
-
-        final String[] params = insertConfigFile(args);
-        // visually separate command output to simplify test output reading
-        SYS_OUT.println("\n\n" + applicationClass.getSimpleName() + " COMMAND: "
-                + String.join(" ", params) + (input == null ? ""
-                : (" (with " + input.length + " inputs)")));
-        SYS_OUT.println("-------------------------------------------------------------------------------------\n");
-
-        Throwable err = null;
-        try {
-            // fail in case of successful server startup (this should be used ONLY to test startup fails)
-            before(params.length > 0 && "server".equals(params[0]));
-        } catch (Exception ex) {
-            err = ex;
-        }
-
-        final Application<C> app = application;
-        // if command would not be found, dropwizard would fail on run so no need to throw error here
-        Command run = null;
-        if (params.length > 0) {
-            final String name = params[0];
-            for (Command cmd : bootstrap.getCommands()) {
-                if (cmd.getName().equals(name)) {
-                    run = cmd;
-                    break;
-                }
-            }
-        }
-
-        if (err == null) {
-            // never throw error
-            err = cli.run(params).orElse(null);
-        }
-
-        reset();
-        return new CommandResult<>(err == null, err, stdOut.toString(), stdErr.toString(),
-                run, app, bootstrap, configuration, environment, injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,37 +253,14 @@ public class CommandTestSupport<C extends Configuration> {
      * @throws Exception on error
      */
     protected void before(final boolean preventServerStart) throws Exception {
-        applyConfigOverrides();
-
-        // Redirect stdout and stderr to our byte streams
-        System.setOut(new PrintStream(stdOut, false, StandardCharsets.UTF_8));
-        System.setErr(new PrintStream(stdErr, false, StandardCharsets.UTF_8));
-        System.setIn(stdIn);
-
-        application = InstanceUtils.create(applicationClass);
-        bootstrap = new Bootstrap<>(application);
-        initializeBootstrap(preventServerStart);
-
-        // Build what'll run the command and interpret arguments
-        cli = new Cli(new DummyJarLocation(), bootstrap, System.out, System.err);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reset system state after execution.
      */
     protected void reset() {
-        resetConfigOverrides();
-        // Don't leak logging appenders into other test cases
-        if (configuration != null) {
-            configuration.getLoggingFactory().reset();
-        } else {
-            LoggingUtil.getLoggerContext().getLogger(Logger.ROOT_LOGGER_NAME).detachAndStopAllAppenders();
-        }
-        application = null;
-
-        System.setOut(SYS_OUT);
-        System.setErr(SYS_ERR);
-        System.setIn(SYS_IN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void applyConfigOverrides() {
@@ -332,43 +275,29 @@ public class CommandTestSupport<C extends Configuration> {
         // register default command (see io.dropwizard.core.Application.addDefaultCommands)
         bootstrap.addCommand(new ServerCommand<>(application));
         bootstrap.addCommand(new CheckCommand<>(application));
-
         application.initialize(bootstrap);
         // important to put it after all other bundles to be able to resolve injector
         bootstrap.addBundle(new ConfiguredBundle<>() {
+
             @Override
             public void run(final C configuration, final Environment environment) {
-                CommandTestSupport.this.environment = environment;
-                // it would be impossible to resolve injector reference after shutdown
-                CommandTestSupport.this.injector = InjectorLookup.getInjector(environment).orElse(null);
-
-                if (preventServerStart) {
-                    environment.lifecycle().addServerLifecycleListener(server -> {
-                        throw new IllegalStateException(
-                                "Application was expected to fail on startup, but successfully started instead");
-                    });
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
         if (configSourceProvider != null) {
             bootstrap.setConfigurationSourceProvider(configSourceProvider);
         }
-
         if (explicitConfig) {
             // pojo factory does nothing - it's ok to run modifiers here
             ConfigOverrideUtils.runModifiers(configuration, modifiers);
-            bootstrap.setConfigurationFactoryFactory((klass, validator, objectMapper, propertyPrefix) ->
-                    new POJOConfigurationFactory<>(configuration));
+            bootstrap.setConfigurationFactoryFactory((klass, validator, objectMapper, propertyPrefix) -> new POJOConfigurationFactory<>(configuration));
         } else if (customPropertyPrefix != null) {
             final String prefix = customPropertyPrefix;
-            bootstrap.setConfigurationFactoryFactory((klass, validator, objectMapper, propertyPrefix) ->
-                    new ConfigInterceptor<>(new YamlConfigurationFactory<>(klass, validator, objectMapper, prefix),
-                            // the only way to intercept command instance in case of ConfiguredCommand
-                            c -> {
-                                ConfigOverrideUtils.runModifiers(c, modifiers);
-                                this.configuration = c;
-                            }));
+            bootstrap.setConfigurationFactoryFactory((klass, validator, objectMapper, propertyPrefix) -> new ConfigInterceptor<>(new YamlConfigurationFactory<>(klass, validator, objectMapper, prefix), // the only way to intercept command instance in case of ConfiguredCommand
+            c -> {
+                ConfigOverrideUtils.runModifiers(c, modifiers);
+                this.configuration = c;
+            }));
         }
     }
 
@@ -394,7 +323,9 @@ public class CommandTestSupport<C extends Configuration> {
      * @param <C> configuration type
      */
     private static class ConfigInterceptor<C extends Configuration> implements ConfigurationFactory<C> {
+
         private final ConfigurationFactory<C> realFactory;
+
         private final Consumer<C> action;
 
         ConfigInterceptor(final ConfigurationFactory<C> realFactory, final Consumer<C> action) {
@@ -403,18 +334,13 @@ public class CommandTestSupport<C extends Configuration> {
         }
 
         @Override
-        public C build(final ConfigurationSourceProvider provider, final String path)
-                throws IOException, ConfigurationException {
-            final C res = realFactory.build(provider, path);
-            action.accept(res);
-            return res;
+        public C build(final ConfigurationSourceProvider provider, final String path) throws IOException, ConfigurationException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public C build() throws IOException, ConfigurationException {
-            final C res = realFactory.build();
-            action.accept(res);
-            return res;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -430,7 +356,7 @@ public class CommandTestSupport<C extends Configuration> {
 
         @Override
         public Optional<String> getVersion() {
-            return Optional.of("1.0.0");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -22,8 +22,7 @@ public abstract class JerseyPhaseEvent extends InjectorPhaseEvent {
      * @param type    event type
      * @param context event context
      */
-    public JerseyPhaseEvent(final GuiceyLifecycle type,
-                            final EventsContext context) {
+    public JerseyPhaseEvent(final GuiceyLifecycle type, final EventsContext context) {
         super(type, context);
         this.injectionManager = context.getInjectionManager();
     }
@@ -39,7 +38,7 @@ public abstract class JerseyPhaseEvent extends InjectorPhaseEvent {
      * @return root service locator
      */
     public InjectionManager getInjectionManager() {
-        return injectionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,6 +47,6 @@ public abstract class JerseyPhaseEvent extends InjectorPhaseEvent {
      * @return true if jersey started, false otherwise
      */
     public boolean isJerseyStarted() {
-        return getInjectionManager() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

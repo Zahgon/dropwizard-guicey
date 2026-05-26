@@ -4,7 +4,6 @@ import com.google.inject.Binding;
 import com.google.inject.spi.*;
 import ru.vyarus.dropwizard.guice.debug.report.guice.model.BindingDeclaration;
 import ru.vyarus.dropwizard.guice.debug.report.guice.model.DeclarationType;
-
 import java.util.Collections;
 
 /**
@@ -15,61 +14,49 @@ import java.util.Collections;
  */
 @SuppressWarnings("checkstyle:ClassFanOutComplexity")
 public class GuiceElementVisitor extends DefaultElementVisitor<BindingDeclaration> {
+
     private static final GuiceBindingVisitor BINDING_VISITOR = new GuiceBindingVisitor();
 
     @Override
     public <T> BindingDeclaration visit(final Binding<T> binding) {
-        return binding.acceptTargetVisitor(BINDING_VISITOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BindingDeclaration visit(final InterceptorBinding binding) {
-        final BindingDeclaration res = new BindingDeclaration(DeclarationType.Aop, binding);
-        res.setSpecial(binding.getInterceptors());
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BindingDeclaration visit(final ScopeBinding binding) {
-        final BindingDeclaration res = new BindingDeclaration(DeclarationType.Scope, binding);
-        res.setScope(binding.getAnnotationType());
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BindingDeclaration visit(final TypeConverterBinding binding) {
-        final BindingDeclaration res = new BindingDeclaration(DeclarationType.TypeConverter, binding);
-        res.setSpecial(Collections.singletonList(binding.getTypeConverter()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BindingDeclaration visit(final PrivateElements elements) {
-        // analyze private modules in parallel
-        throw new PrivateModuleException(elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BindingDeclaration visit(final TypeListenerBinding binding) {
-        final BindingDeclaration res = new BindingDeclaration(DeclarationType.TypeListener, binding);
-        res.setSpecial(Collections.singletonList(binding.getListener()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BindingDeclaration visit(final ProvisionListenerBinding binding) {
-        final BindingDeclaration res = new BindingDeclaration(DeclarationType.ProvisionListener, binding);
-        res.setSpecial(binding.getListeners());
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BindingDeclaration visitOther(final Element element) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
     // other not covered cases
-
     /*@Override
     public <T> BindingDeclaration visit(final ProviderLookup<T> lookup) {
         // not structure

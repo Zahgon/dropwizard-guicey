@@ -56,7 +56,7 @@ public interface GuiceyBundle {
      * @throws java.lang.Exception if something goes wrong
      */
     default void initialize(final GuiceyBootstrap bootstrap) throws Exception {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,6 +77,6 @@ public interface GuiceyBundle {
      * @throws Exception if something goes wrong
      */
     default void run(final GuiceyEnvironment environment) throws Exception {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

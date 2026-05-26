@@ -9,7 +9,6 @@ import org.glassfish.jersey.media.multipart.FormDataMultiPart;
 import org.glassfish.jersey.media.multipart.file.FileDataBodyPart;
 import org.glassfish.jersey.media.multipart.file.StreamDataBodyPart;
 import org.jspecify.annotations.Nullable;
-
 import java.io.File;
 import java.io.InputStream;
 import java.text.DateFormat;
@@ -49,12 +48,8 @@ public final class MultipartSupport {
      * @param dateTimeFormat java.time dates formatter
      * @return form multipart entity
      */
-    public static Entity<?> buildMultipart(final Map<String, Object> formParams,
-                                           final @Nullable DateFormat dateFormat,
-                                           final @Nullable DateTimeFormatter dateTimeFormat) {
-        final FormDataMultiPart mp = new FormDataMultiPart();
-        formParams.forEach((key, value) -> applyParam(mp, key, value, dateFormat, dateTimeFormat));
-        return Entity.entity(mp, mp.getMediaType());
+    public static Entity<?> buildMultipart(final Map<String, Object> formParams, @Nullable final DateFormat dateFormat, @Nullable final DateTimeFormatter dateTimeFormat) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,11 +58,7 @@ public final class MultipartSupport {
      */
     @Nullable
     public static String readFilename(final Response response) {
-        final String header = response.getHeaderString(HttpHeader.CONTENT_DISPOSITION.toString());
-        if (header != null) {
-            return readFilename(header);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,17 +66,10 @@ public final class MultipartSupport {
      * @return filename from content-disposition header
      */
     public static String readFilename(final String header) {
-        try {
-            final ContentDisposition contentDisposition = new ContentDisposition(header);
-            return contentDisposition.getFileName(true);
-        } catch (ParseException e) {
-            throw new IllegalStateException("Failed to parse " + HttpHeader.CONTENT_DISPOSITION + " header", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void applyParam(final FormDataMultiPart mp, final String key, final Object value,
-                                   final @Nullable DateFormat dateFormat,
-                                   final @Nullable DateTimeFormatter dateTimeFormat) {
+    private static void applyParam(final FormDataMultiPart mp, final String key, final Object value, @Nullable final DateFormat dateFormat, @Nullable final DateTimeFormatter dateTimeFormat) {
         BodyPart bodyPart = null;
         if (value instanceof BodyPart) {
             bodyPart = (BodyPart) value;

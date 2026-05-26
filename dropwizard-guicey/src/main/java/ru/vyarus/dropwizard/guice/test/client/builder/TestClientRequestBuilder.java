@@ -18,7 +18,6 @@ import org.jspecify.annotations.Nullable;
 import ru.vyarus.dropwizard.guice.test.client.builder.track.RequestTracker;
 import ru.vyarus.dropwizard.guice.test.client.builder.util.JerseyExceptionHandling;
 import ru.vyarus.dropwizard.guice.test.client.builder.util.VoidBodyReader;
-
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Map;
@@ -54,8 +53,11 @@ import java.util.function.Function;
 public class TestClientRequestBuilder {
 
     private final WebTarget target;
+
     private final String httpMethod;
+
     private final Entity<?> body;
+
     private final TestRequestConfig config;
 
     /**
@@ -66,8 +68,7 @@ public class TestClientRequestBuilder {
      * @param body       request entity (body)
      * @param defaults   default request configuration (common headers, cookies, path params, etc)
      */
-    public TestClientRequestBuilder(final WebTarget target, final String httpMethod, final Entity<?> body,
-                                    final @Nullable TestRequestConfig defaults) {
+    public TestClientRequestBuilder(final WebTarget target, final String httpMethod, final Entity<?> body, @Nullable final TestRequestConfig defaults) {
         this.target = target;
         this.httpMethod = Preconditions.checkNotNull(httpMethod, "Http method required");
         this.body = body;
@@ -75,7 +76,6 @@ public class TestClientRequestBuilder {
     }
 
     // --------------------------------------------------------------------------------- RESPONSE CONFIG
-
     /**
      * Manual jersey target object configuration.
      *
@@ -83,8 +83,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder configurePath(final Function<WebTarget, WebTarget> modifier) {
-        this.config.configurePath(modifier);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,8 +93,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder configureRequest(final Consumer<Invocation.Builder> modifier) {
-        this.config.configureRequest(modifier);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,8 +104,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder notFollowRedirects() {
-        this.config.property(ClientProperties.FOLLOW_REDIRECTS, Boolean.FALSE);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,8 +117,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder noBodyMappingForVoid() {
-        this.config.register(VoidBodyReader.class);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,10 +131,7 @@ public class TestClientRequestBuilder {
      * @see jakarta.ws.rs.core.MediaType
      */
     public TestClientRequestBuilder accept(final MediaType... accept) {
-        final String[] res = Arrays.stream(accept).map(mediaType ->
-                        RuntimeDelegate.getInstance().createHeaderDelegate(MediaType.class).toString(mediaType))
-                .toArray(String[]::new);
-        return accept(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,8 +144,7 @@ public class TestClientRequestBuilder {
      * @see jakarta.ws.rs.core.MediaType
      */
     public TestClientRequestBuilder accept(final String... accept) {
-        this.config.accept(accept);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,9 +157,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder acceptLanguage(final Locale... language) {
-        final String[] res = Arrays.stream(language).map(Locale::toString).toArray(String[]::new);
-        this.config.acceptLanguage(res);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,8 +170,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder acceptLanguage(final String... language) {
-        this.config.acceptLanguage(language);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,8 +183,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder acceptEncoding(final String... encodings) {
-        this.config.acceptEncoding(encodings);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,8 +200,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder queryParam(final String name, final Object value) {
-        this.config.queryParam(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,10 +215,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder queryParams(final Map<String, ?> params) {
-        for (Map.Entry<String, ?> entry : params.entrySet()) {
-            this.config.queryParam(entry.getKey(), entry.getValue());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,8 +232,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder matrixParam(final String name, final Object value) {
-        this.config.matrixParam(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,10 +247,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder matrixParams(final Map<String, ?> params) {
-        for (Map.Entry<String, ?> entry : params.entrySet()) {
-            this.config.matrixParam(entry.getKey(), entry.getValue());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,8 +262,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder pathParam(final String name, final Object value) {
-        this.config.pathParam(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,10 +274,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder pathParams(final Map<String, ?> params) {
-        for (Map.Entry<String, ?> entry : params.entrySet()) {
-            this.config.pathParam(entry.getKey(), entry.getValue());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,7 +287,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder header(final HttpHeader name, final String value) {
-        return header(name.toString(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -324,8 +300,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder header(final String name, final String value) {
-        this.config.header(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,10 +312,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder headers(final Map<String, ?> headers) {
-        for (Map.Entry<String, ?> entry : headers.entrySet()) {
-            this.config.header(entry.getKey(), entry.getValue());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,9 +325,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder cookie(final String name, final String value) {
-        return cookie(new NewCookie.Builder(name)
-                .value(value)
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,8 +340,7 @@ public class TestClientRequestBuilder {
      * @see jakarta.ws.rs.core.NewCookie
      */
     public TestClientRequestBuilder cookie(final Cookie cookie) {
-        this.config.cookie(cookie);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,15 +352,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder cookies(final Map<String, Object> cookies) {
-        for (Map.Entry<String, Object> entry : cookies.entrySet()) {
-            final Object value = entry.getValue();
-            if (value instanceof Cookie) {
-                cookie((Cookie) value);
-            } else {
-                cookie(entry.getKey(), String.valueOf(value));
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -405,8 +366,7 @@ public class TestClientRequestBuilder {
      * @see org.glassfish.jersey.client.ClientProperties
      */
     public TestClientRequestBuilder property(final String name, final Object value) {
-        this.config.property(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,10 +378,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder properties(final Map<String, ?> props) {
-        for (Map.Entry<String, ?> entry : props.entrySet()) {
-            this.config.property(entry.getKey(), entry.getValue());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,8 +391,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder register(final Class<?> type) {
-        this.config.register(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,8 +405,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder register(final Object extension) {
-        this.config.register(extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,8 +418,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder cacheControl(final String cacheControl) {
-        this.config.cacheControl(cacheControl);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -477,8 +431,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder cacheControl(final CacheControl cacheControl) {
-        this.config.cacheControl(cacheControl);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -487,8 +440,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder debug() {
-        this.config.debug(true);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -504,7 +456,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder enableJerseyTrace() {
-        return enableJerseyTrace(TracingLogger.Level.SUMMARY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -514,9 +466,7 @@ public class TestClientRequestBuilder {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder enableJerseyTrace(final TracingLogger.Level level) {
-        header(TracingLogger.HEADER_ACCEPT, "true");
-        header(TracingLogger.HEADER_THRESHOLD, level.name());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -532,12 +482,10 @@ public class TestClientRequestBuilder {
      * @return builder instance for chanined calls
      */
     public TestClientRequestBuilder assertRequest(final Consumer<RequestTracker> action) {
-        this.config.assertRequest(action);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------------- THE CALL
-
     /**
      * Invoke request and expect successful status (2xx). Response body is ignored.
      * <p>
@@ -550,7 +498,7 @@ public class TestClientRequestBuilder {
      */
     @SuppressWarnings("PMD.LinguisticNaming")
     public void asVoid() {
-        as(Void.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -566,8 +514,8 @@ public class TestClientRequestBuilder {
      * @param <T>  response type
      * @return mapped response instance
      */
-    public <T> T as(final @Nullable Class<T> type) {
-        return as(type == null ? new GenericType<>(Void.class) : new GenericType<>(type));
+    public <T> T as(@Nullable final Class<T> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -584,19 +532,8 @@ public class TestClientRequestBuilder {
      * @param <T>  response type
      * @return mapped response instance
      */
-    public <T> T as(final @Nullable GenericType<T> type) {
-        final GenericType<T> resType = type == null ? new GenericType<>(Void.class) : type;
-        if (resType.getRawType().equals(Void.class)) {
-            // avoid errors on void mapping
-            noBodyMappingForVoid();
-        }
-        final Invocation.Builder request = this.config.applyRequestConfiguration(this.target);
-        // important: api with the result type check for throwing error on not successful response
-        if (body == null) {
-            return request.method(httpMethod, resType);
-        } else {
-            return request.method(httpMethod, body, resType);
-        }
+    public <T> T as(@Nullable final GenericType<T> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -605,7 +542,7 @@ public class TestClientRequestBuilder {
      * @return response body as string
      */
     public String asString() {
-        return as(String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -623,14 +560,7 @@ public class TestClientRequestBuilder {
      * @return response wrapper object with additional assertions
      */
     public TestClientResponse invoke() {
-        final Invocation.Builder request = this.config.applyRequestConfiguration(this.target);
-        final Response response;
-        if (body == null) {
-            response = request.method(httpMethod);
-        } else {
-            response = request.method(httpMethod, body);
-        }
-        return new TestClientResponse(response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -647,11 +577,7 @@ public class TestClientRequestBuilder {
      * @return response wrapper object with additional assertions
      */
     public TestClientResponse expectSuccess(final Integer... statuses) {
-        final TestClientResponse response = invoke();
-        // unify behavior with jersey auto conversion case (so jersey would throw the same exceptions
-        // in case of not successful response)
-        JerseyExceptionHandling.throwIfNotSuccess(response.asResponse());
-        return statuses.length > 0 ? response.assertStatus(statuses) : response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -670,8 +596,7 @@ public class TestClientRequestBuilder {
      * @return response wrapper object with additional assertions
      */
     public TestClientResponse expectFailure(final Integer... statuses) {
-        final TestClientResponse response = invoke().assertFail();
-        return statuses.length > 0 ? response.assertStatus(statuses) : response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -690,21 +615,18 @@ public class TestClientRequestBuilder {
      * @return response wrapper object with additional assertions
      */
     public TestClientResponse expectRedirect(final Integer... statuses) {
-        // disable auto redirects
-        notFollowRedirects();
-        final TestClientResponse response = invoke().assertRedirect();
-        return statuses.length > 0 ? response.assertStatus(statuses) : response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return request configuration
      */
     public TestRequestConfig getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Request builder: " + httpMethod + " " + target.getUri().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

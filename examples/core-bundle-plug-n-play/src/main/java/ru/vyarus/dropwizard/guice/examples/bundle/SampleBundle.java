@@ -26,13 +26,6 @@ public class SampleBundle extends UniqueGuiceyBundle {
 
     @Override
     public void initialize(GuiceyBootstrap bootstrap) {
-        bootstrap
-                .modules(new AbstractModule() {
-                    @Override
-                    protected void configure() {
-                        // using constant binding to bypass bundle value
-                        bind(String.class).annotatedWith(Names.named("bundle.config")).toInstance(config);
-                    }
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

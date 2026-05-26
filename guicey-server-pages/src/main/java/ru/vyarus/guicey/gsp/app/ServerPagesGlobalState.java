@@ -10,12 +10,10 @@ import ru.vyarus.guicey.gsp.app.asset.AssetSources;
 import ru.vyarus.guicey.gsp.app.ext.ExtendedConfiguration;
 import ru.vyarus.guicey.gsp.app.rest.mapping.ViewRestSources;
 import ru.vyarus.guicey.gsp.views.ViewRendererConfigurationModifier;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkState;
 
@@ -29,17 +27,26 @@ import static com.google.common.base.Preconditions.checkState;
 public class ServerPagesGlobalState {
 
     private final List<String> names = new ArrayList<>();
+
     private final List<ServerPagesApp> apps = new ArrayList<>();
+
     private final List<ViewRenderer> renderers = new ArrayList<>();
+
     private final Multimap<String, ViewRendererConfigurationModifier> configModifiers = LinkedHashMultimap.create();
+
     // app name -- asset locations collector
     private final Map<String, AssetSources> assetExtensions = new HashMap<>();
+
     // app name -- view rest prefix collector
     private final Map<String, ViewRestSources> restExtensions = new HashMap<>();
+
     // app delayed extensions
     private final List<ExtendedConfiguration> delayedExtensions = new ArrayList<>();
+
     private ViewConfigurable<Configuration> configurable;
+
     private boolean printConfig;
+
     @SuppressWarnings("PMD.AvoidFieldNameMatchingMethodName")
     private Map<String, Map<String, String>> viewsConfig;
 
@@ -51,37 +58,28 @@ public class ServerPagesGlobalState {
      * @param app server pages application
      */
     public void register(final ServerPagesApp app) {
-        // important because name used for filter mapping
-        checkArgument(!names.contains(app.name),
-                "Server pages application with name '%s' is already registered", app.name);
-        names.add(app.name);
-        this.apps.add(app);
-
-        // register configuration modifiers
-        for (Map.Entry<String, ViewRendererConfigurationModifier> entry : app.viewsConfigModifiers.entrySet()) {
-            addConfigModifier(entry.getKey(), entry.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of created server page applications
      */
     public List<ServerPagesApp> getApps() {
-        return apps;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return view renderers to use (for global views configuration)
      */
     public List<ViewRenderer> getRenderers() {
-        return renderers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return final views configuration or null if not yet initialized
      */
     public Map<String, Map<String, String>> getViewsConfig() {
-        return viewsConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,8 +87,7 @@ public class ServerPagesGlobalState {
      * @return provided view config
      */
     public Map<String, Map<String, String>> viewsConfig(final Map<String, Map<String, String>> viewsConfig) {
-        this.viewsConfig = viewsConfig;
-        return viewsConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,28 +97,14 @@ public class ServerPagesGlobalState {
      * @param renderers additional view renderers
      */
     public void addRenderers(final ViewRenderer... renderers) {
-        checkLocked();
-        for (ViewRenderer renderer : renderers) {
-            final String key = renderer.getConfigurationKey();
-            // prevent duplicates
-            boolean add = true;
-            for (ViewRenderer ren : this.renderers) {
-                if (ren.getConfigurationKey().equals(key)) {
-                    add = false;
-                    break;
-                }
-            }
-            if (add) {
-                this.renderers.add(renderer);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return dropwizard views configuration binding to use (for global views configuration)
      */
     public ViewConfigurable<Configuration> getConfigurable() {
-        return configurable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +116,7 @@ public class ServerPagesGlobalState {
      */
     @SuppressWarnings("unchecked")
     public <T extends Configuration> void setConfigurable(final ViewConfigurable<T> configurable) {
-        this.configurable = (ViewConfigurable<Configuration>) configurable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,46 +124,42 @@ public class ServerPagesGlobalState {
      * @param modifier modifier for exact renderer config
      */
     public void addConfigModifier(final String name, final ViewRendererConfigurationModifier modifier) {
-        // it is possible to throw this check if server pages application is registered inside GuiceyBundle
-        // and ServerPagesBundle is installed before GuiceBundle. In this case simply move ServerPagesBundle
-        // registration after GuiceBundle
-        checkLocked();
-        configModifiers.put(name, modifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return modifiers for global views configuration
      */
     public Multimap<String, ViewRendererConfigurationModifier> getConfigModifiers() {
-        return configModifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to log global views config (to see how it was modified), false to not log
      */
     public boolean isPrintConfiguration() {
-        return printConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Enable global views configuration logging to console.
      */
     public void printConfiguration() {
-        this.printConfig = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Called after dropwizard views initialization to prevent configuration after initialization.
      */
     public void lock() {
-        this.locked = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if global configuration locked, false otherwise
      */
     public boolean isLocked() {
-        return locked;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +168,7 @@ public class ServerPagesGlobalState {
      * @param ext application extensions configuration
      */
     public void extendApp(final ExtendedConfiguration ext) {
-        this.delayedExtensions.add(ext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,25 +177,7 @@ public class ServerPagesGlobalState {
      * @param environment environment
      */
     public void applyDelayedExtensions(final GuiceyEnvironment environment) {
-        for (ExtendedConfiguration ext : delayedExtensions) {
-            final String app = ext.getName();
-            checkAppNotInitialized(app);
-
-            // apply delayed ext callbacks
-            ext.configure(environment);
-
-            // register extended assets
-            if (!assetExtensions.containsKey(app)) {
-                assetExtensions.put(app, new AssetSources());
-            }
-            assetExtensions.get(app).merge(ext.getAssets());
-
-            // register extended views
-            if (!restExtensions.containsKey(app)) {
-                restExtensions.put(app, new ViewRestSources());
-            }
-            restExtensions.get(app).merge(ext.getViews());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +185,7 @@ public class ServerPagesGlobalState {
      * @return registered asset extensions
      */
     public AssetSources getAssetExtensions(final String app) {
-        return assetExtensions.get(app);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +193,7 @@ public class ServerPagesGlobalState {
      * @return registered asset extensions
      */
     public ViewRestSources getViewExtensions(final String app) {
-        return restExtensions.get(app);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkLocked() {
@@ -243,8 +204,7 @@ public class ServerPagesGlobalState {
         // if application itself is already registered check its not initialized (extension could be applied)
         for (ServerPagesApp spa : apps) {
             if (spa.name.equals(app)) {
-                checkState(!spa.isStarted(),
-                        "Can't extend already initialized server pages application %s", app);
+                checkState(!spa.isStarted(), "Can't extend already initialized server pages application %s", app);
                 break;
             }
         }

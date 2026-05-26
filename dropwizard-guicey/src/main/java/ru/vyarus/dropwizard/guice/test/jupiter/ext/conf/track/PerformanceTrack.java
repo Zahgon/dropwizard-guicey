@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.track;
 
 import ru.vyarus.dropwizard.guice.test.util.PrintUtils;
-
 import java.time.Duration;
 
 /**
@@ -10,10 +9,14 @@ import java.time.Duration;
  */
 @SuppressWarnings("VisibilityModifier")
 class PerformanceTrack {
+
     final GuiceyTestTime name;
+
     final GuiceyTestTime phase;
+
     // for simplicity, tracking increase between logs (that's what we actually need)
     Duration loggedDuration;
+
     Duration duration;
 
     PerformanceTrack(final GuiceyTestTime name, final GuiceyTestTime phase) {
@@ -22,36 +25,31 @@ class PerformanceTrack {
     }
 
     void registerDuration(final Duration duration) {
-        this.duration = this.duration == null ? duration : this.duration.plus(duration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isDurationChanged() {
-        return loggedDuration == null || loggedDuration.compareTo(duration) < 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void markLogged() {
-        loggedDuration = duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isRoot() {
-        return phase == name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Duration getOverall() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Duration getIncrease() {
-        return loggedDuration == null ? duration : duration.minus(loggedDuration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        String title = name.getDisplayName();
-        if (isRoot()) {
-            title = "[" + title + "]";
-        }
-        return String.format("%-35s: %s", title, PrintUtils.renderTime(getOverall(),
-                loggedDuration == null ? null : getIncrease()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

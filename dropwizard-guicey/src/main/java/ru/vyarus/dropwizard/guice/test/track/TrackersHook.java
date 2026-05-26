@@ -5,7 +5,6 @@ import com.google.common.base.Preconditions;
 import com.google.inject.matcher.Matchers;
 import ru.vyarus.dropwizard.guice.GuiceBundle;
 import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
-
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.Map;
@@ -46,20 +45,14 @@ public class TrackersHook implements GuiceyConfigurationHook {
 
     // independent from dropwizard app registry
     private final MetricRegistry metrics = new MetricRegistry();
+
     private final Map<Class<?>, TrackerProxy<?>> trackers = new HashMap<>();
+
     private boolean initialized;
 
     @Override
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-        if (!trackers.isEmpty()) {
-            builder.modulesOverride(binder -> {
-                trackers.forEach((type, proxy) -> {
-                    // real binding isn't overridden, just used aop to intercept all calls
-                    binder.bindInterceptor(Matchers.only(type), Matchers.any(), proxy);
-                });
-            });
-        }
-        initialized = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,10 +64,7 @@ public class TrackersHook implements GuiceyConfigurationHook {
      * @throws java.lang.IllegalStateException if tracker for bean already registered
      */
     public <T> Builder<T> track(final Class<T> type) {
-        Preconditions.checkState(!initialized, "Too late. Trackers already applied.");
-        Preconditions.checkState(!trackers.containsKey(type), "Tracker object for type %s is already registered.",
-                type.getSimpleName());
-        return new Builder<>(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,15 +75,14 @@ public class TrackersHook implements GuiceyConfigurationHook {
      */
     @SuppressWarnings("unchecked")
     public <T> Tracker<T> getTracker(final Class<T> type) {
-        return (Tracker<T>) Preconditions.checkNotNull(trackers.get(type),
-                "Tracker not registered for type %s", type.getSimpleName()).getTracker();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear recorded data for all trackers.
      */
     public void resetTrackers() {
-        trackers.values().forEach(proxy -> proxy.getTracker().clear());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +91,9 @@ public class TrackersHook implements GuiceyConfigurationHook {
      * @param <T> bean type
      */
     public class Builder<T> {
+
         private final Class<T> type;
+
         private final TrackerConfig config = new TrackerConfig();
 
         /**
@@ -122,8 +113,7 @@ public class TrackersHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder<T> trace(final boolean trace) {
-            config.setTrace(trace);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -135,9 +125,7 @@ public class TrackersHook implements GuiceyConfigurationHook {
          * @see #disableSlowMethodsLogging() for disabling slow time logging
          */
         public Builder<T> slowMethods(final long maxTime, final ChronoUnit unit) {
-            config.setSlowMethods(maxTime);
-            config.setSlowMethodsUnit(unit);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,8 +135,7 @@ public class TrackersHook implements GuiceyConfigurationHook {
          * @see #slowMethods(long, java.time.temporal.ChronoUnit) for changing the default threshold
          */
         public Builder<T> disableSlowMethodsLogging() {
-            config.setSlowMethods(0);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -166,8 +153,7 @@ public class TrackersHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder<T> keepRawObjects(final boolean keepRawObjects) {
-            config.setKeepRawObjects(keepRawObjects);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -179,8 +165,7 @@ public class TrackersHook implements GuiceyConfigurationHook {
          * @return builder instance for chained calls
          */
         public Builder<T> maxStringLength(final int maxStringLength) {
-            config.setMaxStringLength(maxStringLength);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -189,9 +174,7 @@ public class TrackersHook implements GuiceyConfigurationHook {
          * @return configured and registered tracker
          */
         public Tracker<T> add() {
-            final TrackerProxy<T> proxy = new TrackerProxy<>(type, config, metrics);
-            trackers.put(type, proxy);
-            return proxy.getTracker();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

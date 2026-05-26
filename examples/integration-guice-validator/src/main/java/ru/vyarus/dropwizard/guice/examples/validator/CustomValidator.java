@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.validator;
 
 import ru.vyarus.dropwizard.guice.examples.service.SomeService;
-
 import jakarta.inject.Inject;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
@@ -19,12 +18,11 @@ public class CustomValidator implements ConstraintValidator<CustomCondition, Str
 
     @Override
     public void initialize(CustomCondition constraintAnnotation) {
-        // annotation without parameters - no need for processing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
-        // use guice bean for validation
-        return service.getSomething().equals(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.InjectorPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -27,6 +26,7 @@ import java.util.List;
 public class ExtensionsInstalledByEvent extends InjectorPhaseEvent {
 
     private final Class<? extends FeatureInstaller> installer;
+
     private final List<Class<?>> installed;
 
     /**
@@ -36,9 +36,7 @@ public class ExtensionsInstalledByEvent extends InjectorPhaseEvent {
      * @param installer installer type
      * @param installed installed extensions
      */
-    public ExtensionsInstalledByEvent(final EventsContext context,
-                                      final Class<? extends FeatureInstaller> installer,
-                                      final List<Class<?>> installed) {
+    public ExtensionsInstalledByEvent(final EventsContext context, final Class<? extends FeatureInstaller> installer, final List<Class<?>> installed) {
         super(GuiceyLifecycle.ExtensionsInstalledBy, context);
         this.installer = installer;
         this.installed = installed;
@@ -48,13 +46,13 @@ public class ExtensionsInstalledByEvent extends InjectorPhaseEvent {
      * @return installer type
      */
     public Class<? extends FeatureInstaller> getInstaller() {
-        return installer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return installed extension types
      */
     public List<Class<?>> getInstalled() {
-        return installed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,7 +4,6 @@ import jakarta.ws.rs.core.Response;
 import org.eclipse.jetty.http.HttpHeader;
 import org.jspecify.annotations.Nullable;
 import ru.vyarus.dropwizard.guice.test.client.builder.util.conf.MultipartSupport;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
@@ -34,16 +33,7 @@ public final class FileDownloadUtil {
      * @return downloaded ile
      */
     public static Path download(final Response response, final Path dir) {
-        final String disposition = response.getHeaderString(HttpHeader.CONTENT_DISPOSITION.toString());
-        String filename = "download_" + System.currentTimeMillis();
-        if (disposition != null) {
-            final String name = readFilename(response);
-            if (name != null) {
-                filename = name;
-
-            }
-        }
-        return saveFile(filename, response.readEntity(InputStream.class), dir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,21 +46,7 @@ public final class FileDownloadUtil {
      * @return downloaded file
      */
     public static Path saveFile(final String name, final InputStream input, final Path dir) {
-        final int idx = name.lastIndexOf('.');
-        final String base = idx > 0 ? name.substring(0, idx) : name;
-        final String ext = idx > 0 ? name.substring(idx) : "";
-        Path target = dir.resolve(name);
-        int cnt = 0;
-        while (target.toFile().exists()) {
-            target = dir.resolve(base + "(" + (++cnt) + ")" + ext);
-        }
-
-        try {
-            Files.copy(input, target);
-            return target;
-        } catch (IOException e) {
-            throw new IllegalStateException("Failed to download file", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,12 +58,7 @@ public final class FileDownloadUtil {
      */
     @Nullable
     public static String readFilename(final Response response) {
-        if (MultipartCheck.isEnabled()) {
-            // when multipart is available, use provided implementation ro parse header (more accurate)
-            return MultipartSupport.readFilename(response);
-        }
-        // when multipart id not available, parse header manually
-        return parseFileName(response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,11 +70,7 @@ public final class FileDownloadUtil {
      */
     @Nullable
     public static String parseFileName(final Response response) {
-        final String header = response.getHeaderString(HttpHeader.CONTENT_DISPOSITION.toString());
-        if (header != null) {
-            return parseFileName(header);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,27 +81,7 @@ public final class FileDownloadUtil {
      * @return parsed file name
      */
     public static String parseFileName(final String header) {
-        String filename = null;
-        for (String part : header.split(";")) {
-            String chunk = part.trim();
-            if (chunk.startsWith("filename=")) {
-                filename = unquote(chunk.substring("filename=".length()).trim());
-            }
-            if (chunk.startsWith("filename*=")) {
-                chunk = unquote(chunk.substring("filename*=".length()).trim());
-                if (chunk.contains("''")) {
-                    final String[] parts = chunk.split("''");
-                    final String encoding = parts[0];
-                    try {
-                        filename = URLDecoder.decode(parts[1], encoding);
-                    } catch (UnsupportedEncodingException e) {
-                        throw new IllegalStateException("Failed to decode file name: " + parts[1], e);
-                    }
-                }
-                break;
-            }
-        }
-        return filename;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String unquote(final String value) {

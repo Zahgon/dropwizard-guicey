@@ -11,10 +11,11 @@ import jakarta.inject.Singleton;
 @Singleton
 public class SampleService {
 
-    @Inject @Named("bundle.config")
+    @Inject
+    @Named("bundle.config")
     private String config;
 
     public String getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

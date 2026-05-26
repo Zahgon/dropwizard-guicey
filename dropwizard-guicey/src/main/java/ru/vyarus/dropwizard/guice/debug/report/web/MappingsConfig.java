@@ -12,8 +12,11 @@ package ru.vyarus.dropwizard.guice.debug.report.web;
 public class MappingsConfig {
 
     private boolean guiceMappings;
+
     private boolean dropwizardMappings;
+
     private boolean mainContext;
+
     private boolean adminContext;
 
     /**
@@ -22,8 +25,7 @@ public class MappingsConfig {
      * @return config instance for chained calls
      */
     public MappingsConfig showMainContext() {
-        mainContext = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -32,8 +34,7 @@ public class MappingsConfig {
      * @return config instance for chained calls
      */
     public MappingsConfig showAdminContext() {
-        adminContext = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,8 +44,7 @@ public class MappingsConfig {
      * @return config instance for chained calls
      */
     public MappingsConfig showGuiceMappings() {
-        guiceMappings = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,36 +53,34 @@ public class MappingsConfig {
      * @return config instance for chained calls
      */
     public MappingsConfig showDropwizardMappings() {
-        dropwizardMappings = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * @return true to show guice filters and servlets together with {@link com.google.inject.servlet.GuiceFilter}
      */
     public boolean isGuiceMappings() {
-        return guiceMappings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to show default servlets and filters
      */
     public boolean isDropwizardMappings() {
-        return dropwizardMappings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to show main context mappings
      */
     public boolean isMainContext() {
-        return mainContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to show admin context mappings
      */
     public boolean isAdminContext() {
-        return adminContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

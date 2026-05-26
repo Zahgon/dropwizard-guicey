@@ -5,7 +5,6 @@ import io.dropwizard.lifecycle.ServerLifecycleListener;
 import org.eclipse.jetty.server.Server;
 import ru.vyarus.guicey.annotations.lifecycle.PostStartup;
 import ru.vyarus.guicey.annotations.lifecycle.module.collector.MethodsCollector;
-
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 
@@ -30,16 +29,16 @@ public class DropwizardLifecycleListener implements ServerLifecycleListener, Man
 
     @Override
     public void start() throws Exception {
-        collector.call(PostConstruct.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void serverStarted(final Server server) {
-        collector.call(PostStartup.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() throws Exception {
-        collector.safeCall(PreDestroy.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

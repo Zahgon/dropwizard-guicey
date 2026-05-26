@@ -10,14 +10,14 @@ import jakarta.inject.Singleton;
 public class SampleService {
 
     public String servletPart() {
-        return "srvlt";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String filterPart() {
-        return "fltr";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String listenerPart() {
-        return "listen!";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

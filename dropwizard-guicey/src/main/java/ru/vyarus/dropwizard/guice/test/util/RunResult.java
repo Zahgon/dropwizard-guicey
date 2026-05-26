@@ -8,7 +8,6 @@ import io.dropwizard.core.setup.Environment;
 import io.dropwizard.testing.DropwizardTestSupport;
 import ru.vyarus.dropwizard.guice.test.GuiceyTestSupport;
 
-
 /**
  * Application run result object for {@link ru.vyarus.dropwizard.guice.test.TestSupport} runs. It is important
  * to construct this object in time of running application because it would be impossible to reference these
@@ -21,7 +20,9 @@ import ru.vyarus.dropwizard.guice.test.GuiceyTestSupport;
  * @since 24.11.2023
  */
 public class RunResult<C extends Configuration> {
+
     private final DropwizardTestSupport<C> support;
+
     private final Injector injector;
 
     /**
@@ -39,14 +40,14 @@ public class RunResult<C extends Configuration> {
      * @return support object used for application run
      */
     public DropwizardTestSupport<C> getSupport() {
-        return support;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return injector, created during application run
      */
     public Injector getInjector() {
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,21 +55,21 @@ public class RunResult<C extends Configuration> {
      * @return application instance (used for run)
      */
     public <T extends Application<C>> T getApplication() {
-        return support.getApplication();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return environment instance (used for run)
      */
     public Environment getEnvironment() {
-        return support.getEnvironment();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configuration instance
      */
     public C getConfiguration() {
-        return support.getConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +80,7 @@ public class RunResult<C extends Configuration> {
      * @return bean instance or null
      */
     public <T> T getBean(final Class<T> type) {
-        return getBean(Key.get(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,13 +91,13 @@ public class RunResult<C extends Configuration> {
      * @return bean instance
      */
     public <T> T getBean(final Key<T> key) {
-        return injector.getInstance(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true for full web app run, false for core run (guice injector only)
      */
     public boolean isWebRun() {
-        return !(support instanceof GuiceyTestSupport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,11 +24,11 @@ public class CommandItemInfoImpl extends ClassItemInfoImpl implements CommandIte
 
     @Override
     public boolean isFromScan() {
-        return getRegisteredBy().contains(ConfigScope.ClasspathScan.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnvironmentCommand() {
-        return EnvironmentCommand.class.isAssignableFrom(getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

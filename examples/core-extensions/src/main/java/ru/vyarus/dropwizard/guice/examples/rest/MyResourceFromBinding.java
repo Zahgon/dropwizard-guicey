@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.rest;
 
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -23,6 +22,6 @@ public class MyResourceFromBinding {
     @GET
     @Path("/")
     public Response latest() {
-        return Response.ok(service.foo()).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,11 +15,9 @@ import ru.vyarus.dropwizard.guice.module.installer.internal.ExtensionsSupport;
 import ru.vyarus.dropwizard.guice.module.installer.internal.ModulesSupport;
 import ru.vyarus.dropwizard.guice.module.installer.util.BundleSupport;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.InjectorStage;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.BundleTime;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.CommandTime;
@@ -41,6 +39,7 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.RunTime;
 public class GuiceyRunner {
 
     private final ConfigurationContext context;
+
     private Injector injector;
 
     /**
@@ -50,12 +49,9 @@ public class GuiceyRunner {
      * @param configuration configuration
      * @param environment   environment
      */
-    public GuiceyRunner(final ConfigurationContext context,
-                        final Configuration configuration,
-                        final Environment environment) {
+    public GuiceyRunner(final ConfigurationContext context, final Configuration configuration, final Environment environment) {
         context.stat().timer(GuiceyTime);
         context.stat().timer(RunTime);
-
         context.runPhaseStarted(configuration, environment);
         this.context = context;
     }
@@ -69,11 +65,7 @@ public class GuiceyRunner {
      * @throws Exception if something goes wrong
      */
     public void runBundles() throws Exception {
-        final StatTimer timer = context.stat().timer(BundleTime);
-        final StatTimer runTimer = context.stat().timer(GuiceyBundleRunTime);
-        BundleSupport.runBundles(context);
-        runTimer.stop();
-        timer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,43 +73,14 @@ public class GuiceyRunner {
      * registration (only recognition) - now register all extensions.
      */
     public void registerExtensions() {
-        context.stat().timer(InstallersTime);
-        context.stat().timer(ExtensionsRecognitionTime);
-        final ExtensionsHolder holder = context.getExtensionsHolder();
-        final List<Class<?>> manual = context.getEnabledExtensions();
-        for (Class<?> type : manual) {
-            if (!ExtensionsSupport.registerExtension(context, type, false)) {
-                throw new IllegalStateException("No installer found for extension " + type.getName()
-                        + ". Available installers: " + holder.getInstallerTypes()
-                        .stream().map(FeatureUtils::getInstallerExtName).collect(Collectors.joining(", ")));
-            }
-        }
-        context.lifecycle().manualExtensionsValidated(context.getItems(ConfigItem.Extension), manual);
-        // install pre-selected classpath scan extensions
-        if (holder.getScanExtensions() != null) {
-            holder.getScanExtensions().forEach(cand -> {
-                final Class<?> type = cand.getType();
-                if (manual.contains(type)) {
-                    // avoid duplicate extension installation, but register it's appearance in auto scan scope
-                    context.getOrRegisterExtension(type, true);
-                } else {
-                    ExtensionsSupport.registerExtension(context, type, cand.getInstaller(), true);
-                }
-            });
-        }
-        context.stat().stopTimer(ExtensionsRecognitionTime);
-        context.stat().stopTimer(InstallersTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Prepare guice modules for injector creation.
      */
     public void prepareModules() {
-        final StatTimer timer = context.stat().timer(ModulesProcessingTime);
-        // dropwizard specific bindings and jersey integration
-        context.registerModules(new GuiceBootstrapModule<>(context));
-        ModulesSupport.configureModules(context);
-        timer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,47 +100,29 @@ public class GuiceyRunner {
      * @return modules to use
      */
     public Iterable<Module> analyzeAndRepackageBindings() {
-        final Iterable<Module> res = ModulesSupport.prepareModules(context);
-        context.finalizeConfiguration();
-        context.lifecycle().extensionsResolved(context.getEnabledExtensions(), context.getDisabledExtensions());
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * @param injectorFactory configured injector factory
      * @param modules         guice modules to use for injector
      */
     public void createInjector(final InjectorFactory injectorFactory, final Iterable<Module> modules) {
-        final StatTimer timer = context.stat().timer(InjectorCreationTime);
-        context.lifecycle().injectorCreation(
-                new ArrayList<>(context.getNormalModules()),
-                new ArrayList<>(context.getOverridingModules()),
-                context.getDisabledModules(),
-                context.getIgnoredItems(ConfigItem.Module));
-        // intercept detailed guice initialization stats from guice logs
-        context.stat().getGuiceStats().injectLogsInterceptor();
-        injector = injectorFactory.createInjector(
-                context.option(InjectorStage), modules);
-        context.stat().getGuiceStats().resetStatsLogger();
-        InjectorLookup.registerInjector(context.getBootstrap().getApplication(), injector);
-        timer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Execute extensions installation (by type and instance).
      */
     public void installExtensions() {
-        final StatTimer timer = context.stat().timer(ExtensionsInstallationTime);
-        ExtensionsSupport.installExtensions(context, injector);
-        timer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Inject application fields (to use in run method).
      */
     public void injectApplication() {
-        injector.injectMembers(context.getBootstrap().getApplication());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,18 +131,13 @@ public class GuiceyRunner {
      */
     @SuppressWarnings("unchecked")
     public void injectCommands() {
-        final StatTimer timer = context.stat().timer(CommandTime);
-        CommandSupport.initCommands(context.getBootstrap().getCommands(), injector, context.stat());
-        timer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Run lifecycle end.
      */
     public void runFinished() {
-        context.bundleStarted();
-
-        context.stat().stopTimer(RunTime);
-        context.stat().stopTimer(GuiceyTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

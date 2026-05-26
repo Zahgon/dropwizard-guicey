@@ -16,7 +16,7 @@ public abstract class InstallerOptionsSupport implements WithOptions {
 
     @Override
     public void setOptions(final Options options) {
-        this.options = options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,6 +29,6 @@ public abstract class InstallerOptionsSupport implements WithOptions {
      * @see ru.vyarus.dropwizard.guice.GuiceyOptions for options example
      */
     protected <V, T extends Enum<? extends Option> & Option> V option(final T option) {
-        return options.get(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.bundle.lookup;
 
 import ru.vyarus.dropwizard.guice.bundle.GuiceyBundleLookup;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -16,6 +15,6 @@ public class VoidBundleLookup implements GuiceyBundleLookup {
 
     @Override
     public List<GuiceyBundle> lookup() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

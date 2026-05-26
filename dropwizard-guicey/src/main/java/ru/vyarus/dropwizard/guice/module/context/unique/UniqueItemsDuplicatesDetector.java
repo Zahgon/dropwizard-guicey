@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.module.context.unique;
 
 import com.google.common.base.Preconditions;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -33,7 +32,7 @@ public class UniqueItemsDuplicatesDetector implements DuplicateConfigDetector {
 
     @Override
     public Object getDuplicateItem(final List<Object> registered, final Object newItem) {
-        return items.contains(id(newItem.getClass())) ? registered.get(0) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String id(final Class<?> cls) {

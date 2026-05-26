@@ -21,6 +21,6 @@ public class SampleResource {
     @GET
     @Path("/")
     public Response latest() {
-        return Response.ok("foo").build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

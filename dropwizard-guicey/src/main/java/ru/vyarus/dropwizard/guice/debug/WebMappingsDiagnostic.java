@@ -37,8 +37,6 @@ public class WebMappingsDiagnostic extends UniqueGuiceyLifecycleListener {
 
     @Override
     protected void applicationStarted(final ApplicationStartedEvent event) {
-        logger.info("Web mappings: {}",
-                new WebMappingsRenderer(event.getEnvironment(), event.getConfigurationInfo())
-                        .renderReport(config));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

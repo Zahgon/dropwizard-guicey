@@ -8,7 +8,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.GuiceyExtensionsSupport;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.ExtensionConfig;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -34,6 +33,7 @@ import java.util.List;
  * @since 19.12.2022
  */
 public final class ReusableAppUtils {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ReusableAppUtils.class);
 
     private ReusableAppUtils() {
@@ -49,20 +49,7 @@ public final class ReusableAppUtils {
      * @throws java.lang.IllegalStateException if declaration is not correct
      */
     public static Class<?> findDeclarationClass(final Class<?> test, final Annotation ann) {
-        Class<?> sup = test;
-        final Class<? extends Annotation> annType = ann.annotationType();
-        Class<?> decl = null;
-        while (decl == null && sup != null && !Object.class.equals(sup)) {
-            final Annotation cand = sup.getDeclaredAnnotation(annType);
-            if (cand != null && cand.equals(ann)) {
-                decl = sup;
-            }
-            sup = sup.getSuperclass();
-        }
-        Preconditions.checkNotNull(decl, "Failed to find declaration class for @%s in test class %s hierarchy",
-                ann.annotationType().getSimpleName(), test.getName());
-        validateDeclaringClass(test, decl, test.getName() + " (@" + annType.getSimpleName() + ")");
-        return decl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,27 +64,7 @@ public final class ReusableAppUtils {
      * @throws java.lang.IllegalStateException if declaration is not correct
      */
     public static Field findExtensionField(final Class<?> test, final GuiceyExtensionsSupport ext) {
-        final List<Field> fields = ReflectionUtils.findFields(test,
-                field -> Modifier.isStatic(field.getModifiers()) && field.isAnnotationPresent(RegisterExtension.class),
-                ReflectionUtils.HierarchyTraversalMode.BOTTOM_UP);
-        Field target = null;
-        for (Field field : fields) {
-            try {
-                final Object value = ReflectionUtils.tryToReadFieldValue(field).get();
-                if (value != null && value.equals(ext)) {
-                    target = field;
-                    break;
-                }
-            } catch (Exception ex) {
-                throw new IllegalStateException("Failed to read field value: " + field.getName(), ex);
-            }
-        }
-        Preconditions.checkNotNull(target, "Failed to find declaration field for %s extension in test "
-                        + "class %s hierarchy. Probably, reusable app declared in non-static field.",
-                ext.getClass().getSimpleName(), test.getName());
-        final Class<?> declaringClass = target.getDeclaringClass();
-        validateDeclaringClass(test, declaringClass, declaringClass.getName() + "." + target.getName());
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,12 +74,8 @@ public final class ReusableAppUtils {
      * @param ext    extension instance
      * @param config extension config
      */
-    public static void registerField(final Class<?> test,
-                                     final GuiceyExtensionsSupport ext,
-                                     final ExtensionConfig config) {
-        final Field field = findExtensionField(test, ext);
-        config.reuseDeclarationClass = field.getDeclaringClass();
-        config.reuseSource = field.getDeclaringClass().getName() + "." + field.getName();
+    public static void registerField(final Class<?> test, final GuiceyExtensionsSupport ext, final ExtensionConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,12 +85,8 @@ public final class ReusableAppUtils {
      * @param ann    extension annotation
      * @param config extension config
      */
-    public static void registerAnnotation(final Class<?> test,
-                                          final Annotation ann,
-                                          final ExtensionConfig config) {
-        final Class<?> declare = findDeclarationClass(test, ann);
-        config.reuseDeclarationClass = declare;
-        config.reuseSource = declare.getName() + "@" + ann.annotationType().getSimpleName();
+    public static void registerAnnotation(final Class<?> test, final Annotation ann, final ExtensionConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +94,7 @@ public final class ReusableAppUtils {
      * @return global store where reusable application must be stored
      */
     public static ExtensionContext.Store getGlobalStore(final ExtensionContext context) {
-        return context.getRoot().getStore(ExtensionContext.Namespace.create(GuiceyExtensionsSupport.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,10 +102,8 @@ public final class ReusableAppUtils {
      * @param declarationClass base test class where reusable app was declared
      * @return reusable app holder or null
      */
-    public static synchronized StoredReusableApp getGlobalApp(
-            final ExtensionContext context, final Class<?> declarationClass) {
-        final ExtensionContext.Store global = getGlobalStore(context);
-        return (StoredReusableApp) global.get(getKey(declarationClass));
+    public static synchronized StoredReusableApp getGlobalApp(final ExtensionContext context, final Class<?> declarationClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,15 +113,7 @@ public final class ReusableAppUtils {
      * @param app application holder to store
      */
     public static synchronized void registerGlobalApp(final ExtensionContext context, final StoredReusableApp app) {
-        final ExtensionContext.Store globalStore = getGlobalStore(context);
-        final String key = getKey(app.getDeclaration());
-        // just in case
-        if (globalStore.get(key) != null) {
-            throw new IllegalStateException(String.format("Can't register reusable application %s because "
-                            + "another application %s is already registered for base class %s", app.getSource(),
-                    ((StoredReusableApp) globalStore.get(key)).getSource(), app.getDeclaration().getName()));
-        }
-        globalStore.put(key, app);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,27 +123,12 @@ public final class ReusableAppUtils {
      * @param declarationClass base test class where reusable app was declared
      * @return true if app was closed, false otherwise
      */
-    public static synchronized boolean closeGlobalApp(final ExtensionContext context,
-                                                      final Class<?> declarationClass) {
-        final StoredReusableApp app = getGlobalApp(context, declarationClass);
-        if (app != null) {
-            LOGGER.warn("Requested manual close for reusable app {}", app.getSource());
-            try {
-                app.close();
-                return true;
-            } catch (Exception e) {
-                LOGGER.error("Error closing reusable app manually", e);
-            } finally {
-                getGlobalStore(context).remove(getKey(declarationClass));
-            }
-        }
-        return false;
+    public static synchronized boolean closeGlobalApp(final ExtensionContext context, final Class<?> declarationClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void validateDeclaringClass(final Class<?> test, final Class<?> declaration, final String source) {
-        Preconditions.checkState(!test.equals(declaration),
-                "Application declared in %s can't be reused because reusable declaration must be in abstract (base) "
-                        + "class so tests could share the same declaration", source);
+        Preconditions.checkState(!test.equals(declaration), "Application declared in %s can't be reused because reusable declaration must be in abstract (base) " + "class so tests could share the same declaration", source);
     }
 
     private static String getKey(final Class<?> declarationClass) {

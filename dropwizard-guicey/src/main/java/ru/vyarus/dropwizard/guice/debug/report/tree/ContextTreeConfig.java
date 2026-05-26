@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.debug.report.tree;
 
 import ru.vyarus.dropwizard.guice.module.context.ConfigItem;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemInfo;
-
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -26,52 +25,57 @@ import java.util.Set;
 public final class ContextTreeConfig {
 
     private final Set<ConfigItem> items = EnumSet.noneOf(ConfigItem.class);
+
     private final Set<Class<?>> scopes = new HashSet<>();
+
     private boolean disables;
+
     private boolean notUsedInstallers;
+
     private boolean duplicateRegistrations;
+
     private boolean emptyBundles;
 
     /**
      * @return set with item type to avoid printing or empty set
      */
     public Set<ConfigItem> getHiddenItems() {
-        return items;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return set of scopes to avoid printing or empty set
      */
     public Set<Class<?>> getHiddenScopes() {
-        return scopes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to hide disable mentions, false otherwise
      */
     public boolean isHideDisables() {
-        return disables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to hide installers which did not install any extensions, false otherwise
      */
     public boolean isHideNotUsedInstallers() {
-        return notUsedInstallers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to hide duplicate items registrations, false otherwise
      */
     public boolean isHideDuplicateRegistrations() {
-        return duplicateRegistrations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to avoid showing empty bundles, false to always show bundles
      */
     public boolean isHideEmptyBundles() {
-        return emptyBundles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,8 +84,7 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideModules() {
-        items.add(ConfigItem.Module);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,8 +93,7 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideInstallers() {
-        items.add(ConfigItem.Installer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,8 +102,7 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideExtensions() {
-        items.add(ConfigItem.Extension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,8 +111,7 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideCommands() {
-        items.add(ConfigItem.Command);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,8 +128,7 @@ public final class ContextTreeConfig {
      * @see ItemInfo#getRegisteredBy() for more info about scopes
      */
     public ContextTreeConfig hideScopes(final Class<?>... avoid) {
-        Collections.addAll(scopes, avoid);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,8 +137,7 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideDisables() {
-        disables = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,8 +146,7 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideNotUsedInstallers() {
-        this.notUsedInstallers = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,8 +156,7 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideDuplicateRegistrations() {
-        this.duplicateRegistrations = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +166,6 @@ public final class ContextTreeConfig {
      * @return config instance for chained calls
      */
     public ContextTreeConfig hideEmptyBundles() {
-        this.emptyBundles = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

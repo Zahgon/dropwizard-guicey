@@ -23,6 +23,6 @@ public class GuiceJobFactory implements JobFactory {
 
     @Override
     public Job newJob(final TriggerFiredBundle bundle, final Scheduler scheduler) throws SchedulerException {
-        return injector.getInstance(bundle.getJobDetail().getJobClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

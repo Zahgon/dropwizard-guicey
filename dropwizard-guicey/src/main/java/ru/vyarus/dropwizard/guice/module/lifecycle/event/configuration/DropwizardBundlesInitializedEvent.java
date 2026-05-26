@@ -4,7 +4,6 @@ import io.dropwizard.core.ConfiguredBundle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.ConfigurationPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -20,7 +19,9 @@ import java.util.List;
 public class DropwizardBundlesInitializedEvent extends ConfigurationPhaseEvent {
 
     private final List<ConfiguredBundle> bundles;
+
     private final List<ConfiguredBundle> disabled;
+
     private final List<ConfiguredBundle> ignored;
 
     /**
@@ -31,10 +32,7 @@ public class DropwizardBundlesInitializedEvent extends ConfigurationPhaseEvent {
      * @param disabled disabled bundles
      * @param ignored  ignored bundles (duplicates)
      */
-    public DropwizardBundlesInitializedEvent(final EventsContext context,
-                                             final List<ConfiguredBundle> bundles,
-                                             final List<ConfiguredBundle> disabled,
-                                             final List<ConfiguredBundle> ignored) {
+    public DropwizardBundlesInitializedEvent(final EventsContext context, final List<ConfiguredBundle> bundles, final List<ConfiguredBundle> disabled, final List<ConfiguredBundle> ignored) {
         super(GuiceyLifecycle.DropwizardBundlesInitialized, context);
         this.bundles = bundles;
         this.disabled = disabled;
@@ -48,20 +46,20 @@ public class DropwizardBundlesInitializedEvent extends ConfigurationPhaseEvent {
      * @return initialized dropwizard bundles (excluding disabled)
      */
     public List<ConfiguredBundle> getBundles() {
-        return bundles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return disabled dropwizard bundles or empty list
      */
     public List<ConfiguredBundle> getDisabled() {
-        return disabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return ignored dropwizard bundles (duplicates) or empty list
      */
     public List<ConfiguredBundle> getIgnored() {
-        return ignored;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

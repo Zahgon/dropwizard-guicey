@@ -2,7 +2,6 @@ package ru.vyarus.guicey.gsp.app.rest.mapping;
 
 import com.google.common.base.Preconditions;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,7 +24,7 @@ public class ViewRestSources {
      * @param prefix view rest mapping prefix
      */
     public void map(final String prefix) {
-        map("/", prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,25 +42,21 @@ public class ViewRestSources {
      * @param prefix asset classpath location
      */
     public void map(final String url, final String prefix) {
-        final String path = PathUtils.normalizeRelativePath(url);
-        Preconditions.checkArgument(!prefixes.containsKey(path),
-                "Can't register views prefix %s mapping for path %s because it's already mapped to %s",
-                prefix, url, prefixes.get(path));
-        prefixes.put(path, PathUtils.normalizeRelativePath(prefix));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return primary view rest mapping prefix or null if not configured
      */
     public String getPrimaryPrefix() {
-        return prefixes.get("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured prefixes mappings by url
      */
     public Map<String, String> getPrefixes() {
-        return prefixes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,6 +67,6 @@ public class ViewRestSources {
      * @param prefixes other prefixes configuration
      */
     public void merge(final ViewRestSources prefixes) {
-        this.prefixes.putAll(prefixes.prefixes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

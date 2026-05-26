@@ -16,7 +16,6 @@ import ru.vyarus.dropwizard.guice.test.builder.TestSupportHolder;
 import ru.vyarus.dropwizard.guice.test.client.util.FileDownloadUtil;
 import ru.vyarus.dropwizard.guice.test.client.builder.util.TestClientResponseCleanup;
 import ru.vyarus.java.generics.resolver.context.container.ParameterizedTypeImpl;
-
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
@@ -49,10 +48,11 @@ import java.util.stream.Collectors;
  * @author Vyacheslav Rusakov
  * @since 12.09.2025
  */
-@SuppressWarnings({"PMD.CouplingBetweenObjects", "PMD.TooManyMethods", "checkstyle:MultipleStringLiterals"})
+@SuppressWarnings({ "PMD.CouplingBetweenObjects", "PMD.TooManyMethods", "checkstyle:MultipleStringLiterals" })
 public class TestClientResponse implements AutoCloseable {
 
     private static final String RESPONSE_DOES_NOT_MATCH = "Response does not match condition";
+
     private final Response response;
 
     /**
@@ -73,7 +73,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response body as string
      */
     public String asString() {
-        return response.readEntity(String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +89,7 @@ public class TestClientResponse implements AutoCloseable {
      * @throws java.lang.IllegalStateException if entity was already read (e.g. by {@link #as(Class)})
      */
     public <T> List<T> asList(final Class<T> entityType) {
-        return response.readEntity(new GenericType<>(new ParameterizedTypeImpl(List.class, entityType)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +105,7 @@ public class TestClientResponse implements AutoCloseable {
      * @throws java.lang.IllegalStateException if entity was already read
      */
     public <T> T as(final Class<T> entityType) {
-        return response.readEntity(entityType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +125,7 @@ public class TestClientResponse implements AutoCloseable {
      * @throws java.lang.IllegalStateException if entity was already read
      */
     public <T> T as(final GenericType<T> entityType) {
-        return response.readEntity(entityType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,14 +139,14 @@ public class TestClientResponse implements AutoCloseable {
      * @return conversion result
      */
     public <T> T as(final Function<Response, T> converter) {
-        return converter.apply(response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return raw response object
      */
     public Response asResponse() {
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +163,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return downloaded file path
      */
     public Path asFile(final Path tmpDir) {
-        return FileDownloadUtil.download(asResponse(), tmpDir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,12 +175,10 @@ public class TestClientResponse implements AutoCloseable {
      */
     @Override
     public void close() {
-        response.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     // ------------------------------------------------------------ ASSERTIONS
-
     /**
      * Assert a mapped response with custom condition.
      * <p>
@@ -193,8 +191,7 @@ public class TestClientResponse implements AutoCloseable {
      * @throws java.lang.IllegalStateException if entity was already read (e.g. by {@link #as(Class)})
      */
     public <T> TestClientResponse assertResponse(final Class<T> entityType, final Predicate<T> predicate) {
-        Assertions.assertTrue(predicate.test(as(entityType)), RESPONSE_DOES_NOT_MATCH);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,8 +206,7 @@ public class TestClientResponse implements AutoCloseable {
      * @throws java.lang.IllegalStateException if entity was already read (e.g. by {@link #as(Class)})
      */
     public <T> TestClientResponse assertResponse(final GenericType<T> entityType, final Predicate<T> predicate) {
-        Assertions.assertTrue(predicate.test(as(entityType)), RESPONSE_DOES_NOT_MATCH);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,8 +218,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertResponse(final Predicate<Response> consumer) {
-        return withResponse(response -> Assertions
-                .assertTrue(consumer.test(response), RESPONSE_DOES_NOT_MATCH));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,13 +232,7 @@ public class TestClientResponse implements AutoCloseable {
      * @see org.apache.hc.core5.http.HttpStatus
      */
     public TestClientResponse assertStatus(final Integer... expectedStatuses) {
-        Preconditions.checkArgument(expectedStatuses.length > 0, "At least one status is required");
-        Assertions.assertTrue(Arrays.asList(expectedStatuses).contains(response.getStatus()),
-                () -> "Unexpected response status " + response.getStatus()
-                        + " when expected " + Arrays.stream(expectedStatuses)
-                        .map(Object::toString)
-                        .collect(Collectors.joining(" or ")));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,9 +245,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertStatus(final Response.Status.Family family) {
-        return withStatus(statusType -> Assertions
-                .assertEquals(family, statusType.getFamily(), "Expected '" + family
-                        + "' response status, but found '" + statusType.getFamily() + "'"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,9 +257,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertStatus(final Predicate<Response.StatusType> predicate) {
-        return withStatus(statusType -> Assertions
-                .assertTrue(predicate.test(statusType), "Response status '" + statusType.getStatusCode() + " "
-                        + statusType.getReasonPhrase() + "' does not match condition"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,8 +268,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertSuccess() {
-        // all 2xx
-        return assertStatus(Response.Status.Family.SUCCESSFUL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,9 +280,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertFail() {
-        return withStatus(statusType ->
-                Assertions.assertNotEquals(Response.Status.Family.SUCCESSFUL, statusType.getFamily(),
-                        "Failed response expected, but found '" + statusType.getFamily() + "'"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,7 +292,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertRedirect() {
-        return assertStatus(Response.Status.Family.REDIRECTION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,8 +304,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertCacheControl(final Predicate<CacheControl> predicate) {
-        return assertHeader(HttpHeader.CACHE_CONTROL, s -> predicate
-                .test(new CacheControlProvider().fromString(s)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,8 +316,7 @@ public class TestClientResponse implements AutoCloseable {
      * @throws java.lang.IllegalStateException if entity was already read (e.g. by {@link #as(Class)})
      */
     public TestClientResponse assertVoidResponse() {
-        Assertions.assertFalse(response.hasEntity(), "Void response expected, but found: \n" + asString());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -346,9 +326,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertMedia(final MediaType mediaType) {
-        Assertions.assertEquals(mediaType, response.getMediaType(), "Expected '" + mediaType
-                + "' media type, but found '" + response.getMediaType() + "'");
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,9 +336,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertLocale(final Locale locale) {
-        Assertions.assertEquals(locale, response.getLanguage(), "Expected '" + locale
-                + "' response locale, but found '" + response.getLanguage() + "'");
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -374,8 +350,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertHeader(final String name, final String value) {
-        return withHeader(name, s -> Assertions.assertEquals(value, s,
-                "Expected header '" + name + "' value '" + value + "', but found '" + s + "'"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,9 +364,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertHeader(final String name, final Predicate<String> predicate) {
-        return withHeader(name, s -> Assertions.assertTrue(predicate.test(s),
-                "Header '" + name + ": " + s + "' does not match condition")
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -405,7 +378,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertHeader(final HttpHeader header, final String value) {
-        return assertHeader(header.toString(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,7 +392,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertHeader(final HttpHeader header, final Predicate<String> predicate) {
-        return assertHeader(header.toString(), predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -432,8 +405,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertCookie(final String name, final String value) {
-        return withCookie(name, cookie -> Assertions.assertEquals(value, cookie.getValue(),
-                "Expected cookie '" + name + ": " + value + "', but found '" + cookie.getValue() + "'"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -446,13 +418,10 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse assertCookie(final String name, final Predicate<Cookie> predicate) {
-        return withCookie(name, cookie -> Assertions
-                .assertTrue(predicate.test(cookie), "Cookie '" + RuntimeDelegate.getInstance()
-                        .createHeaderDelegate(Cookie.class).toString(cookie) + "' does not match condition"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------ MANUAL CHECKS
-
     /**
      * Assert response body mapping and the resulted object.
      *
@@ -463,8 +432,7 @@ public class TestClientResponse implements AutoCloseable {
      * @param <T>        entity type
      */
     public <T> TestClientResponse withResponse(final Class<T> entityType, final Consumer<T> consumer) {
-        consumer.accept(as(entityType));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -477,8 +445,7 @@ public class TestClientResponse implements AutoCloseable {
      * @param <T>        entity type
      */
     public <T> TestClientResponse withResponse(final GenericType<T> entityType, final Consumer<T> consumer) {
-        consumer.accept(as(entityType));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -488,8 +455,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse withResponse(final Consumer<Response> consumer) {
-        consumer.accept(response);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -499,8 +465,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse withStatus(final Consumer<Response.StatusType> consumer) {
-        consumer.accept(response.getStatusInfo());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,7 +477,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse withHeader(final HttpHeader header, final Consumer<String> consumer) {
-        return withHeader(header.toString(), consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -524,15 +489,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse withHeader(final String name, final Consumer<String> consumer) {
-        if (response.getHeaders().containsKey(name)) {
-            consumer.accept(response.getHeaderString(name));
-        } else {
-            final String headers = response.getHeaders().keySet().stream()
-                    .map(key -> key + "=" + response.getHeaderString(key))
-                    .collect(Collectors.joining("\n"));
-            Assertions.fail("Missing header '" + name + "' in response. Available headers: \n" + headers);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -543,16 +500,7 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse withCookie(final String name, final Consumer<Cookie> consumer) {
-        if (response.getCookies().containsKey(name)) {
-            consumer.accept(response.getCookies().get(name));
-        } else {
-            final String cookies = response.getCookies().values().stream()
-                    .map(key -> key.getName() + "=" + key.getValue())
-                    .collect(Collectors.joining("\n"));
-            Assertions.fail("Missing cookie '" + name + "' in response. Available cookies: \n"
-                    + cookies);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -562,13 +510,12 @@ public class TestClientResponse implements AutoCloseable {
      * @return response instance for chained calls
      */
     public TestClientResponse withCacheControl(final Consumer<CacheControl> consumer) {
-        return withHeader(HttpHeader.CACHE_CONTROL, s -> consumer
-                .accept(new CacheControlProvider().fromString(s)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Response: " + response.getStatus() + " " + response.getStatusInfo().getReasonPhrase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void registerResponse(final Response response) {
@@ -576,9 +523,7 @@ public class TestClientResponse implements AutoCloseable {
         // Using shared state to automate cleanup just after application shutdown.
         // This isn't intended to be a 100% guarantee, just a help for some cases (that's why no errors)
         if (TestSupportHolder.isContextSet()) {
-            SharedConfigurationState.lookupOrCreate(TestSupport.getContext().getEnvironment(),
-                            TestClientResponseCleanup.class, TestClientResponseCleanup::new)
-                    .add(response);
+            SharedConfigurationState.lookupOrCreate(TestSupport.getContext().getEnvironment(), TestClientResponseCleanup.class, TestClientResponseCleanup::new).add(response);
         }
     }
 }

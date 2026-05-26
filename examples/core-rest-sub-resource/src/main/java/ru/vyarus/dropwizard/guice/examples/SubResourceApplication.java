@@ -15,16 +15,11 @@ public class SubResourceApplication extends Application<Configuration> {
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                .enableAutoConfig()
-                // bridge is required to inject guice service into hk managed sub resource
-                .option(GuiceyOptions.UseHkBridge, true)
-                // make sure service will not be created in both contexts (advanced validation for test)
-                .strictScopeControl()
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

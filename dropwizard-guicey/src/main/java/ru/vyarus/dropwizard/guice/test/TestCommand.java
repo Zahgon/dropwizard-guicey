@@ -11,7 +11,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.dropwizard.guice.test.util.ConfigModifier;
 import ru.vyarus.dropwizard.guice.test.util.ConfigOverrideUtils;
-
 import java.util.List;
 
 /**
@@ -25,9 +24,13 @@ import java.util.List;
 public class TestCommand<C extends Configuration> extends EnvironmentCommand<C> {
 
     private final Logger logger = LoggerFactory.getLogger(TestCommand.class);
+
     private final Class<C> configurationClass;
+
     private final boolean simulateManaged;
+
     private final List<ConfigModifier<C>> modifiers;
+
     private ContainerLifeCycle container;
 
     /**
@@ -57,8 +60,7 @@ public class TestCommand<C extends Configuration> extends EnvironmentCommand<C> 
      * @param modifiers       configuration modifiers
      */
     @SuppressWarnings("PMD.ConstructorCallsOverridableMethod")
-    public TestCommand(final Application<C> application, final boolean simulateManaged,
-                       final List<ConfigModifier<C>> modifiers) {
+    public TestCommand(final Application<C> application, final boolean simulateManaged, final List<ConfigModifier<C>> modifiers) {
         super(application, "guicey-test", "Specific command to run guice context without jetty server");
         cleanupAsynchronously();
         configurationClass = application.getConfigurationClass();
@@ -67,48 +69,25 @@ public class TestCommand<C extends Configuration> extends EnvironmentCommand<C> 
     }
 
     @Override
-    protected void run(final Bootstrap<C> bootstrap,
-                       final Namespace namespace,
-                       final C configuration) throws Exception {
-        // at this point only logging configuration performed
-        if (modifiers != null) {
-            ConfigOverrideUtils.runModifiers(configuration, modifiers);
-        }
-        super.run(bootstrap, namespace, configuration);
+    protected void run(final Bootstrap<C> bootstrap, final Namespace namespace, final C configuration) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void run(final Environment environment, final Namespace namespace,
-                       final C configuration) throws Exception {
-        // simulating managed objects lifecycle support
-        // if managed lifecycle is not required, just prevent such objects registration, but
-        // preserve simulation itself as guicey application events rely on it
-        container = simulateManaged ? new ContainerLifeCycle() : new NoManagedContainerLifeCycle();
-        environment.lifecycle().attach(container);
-        container.start();
-        if (!simulateManaged) {
-            logger.info("NOTE: Managed lifecycle support disabled!");
-        }
+    protected void run(final Environment environment, final Namespace namespace, final C configuration) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Stop lifecycle.
      */
     public void stop() {
-        if (container != null) {
-            try {
-                container.stop();
-            } catch (Exception e) {
-                throw new IllegalStateException("Failed to stop managed objects container", e);
-            }
-            container.destroy();
-        }
-        cleanup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class<C> getConfigurationClass() {
-        return configurationClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,8 +99,7 @@ public class TestCommand<C extends Configuration> extends EnvironmentCommand<C> 
 
         @Override
         public boolean addBean(final Object o) {
-            // ignore registrations (for Managed and LifeCycle objects)
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

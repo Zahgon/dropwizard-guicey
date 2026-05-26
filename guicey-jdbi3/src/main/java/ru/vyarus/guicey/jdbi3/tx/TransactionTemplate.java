@@ -1,13 +1,11 @@
 package ru.vyarus.guicey.jdbi3.tx;
 
-
 import com.google.common.base.Throwables;
 import org.jdbi.v3.core.Handle;
 import org.jdbi.v3.core.HandleCallback;
 import org.jdbi.v3.core.transaction.TransactionException;
 import org.jdbi.v3.core.transaction.TransactionIsolationLevel;
 import ru.vyarus.guicey.jdbi3.unit.UnitManager;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
@@ -49,7 +47,7 @@ public class TransactionTemplate {
      * @return action result
      */
     public <T> T inTransaction(final TxAction<T> action) {
-        return inTransaction(new TxConfig(), action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,22 +65,7 @@ public class TransactionTemplate {
      */
     @SuppressWarnings("PMD.AvoidThrowingRawExceptionTypes")
     public <T> T inTransaction(final TxConfig config, final TxAction<T> action) {
-        if (manager.isUnitStarted()) {
-            // already started
-            try {
-                return inCurrentTransaction(config, action);
-            } catch (Throwable th) {
-                Throwables.throwIfUnchecked(th);
-                throw new RuntimeException(th);
-            }
-        } else {
-            manager.beginUnit();
-            try {
-                return inNewTransaction(config, action);
-            } finally {
-                manager.endUnit();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> T inCurrentTransaction(final TxConfig config, final TxAction<T> action) throws Exception {
@@ -91,13 +74,11 @@ public class TransactionTemplate {
         if (config.isLevelSet()) {
             final TransactionIsolationLevel currentLevel = h.getTransactionIsolationLevel();
             if (currentLevel != config.getLevel()) {
-                throw new TransactionException("Tried to execute nested @Transaction(" + config.getLevel() + "), "
-                        + "but already running in a transaction with isolation level " + currentLevel + ".");
+                throw new TransactionException("Tried to execute nested @Transaction(" + config.getLevel() + "), " + "but already running in a transaction with isolation level " + currentLevel + ".");
             }
         }
         if (h.isReadOnly() && !config.isReadOnly()) {
-            throw new TransactionException("Tried to execute a nested @Transaction(readOnly=false) "
-                    + "inside a readOnly transaction");
+            throw new TransactionException("Tried to execute a nested @Transaction(readOnly=false) " + "inside a readOnly transaction");
         }
         return action.execute(h);
     }

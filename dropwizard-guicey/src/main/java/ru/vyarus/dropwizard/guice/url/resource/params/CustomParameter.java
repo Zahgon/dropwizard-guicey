@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.url.resource.params;
 
 import org.glassfish.jersey.server.model.Parameter;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
 
@@ -28,14 +27,7 @@ public class CustomParameter extends Parameter {
      * @param defaultValue default value, if provided (with annotation)
      */
     @SuppressWarnings("checkstyle:ParameterNumber")
-    public CustomParameter(final Annotation[] markers,
-                           final Annotation marker,
-                           final Source source,
-                           final String sourceName,
-                           final Class<?> rawType,
-                           final Type type,
-                           final boolean encoded,
-                           final String defaultValue) {
+    public CustomParameter(final Annotation[] markers, final Annotation marker, final Source source, final String sourceName, final Class<?> rawType, final Type type, final boolean encoded, final String defaultValue) {
         super(markers, marker, source, sourceName, rawType, type, encoded, defaultValue);
     }
 
@@ -50,16 +42,7 @@ public class CustomParameter extends Parameter {
      * @param name      optionally, new parameter name
      * @return new parameter instance
      */
-    public static Parameter overrideSource(final Parameter parameter,
-                                           final Source source,
-                                           @Nullable final String name) {
-        return new CustomParameter(parameter.getAnnotations(),
-                parameter.getSourceAnnotation(),
-                source,
-                name == null ? parameter.getSourceName() : name,
-                parameter.getRawType(),
-                parameter.getType(),
-                parameter.isEncoded(),
-                parameter.getDefaultValue());
+    public static Parameter overrideSource(final Parameter parameter, final Source source, @Nullable final String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

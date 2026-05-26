@@ -19,11 +19,11 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.configuration.Installer
  * @since 06.12.2022
  */
 public class ExtensionsHelpDiagnostic extends UniqueGuiceyLifecycleListener {
+
     private final Logger logger = LoggerFactory.getLogger(ExtensionsHelpDiagnostic.class);
 
     @Override
     protected void installersResolved(final InstallersResolvedEvent event) {
-        logger.info("Recognized extension signs"
-                + new ExtensionsHelpRenderer(event.getInstallers()).renderReport(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

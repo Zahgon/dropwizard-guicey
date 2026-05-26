@@ -9,6 +9,6 @@ import ru.vyarus.guice.examples.model.Person;
 public class PersonDao {
 
     public Person find(int id) {
-        return new Person("John Doe " + id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

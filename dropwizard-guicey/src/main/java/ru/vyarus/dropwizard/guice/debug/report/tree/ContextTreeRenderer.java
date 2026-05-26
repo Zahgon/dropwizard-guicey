@@ -13,10 +13,8 @@ import ru.vyarus.dropwizard.guice.module.context.info.*;
 import ru.vyarus.dropwizard.guice.module.context.info.sign.DisableSupport;
 import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import java.util.List;
 import java.util.Set;
-
 import static ru.vyarus.dropwizard.guice.module.context.ConfigScope.*;
 
 /**
@@ -67,6 +65,7 @@ import static ru.vyarus.dropwizard.guice.module.context.ConfigScope.*;
 public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
 
     private static final String DUPLICATE = "DUPLICATE";
+
     private static final String DISABLED = "DISABLED";
 
     private final GuiceyConfigurationInfo service;
@@ -90,26 +89,10 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      */
     @Override
     public String renderReport(final ContextTreeConfig config) {
-
-        final Set<ItemId> scopes = service.getActiveScopes(!config.isHideDisables());
-
-        final TreeNode root = new TreeNode("APPLICATION");
-        if (!config.getHiddenScopes().contains(Application.getType())) {
-            renderScopeContent(config, root, Application.getKey());
-        }
-
-        renderSpecialScope(config, scopes, root, "BUNDLES LOOKUP", BundleLookup);
-        renderSpecialScope(config, scopes, root, "CLASSPATH SCAN", ClasspathScan);
-        renderGuiceBindings(config, scopes, root);
-        renderSpecialScope(config, scopes, root, "HOOKS", Hook);
-
-        final StringBuilder res = new StringBuilder().append(Reporter.NEWLINE).append(Reporter.NEWLINE);
-        root.render(res);
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void renderSpecialScope(final ContextTreeConfig config, final Set<ItemId> scopes,
-                                    final TreeNode root, final String name, final ConfigScope scope) {
+    private void renderSpecialScope(final ContextTreeConfig config, final Set<ItemId> scopes, final TreeNode root, final String name, final ConfigScope scope) {
         if (isScopeVisible(config, scopes, scope.getKey())) {
             final TreeNode node = new TreeNode(name);
             renderScopeContent(config, node, scope.getKey());
@@ -127,11 +110,8 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      * @param scopes active scopes
      * @param root   root render tree node
      */
-    private void renderGuiceBindings(final ContextTreeConfig config,
-                                     final Set<ItemId> scopes,
-                                     final TreeNode root) {
-        if (config.getHiddenScopes().contains(Module.getType())
-                || config.getHiddenItems().contains(ConfigItem.Module)) {
+    private void renderGuiceBindings(final ContextTreeConfig config, final Set<ItemId> scopes, final TreeNode root) {
+        if (config.getHiddenScopes().contains(Module.getType()) || config.getHiddenItems().contains(ConfigItem.Module)) {
             return;
         }
         final TreeNode bindings = new TreeNode("GUICE BINDINGS");
@@ -161,10 +141,7 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      */
     private void renderScopeContent(final ContextTreeConfig config, final TreeNode root, final ItemId scope) {
         renderScopeItems(config, root, scope);
-
-        final List<ItemId<Object>> bundles = service.getData()
-                .getItems(Filters.bundles().and(Filters.registeredBy(scope)));
-
+        final List<ItemId<Object>> bundles = service.getData().getItems(Filters.bundles().and(Filters.registeredBy(scope)));
         for (ItemId<Object> bundle : bundles) {
             renderBundle(config, root, scope, bundle);
         }
@@ -178,9 +155,7 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      * @param scope  current scope
      */
     private void renderScopeItems(final ContextTreeConfig config, final TreeNode root, final ItemId scope) {
-        final List<ItemId<Object>> items = service.getData()
-                .getItems(Filters.bundles().negate().and(Filters.registeredBy(scope)));
-
+        final List<ItemId<Object>> items = service.getData().getItems(Filters.bundles().negate().and(Filters.registeredBy(scope)));
         final List<String> markers = Lists.newArrayList();
         for (ItemId<?> item : items) {
             final ItemInfo info = service.getData().getInfo(item);
@@ -188,13 +163,10 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
                 renderItem(root, scope, info, markers, false);
             }
             // check if item is ignored in the same scope as registration and render ignores
-            if (!config.isHideDuplicateRegistrations()
-                    && scope.equals(info.getRegistrationScope())
-                    && info.getIgnoresByScope(scope) > 0) {
+            if (!config.isHideDuplicateRegistrations() && scope.equals(info.getRegistrationScope()) && info.getIgnoresByScope(scope) > 0) {
                 renderItem(root, scope, info, markers, true);
             }
         }
-
         if (!config.isHideDisables()) {
             final List<ItemId<Object>> disabled = service.getData().getItems(Filters.disabledBy(scope));
             for (ItemId<?> item : disabled) {
@@ -212,18 +184,10 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      * @param markers  markers
      * @param asIgnore true for ignored item render
      */
-    private void renderItem(final TreeNode root,
-                            final ItemId scope,
-                            final ItemInfo info,
-                            final List<String> markers,
-                            final boolean asIgnore) {
+    private void renderItem(final TreeNode root, final ItemId scope, final ItemInfo info, final List<String> markers, final boolean asIgnore) {
         markers.clear();
         fillCommonMarkers(info, markers, scope, asIgnore);
-        renderLeaf(root,
-                info.getItemType().name().toLowerCase(),
-                info.getId(),
-                info.getItemType().isInstanceConfig() ? ((InstanceItemInfo) info).getInstanceCount() : 0,
-                markers);
+        renderLeaf(root, info.getItemType().name().toLowerCase(), info.getId(), info.getItemType().isInstanceConfig() ? ((InstanceItemInfo) info).getInstanceCount() : 0, markers);
     }
 
     /**
@@ -237,13 +201,9 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      */
     @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_INFERRED")
     @SuppressWarnings("PMD.LiteralsFirstInComparisons")
-    private void renderLeaf(final TreeNode root, final String name,
-                            final ItemId<?> item, final int pos, final List<String> markers) {
-        final boolean ignored = markers != null
-                && markers.stream().anyMatch(it -> it.equals(DISABLED) || it.startsWith(DUPLICATE));
-        root.child(String.format("%-10s ", name) + (ignored
-                ? RenderUtils.renderDisabledClassLine(item.getType(), pos, markers)
-                : RenderUtils.renderClassLine(item.getType(), pos, markers)));
+    private void renderLeaf(final TreeNode root, final String name, final ItemId<?> item, final int pos, final List<String> markers) {
+        final boolean ignored = markers != null && markers.stream().anyMatch(it -> it.equals(DISABLED) || it.startsWith(DUPLICATE));
+        root.child(String.format("%-10s ", name) + (ignored ? RenderUtils.renderDisabledClassLine(item.getType(), pos, markers) : RenderUtils.renderClassLine(item.getType(), pos, markers)));
     }
 
     /**
@@ -256,17 +216,14 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      */
     @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_INFERRED")
     @SuppressWarnings("checkstyle:CyclomaticComplexity")
-    private void renderBundle(final ContextTreeConfig config, final TreeNode root,
-                              final ItemId<?> scope, final ItemId<Object> bundle) {
+    private void renderBundle(final ContextTreeConfig config, final TreeNode root, final ItemId<?> scope, final ItemId<Object> bundle) {
         final BundleItemInfo info = service.getData().getInfo(bundle);
         final List<String> markers = Lists.newArrayList();
         if (!isHidden(config, info, scope)) {
             fillCommonMarkers(info, markers, scope, false);
             // duplicates could contain counter (e.g. DUPLICATE(2))
             final boolean duplicate = markers.stream().anyMatch(it -> it.startsWith(DUPLICATE));
-            final TreeNode node = new TreeNode(duplicate || markers.contains(DISABLED)
-                    ? RenderUtils.renderDisabledClassLine(bundle.getType(), info.getInstanceCount(), markers)
-                    : RenderUtils.renderClassLine(bundle.getType(), info.getInstanceCount(), markers));
+            final TreeNode node = new TreeNode(duplicate || markers.contains(DISABLED) ? RenderUtils.renderDisabledClassLine(bundle.getType(), info.getInstanceCount(), markers) : RenderUtils.renderClassLine(bundle.getType(), info.getInstanceCount(), markers));
             // avoid duplicate bundle content render
             if (!isDuplicateRegistration(info, scope)) {
                 renderScopeContent(config, node, bundle);
@@ -276,21 +233,15 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
                 root.child(node);
             }
         }
-
         // check if bundle is also ignored in this scope and show it
-        if (!config.isHideDuplicateRegistrations()
-                && scope.equals(info.getRegistrationScope())
-                && info.getIgnoresByScope(scope) > 0) {
+        if (!config.isHideDuplicateRegistrations() && scope.equals(info.getRegistrationScope()) && info.getIgnoresByScope(scope) > 0) {
             markers.clear();
             fillCommonMarkers(info, markers, scope, true);
             root.child(RenderUtils.renderDisabledClassLine(bundle.getType(), info.getInstanceCount(), markers));
         }
     }
 
-    private void fillCommonMarkers(final ItemInfo info,
-                                   final List<String> markers,
-                                   final ItemId scope,
-                                   final boolean asIgnore) {
+    private void fillCommonMarkers(final ItemInfo info, final List<String> markers, final ItemId scope, final boolean asIgnore) {
         if (info.getItemType() == ConfigItem.DropwizardBundle) {
             // dropwizard bundle marker
             markers.add("DW");
@@ -314,11 +265,8 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      * @param scope  scope to check
      * @return true if scope visible, false otherwise
      */
-    private boolean isScopeVisible(final ContextTreeConfig config,
-                                   final Set<ItemId> scopes,
-                                   final ItemId scope) {
-        return !config.getHiddenScopes().contains(scope.getType())
-                && (scopes == null || scopes.contains(scope));
+    private boolean isScopeVisible(final ContextTreeConfig config, final Set<ItemId> scopes, final ItemId scope) {
+        return !config.getHiddenScopes().contains(scope.getType()) && (scopes == null || scopes.contains(scope));
     }
 
     /**
@@ -342,11 +290,7 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
         final boolean hiddenScope = !isScopeVisible(config, null, scope) || isHiddenBundle(config, info);
         // installer without any extension
         final boolean notUsedInstaller = config.isHideNotUsedInstallers() && isNotUsedInstaller(info);
-        return hidden
-                || disabled
-                || ignored
-                || hiddenScope
-                || notUsedInstaller;
+        return hidden || disabled || ignored || hiddenScope || notUsedInstaller;
     }
 
     /**
@@ -364,8 +308,7 @@ public class ContextTreeRenderer implements ReportRenderer<ContextTreeConfig> {
      */
     @SuppressWarnings("unchecked")
     private boolean isNotUsedInstaller(final ItemInfo info) {
-        return info.getItemType() == ConfigItem.Installer
-                && service.getExtensions((Class<FeatureInstaller>) info.getType()).isEmpty();
+        return info.getItemType() == ConfigItem.Installer && service.getExtensions((Class<FeatureInstaller>) info.getType()).isEmpty();
     }
 
     /**

@@ -8,7 +8,6 @@ import ru.vyarus.dropwizard.guice.test.ClientSupport;
 import ru.vyarus.dropwizard.guice.test.TestSupport;
 import ru.vyarus.dropwizard.guice.test.client.TestClientFactory;
 
-
 /**
  * Holds {@link io.dropwizard.testing.DropwizardTestSupport} object during test application execution.
  * Works for junit 5 extensions run and for manual runs with
@@ -33,12 +32,8 @@ public final class TestSupportHolder {
      *                      (may be null for default factory usage)
      * @throws java.lang.IllegalStateException if any support object already bound in thread
      */
-    public static void setContext(final DropwizardTestSupport<?> support,
-                                  @Nullable final TestClientFactory clientFactory) {
-        setContext(support, TestSupport.webClient(support, clientFactory));
-        Preconditions.checkNotNull(support, "Support object can't be null");
-        // No check for already bound because junit tests could be hierarchical
-        SUPPORT.set(new State(support, TestSupport.webClient(support, clientFactory), true));
+    public static void setContext(final DropwizardTestSupport<?> support, @Nullable final TestClientFactory clientFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,12 +43,8 @@ public final class TestSupportHolder {
      * @param client  client support instance (from junit 5 extension context; null to create new client)
      * @throws java.lang.IllegalStateException if any support object already bound in thread
      */
-    public static void setContext(final DropwizardTestSupport<?> support,
-                                  @Nullable final ClientSupport client) {
-        Preconditions.checkNotNull(support, "Support object can't be null");
-        // No check for already bound because junit tests could be hierarchical
-        final boolean manageClient = client == null;
-        SUPPORT.set(new State(support, manageClient ? TestSupport.webClient(support) : client, manageClient));
+    public static void setContext(final DropwizardTestSupport<?> support, @Nullable final ClientSupport client) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,53 +60,42 @@ public final class TestSupportHolder {
      */
     @SuppressWarnings("unchecked")
     public static <C extends Configuration> DropwizardTestSupport<C> getContext() {
-        Preconditions.checkState(isContextSet(), "Test support object not bound in thread");
-        return SUPPORT.get().getSupport();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if the support object is bound in thread, false otherwise
      */
     public static boolean isContextSet() {
-        return SUPPORT.get() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return context test web client (in case of junit extensions would be the same client as in extenion)
      */
     public static ClientSupport getClient() {
-        Preconditions.checkState(isContextSet(), "Test support object not bound in thread");
-        return SUPPORT.get().getClient();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reset thread-bound state.
      */
     public static void reset() {
-        final State state = SUPPORT.get();
-        if (state != null) {
-            SUPPORT.remove();
-            if (state.isManageClient()) {
-                try {
-                    state.getClient().close();
-                } catch (Exception ignored) {
-                    // silent
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Thread-bound test support object, user for currently running application.
      */
     private static class State {
+
         private final DropwizardTestSupport support;
+
         private final ClientSupport client;
+
         private final boolean manageClient;
 
-        State(final DropwizardTestSupport support,
-              final ClientSupport client,
-              final boolean manageClient) {
+        State(final DropwizardTestSupport support, final ClientSupport client, final boolean manageClient) {
             this.support = support;
             this.client = client;
             this.manageClient = manageClient;
@@ -125,21 +105,21 @@ public final class TestSupportHolder {
          * @return test support object
          */
         public DropwizardTestSupport getSupport() {
-            return support;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return client instance
          */
         public ClientSupport getClient() {
-            return client;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return true if the client managed by holder (must be closed)
          */
         public boolean isManageClient() {
-            return manageClient;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

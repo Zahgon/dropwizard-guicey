@@ -4,7 +4,6 @@ import com.google.inject.Injector;
 import io.dropwizard.core.Application;
 import io.dropwizard.core.setup.Environment;
 import ru.vyarus.dropwizard.guice.module.context.SharedConfigurationState;
-
 import java.util.Optional;
 
 /**
@@ -24,7 +23,7 @@ public final class InjectorLookup {
      * @return optional with or without application-bound injector
      */
     public static Optional<Injector> getInjector(final Application application) {
-        return SharedConfigurationState.lookup(application, Injector.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -32,7 +31,7 @@ public final class InjectorLookup {
      * @return optional with or without application-bound injector
      */
     public static Optional<Injector> getInjector(final Environment environment) {
-        return SharedConfigurationState.lookup(environment, Injector.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +43,7 @@ public final class InjectorLookup {
      * @return bean instance, obtained from guice injector
      */
     public static <T> Optional<T> getInstance(final Application application, final Class<T> bean) {
-        return getInjector(application).map(it -> it.getInstance(bean));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +55,7 @@ public final class InjectorLookup {
      * @return bean instance, obtained from guice injector
      */
     public static <T> Optional<T> getInstance(final Environment environment, final Class<T> bean) {
-        return getInjector(environment).map(it -> it.getInstance(bean));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,9 +65,6 @@ public final class InjectorLookup {
      * @param injector    injector instance
      */
     public static void registerInjector(final Application application, final Injector injector) {
-        // This method is actually not required anymore as guicey can register state directly
-        // Preserving for backwards compatibility (possible usages in test integrations)
-        SharedConfigurationState.getOrFail(application, "No shared state assigned to application")
-                .put(Injector.class, injector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

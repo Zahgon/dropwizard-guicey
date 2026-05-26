@@ -14,6 +14,7 @@ import java.util.logging.Logger;
 public class GuiceStatsTracker {
 
     private final List<String> messages = new ArrayList<>();
+
     private Level originalLevel;
 
     private final Handler handler = new LogsInterceptor();
@@ -22,35 +23,21 @@ public class GuiceStatsTracker {
      * Cut off guice logger from parent handlers and add individual handler to intercept log messages.
      */
     public void injectLogsInterceptor() {
-        final Logger guiceStatsLogger = getLogger();
-        // cut off logger only if its level is not enough to intercept messages
-        // otherwise means user configure logging to see these logs
-        if (!guiceStatsLogger.isLoggable(Level.FINE)) {
-            originalLevel = guiceStatsLogger.getLevel();
-            guiceStatsLogger.setUseParentHandlers(false);
-            guiceStatsLogger.setLevel(Level.FINE);
-        }
-        guiceStatsLogger.addHandler(handler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * After injector creation reset logger back to parent handler.
      */
     public void resetStatsLogger() {
-        final Logger guiceStatsLogger = getLogger();
-        guiceStatsLogger.removeHandler(handler);
-        guiceStatsLogger.setUseParentHandlers(true);
-        if (originalLevel != null) {
-            guiceStatsLogger.setLevel(originalLevel);
-            originalLevel = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guice injector creation stat messages with non zero time
      */
     public List<String> getMessages() {
-        return messages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Logger getLogger() {
@@ -66,24 +53,17 @@ public class GuiceStatsTracker {
 
         @Override
         public void publish(final LogRecord logRecord) {
-            // in parallel tests each app instance will register its handler and each handler will receive
-            // messages from different threads and not thread safe ArrayList may fail
-            // (https://github.com/xvik/dropwizard-guicey/issues/103)
-            synchronized (messages) {
-                final String msg = logRecord.getMessage();
-                // add space between number and ms
-                messages.add(msg.substring(0, msg.length() - 2) + " ms");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void flush() {
-            // nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void close() throws SecurityException {
-            // nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

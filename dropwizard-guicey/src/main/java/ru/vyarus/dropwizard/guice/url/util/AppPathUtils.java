@@ -26,7 +26,7 @@ public final class AppPathUtils {
      * closed.
      */
     public static int getAppPort(final Environment environment) {
-        return getAppConnector(environment).getLocalPort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +37,7 @@ public final class AppPathUtils {
      * closed.
      */
     public static int getAdminPort(final Environment environment) {
-        return getAdminConnector(environment).getLocalPort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,13 +50,7 @@ public final class AppPathUtils {
      * @return rest context (with a context path), relative to the server root path
      */
     public static String getRestContextPath(final Environment environment) {
-        final String contextPath = Preconditions.checkNotNull(environment.getJerseyServletContainer(),
-                        "No started web application")
-                .getServletConfig().getServletContext().getContextPath();
-        // server.rootPath
-        final String restMapping = PathUtils.trailingSlash(PathUtils.trimStars(environment.jersey().getUrlPattern()));
-        return PathUtils.trailingSlash(
-                PathUtils.path(contextPath, restMapping));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +60,7 @@ public final class AppPathUtils {
      * @return main context (with a context path), relative to the server root path
      */
     public static String getAppContextPath(final Environment environment) {
-        return PathUtils.trailingSlash(PathUtils.path(environment.getApplicationContext().getContextPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +71,7 @@ public final class AppPathUtils {
      * @return main context (with a context path), relative to the server root path
      */
     public static String getAdminContextPath(final Environment environment) {
-        return PathUtils.trailingSlash(PathUtils.path(environment.getAdminContext().getContextPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +88,7 @@ public final class AppPathUtils {
      * @return root application url
      */
     public static String getRooUrl(final String host, final Environment environment) {
-        return formatUrl(host, getAppPort(environment), "/");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +105,7 @@ public final class AppPathUtils {
      * @return main application url (with a context path)
      */
     public static String getAppUrl(final String host, final Environment environment) {
-        return formatUrl(host, getAppPort(environment), getAppContextPath(environment));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +122,7 @@ public final class AppPathUtils {
      * @return admin application url (with a context path)
      */
     public static String getAdminUrl(final String host, final Environment environment) {
-        return formatUrl(host, getAdminPort(environment), getAdminContextPath(environment));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,7 +139,7 @@ public final class AppPathUtils {
      * @return rest application url (with a context path)
      */
     public static String getRestUrl(final String host, final Environment environment) {
-        return formatUrl(host, getAppPort(environment), getRestContextPath(environment));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ServerConnector getAppConnector(final Environment environment) {
@@ -158,13 +152,11 @@ public final class AppPathUtils {
     }
 
     private static Connector[] getConnectors(final Environment environment) {
-        return Preconditions.checkNotNull(environment.getApplicationContext().getServer(),
-                        "No started web application").getConnectors();
+        return Preconditions.checkNotNull(environment.getApplicationContext().getServer(), "No started web application").getConnectors();
     }
 
     private static String formatUrl(final String host, final int port, final String context) {
-        Preconditions.checkState(host.toLowerCase().startsWith("http"),
-                "Host must include target server protocol and the host name (like http://myhost.com)");
+        Preconditions.checkState(host.toLowerCase().startsWith("http"), "Host must include target server protocol and the host name (like http://myhost.com)");
         return PathUtils.path(String.format("%s:%s", host, port), context);
     }
 }

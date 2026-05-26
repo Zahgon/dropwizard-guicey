@@ -9,7 +9,6 @@ import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
 import ru.vyarus.guicey.gsp.app.filter.redirect.ErrorRedirect;
 import ru.vyarus.guicey.gsp.app.filter.redirect.SpaSupport;
 import ru.vyarus.guicey.gsp.app.filter.redirect.TemplateRedirect;
-
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.FilterConfig;
@@ -19,7 +18,6 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.ws.rs.core.Response;
-
 import java.io.IOException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -50,17 +48,22 @@ import java.util.regex.Pattern;
  * @since 22.10.2018
  */
 public class ServerPagesFilter implements Filter {
+
     private final Logger logger = LoggerFactory.getLogger(ServerPagesFilter.class);
 
     // server app mapping
     private final String uriPath;
+
     // file requets detection regexp
     private final Pattern filePattern;
+
     // index page
     private final String index;
 
     private final TemplateRedirect redirect;
+
     private final SpaSupport spa;
+
     private final Iterable<ViewRenderer> renderers;
 
     /**
@@ -73,12 +76,7 @@ public class ServerPagesFilter implements Filter {
      * @param spa         SPA support
      * @param renderers   view renderers
      */
-    public ServerPagesFilter(final String uriPath,
-                             final String filePattern,
-                             final String index,
-                             final TemplateRedirect redirect,
-                             final SpaSupport spa,
-                             final Iterable<ViewRenderer> renderers) {
+    public ServerPagesFilter(final String uriPath, final String filePattern, final String index, final TemplateRedirect redirect, final SpaSupport spa, final Iterable<ViewRenderer> renderers) {
         this.uriPath = uriPath;
         this.filePattern = Pattern.compile(filePattern);
         this.index = index;
@@ -89,54 +87,17 @@ public class ServerPagesFilter implements Filter {
 
     @Override
     public void init(final FilterConfig filterConfig) throws ServletException {
-        // not needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void doFilter(final ServletRequest servletRequest,
-                         final ServletResponse servletResponse,
-                         final FilterChain chain) throws IOException, ServletException {
-        final HttpServletRequest req = (HttpServletRequest) servletRequest;
-        final HttpServletResponse resp = (HttpServletResponse) servletResponse;
-        final String requestURI = req.getRequestURI();
-        logger.debug("[GSP IN] Processing request '{}'", requestURI);
-
-        spa.markPossibleSpaRoute(req, resp);
-
-        // look if request ends with file (name.ext pattern, maybe followed by query params (?) part)
-        // e.g. /some/url/file.txt?start=1 -> file.txt
-        // file request could be either asset or direct template call
-        final String pathFile = findFileInPath(req);
-        final ViewRenderer directTemplate = pathFile != null ? findRenderer(pathFile) : null;
-        if (pathFile != null && directTemplate == null) {
-            logger.debug("Serving asset: {}", requestURI);
-            // delegate to asset servlet
-            serveAsset(req, resp, chain);
-            return;
-        }
-
-        // cut of application mapping prefix to get page url (same as in rest url, but without app prefix)
-        // (it may be direct path to template file under classpath)
-        String page;
-        if (PathUtils.trailingSlash(requestURI).equals(uriPath)) {
-            // special case when root called without trailing slash (page instead of page/)
-            // uriPath will always end with slash
-            page = "";
-        } else {
-            page = requestURI.substring(uriPath.length());
-        }
-
-        if (page.isEmpty()) {
-            page = index;
-        }
-        // redirect to rest handling (dropwizard-view template)
-        // (errors are handled with exception mapper and response filter)
-        redirect.redirect(req, resp, page, directTemplate);
+    public void doFilter(final ServletRequest servletRequest, final ServletResponse servletResponse, final FilterChain chain) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
-        // not needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String findFileInPath(final HttpServletRequest req) {
@@ -144,12 +105,9 @@ public class ServerPagesFilter implements Filter {
             // check if index page is a file (and not some path)
             return filePattern.matcher(index).find() ? index : null;
         }
-
         final Matcher matcher = filePattern.matcher(req.getRequestURI());
         final boolean detected = matcher.find();
-        Preconditions.checkState(!detected || matcher.groupCount() > 0,
-                "File detection pattern %s did not contain file capture group (1)",
-                filePattern.pattern());
+        Preconditions.checkState(!detected || matcher.groupCount() > 0, "File detection pattern %s did not contain file capture group (1)", filePattern.pattern());
         // extracting template name
         return detected ? matcher.group(1) : null;
     }
@@ -171,23 +129,18 @@ public class ServerPagesFilter implements Filter {
         return null;
     }
 
-    private void serveAsset(final HttpServletRequest req,
-                            final HttpServletResponse resp,
-                            final FilterChain chain) throws IOException, ServletException {
+    private void serveAsset(final HttpServletRequest req, final HttpServletResponse resp, final FilterChain chain) throws IOException, ServletException {
         // wrap request to intercept errors
         chain.doFilter(req, resp);
         handleError(req, resp);
     }
 
-
-    private void handleError(final HttpServletRequest req,
-                             final HttpServletResponse resp) throws IOException {
+    private void handleError(final HttpServletRequest req, final HttpServletResponse resp) throws IOException {
         final int error = resp.getStatus();
         if (error != Response.Status.OK.getStatusCode()) {
             logger.debug("Possible asset '{}' error detected: {}", req.getRequestURI(), error);
             // handle only error codes, preserving redirects (3xx)
-            if (error <= ErrorRedirect.CODE_400
-                    || !redirect.getErrorRedirect().redirect(req, resp, new AssetError(req, error))) {
+            if (error <= ErrorRedirect.CODE_400 || !redirect.getErrorRedirect().redirect(req, resp, new AssetError(req, error))) {
                 // if no mapped error page or non error status returned - return error as is
                 logger.debug("Sending direct response code {} for asset '{}'", error, req.getRequestURI());
             }
@@ -198,6 +151,7 @@ public class ServerPagesFilter implements Filter {
      * Dummy view for class used to re-use dropwizard renderer selection logic.
      */
     private static class DummyView extends View {
+
         DummyView(final String templateName) {
             super(templateName);
         }

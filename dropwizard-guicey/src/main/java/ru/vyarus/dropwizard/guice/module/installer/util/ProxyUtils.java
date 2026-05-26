@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import javassist.util.proxy.MethodHandler;
 import javassist.util.proxy.Proxy;
 import javassist.util.proxy.ProxyFactory;
-
 import java.lang.reflect.Method;
 import java.util.Objects;
 
@@ -32,25 +31,7 @@ public final class ProxyUtils {
      */
     @SuppressWarnings("unchecked")
     public static <T> T createProxy(final Class<T> source, final MethodHandler handler) {
-        Preconditions.checkArgument(source != null, "Proxied class is required");
-        final ProxyFactory factory = new ProxyFactory();
-        if (source.isInterface()) {
-            factory.setInterfaces(new Class[]{source});
-        } else {
-            factory.setSuperclass(source);
-        }
-        // create instance either with default constructor or constructor with minimal parameters
-        // (using nulls)
-        final T proxy;
-        try {
-            proxy = InstanceUtils.createWithAnyConstructor((Class<T>) factory.createClass());
-        } catch (Exception e) {
-            // human-readable error
-            throw new IllegalStateException("Failed to create proxy for class " + source.getName(), e);
-        }
-
-        ((Proxy) proxy).setHandler(handler);
-        return proxy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +45,7 @@ public final class ProxyUtils {
      * @return dummy proxy instance
      */
     public static <T> T createDummyProxy(final Class<T> source) {
-        return createProxy(source, new DummyHandler(source));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,11 +53,12 @@ public final class ProxyUtils {
      * (to prevent NPE).
      */
     public static class DummyHandler implements MethodHandler {
+
         private final Class<?> type;
 
         /**
          * Create dummy method handler.
-         * 
+         *
          * @param type proxied class
          */
         public DummyHandler(final Class<?> type) {
@@ -85,25 +67,8 @@ public final class ProxyUtils {
 
         @Override
         @SuppressWarnings("checkstyle:ReturnCount")
-        public Object invoke(final Object self,
-                             final Method thisMethod,
-                             final Method proceed,
-                             final Object[] args) throws Throwable {
-            final Class<?> returnType = thisMethod.getReturnType();
-            if (returnType == Void.TYPE) {
-                return null;
-            } else {
-                if ("toString".equals(thisMethod.getName())) {
-                    // important to easily differentiate such objects in debugger
-                    return type.getSimpleName() + " dummy proxy";
-                } else if ("equals".equals(thisMethod.getName())) {
-                    return Objects.equals(self, args[0]);
-                } else if ("hashCode".equals(thisMethod.getName())) {
-                    return Objects.hashCode(self);
-                }
-                // return non-null instance
-                return InstanceUtils.createDummyInstance(returnType);
-            }
+        public Object invoke(final Object self, final Method thisMethod, final Method proceed, final Object[] args) throws Throwable {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

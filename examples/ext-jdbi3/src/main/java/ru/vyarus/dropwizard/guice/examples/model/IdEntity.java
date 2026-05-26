@@ -7,22 +7,23 @@ package ru.vyarus.dropwizard.guice.examples.model;
 public abstract class IdEntity {
 
     private long id;
+
     // for optlock mechanism usage see Crud.java (repository base)
     private Integer version;
 
     public long getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(long id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(Integer version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

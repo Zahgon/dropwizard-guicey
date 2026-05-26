@@ -9,7 +9,6 @@ import ru.vyarus.dropwizard.guice.examples.repository.mapper.bind.UserBind;
 import ru.vyarus.dropwizard.guice.examples.service.RandomNameGenerator;
 import ru.vyarus.guicey.jdbi3.installer.repository.JdbiRepository;
 import ru.vyarus.guicey.jdbi3.tx.InTransaction;
-
 import jakarta.inject.Inject;
 import java.util.List;
 
@@ -32,10 +31,7 @@ public interface UserRepository extends Crud<User> {
 
     // sample of hybrid method in repository, using injected service
     default User createRandomUser() {
-        final User user = new User();
-        user.setName(getGenerator().generateName());
-        save(user);
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override

@@ -10,7 +10,6 @@ import io.dropwizard.core.Configuration;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigPath;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
 import ru.vyarus.java.generics.resolver.context.container.ParameterizedTypeImpl;
-
 import java.util.Collection;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -40,6 +39,7 @@ import java.util.stream.Collectors;
 public class ConfigBindingModule extends AbstractModule {
 
     private final Configuration configuration;
+
     private final ConfigurationTree tree;
 
     /**
@@ -55,12 +55,7 @@ public class ConfigBindingModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        bind(ConfigurationTree.class).toInstance(tree);
-
-        bindCustomQualifiers();
-        bindRootTypes();
-        bindUniqueSubConfigurations();
-        bindValuePaths();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,25 +70,21 @@ public class ConfigBindingModule extends AbstractModule {
                 bindings.put(key, item);
             }
         }
-
         for (Key<?> key : bindings.keySet()) {
             final Collection<ConfigPath> values = bindings.get(key);
             // single value case
             final ConfigPath first = values.iterator().next();
             Object value = first.getValue();
-
             Key<?> bindingKey = key;
             if (values.size() > 1) {
                 // aggregate multiple values into set
                 // NOTE no need to check types compatibility because matching was based on pre-computed keys
                 value = values.stream().map(ConfigPath::getValue).collect(Collectors.toSet());
-                bindingKey = Key.get(new ParameterizedTypeImpl(Set.class, first.getDeclaredTypeWithGenerics()),
-                        first.getQualifier());
+                bindingKey = Key.get(new ParameterizedTypeImpl(Set.class, first.getDeclaredTypeWithGenerics()), first.getQualifier());
             }
             bindValue(bind(bindingKey), value);
         }
     }
-
 
     /**
      * Bind configuration hierarchy: all superclasses and direct interfaces for each level (except common interfaces).
@@ -119,9 +110,7 @@ public class ConfigBindingModule extends AbstractModule {
     private void bindUniqueSubConfigurations() {
         for (ConfigPath item : tree.getUniqueTypePaths()) {
             // bind only with annotation to avoid clashes with direct bindings
-            bindValue(
-                    bind(Key.get(item.getDeclaredTypeWithGenerics(), Config.class)),
-                    item.getValue());
+            bindValue(bind(Key.get(item.getDeclaredTypeWithGenerics(), Config.class)), item.getValue());
         }
     }
 
@@ -131,9 +120,7 @@ public class ConfigBindingModule extends AbstractModule {
      */
     private void bindValuePaths() {
         for (ConfigPath item : tree.getPaths()) {
-            bindValue(
-                    bind(Key.get(item.getDeclaredTypeWithGenerics(), new ConfigImpl(item.getPath()))),
-                    item.getValue());
+            bindValue(bind(Key.get(item.getDeclaredTypeWithGenerics(), new ConfigImpl(item.getPath()))), item.getValue());
         }
     }
 

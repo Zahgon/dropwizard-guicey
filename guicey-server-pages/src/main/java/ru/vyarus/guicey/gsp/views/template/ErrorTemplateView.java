@@ -3,10 +3,8 @@ package ru.vyarus.guicey.gsp.views.template;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.google.common.base.Throwables;
 import ru.vyarus.guicey.gsp.app.filter.redirect.ErrorRedirect;
-
 import jakarta.annotation.Nullable;
 import jakarta.ws.rs.WebApplicationException;
-
 import java.nio.charset.Charset;
 
 /**
@@ -35,6 +33,7 @@ import java.nio.charset.Charset;
 public class ErrorTemplateView extends TemplateView {
 
     private final WebApplicationException error;
+
     private final String erroredUrl;
 
     /**
@@ -74,7 +73,7 @@ public class ErrorTemplateView extends TemplateView {
      */
     @JsonIgnore
     public WebApplicationException getError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +85,7 @@ public class ErrorTemplateView extends TemplateView {
      */
     @JsonIgnore
     public int getErrorCode() {
-        return error != null ? error.getResponse().getStatus() : -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +99,7 @@ public class ErrorTemplateView extends TemplateView {
      */
     @JsonIgnore
     public String getErrorTrace() {
-        return error != null ? Throwables.getStackTraceAsString(error) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,6 +108,6 @@ public class ErrorTemplateView extends TemplateView {
      * @return page url cause redirect to error page
      */
     public String getErroredUrl() {
-        return erroredUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

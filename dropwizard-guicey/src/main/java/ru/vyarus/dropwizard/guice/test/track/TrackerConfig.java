@@ -11,9 +11,13 @@ import java.time.temporal.ChronoUnit;
 public class TrackerConfig {
 
     private boolean trace;
+
     private long slowMethods = 5;
+
     private ChronoUnit slowMethodsUnit = ChronoUnit.SECONDS;
+
     private boolean keepRawObjects = true;
+
     private int maxStringLength = 30;
 
     /**
@@ -23,14 +27,14 @@ public class TrackerConfig {
      * @return true to print each method execution
      */
     public boolean isTrace() {
-        return trace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param trace true to print each method execution
      */
     public void setTrace(final boolean trace) {
-        this.trace = trace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,14 +43,14 @@ public class TrackerConfig {
      * @return slow method threshold (in seconds, by default - see {@link #getSlowMethodsUnit()})
      */
     public long getSlowMethods() {
-        return slowMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param slowMethods slow method threshold (in seconds, by default - see {@link #getSlowMethodsUnit()})
      */
     public void setSlowMethods(final long slowMethods) {
-        this.slowMethods = slowMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,14 +59,14 @@ public class TrackerConfig {
      * @return unit for threshold value
      */
     public ChronoUnit getSlowMethodsUnit() {
-        return slowMethodsUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param slowMethodsUnit unit for threshold value
      */
     public void setSlowMethodsUnit(final ChronoUnit slowMethodsUnit) {
-        this.slowMethodsUnit = slowMethodsUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,14 +83,14 @@ public class TrackerConfig {
      * @return true to keep raw arguments and result objects
      */
     public boolean isKeepRawObjects() {
-        return keepRawObjects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param keepRawObjects true to keep raw arguments and result objects
      */
     public void setKeepRawObjects(final boolean keepRawObjects) {
-        this.keepRawObjects = keepRawObjects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,13 +101,13 @@ public class TrackerConfig {
      * @return maximum length of string in method parameter or returned result
      */
     public int getMaxStringLength() {
-        return maxStringLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param maxStringLength maximum length of string in method parameter or returned result
      */
     public void setMaxStringLength(final int maxStringLength) {
-        this.maxStringLength = maxStringLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

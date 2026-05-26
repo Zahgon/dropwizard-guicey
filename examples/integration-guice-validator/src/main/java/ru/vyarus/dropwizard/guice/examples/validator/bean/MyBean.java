@@ -11,21 +11,22 @@ package ru.vyarus.dropwizard.guice.examples.validator.bean;
 public class MyBean {
 
     private String foo;
+
     private String bar;
 
     public String getFoo() {
-        return foo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFoo(String foo) {
-        this.foo = foo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBar() {
-        return bar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBar(String bar) {
-        this.bar = bar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

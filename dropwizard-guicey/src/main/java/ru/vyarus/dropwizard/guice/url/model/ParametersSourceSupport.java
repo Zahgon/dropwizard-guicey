@@ -5,7 +5,6 @@ import com.google.common.collect.Multimap;
 import org.glassfish.jersey.model.Parameter;
 import org.jspecify.annotations.Nullable;
 import ru.vyarus.dropwizard.guice.url.model.param.ParameterSource;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
@@ -55,8 +54,7 @@ public class ParametersSourceSupport {
      */
     @Nullable
     public ParameterSource getParameterSource(final Parameter.Source source, final String name) {
-        final String key = getSourceParameterKey(source, name);
-        return parameterSources.containsKey(key) ? parameterSources.get(key).iterator().next() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +67,7 @@ public class ParametersSourceSupport {
      * @return selected sources
      */
     public List<ParameterSource> selectParameterSources(final Predicate<ParameterSource> filter) {
-        return parameterSources.values().stream().filter(filter).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +80,7 @@ public class ParametersSourceSupport {
      * @return parameter source declaration
      */
     public Collection<ParameterSource> getParameterSources(final Parameter.Source source, final String name) {
-        return parameterSources.get(getSourceParameterKey(source, name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +90,7 @@ public class ParametersSourceSupport {
      * @return path parameter declaration source (method argument or bean field)
      */
     public ParameterSource getPathParamSource(final String name) {
-        return getParameterSource(Parameter.Source.PATH, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +100,7 @@ public class ParametersSourceSupport {
      * @return query parameter declaration source (method argument or bean field)
      */
     public ParameterSource getQueryParamSource(final String name) {
-        return getParameterSource(Parameter.Source.QUERY, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +110,7 @@ public class ParametersSourceSupport {
      * @return header parameter declaration source (method argument or bean field)
      */
     public ParameterSource getHeaderParamSource(final String name) {
-        return getParameterSource(Parameter.Source.HEADER, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +120,7 @@ public class ParametersSourceSupport {
      * @return matrix parameter declaration source (method argument or bean field)
      */
     public ParameterSource getMatrixParamSource(final String name) {
-        return getParameterSource(Parameter.Source.MATRIX, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +130,7 @@ public class ParametersSourceSupport {
      * @return cookie parameter declaration source (method argument or bean field)
      */
     public ParameterSource getCookieParamSource(final String name) {
-        return getParameterSource(Parameter.Source.COOKIE, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +141,7 @@ public class ParametersSourceSupport {
      * @return parameter source
      */
     public ParameterSource getFormParamSource(final String name) {
-        return getParameterSource(Parameter.Source.FORM, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +152,7 @@ public class ParametersSourceSupport {
      * @return form parameter sources
      */
     public Collection<ParameterSource> getFormParamSources(final String name) {
-        return getParameterSources(Parameter.Source.FORM, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,9 +161,7 @@ public class ParametersSourceSupport {
      * @return entity parameter declaration source (method argument or bean field)
      */
     public ParameterSource getEntityParamSource() {
-        final List<ParameterSource> res = selectParameterSources(source -> source
-                .getType() == Parameter.Source.ENTITY);
-        return res.isEmpty() ? null : res.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,8 +170,7 @@ public class ParametersSourceSupport {
      * @param parameter parameter source
      */
     public void addParameterSource(final ParameterSource parameter) {
-        final String key = getSourceParameterKey(parameter.getType(), parameter.getName());
-        parameterSources.put(key, parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getSourceParameterKey(final Parameter.Source source, final String name) {

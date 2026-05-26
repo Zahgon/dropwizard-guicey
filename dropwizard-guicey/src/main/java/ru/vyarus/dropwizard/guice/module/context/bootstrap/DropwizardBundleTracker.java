@@ -20,6 +20,7 @@ import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 public class DropwizardBundleTracker<T extends Configuration> implements ConfiguredBundle<T> {
 
     private final ConfiguredBundle<? super T> bundle;
+
     private final ConfigurationContext context;
 
     /**
@@ -35,14 +36,11 @@ public class DropwizardBundleTracker<T extends Configuration> implements Configu
 
     @Override
     public void initialize(final Bootstrap bootstrap) {
-        final ItemId currentScope = context.replaceContextScope(ItemId.from(bundle));
-        // initialize with proxy bootstrap object to intercept transitive bundles registration
-        bundle.initialize(context.getBootstrapProxy());
-        context.replaceContextScope(currentScope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final T configuration, final Environment environment) throws Exception {
-        bundle.run(configuration, environment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

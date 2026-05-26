@@ -62,6 +62,6 @@ public interface FeatureInstaller {
      * @return list of extension signs installer recognize
      */
     default List<String> getRecognizableSigns() {
-        return Collections.singletonList("<no information provided>");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

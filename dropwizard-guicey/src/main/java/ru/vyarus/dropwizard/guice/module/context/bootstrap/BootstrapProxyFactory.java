@@ -28,24 +28,6 @@ public final class BootstrapProxyFactory {
      */
     @SuppressWarnings("unchecked")
     public static Bootstrap create(final Bootstrap bootstrap, final ConfigurationContext context) {
-        try {
-            final ProxyFactory factory = new ProxyFactory();
-            factory.setSuperclass(Bootstrap.class);
-            final Class proxy = factory.createClass();
-
-            final Bootstrap res = (Bootstrap) InstanceUtils.createWithNulls(proxy, Application.class);
-            ((Proxy) res).setHandler((self, thisMethod, proceed, args) -> {
-                // intercept only bundle addition
-                if ("addBundle".equals(thisMethod.getName())) {
-                    context.registerDropwizardBundles((ConfiguredBundle) args[0]);
-                    return null;
-                }
-                // other methods called as is
-                return thisMethod.invoke(bootstrap, args);
-            });
-            return res;
-        } catch (Exception e) {
-            throw new IllegalStateException("Failed to create Bootstrap proxy", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

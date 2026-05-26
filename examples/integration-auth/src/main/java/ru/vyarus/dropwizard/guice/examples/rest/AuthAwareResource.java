@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.examples.rest;
 
 import io.dropwizard.auth.Auth;
 import ru.vyarus.dropwizard.guice.examples.auth.User;
-
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -20,7 +19,7 @@ public class AuthAwareResource {
     @GET
     @Path("/auth")
     public String auth(@Auth User user) {
-        return user.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // authorized user must have ADMIN role
@@ -28,7 +27,7 @@ public class AuthAwareResource {
     @Path("/adm")
     @RolesAllowed("ADMIN")
     public String admin(@Auth User user) {
-        return user.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // authorized user must have MRX role
@@ -36,6 +35,6 @@ public class AuthAwareResource {
     @Path("/deny")
     @RolesAllowed("MRX")
     public String deny(@Auth User user) {
-        return user.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

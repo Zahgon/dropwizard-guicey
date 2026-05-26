@@ -23,7 +23,6 @@ import ru.vyarus.guicey.jdbi3.module.JdbiModule;
 import ru.vyarus.guicey.jdbi3.tx.InTransaction;
 import ru.vyarus.guicey.jdbi3.tx.TransactionTemplate;
 import ru.vyarus.guicey.jdbi3.unit.UnitManager;
-
 import jakarta.inject.Provider;
 import java.lang.annotation.Annotation;
 import java.util.Arrays;
@@ -65,12 +64,13 @@ import java.util.function.Consumer;
 public final class JdbiBundle extends UniqueGuiceyBundle {
 
     private final ConfigAwareProvider<Jdbi, ?> jdbi;
-    private List<Class<? extends Annotation>> txAnnotations = ImmutableList
-            .<Class<? extends Annotation>>builder()
-            .add(InTransaction.class)
-            .build();
+
+    private List<Class<? extends Annotation>> txAnnotations = ImmutableList.<Class<? extends Annotation>>builder().add(InTransaction.class).build();
+
     private List<JdbiPlugin> plugins = Collections.emptyList();
+
     private Consumer<Jdbi> configurer;
+
     private boolean eagerInit;
 
     private JdbiBundle(final ConfigAwareProvider<Jdbi, ?> jdbi) {
@@ -87,8 +87,7 @@ public final class JdbiBundle extends UniqueGuiceyBundle {
      */
     @SafeVarargs
     public final JdbiBundle withTxAnnotations(final Class<? extends Annotation>... txAnnotations) {
-        this.txAnnotations = Lists.newArrayList(txAnnotations);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,8 +97,7 @@ public final class JdbiBundle extends UniqueGuiceyBundle {
      * @return bundle instance for chained calls
      */
     public JdbiBundle withPlugins(final JdbiPlugin... plugins) {
-        this.plugins = Arrays.asList(plugins);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,8 +108,7 @@ public final class JdbiBundle extends UniqueGuiceyBundle {
      * @return bundle instance for chained calls
      */
     public JdbiBundle withConfig(final Consumer<Jdbi> configurer) {
-        this.configurer = configurer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,31 +122,17 @@ public final class JdbiBundle extends UniqueGuiceyBundle {
      * @return bundle instance for chained calls
      */
     public JdbiBundle withEagerInitialization() {
-        this.eagerInit = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(final GuiceyBootstrap bootstrap) {
-        bootstrap.installers(
-                RepositoryInstaller.class,
-                MapperInstaller.class);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final GuiceyEnvironment environment) {
-        final Jdbi jdbi = this.jdbi.get(environment.configuration(), environment.environment());
-        plugins.forEach(jdbi::installPlugin);
-        if (configurer != null) {
-            configurer.accept(jdbi);
-        }
-
-        environment.modules(new JdbiModule(jdbi, txAnnotations));
-        if (eagerInit) {
-            // eager repository proxies creation
-            environment.onApplicationStartup(this::performEagerInitialization);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +143,7 @@ public final class JdbiBundle extends UniqueGuiceyBundle {
      * @return bundle instance
      */
     public static <C extends Configuration> JdbiBundle forDbi(final ConfigAwareProvider<Jdbi, C> dbi) {
-        return new JdbiBundle(dbi);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,15 +153,14 @@ public final class JdbiBundle extends UniqueGuiceyBundle {
      * @param <C> configuration type
      * @return bundle instance
      */
-    public static <C extends Configuration> JdbiBundle forDatabase(
-            final ConfigAwareProvider<PooledDataSourceFactory, C> db) {
-        return forDbi(new SimpleDbiProvider<>(db));
+    public static <C extends Configuration> JdbiBundle forDatabase(final ConfigAwareProvider<PooledDataSourceFactory, C> db) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.UseDiamondOperator")
     private void performEagerInitialization(final Injector injector) {
-        final Set<SqlObjectProvider> proxies = injector.getInstance(
-                Key.get(new TypeLiteral<Set<SqlObjectProvider>>() { }, Names.named("jdbi3.proxies")));
+        final Set<SqlObjectProvider> proxies = injector.getInstance(Key.get(new TypeLiteral<Set<SqlObjectProvider>>() {
+        }, Names.named("jdbi3.proxies")));
         for (Provider<?> proxy : proxies) {
             proxy.get();
         }

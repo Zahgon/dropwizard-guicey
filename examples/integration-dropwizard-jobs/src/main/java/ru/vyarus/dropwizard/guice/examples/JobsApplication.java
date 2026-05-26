@@ -14,21 +14,16 @@ import ru.vyarus.dropwizard.guice.GuiceBundle;
 public class JobsApplication extends Application<JobsAppConfiguration> {
 
     public static void main(String[] args) throws Exception {
-        new JobsApplication().run(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(Bootstrap<JobsAppConfiguration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                .enableAutoConfig()
-                .build());
-
-        // force dropwizard-jobs using main metrics registry for all jobs
-        SharedMetricRegistries.add(Job.DROPWIZARD_JOBS_KEY, bootstrap.getMetricRegistry());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(JobsAppConfiguration configuration, Environment environment) throws Exception {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,11 +16,9 @@ import ru.vyarus.dropwizard.guice.module.installer.install.TypeInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.install.binding.BindingInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.option.WithOptions;
 import ru.vyarus.dropwizard.guice.module.installer.order.Ordered;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.debug.util.RenderUtils.*;
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
@@ -80,9 +78,13 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
 
     private static final int SINGLE = 1;
+
     private static final String DW = "DW";
+
     private static final String JERSEY = "JERSEY";
+
     private static final String BINDING = "BINDING";
+
     private static final String OPTIONAL = "OPTIONAL";
 
     private final GuiceyConfigurationInfo service;
@@ -104,17 +106,7 @@ public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
      */
     @Override
     public String renderReport(final DiagnosticConfig config) {
-        final StringBuilder res = new StringBuilder();
-        printCommands(config, res);
-        printBundles(config, res);
-        if (config.isPrintInstallers()) {
-            printInstallers(config, res);
-            printDisabledExtensions(config, res, true);
-        } else {
-            printExtensionsOnly(config, res);
-        }
-        printModules(config, res);
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void printCommands(final DiagnosticConfig config, final StringBuilder res) {
@@ -155,17 +147,12 @@ public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
         if (config.isPrintDisabledItems()) {
             final List<String> dwMarker = Collections.singletonList(DW);
             for (Class<Object> bundle : service.getBundlesDisabled()) {
-                res.append(TAB).append(TAB).append(renderDisabledClassLine(bundle, 0,
-                                ConfiguredBundle.class.isAssignableFrom(bundle) ? dwMarker : null))
-                        .append(NEWLINE);
+                res.append(TAB).append(TAB).append(renderDisabledClassLine(bundle, 0, ConfiguredBundle.class.isAssignableFrom(bundle) ? dwMarker : null)).append(NEWLINE);
             }
         }
     }
 
-    private void renderBundleRecursive(final StringBuilder res,
-                                       final Class<Object> bundle,
-                                       final int level,
-                                       final List<Class> rendered) {
+    private void renderBundleRecursive(final StringBuilder res, final Class<Object> bundle, final int level, final List<Class> rendered) {
         final BundleItemInfo info = service.getInfo(bundle);
         final List<String> markers = Lists.newArrayList();
         if (info.isDropwizard()) {
@@ -180,7 +167,6 @@ public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
         res.append(renderClassLine(bundle, markers)).append(NEWLINE);
         // dropwizrd bundles first (as they register immediately, then guicey
         final List<Class<Object>> bundles = service.getRelativelyInstalledBundles(bundle);
-
         rendered.add(bundle);
         for (Class<Object> relative : bundles) {
             if (!rendered.contains(relative)) {
@@ -194,15 +180,12 @@ public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
         if (installers.isEmpty()) {
             return;
         }
-
         res.append(NEWLINE).append(NEWLINE).append(TAB).append("INSTALLERS ");
         if (config.isPrintExtensions()) {
             res.append("and EXTENSIONS ");
         }
         res.append("in processing order = ").append(NEWLINE);
-
         renderInstallers(config, res, installers);
-
         if (config.isPrintDisabledItems()) {
             for (Class<FeatureInstaller> installer : service.getInstallersDisabled()) {
                 res.append(TAB).append(TAB).append(renderDisabledInstaller(installer)).append(NEWLINE);
@@ -210,8 +193,7 @@ public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
         }
     }
 
-    private void renderInstallers(final DiagnosticConfig config, final StringBuilder res,
-                                  final List<Class<FeatureInstaller>> installers) {
+    private void renderInstallers(final DiagnosticConfig config, final StringBuilder res, final List<Class<FeatureInstaller>> installers) {
         final List<String> markers = Lists.newArrayList();
         for (Class<FeatureInstaller> installer : installers) {
             final List<Class<Object>> extensions = service.getExtensionsOrdered(installer);
@@ -221,10 +203,8 @@ public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
             final InstallerItemInfo info = service.getInfo(installer);
             markers.clear();
             commonMarkers(markers, info);
-            final String prefix = config.isPrintInstallerInterfaceMarkers()
-                    ? renderInstallerMarkers(installer) : "";
+            final String prefix = config.isPrintInstallerInterfaceMarkers() ? renderInstallerMarkers(installer) : "";
             res.append(TAB).append(TAB).append(prefix).append(renderInstaller(installer, markers)).append(NEWLINE);
-
             if (config.isPrintExtensions()) {
                 for (Class<Object> ext : extensions) {
                     res.append(TAB).append(TAB).append(TAB).append(renderExtension(ext)).append(NEWLINE);
@@ -245,13 +225,11 @@ public class DiagnosticRenderer implements ReportRenderer<DiagnosticConfig> {
         printDisabledExtensions(config, res, false);
     }
 
-    private void printDisabledExtensions(final DiagnosticConfig config, final StringBuilder res,
-                                         final boolean section) {
+    private void printDisabledExtensions(final DiagnosticConfig config, final StringBuilder res, final boolean section) {
         final List<Class<Object>> extensions = service.getExtensionsDisabled();
         if (!config.isPrintExtensions() || !config.isPrintDisabledItems() || extensions.isEmpty()) {
             return;
         }
-
         if (section) {
             res.append(NEWLINE).append(NEWLINE).append(TAB).append("DISABLED EXTENSIONS = ").append(NEWLINE);
         }

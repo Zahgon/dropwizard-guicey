@@ -5,7 +5,6 @@ import ru.vyarus.dropwizard.guice.module.context.ConfigItem;
 import ru.vyarus.dropwizard.guice.module.context.ConfigScope;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 import ru.vyarus.dropwizard.guice.module.context.info.InstallerItemInfo;
-
 import java.util.Set;
 
 /**
@@ -15,6 +14,7 @@ import java.util.Set;
  * @since 06.07.2016
  */
 public class InstallerItemInfoImpl extends ClassItemInfoImpl implements InstallerItemInfo {
+
     private final Set<ItemId> disabledBy = Sets.newLinkedHashSet();
 
     /**
@@ -28,16 +28,16 @@ public class InstallerItemInfoImpl extends ClassItemInfoImpl implements Installe
 
     @Override
     public Set<ItemId> getDisabledBy() {
-        return disabledBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return disabledBy.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFromScan() {
-        return getRegisteredBy().contains(ConfigScope.ClasspathScan.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

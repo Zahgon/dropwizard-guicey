@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.bundle.GuiceyBundleLookup;
 import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 import ru.vyarus.dropwizard.guice.module.installer.scanner.ClasspathScanner;
-
 import java.util.Arrays;
 
 /**
@@ -19,6 +18,7 @@ import java.util.Arrays;
  * @since 16.04.2018
  */
 public enum ConfigScope {
+
     /**
      * Application scope: everything registered directly in guice bundle's builder.
      */
@@ -59,7 +59,6 @@ public enum ConfigScope {
      */
     OptionalExtensionDisable(OptionalExtensionDisablerScope.class);
 
-
     private final Class<?> type;
 
     ConfigScope(final Class<?> type) {
@@ -70,14 +69,14 @@ public enum ConfigScope {
      * @return class used for special scope identification
      */
     public Class<?> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return scope key
      */
     public ItemId getKey() {
-        return ItemId.from(getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,10 +86,7 @@ public enum ConfigScope {
      * @return all special scopes except provided
      */
     public static Class[] allExcept(final ConfigScope scope) {
-        return Arrays.stream(values())
-                .filter(s -> s != scope)
-                .map(ConfigScope::getType)
-                .toArray(Class[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +96,7 @@ public enum ConfigScope {
      * @return recognized scope type
      */
     public static ConfigScope recognize(final ItemId id) {
-        return recognize(id.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,11 +107,6 @@ public enum ConfigScope {
      * @throws IllegalStateException is scope is not recognizable
      */
     public static ConfigScope recognize(final Class<?> type) {
-        for (ConfigScope scope : values()) {
-            if (scope.getType().isAssignableFrom(type)) {
-                return scope;
-            }
-        }
-        throw new IllegalStateException("Type " + type.getName() + " does not represent configuration scope");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

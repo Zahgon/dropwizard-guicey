@@ -21,12 +21,10 @@ import ru.vyarus.dropwizard.guice.module.installer.scanner.ClasspathScanner;
 import ru.vyarus.dropwizard.guice.module.installer.util.BundleSupport;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.InstanceUtils;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.ScanPackages;
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.ScanProtectedClasses;
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.SearchCommands;
@@ -58,15 +56,20 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.InstallersTime
  */
 @SuppressWarnings("PMD.ExcessiveImports")
 public class GuiceyInitializer {
+
     /**
      * Special package name for classpath scan configuration to use application location package.
      */
     public static final String APP_PKG = "<app>";
+
     private static final OrderComparator COMPARATOR = new OrderComparator();
+
     private final Logger logger = LoggerFactory.getLogger(GuiceyInitializer.class);
 
     private final Bootstrap bootstrap;
+
     private final ConfigurationContext context;
+
     private final ClasspathScanner scanner;
 
     /**
@@ -76,11 +79,9 @@ public class GuiceyInitializer {
      * @param context   configuration context
      */
     public GuiceyInitializer(final Bootstrap bootstrap, final ConfigurationContext context) {
-
         // this will also trigger registered dropwizard bundles initialization
         // (so dropwizard bundles init before guicey bundles)
         context.initPhaseStarted(bootstrap);
-
         this.bootstrap = bootstrap;
         this.context = context;
         final String[] packages = context.option(ScanPackages);
@@ -90,9 +91,7 @@ public class GuiceyInitializer {
             packages[0] = bootstrap.getApplication().getClass().getPackage().getName();
         }
         // classpath scan performed immediately (if required)
-        this.scanner = packages.length > 0
-                ? new ClasspathScanner(
-                Sets.newHashSet(Arrays.asList(packages)), acceptProtected, context.stat()) : null;
+        this.scanner = packages.length > 0 ? new ClasspathScanner(Sets.newHashSet(Arrays.asList(packages)), acceptProtected, context.stat()) : null;
     }
 
     /**
@@ -101,44 +100,21 @@ public class GuiceyInitializer {
      * @param bundleLookup bundle lookup object
      */
     public void initializeBundles(final GuiceyBundleLookup bundleLookup) {
-        final StatTimer timer = context.stat().timer(BundleTime);
-        final StatTimer resolutionTimer = context.stat().timer(BundleResolutionTime);
-        if (context.option(UseCoreInstallers)) {
-            context.registerBundles(new CoreInstallersBundle());
-        }
-        context.registerLookupBundles(bundleLookup.lookup());
-        resolutionTimer.stop();
-        final StatTimer btime = context.stat().timer(GuiceyBundleInitTime);
-        BundleSupport.initBundles(context);
-        btime.stop();
-        timer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Perform classpath scan to resolve commands.
      */
     public void findCommands() {
-        final boolean searchCommands = context.option(SearchCommands);
-        if (searchCommands) {
-            Preconditions.checkState(scanner != null,
-                    "Commands search could not be performed, because auto scan was not activated");
-
-            final List<Command> installed = CommandSupport.registerCommands(bootstrap, scanner, context);
-            context.lifecycle().commandsResolved(installed);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Perform classpath scan to find installers. Create enabled installer instances.
      */
     public void resolveInstallers() {
-        final StatTimer itimer = context.stat().timer(InstallersTime);
-        final StatTimer timer = context.stat().timer(InstallersResolutionTime);
-        final List<Class<? extends FeatureInstaller>> installerClasses = findInstallers();
-        final List<FeatureInstaller> installers = prepareInstallers(installerClasses);
-        timer.stop();
-        itimer.stop();
-        context.installersResolved(installers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,35 +122,14 @@ public class GuiceyInitializer {
      * be added in run phase (and it is important to register manual extension first).
      */
     public void scanExtensions() {
-        final StatTimer itimer = context.stat().timer(InstallersTime);
-        final StatTimer timer = context.stat().timer(ExtensionsRecognitionTime);
-        final ExtensionsHolder holder = context.getExtensionsHolder();
-        if (scanner != null) {
-            final List<Class<?>> extensions = new ArrayList<>();
-            scanner.scan(type -> {
-                // detect by installer - if installer found for sure it is an extension
-                if (context.isAcceptableAutoScanClass(type) && holder.acceptScanCandidate(type)) {
-                    extensions.add(type);
-                }
-            });
-            // fire event with detected extensions, but they are not registered yet
-            context.lifecycle().classpathExtensionsResolved(extensions);
-        }
-        timer.stop();
-        itimer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Init lifecycle end. Flush classpath scan cache.
      */
     public void initFinished() {
-        if (scanner != null) {
-            scanner.cleanup();
-        }
-        context.lifecycle().initialized();
-
-        context.stat().stopTimer(ConfigurationTime);
-        context.stat().stopTimer(GuiceyTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,11 +143,10 @@ public class GuiceyInitializer {
         if (scanner != null) {
             final List<Class<? extends FeatureInstaller>> installers = Lists.newArrayList();
             scanner.scan(new ClassVisitor() {
+
                 @Override
                 public void visit(final Class<?> type) {
-                    if (FeatureUtils.is(type, FeatureInstaller.class)) {
-                        installers.add((Class<? extends FeatureInstaller>) type);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
             // sort to unify registration order on different systems
@@ -205,15 +159,13 @@ public class GuiceyInitializer {
         return installers;
     }
 
-
     /**
      * Instantiate all found installers using default constructor.
      *
      * @param installerClasses found installer classes
      * @return list of installer instances
      */
-    private List<FeatureInstaller> prepareInstallers(
-            final List<Class<? extends FeatureInstaller>> installerClasses) {
+    private List<FeatureInstaller> prepareInstallers(final List<Class<? extends FeatureInstaller>> installerClasses) {
         final List<FeatureInstaller> installers = Lists.newArrayList();
         for (Class<? extends FeatureInstaller> installerClass : installerClasses) {
             try {
@@ -228,6 +180,4 @@ public class GuiceyInitializer {
         }
         return installers;
     }
-
-
 }

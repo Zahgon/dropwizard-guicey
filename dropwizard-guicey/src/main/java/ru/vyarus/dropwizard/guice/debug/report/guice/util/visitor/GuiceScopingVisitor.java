@@ -12,15 +12,13 @@ import com.google.inject.spi.LinkedKeyBinding;
 import ru.vyarus.dropwizard.guice.module.installer.feature.eager.EagerSingleton;
 import ru.vyarus.dropwizard.guice.module.installer.util.BindingUtils;
 import ru.vyarus.dropwizard.guice.module.support.scope.Prototype;
-
 import java.lang.annotation.Annotation;
 
 /**
  * Guice binding scope analyzer. Does not support custom scopes. Works correctly only on bindings from injector
  * (for module element only manually declared scopes are visible and not annotations).
  */
-public class GuiceScopingVisitor
-        extends DefaultBindingScopingVisitor<Class<? extends Annotation>> {
+public class GuiceScopingVisitor extends DefaultBindingScopingVisitor<Class<? extends Annotation>> {
 
     /**
      * Method to call DIRECTLY on visitor instead of "normal" visitor appliance. Required for more accurate
@@ -29,50 +27,30 @@ public class GuiceScopingVisitor
      * @param binding binding to analyze
      * @return resolved scope (or proposed prototype scope when scope not detected)
      */
-    @SuppressWarnings({"unchecked", "PMD.UnnecessaryCast"})
+    @SuppressWarnings({ "unchecked", "PMD.UnnecessaryCast" })
     public Class<? extends Annotation> performDetection(final Binding binding) {
-        return finalizeScopeDetection((Class<? extends Annotation>) binding.acceptScopingVisitor(this), binding);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Annotation> visitEagerSingleton() {
-        return EagerSingleton.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Annotation> visitScope(final Scope scope) {
-        Class<? extends Annotation> res = null;
-        if (Scopes.SINGLETON.equals(scope)) {
-            res = jakarta.inject.Singleton.class;
-        }
-        if (Scopes.NO_SCOPE.equals(scope)) {
-            res = Prototype.class;
-        }
-        if (ServletScopes.REQUEST.equals(scope)) {
-            res = RequestScoped.class;
-        }
-        if (ServletScopes.SESSION.equals(scope)) {
-            res = SessionScoped.class;
-        }
-        // not supporting custom scopes
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public Class<? extends Annotation> visitScopeAnnotation(final Class scopeAnnotation) {
-        // always return jakarta.inject annotation to simplify checks
-        if (scopeAnnotation.equals(Singleton.class)) {
-            return jakarta.inject.Singleton.class;
-        }
-        return scopeAnnotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Annotation> visitNoScoping() {
-        // no scope annotation declared OR linked binding with scope annotation on TARGET class (no way to know it)
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,8 +61,7 @@ public class GuiceScopingVisitor
      * @param binding binding under analysis
      * @return scoping annotation (exactly resolved or assumed prototype)
      */
-    private Class<? extends Annotation> finalizeScopeDetection(final Class<? extends Annotation> scope,
-                                                               final Binding binding) {
+    private Class<? extends Annotation> finalizeScopeDetection(final Class<? extends Annotation> scope, final Binding binding) {
         if (scope != null) {
             return scope;
         }

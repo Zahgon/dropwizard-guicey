@@ -6,7 +6,6 @@ import jakarta.inject.Singleton;
 import org.jdbi.v3.core.config.ConfigRegistry;
 import org.jdbi.v3.core.extension.ExtensionContext;
 import org.jdbi.v3.core.extension.HandleSupplier;
-
 import java.util.concurrent.Callable;
 
 /**
@@ -20,6 +19,7 @@ import java.util.concurrent.Callable;
 public class TransactionalHandleSupplier implements HandleSupplier {
 
     private final Jdbi jdbi;
+
     private final Provider<Handle> handleProvider;
 
     /**
@@ -36,31 +36,21 @@ public class TransactionalHandleSupplier implements HandleSupplier {
 
     @Override
     public Handle getHandle() {
-        return handleProvider.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Jdbi getJdbi() {
-        return jdbi;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <V> V invokeInContext(final ExtensionContext extensionContext, final Callable<V> task)
-            throws Exception {
-        // implementation copied from ConstantHandleSupplier
-        final Handle handle = getHandle();
-        final ExtensionContext oldExtensionContext = new ExtensionContext(
-                handle.getConfig(), handle.getExtensionMethod());
-        try {
-            handle.acceptExtensionContext(extensionContext);
-            return task.call();
-        } finally {
-            handle.acceptExtensionContext(oldExtensionContext);
-        }
+    public <V> V invokeInContext(final ExtensionContext extensionContext, final Callable<V> task) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfigRegistry getConfig() {
-        return jdbi.getConfig();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,13 +5,10 @@ import ru.vyarus.dropwizard.guice.debug.report.ReportRenderer;
 import ru.vyarus.dropwizard.guice.debug.report.jersey.util.ProviderRenderUtil;
 import ru.vyarus.dropwizard.guice.module.installer.install.binding.LazyBinding;
 import ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding;
-
 import jakarta.annotation.Priority;
 import jakarta.ws.rs.Priorities;
-
 import java.util.Comparator;
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 
@@ -24,6 +21,7 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 public class JerseyConfigRenderer implements ReportRenderer<JerseyConfig> {
 
     private final InjectionManager manager;
+
     private final boolean guiceFirstMode;
 
     /**
@@ -39,11 +37,7 @@ public class JerseyConfigRenderer implements ReportRenderer<JerseyConfig> {
 
     @Override
     public String renderReport(final JerseyConfig config) {
-        final StringBuilder res = new StringBuilder(NEWLINE);
-        for (Class<?> ext : config.getRequiredTypes()) {
-            renderGroup(ext, res);
-        }
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -65,15 +59,12 @@ public class JerseyConfigRenderer implements ReportRenderer<JerseyConfig> {
                 return type.getSimpleName();
             }
         }).thenComparing(it -> it.getClass().getPackage().getName()));
-
         res.append(NEWLINE).append(TAB).append(ProviderRenderUtil.getTypeName(ext)).append(NEWLINE);
         providers.forEach(it -> {
             final Class<?> type = it.getClass();
             final boolean hkManaged = JerseyBinding.isJerseyManaged(type, guiceFirstMode);
             final boolean lazy = type.isAnnotationPresent(LazyBinding.class);
-            res.append(TAB).append(TAB)
-                    .append(ProviderRenderUtil.render(ext, it, hkManaged, lazy))
-                    .append(NEWLINE);
+            res.append(TAB).append(TAB).append(ProviderRenderUtil.render(ext, it, hkManaged, lazy)).append(NEWLINE);
         });
     }
 }

@@ -13,10 +13,10 @@ public class SampleService {
     private String state;
 
     public void setState(String state) {
-        this.state = state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String applyState(String id) {
-        return state + " " + id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

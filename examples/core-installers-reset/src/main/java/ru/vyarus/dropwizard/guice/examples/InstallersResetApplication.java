@@ -18,18 +18,11 @@ public class InstallersResetApplication extends Application<Configuration> {
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                // disable all installers except resources
-                .noDefaultInstallers()
-                .installers(ResourceInstaller.class)
-
-                .extensions(SampleResource.class)
-                // see all registered installers
-                .printAvailableInstallers()
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

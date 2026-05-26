@@ -18,7 +18,6 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.*;
 public enum GuiceyLifecycle {
 
     // -- Bundle.initialize()
-
     /**
      * Called after all registered {@link ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook} processing.
      * Provides all instances of executed hooks. Not called if no hooks used.
@@ -79,9 +78,7 @@ public enum GuiceyLifecycle {
      * after this point.
      */
     Initialized(InitializedEvent.class),
-
     // -- Bundle.run()
-
     /**
      * Special meta event, called before all {@link ru.vyarus.dropwizard.guice.GuiceBundle} run phase logic
      * (when configuration and environment are already available). Could be used to print some diagnostic info before
@@ -158,9 +155,7 @@ public enum GuiceyLifecycle {
      * {@link #ApplicationStarting}.
      */
     ApplicationRun(ApplicationRunEvent.class),
-
     // -- Application.run()
-
     /**
      * Called after complete application configuration ({@link io.dropwizard.core.Application#run(
      * io.dropwizard.core.Configuration, io.dropwizard.core.setup.Environment)} called), but before lifecycle
@@ -176,7 +171,6 @@ public enum GuiceyLifecycle {
      * NOTE: jersey context is not started yet!
      */
     ApplicationStarting(ApplicationStartingEvent.class),
-
     /**
      * Jersey context starting. At this point jersey is starting and jetty is only initializing. Since that point
      * jersey {@link org.glassfish.jersey.internal.inject.InjectionManager} is accessible.
@@ -217,7 +211,6 @@ public enum GuiceyLifecycle {
      * start the web part).
      */
     ApplicationStarted(ApplicationStartedEvent.class),
-
     /**
      * Called on application shutdown start. Triggered by jetty lifecycle stopping event (
      * {@link org.eclipse.jetty.util.component.LifeCycle.Listener#lifeCycleStopping(
@@ -245,6 +238,6 @@ public enum GuiceyLifecycle {
      * @return type of related event
      */
     public Class<? extends GuiceyLifecycleEvent> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

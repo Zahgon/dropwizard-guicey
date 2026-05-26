@@ -30,11 +30,9 @@ import ru.vyarus.guicey.gsp.app.rest.support.TemplateExceptionListener;
 import ru.vyarus.guicey.gsp.info.GspInfoModule;
 import ru.vyarus.guicey.gsp.views.ConfiguredViewBundle;
 import ru.vyarus.guicey.gsp.views.ViewRendererConfigurationModifier;
-
 import java.util.List;
 import java.util.Map;
 import java.util.ServiceLoader;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -170,7 +168,7 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @return global views bundle builder
      */
     public static ViewsBuilder builder() {
-        return new ServerPagesBundle.ViewsBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,10 +183,8 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @return builder instance for server pages application configuration
      * @see #builder()  for server pages applications global support
      */
-    public static AppBuilder app(final String name,
-                                 final String assetsPath,
-                                 final String uriPath) {
-        return app(name, assetsPath, uriPath, null);
+    public static AppBuilder app(final String name, final String assetsPath, final String uriPath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,13 +207,8 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @return builder instance for server pages application configuration
      * @see #builder()  for server pages applications global support
      */
-    public static AppBuilder app(final String name,
-                                 final String assetsPath,
-                                 final String uriPath,
-                                 final ClassLoader loader) {
-        LOGGER.debug("Registering server pages application {} on path {} with resources in {}",
-                name, uriPath, assetsPath);
-        return new AppBuilder(true, name, assetsPath, uriPath, loader);
+    public static AppBuilder app(final String name, final String assetsPath, final String uriPath, final ClassLoader loader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,10 +226,8 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @return builder instance for server pages application configuration
      * @see #builder()  for server pages applications global support
      */
-    public static AppBuilder adminApp(final String name,
-                                      final String assetsPath,
-                                      final String uriPath) {
-        return adminApp(name, assetsPath, uriPath, null);
+    public static AppBuilder adminApp(final String name, final String assetsPath, final String uriPath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,13 +250,8 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @return builder instance for server pages application configuration
      * @see #builder()  for server pages applications global support
      */
-    public static AppBuilder adminApp(final String name,
-                                      final String assetsPath,
-                                      final String uriPath,
-                                      final ClassLoader loader) {
-        LOGGER.debug("Registering admin server pages application {} on path {} with resources in {}",
-                name, uriPath, assetsPath);
-        return new AppBuilder(false, name, assetsPath, uriPath, loader);
+    public static AppBuilder adminApp(final String name, final String assetsPath, final String uriPath, final ClassLoader loader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,7 +280,7 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @return application extension bundle
      */
     public static ServerPagesAppExtensionBundle.AppExtensionBuilder extendApp(final String name) {
-        return extendApp(name, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,9 +300,8 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @param loader class loader to use for assets loading
      * @return application extension bundle
      */
-    public static ServerPagesAppExtensionBundle.AppExtensionBuilder extendApp(final String name,
-                                                                              final ClassLoader loader) {
-        return new ServerPagesAppExtensionBundle.AppExtensionBuilder(name, loader);
+    public static ServerPagesAppExtensionBundle.AppExtensionBuilder extendApp(final String name, final ClassLoader loader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +311,7 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @return list of used renderers (supported template engines)
      */
     public List<ViewRenderer> getRenderers() {
-        return ImmutableList.copyOf(config.getRenderers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,75 +322,27 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
      * @throws NullPointerException if views configuration is not yet created (views ot initialized)
      */
     public Map<String, Map<String, String>> getViewsConfig() {
-        return ImmutableMap.copyOf(checkNotNull(config.getViewsConfig(),
-                "Views configuration is not created yet"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(final GuiceyBootstrap bootstrap) {
-        loadRenderers();
-
-        // register global config
-        bootstrap
-                .shareState(ServerPagesGlobalState.class, config)
-                .modules(new GspInfoModule())
-                .dropwizardBundles(new ConfiguredViewBundle(config))
-                .extensions(
-                        // @Template annotation support (even with multiple registrations should be created just once)
-                        // note: applied only to annotated resources!
-                        TemplateAnnotationFilter.class,
-                        // template rest errors interception (global handlers)
-                        TemplateErrorResponseFilter.class,
-                        // intercept rest (template) rendering exceptions in rest
-                        TemplateExceptionListener.class,
-                        // Direct templates support
-                        DirectTemplateExceptionMapper.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final GuiceyEnvironment environment) {
-        // init applications after guicey initialization
-        environment.listen(new GuiceyLifecycleAdapter() {
-            @Override
-            protected void applicationRun(final ApplicationRunEvent event) {
-                config.applyDelayedExtensions(environment);
-
-                for (ServerPagesApp app : config.getApps()) {
-                    // finalize app configuration
-                    // assume noone will ever map gsp applications on intercepting paths!
-                    // (e.g. /app/ and /app/app2)
-                    app.install(environment.environment(), config);
-                }
-            }
-        });
-        // delayed initialization until jersey starts (required data not available before it)
-        // (started only if real server starts)
-        environment.listenServer(it -> {
-            final Environment env = environment.environment();
-            final String contextPath = env.getJerseyServletContainer()
-                    .getServletConfig().getServletContext().getContextPath();
-            // server.rootPath
-            final String restMapping = PathUtils.trailingSlash(PathUtils.trimStars(env.jersey().getUrlPattern()));
-            final RestPathsAnalyzer analyzer = RestPathsAnalyzer.build(env.jersey().getResourceConfig());
-            for (ServerPagesApp app : config.getApps()) {
-                app.jerseyStarted(contextPath, restMapping, analyzer);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadRenderers() {
         // automatically add engines from classpath lookup
         final Iterable<ViewRenderer> renderers = ServiceLoader.load(ViewRenderer.class);
         renderers.forEach(config::addRenderers);
-        Preconditions.checkState(!config.getRenderers().isEmpty(),
-                "No template engines found (dropwizard views renderer)");
-
-        final StringBuilder res = new StringBuilder("Available dropwizard-views renderers:")
-                .append(Reporter.NEWLINE).append(Reporter.NEWLINE);
+        Preconditions.checkState(!config.getRenderers().isEmpty(), "No template engines found (dropwizard views renderer)");
+        final StringBuilder res = new StringBuilder("Available dropwizard-views renderers:").append(Reporter.NEWLINE).append(Reporter.NEWLINE);
         for (ViewRenderer renderer : config.getRenderers()) {
-            res.append(Reporter.TAB).append(String.format(
-                            "%-15s (%s)", renderer.getConfigurationKey(), renderer.getClass().getName()))
-                    .append(Reporter.NEWLINE);
+            res.append(Reporter.TAB).append(String.format("%-15s (%s)", renderer.getConfigurationKey(), renderer.getClass().getName())).append(Reporter.NEWLINE);
         }
         LOGGER.info(res.toString());
     }
@@ -432,8 +367,7 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
          * @see ViewBundle#ViewBundle(Iterable)
          */
         public ViewsBuilder addViewRenderers(final ViewRenderer... renderers) {
-            config.addRenderers(renderers);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -450,10 +384,8 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
          * @see #viewsConfigurationModifier(String, ViewRendererConfigurationModifier)
          * @see #printViewsConfiguration()
          */
-        public <T extends Configuration> ViewsBuilder viewsConfiguration(
-                final ViewConfigurable<T> configurable) {
-            config.setConfigurable(configurable);
-            return this;
+        public <T extends Configuration> ViewsBuilder viewsConfiguration(final ViewConfigurable<T> configurable) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -476,13 +408,8 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
          * @param modifier modification callback
          * @return builder instance for chained calls
          */
-        public ViewsBuilder viewsConfigurationModifier(
-                final String name,
-                final ViewRendererConfigurationModifier modifier) {
-            // note: no need to log about it because it's global config (logs will appear if application register
-            // configurer)
-            config.addConfigModifier(name, modifier);
-            return this;
+        public ViewsBuilder viewsConfigurationModifier(final String name, final ViewRendererConfigurationModifier modifier) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -495,8 +422,7 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
          * @return builder instance for chained calls
          */
         public ViewsBuilder printViewsConfiguration() {
-            config.printConfiguration();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -509,16 +435,14 @@ public class ServerPagesBundle extends UniqueGuiceyBundle {
          * @see #extendApp(String, ClassLoader)
          */
         public ViewsBuilder enableFreemarkerCustomClassLoadersSupport() {
-            return viewsConfigurationModifier("freemarker", config ->
-                    config.put(freemarker.template.Configuration.TEMPLATE_LOADER_KEY,
-                            FreemarkerTemplateLoader.class.getName()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return configured bundle instance
          */
         public ServerPagesBundle build() {
-            return new ServerPagesBundle(config);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -25,16 +25,11 @@ public class ApplicationShutdownListenerAdapter extends GuiceyLifecycleAdapter {
 
     @Override
     protected void applicationStopped(final ApplicationStoppedEvent event) {
-        try {
-            listener.stopped(event.getInjector());
-        } catch (Exception e) {
-            Throwables.throwIfUnchecked(e);
-            throw new IllegalStateException("Failed to process startup listener", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ShutdownListener(" + listener.getClass().getSimpleName() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

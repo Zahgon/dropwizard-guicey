@@ -12,7 +12,9 @@ import java.io.OutputStream;
  * @since 20.11.2023
  */
 public class EchoStream extends OutputStream {
+
     private final OutputStream out;
+
     private final OutputStream collector;
 
     /**
@@ -37,12 +39,11 @@ public class EchoStream extends OutputStream {
 
     @Override
     public void write(final int i) throws IOException {
-        out.write(i);
-        collector.write(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return collector.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

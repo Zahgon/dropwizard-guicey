@@ -7,7 +7,6 @@ import ru.vyarus.dropwizard.guice.module.installer.install.InstanceInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import jakarta.ws.rs.core.Feature;
 import java.util.Collections;
 import java.util.List;
@@ -28,22 +27,21 @@ public class JerseyFeatureInstaller implements FeatureInstaller, InstanceInstall
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.is(type, Feature.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final Environment environment, final Feature instance) {
-        reporter.line(RenderUtils.renderClassLine(FeatureUtils.getInstanceClass(instance)));
-        environment.jersey().register(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("implements " + Feature.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

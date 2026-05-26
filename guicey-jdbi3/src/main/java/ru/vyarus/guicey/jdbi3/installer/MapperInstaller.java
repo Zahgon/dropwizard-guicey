@@ -11,7 +11,6 @@ import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
 import ru.vyarus.guicey.jdbi3.module.MapperBinder;
 import ru.vyarus.java.generics.resolver.GenericsResolver;
-
 import jakarta.inject.Singleton;
 import java.util.Collections;
 import java.util.List;
@@ -33,42 +32,37 @@ public class MapperInstaller implements FeatureInstaller, BindingInstaller {
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.is(type, RowMapper.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bind(final Binder binder, final Class<?> type, final boolean lazy) {
-        binder.bind(type).in(Singleton.class);
-        register(binder, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> void manualBinding(final Binder binder, final Class<T> type, final Binding<T> binding) {
-        register(binder, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private void register(final Binder binder, final Class<?> type) {
         // just combine mappers in set and special bean, installed by module will bind it to dbi
-        Multibinder.newSetBinder(binder, RowMapper.class).addBinding()
-                .to((Class<? extends RowMapper>) type);
+        Multibinder.newSetBinder(binder, RowMapper.class).addBinding().to((Class<? extends RowMapper>) type);
     }
 
     @Override
     public void extensionBound(final Stage stage, final Class<?> type) {
-        if (stage != Stage.TOOL) {
-            final String target = GenericsResolver.resolve(type).type(RowMapper.class).genericAsString(0);
-            reporter.line("%-20s (%s)", target, type.getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("implements " + RowMapper.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

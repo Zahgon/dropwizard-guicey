@@ -38,6 +38,7 @@ import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 public class BindingsOverrideInjectorFactory implements InjectorFactory {
 
     private static final ThreadLocal<Module[]> OVERRIDING_MODULES = new ThreadLocal<>();
+
     // used to catch too late moduels registration at the current thread
     private static final ThreadLocal<Boolean> TOO_LATE = new ThreadLocal<>();
 
@@ -54,14 +55,7 @@ public class BindingsOverrideInjectorFactory implements InjectorFactory {
 
     @Override
     public Injector createInjector(final Stage stage, final Iterable<? extends Module> modules) {
-        final Module[] override = OVERRIDING_MODULES.get();
-        OVERRIDING_MODULES.remove();
-        TOO_LATE.set(true);
-        if (override != null) {
-            printOverridingModules(override);
-        }
-        return Guice.createInjector(stage, override == null ? modules
-                : Lists.newArrayList(Modules.override(modules).with(override)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,18 +66,13 @@ public class BindingsOverrideInjectorFactory implements InjectorFactory {
      * @throws IllegalStateException if injector was already created to prevent bad usage
      */
     public static void override(final Module... modules) {
-        Preconditions.checkState(TOO_LATE.get() == null,
-                "Too late overriding bindings registration: injector was already created");
-        OVERRIDING_MODULES.set(modules);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void printOverridingModules(final Module... modules) {
         final StringBuilder builder = new StringBuilder().append("\n\n");
         for (Module module : modules) {
-            builder.append('\t').append(RenderUtils
-                    .renderClassLine(module.getClass()))
-                    .append('\n');
+            builder.append('\t').append(RenderUtils.renderClassLine(module.getClass())).append('\n');
         }
         logger.info("Overriding modules = {}", builder.toString());
     }

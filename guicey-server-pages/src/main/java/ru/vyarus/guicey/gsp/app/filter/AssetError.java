@@ -1,7 +1,6 @@
 package ru.vyarus.guicey.gsp.app.filter;
 
 import ru.vyarus.guicey.gsp.app.util.TracelessException;
-
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.WebApplicationException;
 
@@ -29,6 +28,6 @@ public class AssetError extends WebApplicationException implements TracelessExce
 
     @Override
     public int getStatus() {
-        return getResponse().getStatus();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

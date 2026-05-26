@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.module.installer.util;
 import com.google.common.base.CharMatcher;
 import com.google.common.base.Joiner;
 import com.google.common.base.Strings;
-
 import java.util.regex.Pattern;
 
 /**
@@ -19,8 +18,11 @@ public final class PathUtils {
      * Slash.
      */
     public static final String SLASH = "/";
+
     private static final Pattern PATH_DIRTY_SLASHES = Pattern.compile("(?<!:)\\s*/\\s*(/+\\s*)?");
+
     private static final CharMatcher TRIM_SLASH = CharMatcher.is('/');
+
     private static final CharMatcher TRIM_STAR = CharMatcher.is('*');
 
     private PathUtils() {
@@ -36,12 +38,7 @@ public final class PathUtils {
      * @return combined path from supplied parts
      */
     public static String path(final String... parts) {
-        for (int i = 0; i < parts.length; i++) {
-            // important because if first (or last) provided chank is "" then resulted path will unexpectedly
-            // start / end with slash
-            parts[i] = Strings.emptyToNull(parts[i]);
-        }
-        return normalize(Joiner.on(SLASH).skipNulls().join(parts));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,8 +48,7 @@ public final class PathUtils {
      * @return path with canonical slashes
      */
     public static String normalize(final String path) {
-        final String fixedBackslashes = path.replace('\\', '/');
-        return PATH_DIRTY_SLASHES.matcher(fixedBackslashes).replaceAll(SLASH).trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +56,7 @@ public final class PathUtils {
      * @return path started with slash (original path if it already starts with slash)
      */
     public static String leadingSlash(final String path) {
-        return path.startsWith(SLASH) ? path : SLASH + path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,10 +67,7 @@ public final class PathUtils {
      * @return path ended with slash (original path if it already ends with slash)
      */
     public static String trailingSlash(final String path) {
-        if (path.isEmpty()) {
-            return path;
-        }
-        return path.endsWith(SLASH) ? path : path + SLASH;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +77,7 @@ public final class PathUtils {
      * @return path without leading / trailing stars
      */
     public static String trimStars(final String path) {
-        return TRIM_STAR.trimFrom(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +88,7 @@ public final class PathUtils {
      * @return path without leading / trailing slashes
      */
     public static String trimSlashes(final String path) {
-        return TRIM_SLASH.trimFrom(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +99,7 @@ public final class PathUtils {
      * @return path without leading slash
      */
     public static String trimLeadingSlash(final String path) {
-        return TRIM_SLASH.trimLeadingFrom(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +110,7 @@ public final class PathUtils {
      * @return path without trailing slash
      */
     public static String trimTrailingSlash(final String path) {
-        return TRIM_SLASH.trimTrailingFrom(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +122,7 @@ public final class PathUtils {
      * @return relative path (without leading slash)
      */
     public static String relativize(final String path) {
-        return trimLeadingSlash(normalize(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +133,7 @@ public final class PathUtils {
      * @return class location path
      */
     public static String packagePath(final Class cls) {
-        return trailingSlash(cls.getPackage().getName().replace(".", SLASH));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,10 +153,7 @@ public final class PathUtils {
      * @return normalized url
      */
     public static String normalizeRelativePath(final String path) {
-        final String cleanPath = normalize(path);
-        // do not apply end slash to empty path to not confuse with leading slash
-        // NOTE '/' will become '' - intentional!
-        return cleanPath.isEmpty() ? cleanPath : trailingSlash(trimSlashes(cleanPath));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,11 +170,7 @@ public final class PathUtils {
      * @return normalized path
      */
     public static String normalizeAbsolutePath(final String path) {
-        String res = trimSlashes(normalize(path));
-        if (!res.toLowerCase().startsWith("http")) {
-            res = "/" + res;
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,6 +186,6 @@ public final class PathUtils {
      * @return normalized classpath path
      */
     public static String normalizeClasspathPath(final String path) {
-        return normalizeRelativePath(path.replace('.', '/'));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

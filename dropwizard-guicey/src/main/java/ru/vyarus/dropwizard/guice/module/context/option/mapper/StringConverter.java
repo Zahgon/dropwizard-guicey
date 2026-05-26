@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.module.context.option.mapper;
 
 import com.google.common.base.Splitter;
-
 import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -42,30 +41,19 @@ public final class StringConverter {
      */
     @SuppressWarnings("unchecked")
     public static <V> V convert(final Class<V> target, final String value) {
-        final Object res;
-        if (target.isArray()) {
-            res = handleArray(target.getComponentType(), value);
-        } else if (target == EnumSet.class) {
-            res = handleEnumSet(value);
-        } else {
-            res = convertSimple(target, value);
-        }
-        return (V) res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private static <V> V[] handleArray(final Class<V> type, final String value) {
         try {
-            return StreamSupport.stream(
-                            Splitter.on(',').trimResults().omitEmptyStrings().split(value).spliterator(), false)
-                    .map(val -> convertSimple(type, val)).toArray(num -> (V[]) Array.newInstance(type, num));
+            return StreamSupport.stream(Splitter.on(',').trimResults().omitEmptyStrings().split(value).spliterator(), false).map(val -> convertSimple(type, val)).toArray(num -> (V[]) Array.newInstance(type, num));
         } catch (Exception ex) {
-            throw new IllegalStateException("Failed to parse array " + type.getSimpleName()
-                    + "[] from: " + value, ex);
+            throw new IllegalStateException("Failed to parse array " + type.getSimpleName() + "[] from: " + value, ex);
         }
     }
 
-    @SuppressWarnings({"unchecked", "PMD.LooseCoupling", "PMD.UnnecessaryCast"})
+    @SuppressWarnings({ "unchecked", "PMD.LooseCoupling", "PMD.UnnecessaryCast" })
     private static EnumSet handleEnumSet(final String value) {
         try {
             return EnumSet.copyOf((List<Enum>) Arrays.asList(handleArray(Enum.class, value)));
@@ -74,7 +62,7 @@ public final class StringConverter {
         }
     }
 
-    @SuppressWarnings({"unchecked", "checkstyle:CyclomaticComplexity", "PMD.CyclomaticComplexity"})
+    @SuppressWarnings({ "unchecked", "checkstyle:CyclomaticComplexity", "PMD.CyclomaticComplexity" })
     private static <V> V convertSimple(final Class<V> type, final String value) {
         Object res = null;
         try {
@@ -96,13 +84,10 @@ public final class StringConverter {
                 res = parseEnum(value);
             }
         } catch (Exception ex) {
-            throw new IllegalStateException(String.format("Failed to convert value '%s' to %s",
-                    value, type.getName()), ex);
+            throw new IllegalStateException(String.format("Failed to convert value '%s' to %s", value, type.getName()), ex);
         }
-
         if (res == null) {
-            throw new IllegalStateException(String.format("Can't convert value '%s': "
-                    + "unsupported target type %s", value, type.getName()));
+            throw new IllegalStateException(String.format("Can't convert value '%s': " + "unsupported target type %s", value, type.getName()));
         }
         return (V) res;
     }
@@ -113,7 +98,7 @@ public final class StringConverter {
      * @param value full enum definition
      * @return parsed enum
      */
-    @SuppressWarnings({"unchecked", "PMD.ExceptionAsFlowControl"})
+    @SuppressWarnings({ "unchecked", "PMD.ExceptionAsFlowControl" })
     private static Enum parseEnum(final String value) {
         final int idx = value.lastIndexOf('.');
         try {

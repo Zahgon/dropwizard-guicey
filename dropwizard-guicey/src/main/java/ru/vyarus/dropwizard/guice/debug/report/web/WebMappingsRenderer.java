@@ -27,11 +27,9 @@ import ru.vyarus.dropwizard.guice.module.GuiceyConfigurationInfo;
 import ru.vyarus.dropwizard.guice.module.context.info.ModuleItemInfo;
 import ru.vyarus.dropwizard.guice.module.installer.util.BindingUtils;
 import ru.vyarus.dropwizard.guice.module.jersey.GuiceWebModule;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
 
 /**
@@ -40,15 +38,19 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
  * @author Vyacheslav Rusakov
  * @since 22.10.2019
  */
-@SuppressWarnings({"PMD.ExcessiveImports", "PMD.GodClass"})
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GodClass" })
 public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
 
     private static final ServletVisitor VISITOR = new ServletVisitor();
+
     private static final String STOPPED = "STOPPED";
+
     private static final String ASYNC = "async";
+
     private static final String IDEM = "--\"--";
 
     private final Environment environment;
+
     private final List<Module> modules;
 
     /**
@@ -57,45 +59,27 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
      * @param environment environment
      * @param info        guicey info
      */
-    public WebMappingsRenderer(final Environment environment,
-                               final GuiceyConfigurationInfo info) {
+    public WebMappingsRenderer(final Environment environment, final GuiceyConfigurationInfo info) {
         this.environment = environment;
         // lookup through all modules
-        this.modules = info.getModuleIds().stream()
-                .map(it -> info.getData().<ModuleItemInfo>getInfo(it).getInstance())
-                .collect(Collectors.toList());
+        this.modules = info.getModuleIds().stream().map(it -> info.getData().<ModuleItemInfo>getInfo(it).getInstance()).collect(Collectors.toList());
     }
 
     @Override
     public String renderReport(final MappingsConfig config) {
-        final StringBuilder res = new StringBuilder();
-
-        if (config.isMainContext()) {
-            renderContext(config, environment.getApplicationContext(), "MAIN", res);
-        }
-        if (config.isAdminContext()) {
-            renderContext(config, environment.getAdminContext(), "ADMIN", res);
-        }
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void renderContext(final MappingsConfig config,
-                               final MutableServletContextHandler handler,
-                               final String name,
-                               final StringBuilder res) {
+    private void renderContext(final MappingsConfig config, final MutableServletContextHandler handler, final String name, final StringBuilder res) {
         final TreeNode root = new TreeNode("%s %s", name, handler.getContextPath());
         try {
             final Multimap<String, FilterReference> servletFilters = renderContextFilters(config, handler, root);
-
             // may be null if server not started and no servlets were registered (Guice Filter is always registered)
             if (handler.getServletHandler().getServletMappings() != null) {
                 for (ServletMapping mapping : handler.getServletHandler().getServletMappings()) {
                     final ServletHolder servlet = handler.getServletHandler().getServlet(mapping.getServletName());
                     if (isAllowed(servlet.getClassName(), config)) {
-                        renderServlet(mapping,
-                                servlet,
-                                servletFilters,
-                                root);
+                        renderServlet(mapping, servlet, servletFilters, root);
                     }
                 }
             }
@@ -109,16 +93,13 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
         }
     }
 
-    private Multimap<String, FilterReference> renderContextFilters(final MappingsConfig config,
-                                                                   final MutableServletContextHandler handler,
-                                                                   final TreeNode root) throws Exception {
+    private Multimap<String, FilterReference> renderContextFilters(final MappingsConfig config, final MutableServletContextHandler handler, final TreeNode root) throws Exception {
         final Multimap<String, FilterReference> servletFilters = LinkedHashMultimap.create();
         for (FilterMapping mapping : handler.getServletHandler().getFilterMappings()) {
             final FilterHolder holder = handler.getServletHandler().getFilter(mapping.getFilterName());
             // single filter instance used for both contexts and so the name is also the same
             final boolean isGuiceFilter = GuiceWebModule.GUICE_FILTER.equals(mapping.getFilterName());
-            if ((isGuiceFilter && !config.isGuiceMappings())
-                    || !isAllowed(holder.getClassName(), config)) {
+            if ((isGuiceFilter && !config.isGuiceMappings()) || !isAllowed(holder.getClassName(), config)) {
                 continue;
             }
             if (mapping.getServletNames() != null && mapping.getServletNames().length > 0) {
@@ -136,10 +117,7 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
         return servletFilters;
     }
 
-    private void renderServlet(final ServletMapping mapping,
-                               final ServletHolder holder,
-                               final Multimap<String, FilterReference> servletFilters,
-                               final TreeNode root) throws Exception {
+    private void renderServlet(final ServletMapping mapping, final ServletHolder holder, final Multimap<String, FilterReference> servletFilters, final TreeNode root) throws Exception {
         final List<String> markers = new ArrayList<>();
         boolean first = true;
         for (String path : mapping.getPathSpecs()) {
@@ -162,9 +140,8 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
                 }
                 name = mapping.getServletName();
             }
-            final TreeNode servlet = root.child("servlet    %-20s %-7s %-70s %-10s    %-15s %s",
-                    // blank placeholder to match with filters output
-                    path, async, type, stopped, "", name);
+            final TreeNode servlet = root.child("servlet    %-20s %-7s %-70s %-10s    %-15s %s", // blank placeholder to match with filters output
+            path, async, type, stopped, "", name);
             if (first) {
                 for (FilterReference filter : servletFilters.get(mapping.getServletName())) {
                     renderFilter(filter.getMapping(), filter.getHolder(), servlet);
@@ -174,9 +151,7 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
         }
     }
 
-    private TreeNode renderFilter(final FilterMapping mapping,
-                                  final FilterHolder holder,
-                                  final TreeNode root) throws Exception {
+    private TreeNode renderFilter(final FilterMapping mapping, final FilterHolder holder, final TreeNode root) throws Exception {
         // required only guice filter
         TreeNode last = null;
         boolean first = true;
@@ -199,8 +174,7 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
                 dispatches = mapping.getDispatcherTypes().toString();
                 name = mapping.getFilterName();
             }
-            last = root.child("filter     %-20s %-7s %-70s %-10s    %-15s %s",
-                    servletMapping ? "" : path, async, type, stopped, dispatches, name);
+            last = root.child("filter     %-20s %-7s %-70s %-10s    %-15s %s", servletMapping ? "" : path, async, type, stopped, dispatches, name);
             first = false;
         }
         return last;
@@ -209,13 +183,12 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
     private void renderGuiceWeb(final TreeNode filter) throws Exception {
         final List<String> servlets = new ArrayList<>();
         final List<String> filters = new ArrayList<>();
-
         for (Element element : Elements.getElements(Stage.TOOL, modules)) {
             if (!(element instanceof Binding)) {
                 continue;
             }
-            @SuppressWarnings("unchecked") final WebElementModel model =
-                    (WebElementModel) ((Binding) element).acceptTargetVisitor(VISITOR);
+            @SuppressWarnings("unchecked")
+            final WebElementModel model = (WebElementModel) ((Binding) element).acceptTargetVisitor(VISITOR);
             if (model == null) {
                 continue;
             }
@@ -230,22 +203,14 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
     }
 
     private String renderGuiceWebElement(final WebElementModel model, final Element element) throws Exception {
-        return String.format("%-15s %-20s %-7s %-30s %s",
-                model.getType() == WebElementType.FILTER ? "guicefilter" : "guiceservlet",
-                model.getPattern(),
-                model.getPatternType() == UriPatternType.REGEX ? "regex" : "",
-                (model.isInstance() ? "instance of " : "") + GuiceModelUtils.renderKey(model.getKey()),
-                RenderUtils.renderClass(Class.forName(BindingUtils.getModules(element).get(0))));
+        return String.format("%-15s %-20s %-7s %-30s %s", model.getType() == WebElementType.FILTER ? "guicefilter" : "guiceservlet", model.getPattern(), model.getPatternType() == UriPatternType.REGEX ? "regex" : "", (model.isInstance() ? "instance of " : "") + GuiceModelUtils.renderKey(model.getKey()), RenderUtils.renderClass(Class.forName(BindingUtils.getModules(element).get(0))));
     }
 
     @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_INFERRED")
-    private void renderGucieWebElements(final List<String> servlets,
-                                        final List<String> filters,
-                                        final TreeNode root) {
+    private void renderGucieWebElements(final List<String> servlets, final List<String> filters, final TreeNode root) {
         if (servlets.isEmpty() && filters.isEmpty()) {
             return;
         }
-
         if (!filters.isEmpty()) {
             for (String line : filters) {
                 root.child(line);
@@ -259,16 +224,16 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
     }
 
     private boolean isAllowed(final String type, final MappingsConfig config) {
-        return config.isDropwizardMappings()
-                || !(type.startsWith("org.eclipse.jetty")
-                || type.startsWith("io.dropwizard") || type.startsWith("com.codahale.metrics"));
+        return config.isDropwizardMappings() || !(type.startsWith("org.eclipse.jetty") || type.startsWith("io.dropwizard") || type.startsWith("com.codahale.metrics"));
     }
 
     /**
      * Filter mapping and declaration objects holder.
      */
     private static class FilterReference {
+
         private final FilterMapping mapping;
+
         private final FilterHolder holder;
 
         FilterReference(final FilterMapping mapping, final FilterHolder holder) {
@@ -277,11 +242,11 @@ public class WebMappingsRenderer implements ReportRenderer<MappingsConfig> {
         }
 
         public FilterMapping getMapping() {
-            return mapping;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FilterHolder getHolder() {
-            return holder;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

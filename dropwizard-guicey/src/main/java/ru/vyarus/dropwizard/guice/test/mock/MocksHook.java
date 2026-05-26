@@ -6,7 +6,6 @@ import org.mockito.Mockito;
 import org.mockito.internal.util.MockUtil;
 import ru.vyarus.dropwizard.guice.GuiceBundle;
 import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -38,15 +37,12 @@ import java.util.Map;
 public class MocksHook implements GuiceyConfigurationHook {
 
     private final Map<Class<?>, Object> mocks = new HashMap<>();
+
     private boolean initialized;
 
     @Override
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-        if (!mocks.isEmpty()) {
-            builder.modulesOverride(binder ->
-                    mocks.forEach((aClass, o) -> bindMock(binder, aClass, o)));
-        }
-        initialized = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +53,7 @@ public class MocksHook implements GuiceyConfigurationHook {
      * @return mock instance
      */
     public <T> T mock(final Class<T> type) {
-        return mock(type, Mockito.mock(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,12 +65,7 @@ public class MocksHook implements GuiceyConfigurationHook {
      * @return passed mock instance
      */
     public <T> T mock(final Class<T> type, final T mock) {
-        Preconditions.checkState(!initialized, "Too late. Mocks already applied.");
-        Preconditions.checkState(MockUtil.isMock(mock), "Provided object is not a mockito mock object.");
-        Preconditions.checkState(!mocks.containsKey(type), "Mock object for type %s is already registered.",
-                type.getSimpleName());
-        mocks.put(type, mock);
-        return mock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,14 +76,14 @@ public class MocksHook implements GuiceyConfigurationHook {
      */
     @SuppressWarnings("unchecked")
     public <T> T getMock(final Class<T> type) {
-        return (T) Preconditions.checkNotNull(mocks.get(type), "Mock not registered for type %s", type.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reset all registered mocks.
      */
     public void resetMocks() {
-        mocks.values().forEach(Mockito::reset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")

@@ -11,8 +11,7 @@ import ru.vyarus.dropwizard.guice.module.context.info.DropwizardBundleItemInfo;
  * @author Vyacheslav Rusakov
  * @since 24.07.2019
  */
-public class DropwizardBundleItemInfoImpl extends BundleItemInfoImpl<ConfiguredBundle>
-        implements DropwizardBundleItemInfo {
+public class DropwizardBundleItemInfoImpl extends BundleItemInfoImpl<ConfiguredBundle> implements DropwizardBundleItemInfo {
 
     /**
      * Create disable-only bundle info (only disable marker).
@@ -34,12 +33,11 @@ public class DropwizardBundleItemInfoImpl extends BundleItemInfoImpl<ConfiguredB
 
     @Override
     public boolean isTransitive() {
-        return getRegisteredBy().stream()
-                .noneMatch(type -> ConfigScope.recognize(type) != ConfigScope.DropwizardBundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDropwizard() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,6 +19,6 @@ public class StartupTimeHook implements GuiceyConfigurationHook {
 
     @Override
     public void configure(final GuiceBundle.Builder builder) {
-        builder.printStartupTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

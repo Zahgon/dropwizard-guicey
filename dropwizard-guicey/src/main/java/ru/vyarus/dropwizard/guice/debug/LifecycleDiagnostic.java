@@ -27,7 +27,6 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.ExtensionsInstalled
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.ExtensionsResolvedEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.InjectorCreationEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.ModulesAnalyzedEvent;
-
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -49,14 +48,19 @@ import java.util.stream.Collectors;
  * @author Vyacheslav Rusakov
  * @since 17.04.2018
  */
-@SuppressWarnings({"checkstyle:ClassFanOutComplexity", "PMD.ExcessiveImports", "PMD.CouplingBetweenObjects"})
+@SuppressWarnings({ "checkstyle:ClassFanOutComplexity", "PMD.ExcessiveImports", "PMD.CouplingBetweenObjects" })
 public class LifecycleDiagnostic extends UniqueGuiceyLifecycleListener {
 
     private static final String BUNDLES = "bundles";
+
     private static final String DISABLED = "disabled";
+
     private static final String IGNORED_DUPLICATES = "ignored duplicate instances";
+
     private static final String NL = "\n";
+
     private static final String EXTENSIONS = "extensions";
+
     private static final String INSTALLED_EXTENSIONS = "installed extensions";
 
     private final boolean showDetails;
@@ -75,158 +79,82 @@ public class LifecycleDiagnostic extends UniqueGuiceyLifecycleListener {
 
     @Override
     protected void configurationHooksProcessed(final ConfigurationHooksProcessedEvent event) {
-        log("%s hooks processed", event.getHooks().size());
-        if (showDetails) {
-            logDetails("hooks", event.getHooks());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void dropwizardBundlesInitialized(final DropwizardBundlesInitializedEvent event) {
-        log("Initialized %s%s dropwizard bundles",
-                event.getBundles().size(), fmtDisabled(event.getDisabled()));
-        if (showDetails) {
-            logDetails(BUNDLES, event.getBundles());
-            logDetails(DISABLED, event.getDisabled());
-            logDetails(IGNORED_DUPLICATES, event.getIgnored());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void lookupBundlesResolved(final BundlesFromLookupResolvedEvent event) {
-        log("%s lookup bundles recognized", event.getBundles().size());
-        if (showDetails) {
-            logDetails(BUNDLES, event.getBundles());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void bundlesInitialized(final BundlesInitializedEvent event) {
-        log("Initialized %s%s GuiceyBundles",
-                event.getBundles().size(), fmtDisabled(event.getDisabled()));
-        if (showDetails) {
-            logDetails(BUNDLES, event.getBundles());
-            logDetails(DISABLED, event.getDisabled());
-            logDetails(IGNORED_DUPLICATES, event.getIgnored());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void commandsResolved(final CommandsResolvedEvent event) {
-        if (!event.getCommands().isEmpty()) {
-            log("%s commands installed", event.getCommands().size());
-            if (showDetails) {
-                logDetails("commands", event.getCommands());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void installersResolved(final InstallersResolvedEvent event) {
-        log("%s%s installers initialized", event.getInstallers().size(), fmtDisabled(event.getDisabled()));
-        if (showDetails) {
-            logDetails("installers", event.getInstallers());
-            logDetails(DISABLED, event.getDisabled());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void classpathExtensionsResolved(final ClasspathExtensionsResolvedEvent event) {
-        log("%s classpath extensions detected", event.getExtensions().size());
-        if (showDetails) {
-            logDetails(EXTENSIONS, event.getExtensions());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void bundlesStarted(final BundlesStartedEvent event) {
-        log("Started %s GuiceyBundles", event.getBundles().size());
-        if (showDetails) {
-            logDetails(BUNDLES, event.getBundles());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void manualExtensionsValidated(final ManualExtensionsValidatedEvent event) {
-        log("%s manual extensions validated (of %s registered)",
-                event.getValidated().size(), event.getExtensions().size());
-        if (showDetails) {
-            logDetails("validated", event.getValidated());
-            final List<Class<?>> ignored = new ArrayList<>(event.getExtensions());
-            ignored.removeAll(event.getValidated());
-            logDetails("ignored", ignored);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void modulesAnalyzed(final ModulesAnalyzedEvent event) {
-        log("%s binding extensions detected", event.getExtensions().size());
-        if (showDetails) {
-            logDetails(EXTENSIONS, event.getExtensions());
-            logDetails("removed transitive modules", event.getTransitiveModulesRemoved());
-
-            if (!event.getBindingsRemoved().isEmpty()) {
-                final List<String> bindings = new ArrayList<>();
-                for (Binding binding : event.getBindingsRemoved()) {
-                    final List<String> modules = BindingUtils.getModules(binding).stream()
-                            .sorted(Collections.reverseOrder())
-                            .map(it -> it.substring(it.lastIndexOf('.') + 1))
-                            .collect(Collectors.toList());
-                    bindings.add(String.join("/", modules) + " | " + RenderUtils
-                            .renderClassLine(binding.getKey().getTypeLiteral().getRawType()));
-                }
-                logDetails("removed extension bindings", bindings);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void extensionsResolved(final ExtensionsResolvedEvent event) {
-        log("%s%s extensions found", event.getExtensions().size(), fmtDisabled(event.getDisabled()));
-        if (showDetails) {
-            logDetails(EXTENSIONS, event.getExtensions());
-            logDetails(DISABLED, event.getDisabled());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void injectorCreation(final InjectorCreationEvent event) {
-        log("Starting guice with %s/%s%s modules...",
-                event.getModules().size(), event.getOverridingModules().size(), fmtDisabled(event.getDisabled()));
-        if (showDetails) {
-            logDetails("modules", event.getModules());
-            logDetails("overriding", event.getOverridingModules());
-            logDetails(DISABLED, event.getDisabled());
-            logDetails(IGNORED_DUPLICATES, event.getIgnored());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void extensionsInstalled(final ExtensionsInstalledEvent event) {
-        log("%s extensions installed", event.getExtensions().size());
-        if (showDetails) {
-            logDetails(INSTALLED_EXTENSIONS, event.getExtensions());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void applicationRun(final ApplicationRunEvent event) {
-        log("Guice started, app running...");
-        event.registerJettyListener(new JettyLifecycleListener());
-        event.registerJerseyListener(new JerseyEventListener());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void jerseyConfiguration(final JerseyConfigurationEvent event) {
-        log("Configuring Jersey...");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void jerseyExtensionsInstalled(final JerseyExtensionsInstalledEvent event) {
-        log("%s Jersey extensions installed", event.getExtensions().size());
-        if (showDetails) {
-            logDetails(INSTALLED_EXTENSIONS, event.getExtensions());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.SystemPrintln")
@@ -234,10 +162,8 @@ public class LifecycleDiagnostic extends UniqueGuiceyLifecycleListener {
         final int gap = 70;
         final String time = timer.toString();
         final String msg = String.format(message, args);
-        final String topLine = String.format("%" + (gap + 3) + "s", "")
-                + String.join("", Collections.nCopies(msg.length(), "\u2500"));
-        final String prefix = "__[ " + time + " ]" + String.join("",
-                Collections.nCopies((gap - 6) - time.length(), "_"));
+        final String topLine = String.format("%" + (gap + 3) + "s", "") + String.join("", Collections.nCopies(msg.length(), "\u2500"));
+        final String prefix = "__[ " + time + " ]" + String.join("", Collections.nCopies((gap - 6) - time.length(), "_"));
         System.out.println("\n\n" + topLine + NL + prefix + "/  " + msg + "  \\____\n");
     }
 
@@ -250,14 +176,10 @@ public class LifecycleDiagnostic extends UniqueGuiceyLifecycleListener {
         if (items.isEmpty()) {
             return;
         }
-        final StringBuilder builder = new StringBuilder()
-                .append('\t').append(message).append(" = \n");
+        final StringBuilder builder = new StringBuilder().append('\t').append(message).append(" = \n");
         for (Object item : items) {
-            builder.append("\t\t").append(item instanceof String ? item
-                            // it is the only way to show something meaningful for proxy
-                            : (item instanceof Proxy ? item.toString()
-                            : RenderUtils.renderClassLine(item instanceof Class ? (Class) item : item.getClass())))
-                    .append(NL);
+            builder.append("\t\t").append(item instanceof String ? item : // it is the only way to show something meaningful for proxy
+            (item instanceof Proxy ? item.toString() : RenderUtils.renderClassLine(item instanceof Class ? (Class) item : item.getClass()))).append(NL);
         }
         System.out.println(builder.toString());
     }
@@ -266,25 +188,25 @@ public class LifecycleDiagnostic extends UniqueGuiceyLifecycleListener {
      * Jetty listener.
      */
     private final class JettyLifecycleListener implements LifeCycle.Listener {
+
         @Override
         public void lifeCycleStarting(final LifeCycle event) {
-            log("Jetty starting...");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void lifeCycleStarted(final LifeCycle event) {
-            log("Jetty started");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void lifeCycleStopping(final LifeCycle event) {
-            timer.reset();
-            log("Stopping Jetty...");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void lifeCycleStopped(final LifeCycle event) {
-            log("Jetty stopped");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -292,29 +214,17 @@ public class LifecycleDiagnostic extends UniqueGuiceyLifecycleListener {
      * Jersey listener.
      */
     private final class JerseyEventListener implements ApplicationEventListener {
+
         @Override
-        @SuppressWarnings({"checkstyle:MissingSwitchDefault", "PMD.NonExhaustiveSwitch"})
+        @SuppressWarnings({ "checkstyle:MissingSwitchDefault", "PMD.NonExhaustiveSwitch" })
         @SuppressFBWarnings("SF_SWITCH_NO_DEFAULT")
         public void onEvent(final ApplicationEvent event) {
-            switch (event.getType()) {
-                case INITIALIZATION_START:
-                    log("Initializing jersey app...");
-                    break;
-                case INITIALIZATION_APP_FINISHED:
-                    log("Jersey app initialized");
-                    break;
-                case INITIALIZATION_FINISHED:
-                    log("Jersey initialized");
-                    break;
-                case DESTROY_FINISHED:
-                    log("Jersey app destroyed");
-                    break;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public RequestEventListener onRequest(final RequestEvent requestEvent) {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

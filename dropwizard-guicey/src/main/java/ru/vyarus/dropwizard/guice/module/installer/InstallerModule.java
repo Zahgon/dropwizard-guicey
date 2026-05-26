@@ -18,6 +18,7 @@ import ru.vyarus.dropwizard.guice.module.installer.internal.ExtensionsHolder;
  * @since 31.08.2014
  */
 public class InstallerModule extends AbstractModule {
+
     private final ConfigurationContext context;
 
     /**
@@ -31,12 +32,7 @@ public class InstallerModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        // bound for internal usage
-        bind(ExtensionsHolder.class).toInstance(context.getExtensionsHolder());
-
-        for (ExtensionItemInfoImpl ext : context.getExtensionsHolder().getExtensionsData()) {
-            bindExtension(ext, ext.getInstaller(), ext.getManualBinding());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,9 +45,7 @@ public class InstallerModule extends AbstractModule {
      * @param manualBinding manual binding from guice module
      */
     @SuppressWarnings("unchecked")
-    private void bindExtension(final ExtensionItemInfo item,
-                               final FeatureInstaller installer,
-                               final Binding manualBinding) {
+    private void bindExtension(final ExtensionItemInfo item, final FeatureInstaller installer, final Binding manualBinding) {
         final Class<?> type = item.getType();
         if (installer instanceof BindingInstaller) {
             final BindingInstaller bindingInstaller = (BindingInstaller) installer;
@@ -63,7 +57,6 @@ public class InstallerModule extends AbstractModule {
             }
             // reporting call common for both branches
             bindingInstaller.extensionBound(binder().currentStage(), type);
-
         } else if (manualBinding == null && !item.isLazy()) {
             // if installer isn't install binding manually, lazy simply disable registration
             binder().bind(type);

@@ -23,8 +23,7 @@ public final class ClassFilters {
      */
     @SafeVarargs
     public static Predicate<Class<?>> annotated(final Class<? extends Annotation>... annotation) {
-        return type -> Arrays.stream(annotation)
-                .anyMatch(type::isAnnotationPresent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -32,8 +31,7 @@ public final class ClassFilters {
      * @return predicate accepting classes in provided packages
      */
     public static Predicate<Class<?>> inPackages(final String... packages) {
-        return type -> Arrays.stream(packages)
-                .anyMatch(pkg -> type.getName().startsWith(pkg));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,8 +41,7 @@ public final class ClassFilters {
      * @return predicate accepting classes declared in one of the provided base classes
      */
     public static Predicate<Class<?>> declaredIn(final Class<?>... baseClasses) {
-        return type -> type.getDeclaringClass() != null && Arrays.stream(baseClasses)
-                .anyMatch(base -> type.getDeclaringClass().equals(base));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +50,7 @@ public final class ClassFilters {
      */
     @SafeVarargs
     public static Predicate<Class<?>> ignoreAnnotated(final Class<? extends Annotation>... annotation) {
-        return annotated(annotation).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +58,7 @@ public final class ClassFilters {
      * @return predicate accepting classes not from the declared packages
      */
     public static Predicate<Class<?>> ignorePackages(final String... packages) {
-        return inPackages(packages).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,6 +66,6 @@ public final class ClassFilters {
      * @return predicate accepting classes not declared in one of the provided base classes
      */
     public static Predicate<Class<?>> ignoreDeclaredIn(final Class<?>... baseClasses) {
-        return declaredIn(baseClasses).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

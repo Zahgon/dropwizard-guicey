@@ -26,7 +26,6 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.configuration.BeforeIni
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.configuration.BundlesInitializedEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.ApplicationRunEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.BeforeRunEvent;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -52,11 +51,13 @@ import java.util.stream.Collectors;
  * @author Vyacheslav Rusakov
  * @since 07.03.2025
  */
-@SuppressWarnings({"ClassDataAbstractionCoupling", "ClassFanOutComplexity", "PMD.ExcessiveImports"})
+@SuppressWarnings({ "ClassDataAbstractionCoupling", "ClassFanOutComplexity", "PMD.ExcessiveImports" })
 public class StartupTimeDiagnostic extends UniqueGuiceyLifecycleListener {
+
     private final Logger logger = LoggerFactory.getLogger(StartupTimeDiagnostic.class);
 
     private final StartupTimeInfo start = new StartupTimeInfo();
+
     private final ShutdownTimeInfo stop = new ShutdownTimeInfo();
 
     // for tracking dw phases in bundles tracker
@@ -65,66 +66,37 @@ public class StartupTimeDiagnostic extends UniqueGuiceyLifecycleListener {
 
     @Override
     protected void beforeInit(final BeforeInitEvent event) {
-        bundlesTracker = new DropwizardBundlesTracker(event.getStats(), start, event.getBootstrap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void bundlesInitialized(final BundlesInitializedEvent event) {
-        // store bundles init order to show them correctly
-        start.setGuiceyBundlesInitOrder(event.getBundles().stream()
-                .map(GuiceyBundle::getClass)
-                .collect(Collectors.toList()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // just before guicey run
     @Override
     protected void beforeRun(final BeforeRunEvent event) {
-        // for tracking managed objects execution
-        new ManagedTracker(start, stop, event.getEnvironment().lifecycle());
-        final Stopwatch jerseyTime = Stopwatch.createUnstarted();
-        // listener would be called on normal run and for grizzly 2 rest stubs
-        event.getEnvironment().jersey().register(new ApplicationEventListener() {
-            @Override
-            public void onEvent(final ApplicationEvent applicationEvent) {
-                final ApplicationEvent.Type type = applicationEvent.getType();
-                if (type == ApplicationEvent.Type.INITIALIZATION_START) {
-                    jerseyTime.start();
-                } else if (type == ApplicationEvent.Type.INITIALIZATION_FINISHED) {
-                    start.setJerseyTime(jerseyTime.elapsed());
-                }
-            }
-
-            @Override
-            public RequestEventListener onRequest(final RequestEvent requestEvent) {
-                return null;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // guicey run done
     @Override
     @SuppressWarnings("AnonInnerLength")
     protected void applicationRun(final ApplicationRunEvent event) {
-        // remember transitive bundles to correctly calculate each bundle time
-        event.getConfigurationInfo().getGuiceyBundleIds().forEach(id -> {
-            final List<Class<?>> transitive = event.getConfigurationInfo().getData()
-                    .getItems(itemInfo -> ConfigItem.Bundle == itemInfo.getItemType()
-                            && itemInfo.getRegistrationScope().equals(id))
-                    .stream().map(ItemId::getType).collect(Collectors.toList());
-            if (!transitive.isEmpty()) {
-                start.getGuiceyBundleTransitives().putAll(id.getType(), transitive);
-            }
-        });
-        // apply custom listener instead of guicey events to run AFTER all guicey events
-        event.registerJettyListener(new JettyListener(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class JettyListener implements LifeCycle.Listener {
 
         private final Stopwatch startTime;
+
         private final Stopwatch stopTime;
+
         private final List<Class<?>> startupEvents;
+
         private Duration startListenersTime;
+
         private final StatsInfo stats;
 
         JettyListener(final ApplicationRunEvent event) {
@@ -136,40 +108,22 @@ public class StartupTimeDiagnostic extends UniqueGuiceyLifecycleListener {
 
         @Override
         public void lifeCycleStarting(final LifeCycle event) {
-            startTime.start();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void lifeCycleStarted(final LifeCycle evt) {
-            // web time - everything after last bundle run
-            // OverallTime stat will get called a bit earlier (cause listener registered earlier, so using custom
-            // timer for more accurate value)
-            start.setWebTime(bundlesTracker.getWebTimer().stop().elapsed());
-            start.setLifecycleTime(startTime.elapsed());
-            start.setStats(stats);
-            startupEvents.addAll(stats.getDetailedStats(DetailStat.Listener).keySet());
-            startListenersTime = stats.duration(Stat.ListenersTime);
-            start.getWebEvents().addAll(startupEvents);
-            start.getWebEvents().removeAll(start.getInitEvents());
-            start.getWebEvents().removeAll(start.getRunEvents());
-            logger.info("Application startup time: {}", new StartupTimeRenderer().render(start));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void lifeCycleStopping(final LifeCycle event) {
-            stopTime.start();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void lifeCycleStopped(final LifeCycle event) {
-            stop.setStopTime(stopTime.stop().elapsed());
-            stop.getEvents().addAll(stats.getDetailedStats(DetailStat.Listener).keySet());
-            stop.getEvents().removeAll(startupEvents);
-            final Duration shutdownListeners = stats.duration(Stat.ListenersTime);
-            stop.setListenersTime(startListenersTime != null ? shutdownListeners.minus(startListenersTime)
-                    : shutdownListeners);
-            stop.setStats(stats);
-            logger.info("Application shutdown time: {}", new ShutdownTimeRenderer().render(stop));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

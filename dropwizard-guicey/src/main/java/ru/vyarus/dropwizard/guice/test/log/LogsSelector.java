@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.test.log;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
@@ -38,28 +37,28 @@ public class LogsSelector {
      * @return true when no logs recorded
      */
     public boolean empty() {
-        return count() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return count of log records
      */
     public int count() {
-        return list.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of raw events
      */
     public List<ILoggingEvent> events() {
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return formatted messages (without logger class, raw message)
      */
     public List<String> messages() {
-        return messages(ILoggingEvent::getFormattedMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,22 +66,21 @@ public class LogsSelector {
      * @return messages after custom formatter
      */
     public List<String> messages(final Function<ILoggingEvent, String> mapper) {
-        return list.stream().map(mapper).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the last recorded event
      */
     public ILoggingEvent lastEvent() {
-        return list.isEmpty() ? null : list.get(list.size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the last recorded message
      */
     public String lastMessage() {
-        final ILoggingEvent lastEvent = lastEvent();
-        return lastEvent == null ? null : lastEvent.getFormattedMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +88,7 @@ public class LogsSelector {
      * @return true if logged messages found for required logger
      */
     public boolean has(final String loggerName) {
-        return list.stream().anyMatch(event -> event.getLoggerName().equals(loggerName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +96,7 @@ public class LogsSelector {
      * @return true if logged messages found for required logger
      */
     public boolean has(final Class<?> logger) {
-        return has(logger.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,9 +104,7 @@ public class LogsSelector {
      * @return true if logged messages found for required level
      */
     public boolean has(final org.slf4j.event.Level level) {
-        // toString not error - it returns string level representation
-        final Level reqLevel = Level.valueOf(level.toString());
-        return list.stream().anyMatch(event -> event.getLevel().equals(reqLevel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +114,7 @@ public class LogsSelector {
      * @return selector for selected events
      */
     public LogsSelector select(final Predicate<ILoggingEvent> predicate) {
-        return new LogsSelector(list.stream().filter(predicate).collect(Collectors.toList()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,10 +122,7 @@ public class LogsSelector {
      * @return sub selector with filtered logs from other levels
      */
     public LogsSelector level(final org.slf4j.event.Level... levels) {
-        // toString not error - it returns string level representation
-        final List<Level> reqLevel = Arrays.stream(levels)
-                .map(it -> Level.valueOf(it.toString())).collect(Collectors.toList());
-        return select(event -> reqLevel.contains(event.getLevel()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,8 +130,7 @@ public class LogsSelector {
      * @return sub selector with filtered logs from other loggers
      */
     public LogsSelector logger(final String... loggerNames) {
-        final List<String> loggers = Arrays.stream(loggerNames).collect(Collectors.toList());
-        return select(event -> loggers.contains(event.getLoggerName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +138,7 @@ public class LogsSelector {
      * @return sub selector with filtered logs from other loggers
      */
     public LogsSelector logger(final Class<?>... logger) {
-        return logger(Arrays.stream(logger).map(Class::getName).toArray(String[]::new));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +146,7 @@ public class LogsSelector {
      * @return sub selector with log records containing provided string
      */
     public LogsSelector containing(final String messagePart) {
-        return select(event -> event.getFormattedMessage().contains(messagePart));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +154,6 @@ public class LogsSelector {
      * @return sub selector with log records matching provided regex (matched by find)
      */
     public LogsSelector matching(final String regex) {
-        final Pattern pattern = Pattern.compile(regex);
-        return select(event -> pattern.matcher(event.getFormattedMessage()).find());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -12,7 +12,6 @@ import ru.vyarus.dropwizard.guice.test.client.builder.call.MultipartArgumentHelp
 import ru.vyarus.dropwizard.guice.test.client.builder.call.RestCallAnalyzer;
 import ru.vyarus.dropwizard.guice.url.resource.ResourceAnalyzer;
 import ru.vyarus.dropwizard.guice.url.util.Caller;
-
 import java.lang.reflect.Method;
 import java.util.function.Supplier;
 
@@ -48,10 +47,7 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @param defaults         defaults
      * @param resource         resource type
      */
-    public ResourceClient(final @Nullable Provider<Injector> injectorProvider,
-                          final @Nullable Supplier<WebTarget> root,
-                          final @Nullable TestRequestConfig defaults,
-                          final Class<T> resource) {
+    public ResourceClient(@Nullable final Provider<Injector> injectorProvider, @Nullable final Supplier<WebTarget> root, @Nullable final TestRequestConfig defaults, final Class<T> resource) {
         super(injectorProvider, root, defaults);
         this.resource = resource;
     }
@@ -106,7 +102,7 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @return builder instance for chained calls
      */
     public TestClientRequestBuilder multipartMethod(final MultipartAwareCaller<T> caller) {
-        return this.method(instance -> caller.call(instance, new MultipartArgumentHelper()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +113,7 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @return pre-configured request builder instance
      */
     public TestClientRequestBuilder method(final Caller<T> caller) {
-        return method(caller, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,8 +141,8 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @param body   request body (form param ignored for POST if body provided)
      * @return pre-configured request builder instance
      */
-    public TestClientRequestBuilder method(final Caller<T> caller, final @Nullable Object body) {
-        return RestCallAnalyzer.configure(this, injectorProvider, caller, body, defaults.isDebugEnabled());
+    public TestClientRequestBuilder method(final Caller<T> caller, @Nullable final Object body) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,7 +161,7 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @throws java.lang.IllegalStateException if unique method not found
      */
     public TestClientRequestBuilder method(final String method) {
-        return method(method, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +174,7 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @return request builder instance
      */
     public TestClientRequestBuilder method(final Method method) {
-        return method(method, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,14 +188,8 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @return request builder instance
      * @throws java.lang.IllegalStateException if jersey annotations aren't found on the method
      */
-    public TestClientRequestBuilder method(final Method method, final @Nullable Object body) {
-        ResourceAnalyzer.validateResourceMethod(resource, method);
-        final Method annotated = ResourceAnalyzer.findAnnotatedMethod(method);
-        final UriBuilder builder = UriBuilder.newInstance();
-        builder.path(annotated);
-
-        final String httpMethod = ResourceAnalyzer.findHttpMethod(annotated);
-        return build(httpMethod, builder.toTemplate(), body);
+    public TestClientRequestBuilder method(final Method method, @Nullable final Object body) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,17 +206,13 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @return request builder instance
      * @throws java.lang.IllegalStateException if unique method not found
      */
-    public TestClientRequestBuilder method(final String method, final @Nullable Object body) {
-        final Method target = ResourceAnalyzer.findMethod(resource, method);
-        return method(target, body);
+    public TestClientRequestBuilder method(final String method, @Nullable final Object body) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> ResourceClient<R> restClient(final Class<R> resource) {
-        // to minimize silly mistakes
-        throw new UnsupportedOperationException("In context of resource, sub-resource client should be obtained "
-                + "with subResourceClient() method which ignores sub-resource @Path annotation (not used in "
-                + "sub-resource path building)");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,20 +225,18 @@ public class ResourceClient<T> extends TestClient<TestClient<?>> {
      * @return sub-resource client
      */
     public <R> ResourceClient<R> subResourceClient(final Caller<T> caller, final Class<R> subResource) {
-        final String path = RestCallAnalyzer.getSubResourcePath(getResourceType(), caller);
-        // last class used for a resource type to get methods on
-        return new ResourceClient<>(injectorProvider, () -> target(path), defaults, subResource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return resource type
      */
     public Class<T> getResourceType() {
-        return resource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Rest client for: " + resource.getSimpleName() + " (" + getRoot().getUri().toString() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,7 +10,6 @@ import org.glassfish.jersey.client.JerseyClientBuilder;
 import org.glassfish.jersey.logging.LoggingFeature;
 import ru.vyarus.dropwizard.guice.test.ClientSupport;
 import ru.vyarus.dropwizard.guice.test.client.util.MultipartCheck;
-
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -45,29 +44,19 @@ public class DefaultTestClientFactory implements TestClientFactory {
      * {@link ru.vyarus.dropwizard.guice.test.ClientSupport} logger.
      */
     public static void disableConsoleLog() {
-        System.setProperty(USE_LOGGER, "true");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Enable client logs into system out. Could be used to revert {@link #disableConsoleLog()} action.
      */
     public static void enableConsoleLog() {
-        System.clearProperty(USE_LOGGER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JerseyClient create(final DropwizardTestSupport<?> support) {
-        final JerseyClientBuilder builder = new JerseyClientBuilder()
-                .register(new JacksonFeature(support.getEnvironment().getObjectMapper()))
-                // log everything to simplify debug
-                .register(createLogger())
-                .property(ClientProperties.CONNECT_TIMEOUT, 1000)
-                .property(ClientProperties.READ_TIMEOUT, 5000)
-                .property(HttpUrlConnectorProvider.SET_METHOD_WORKAROUND, true);
-        // apply multipart support, if multipart jar is present in the classpath.
-        MultipartCheck.getMultipartFeatureClass().ifPresent(builder::register);
-        configure(builder, support);
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,13 +65,7 @@ public class DefaultTestClientFactory implements TestClientFactory {
      * @return logging feature
      */
     protected Feature createLogger() {
-        return LoggingFeature.builder()
-                .withLogger(System.getProperty(USE_LOGGER) != null
-                        // use console log by default
-                        ? Logger.getLogger(ClientSupport.class.getName()) : new ConsoleLogger())
-                .verbosity(LoggingFeature.Verbosity.PAYLOAD_ANY)
-                .level(Level.INFO)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +75,7 @@ public class DefaultTestClientFactory implements TestClientFactory {
      * @param support dropwizard support instance (for accessing environment and configuration)
      */
     protected void configure(final JerseyClientBuilder builder, final DropwizardTestSupport<?> support) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,14 +94,12 @@ public class DefaultTestClientFactory implements TestClientFactory {
 
         @Override
         public boolean isLoggable(final Level level) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void log(final Level level, final String msg) {
-            System.out.println("\n[Client action]---------------------------------------------{");
-            System.out.println(msg);
-            System.out.println("}----------------------------------------------------------\n");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

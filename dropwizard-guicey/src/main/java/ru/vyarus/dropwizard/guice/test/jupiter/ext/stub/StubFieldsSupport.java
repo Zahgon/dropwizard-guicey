@@ -7,7 +7,6 @@ import ru.vyarus.dropwizard.guice.test.jupiter.env.field.AnnotatedTestFieldSetup
 import ru.vyarus.dropwizard.guice.test.jupiter.env.listen.EventContext;
 import ru.vyarus.dropwizard.guice.test.stub.StubLifecycle;
 import ru.vyarus.dropwizard.guice.test.stub.StubsHook;
-
 import java.util.List;
 
 /**
@@ -30,6 +29,7 @@ public class StubFieldsSupport extends AnnotatedTestFieldSetup<StubBean, Object>
 
     // test context storage key for resolved fields
     private static final String TEST_STUB_FIELDS = "TEST_STUB_FIELDS";
+
     private final StubsHook hook = new StubsHook();
 
     /**
@@ -40,74 +40,44 @@ public class StubFieldsSupport extends AnnotatedTestFieldSetup<StubBean, Object>
     }
 
     @Override
-    protected void fieldDetected(final ExtensionContext context,
-                                 final AnnotatedField<StubBean, Object> field) {
-        final Class<?> key = field.getAnnotation().value();
-        final Class<Object> type = field.getType();
-        if (!key.isAssignableFrom(type)) {
-            throw new IllegalStateException(getDeclarationErrorPrefix(field) + type.getSimpleName()
-                    + " is not assignable to " + key.getSimpleName());
-        }
+    protected void fieldDetected(final ExtensionContext context, final AnnotatedField<StubBean, Object> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void registerHooks(final TestExtension extension) {
-        extension.hooks(hook);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     protected <K> void initializeField(final AnnotatedField<StubBean, Object> field, final Object userValue) {
-        final Class<? super K> key = (Class<? super K>) field.getAnnotation().value();
-        if (userValue != null) {
-            hook.stub(key, (K) userValue);
-        } else {
-            // bind original type to stub - guice will instantiate it
-            hook.stub(key, (K) field.getType());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void beforeValueInjection(final EventContext context, final AnnotatedField<StubBean, Object> field) {
-        // nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object injectFieldValue(final EventContext context, final AnnotatedField<StubBean, Object> field) {
-        // if not declared, stub value created by guice
-        return context.getBean(field.getAnnotation().value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("PMD.SystemPrintln")
-    protected void report(final EventContext context,
-                          final List<AnnotatedField<StubBean, Object>> fields) {
-        final StringBuilder report = new StringBuilder("\nApplied stubs (@")
-                .append(StubBean.class.getSimpleName()).append(") on ").append(setupContextName).append(":\n\n");
-        fields.forEach(field -> report.append(
-                String.format("\t%-40s %-10s %20s >> %-20s%n",
-                        field.getField().getDeclaringClass().getSimpleName() + "." + field.getField().getName(),
-                        field.isCustomDataSet(FIELD_MANUAL) ? "MANUAL" : "GUICE",
-                        field.getAnnotation().value().getSimpleName(),
-                        field.getType().getSimpleName())));
-        System.out.println(report);
+    protected void report(final EventContext context, final List<AnnotatedField<StubBean, Object>> fields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeTest(final EventContext context,
-                              final AnnotatedField<StubBean, Object> field,
-                              final Object value) {
-        if (value instanceof StubLifecycle) {
-            ((StubLifecycle) value).before();
-        }
+    protected void beforeTest(final EventContext context, final AnnotatedField<StubBean, Object> field, final Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void afterTest(final EventContext context,
-                             final AnnotatedField<StubBean, Object> field,
-                             final Object value) {
-        if (value instanceof StubLifecycle) {
-            ((StubLifecycle) value).after();
-        }
+    protected void afterTest(final EventContext context, final AnnotatedField<StubBean, Object> field, final Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

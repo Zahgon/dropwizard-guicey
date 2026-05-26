@@ -7,7 +7,6 @@ import org.jspecify.annotations.Nullable;
 import ru.vyarus.dropwizard.guice.module.installer.util.ProxyUtils;
 import ru.vyarus.dropwizard.guice.url.model.MethodCall;
 import ru.vyarus.dropwizard.guice.url.util.Caller;
-
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.function.Consumer;
@@ -34,14 +33,7 @@ public final class ResourceMethodLookup {
      * @return called methods
      */
     public static <T> List<MethodCall> getMethodCalls(final Class<T> resource, final Caller<T> call) {
-        final T proxy = createLookupProxy(resource, null);
-        try {
-            call.call(proxy);
-        } catch (Exception e) {
-            throw new IllegalStateException(String.format("Failed to record method call on resource '%s'",
-                    resource.getSimpleName()), e);
-        }
-        return getMethodCalls(proxy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,8 +64,11 @@ public final class ResourceMethodLookup {
      * Handler, intercepting proxy method calls.
      */
     public static class Handler implements MethodHandler {
+
         private final Class<?> resource;
+
         private final List<MethodCall> calls = new java.util.ArrayList<>();
+
         private final Consumer<MethodCall> subCallHandler;
 
         /**
@@ -82,34 +77,15 @@ public final class ResourceMethodLookup {
          * @param resource       resource class
          * @param subCallHandler optional direct call handler, used for sub-method calls processing
          */
-        public Handler(final Class<?> resource, final @Nullable Consumer<MethodCall> subCallHandler) {
+        public Handler(final Class<?> resource, @Nullable final Consumer<MethodCall> subCallHandler) {
             this.resource = resource;
             this.subCallHandler = subCallHandler;
         }
 
         @Override
         @SuppressWarnings("checkstyle:ReturnCount")
-        public Object invoke(final Object self, final Method thisMethod, final Method proceed,
-                             final Object[] args) throws Throwable {
-            final MethodCall call = new MethodCall(resource, thisMethod, args);
-            calls.add(call);
-
-            // handling sub-method call with direct listener
-            if (subCallHandler != null) {
-                subCallHandler.accept(call);
-            }
-
-            if (!thisMethod.getReturnType().equals(void.class)
-                    && !thisMethod.getReturnType().getPackageName().startsWith("java.")
-                    && !thisMethod.getReturnType().getPackageName().startsWith("jakarta.")) {
-                return createLookupProxy(thisMethod.getReturnType(), call::setSubCall);
-            }
-            if (thisMethod.getReturnType().isPrimitive()) {
-                // required to avoid null pointer exceptions
-                return createPrimitive(thisMethod.getReturnType());
-            }
-            // just record call, no actual method execution required
-            return null;
+        public Object invoke(final Object self, final Method thisMethod, final Method proceed, final Object[] args) throws Throwable {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         // hack required to correctly handle methods with primitive return type
@@ -140,8 +116,7 @@ public final class ResourceMethodLookup {
          * @throws java.lang.IllegalStateException if nothing recorded
          */
         public List<MethodCall> getCalls() {
-            Preconditions.checkState(!calls.isEmpty(), "No method calls recorded");
-            return calls;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

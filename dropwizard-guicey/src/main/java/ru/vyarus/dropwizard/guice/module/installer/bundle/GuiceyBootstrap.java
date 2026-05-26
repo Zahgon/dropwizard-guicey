@@ -11,7 +11,6 @@ import ru.vyarus.dropwizard.guice.module.context.option.Option;
 import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.util.BundleSupport;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycleListener;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -39,9 +38,11 @@ import java.util.function.Supplier;
 public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap> {
 
     private final ConfigurationContext context;
+
     // path for tracking bundles installation loops (a bundle registers another bundle and so on)
     // managed outside the bootstrap object, but need the reference for transitive bundles registration
     private final List<Class<? extends GuiceyBundle>> bundlesPath;
+
     private final List<GuiceyBundle> initOrder;
 
     /**
@@ -50,9 +51,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      * @param bundlesPath paths to track bundles installation loops
      * @param initOrder holder for bundles initialization order
      */
-    public GuiceyBootstrap(final ConfigurationContext context,
-                           final List<Class<? extends GuiceyBundle>> bundlesPath,
-                           final List<GuiceyBundle> initOrder) {
+    public GuiceyBootstrap(final ConfigurationContext context, final List<Class<? extends GuiceyBundle>> bundlesPath, final List<GuiceyBundle> initOrder) {
         this.context = context;
         this.bundlesPath = bundlesPath;
         this.initOrder = initOrder;
@@ -69,8 +68,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @SafeVarargs
     public final GuiceyBootstrap installers(final Class<? extends FeatureInstaller>... installers) {
-        context.registerInstallers(installers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,9 +82,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      * @see ru.vyarus.dropwizard.guice.GuiceBundle.Builder#bundles(GuiceyBundle...)
      */
     public GuiceyBootstrap bundles(final GuiceyBundle... bundles) {
-        // immediate registration (same as for dropwizard bundles and guice modules)
-        BundleSupport.initBundles(context, this, bundlesPath, initOrder, context.registerBundles(bundles));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,8 +94,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      * @see ru.vyarus.dropwizard.guice.GuiceBundle.Builder#dropwizardBundles(ConfiguredBundle...)
      */
     public GuiceyBootstrap dropwizardBundles(final ConfiguredBundle... bundles) {
-        context.registerDropwizardBundles(bundles);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,19 +104,17 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @SafeVarargs
     public final GuiceyBootstrap disableInstallers(final Class<? extends FeatureInstaller>... installers) {
-        context.disableInstallers(installers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------ COMMON METHODS
-
     /**
      * {@inheritDoc}
      */
     @Override
     @SuppressWarnings("unchecked")
     public <K extends Configuration> Bootstrap<K> bootstrap() {
-        return context.getBootstrap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +123,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
     @Override
     @SuppressWarnings("unchecked")
     public <K extends Configuration> Application<K> application() {
-        return context.getBootstrap().getApplication();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +131,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public <V, K extends Enum<? extends Option> & Option> V option(final K option) {
-        return context.option(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,9 +139,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public GuiceyBootstrap modules(final Module... modules) {
-        Preconditions.checkState(modules.length > 0, "Specify at least one module");
-        context.registerModules(modules);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,8 +147,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public GuiceyBootstrap modulesOverride(final Module... modules) {
-        context.registerModulesOverride(modules);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,8 +155,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public GuiceyBootstrap extensions(final Class<?>... extensionClasses) {
-        context.registerExtensions(extensionClasses);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,8 +163,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public GuiceyBootstrap extensionsOptional(final Class<?>... extensionClasses) {
-        context.registerExtensionsOptional(extensionClasses);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,8 +171,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public GuiceyBootstrap disableExtensions(final Class<?>... extensions) {
-        context.disableExtensions(extensions);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,8 +180,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
     @Override
     @SafeVarargs
     public final GuiceyBootstrap disableModules(final Class<? extends Module>... modules) {
-        context.disableModules(modules);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,8 +188,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public GuiceyBootstrap listen(final GuiceyLifecycleListener... listeners) {
-        context.lifecycle().register(listeners);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,8 +196,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public <K> GuiceyBootstrap shareState(final Class<K> key, final K value) {
-        context.getSharedState().put(key, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,7 +204,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public <K> K sharedState(final Class<K> key, final Supplier<K> defaultValue) {
-        return context.getSharedState().get(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,7 +212,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public <K> Optional<K> sharedState(final Class<K> key) {
-        return Optional.ofNullable(context.getSharedState().get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +220,7 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public <K> K sharedStateOrFail(final Class<K> key, final String message, final Object... args) {
-        return context.getSharedState().getOrFail(key, message, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,6 +228,6 @@ public class GuiceyBootstrap implements GuiceyCommonRegistration<GuiceyBootstrap
      */
     @Override
     public <V> void whenSharedStateReady(final Class<V> key, final Consumer<V> action) {
-        context.getSharedState().whenReady(key, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

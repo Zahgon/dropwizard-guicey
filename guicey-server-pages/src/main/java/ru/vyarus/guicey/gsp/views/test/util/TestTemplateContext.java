@@ -63,13 +63,8 @@ public class TestTemplateContext extends TemplateContext {
      * @param restPrefix             rest prefix
      */
     @SuppressWarnings("PMD.ConstructorCallsOverridableMethod")
-    public TestTemplateContext(final String appName,
-                               final String rootUrl,
-                               final String restSubContext,
-                               final String restPrefix) {
-        super(appName, rootUrl, restSubContext, restPrefix, null,
-                new AssetLookup("/", ImmutableListMultimap.of(), ImmutableListMultimap.of()),
-                null, null, null);
+    public TestTemplateContext(final String appName, final String rootUrl, final String restSubContext, final String restPrefix) {
+        super(appName, rootUrl, restSubContext, restPrefix, null, new AssetLookup("/", ImmutableListMultimap.of(), ImmutableListMultimap.of()), null, null, null);
         // dummy template: this file must actually exist so a model object could be created, but template itself
         // is not important as no actual rendering would be performed
         setAnnotationTemplate("/test/test.test");
@@ -79,6 +74,6 @@ public class TestTemplateContext extends TemplateContext {
      * Register context. Must be called before view rest execution.
      */
     public void enable() {
-        TemplateRedirect.setContext(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

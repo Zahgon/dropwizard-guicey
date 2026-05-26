@@ -7,7 +7,6 @@ import ru.vyarus.dropwizard.guice.test.client.TestClient;
 import ru.vyarus.dropwizard.guice.test.client.builder.TestClientDefaults;
 import ru.vyarus.dropwizard.guice.test.client.builder.TestClientRequestBuilder;
 import ru.vyarus.dropwizard.guice.test.client.builder.TestRequestConfig;
-
 import java.util.List;
 
 /**
@@ -18,14 +17,7 @@ import java.util.List;
  */
 public final class RequestModifierSource {
 
-    private static final List<Class<?>> INFRA = ImmutableList.of(
-            TestRequestConfig.class,
-            TestClientRequestBuilder.class,
-            TestClientDefaults.class,
-            TestClient.class,
-            ResourceClient.class,
-            RequestModifierSource.class
-    );
+    private static final List<Class<?>> INFRA = ImmutableList.of(TestRequestConfig.class, TestClientRequestBuilder.class, TestClientDefaults.class, TestClient.class, ResourceClient.class, RequestModifierSource.class);
 
     private RequestModifierSource() {
     }
@@ -34,6 +26,6 @@ public final class RequestModifierSource {
      * @return test client calling source
      */
     public static String getSource() {
-        return StackUtils.getCallerSource(INFRA);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

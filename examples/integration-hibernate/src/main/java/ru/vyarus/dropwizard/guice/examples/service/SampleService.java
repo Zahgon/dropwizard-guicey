@@ -5,7 +5,6 @@ import io.dropwizard.hibernate.AbstractDAO;
 import org.hibernate.SessionFactory;
 import ru.vyarus.dropwizard.guice.examples.model.Sample;
 import ru.vyarus.dropwizard.guice.module.installer.feature.eager.EagerSingleton;
-
 import java.util.List;
 
 /**
@@ -26,11 +25,11 @@ public class SampleService extends AbstractDAO<Sample> {
     }
 
     public long create(Sample sample) {
-        return persist(sample).getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public List<Sample> findAll() {
-        return list(currentSession().createQuery("from Sample"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

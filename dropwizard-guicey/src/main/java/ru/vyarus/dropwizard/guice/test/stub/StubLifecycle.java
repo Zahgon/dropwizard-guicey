@@ -16,13 +16,13 @@ public interface StubLifecycle {
      * Called before each test method.
      */
     default void before() {
-        // empty by default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Called after each test method.
      */
     default void after() {
-        // empty by default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

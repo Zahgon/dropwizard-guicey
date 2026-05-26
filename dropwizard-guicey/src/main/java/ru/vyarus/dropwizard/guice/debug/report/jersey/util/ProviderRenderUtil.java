@@ -11,7 +11,6 @@ import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.java.generics.resolver.GenericsResolver;
 import ru.vyarus.java.generics.resolver.context.GenericsContext;
-
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.NameBinding;
 import jakarta.ws.rs.Produces;
@@ -35,29 +34,16 @@ import java.util.function.Supplier;
  * @since 26.10.2019
  */
 public final class ProviderRenderUtil {
+
     private static final String SIMPLE_FORMAT = "%s";
+
     private static final String SINGLE_GENERIC_FORMAT = "%-30s %s";
+
     private static final String DOUBLE_GENERICS_FORMAT = "%-15s -> %-15s %s";
+
     private static final String INJECTION_FORMAT = "@%-30s %s";
 
-    private static final Map<Class, ExtDescriptor> DESCRIPTORS = ImmutableMap.<Class, ExtDescriptor>builder()
-            .put(Supplier.class, new ExtDescriptor("Suppliers", SINGLE_GENERIC_FORMAT, 1))
-            .put(Function.class, new ExtDescriptor("Functions", DOUBLE_GENERICS_FORMAT, 2))
-            .put(ExceptionMapper.class, new ExtDescriptor("Exception mappers", SINGLE_GENERIC_FORMAT, 1))
-            .put(ParamConverterProvider.class, new ExtDescriptor("Param converters", SIMPLE_FORMAT, 0))
-            .put(ContextResolver.class, new ExtDescriptor("Context resolvers", SINGLE_GENERIC_FORMAT, 1))
-            .put(MessageBodyReader.class, new ExtDescriptor("Message body readers", SINGLE_GENERIC_FORMAT, 1))
-            .put(MessageBodyWriter.class, new ExtDescriptor("Message body writers", SINGLE_GENERIC_FORMAT, 1))
-            .put(ReaderInterceptor.class, new ExtDescriptor("Reader interceptors", SIMPLE_FORMAT, 0))
-            .put(WriterInterceptor.class, new ExtDescriptor("Writer interceptors", SIMPLE_FORMAT, 0))
-            .put(ContainerRequestFilter.class, new ExtDescriptor("Container request filters", SIMPLE_FORMAT, 0))
-            .put(ContainerResponseFilter.class, new ExtDescriptor("Container response filters", SIMPLE_FORMAT, 0))
-            .put(DynamicFeature.class, new ExtDescriptor("Dynamic features", SIMPLE_FORMAT, 0))
-            .put(InjectionResolver.class, new ExtDescriptor("Injection resolvers", INJECTION_FORMAT, 1))
-            .put(ValueParamProvider.class, new ExtDescriptor("Param value providers", SIMPLE_FORMAT, 0))
-            .put(ApplicationEventListener.class, new ExtDescriptor("Application event listeners", SIMPLE_FORMAT, 0))
-            .put(ModelProcessor.class, new ExtDescriptor("Model processors", SIMPLE_FORMAT, 0))
-            .build();
+    private static final Map<Class, ExtDescriptor> DESCRIPTORS = ImmutableMap.<Class, ExtDescriptor>builder().put(Supplier.class, new ExtDescriptor("Suppliers", SINGLE_GENERIC_FORMAT, 1)).put(Function.class, new ExtDescriptor("Functions", DOUBLE_GENERICS_FORMAT, 2)).put(ExceptionMapper.class, new ExtDescriptor("Exception mappers", SINGLE_GENERIC_FORMAT, 1)).put(ParamConverterProvider.class, new ExtDescriptor("Param converters", SIMPLE_FORMAT, 0)).put(ContextResolver.class, new ExtDescriptor("Context resolvers", SINGLE_GENERIC_FORMAT, 1)).put(MessageBodyReader.class, new ExtDescriptor("Message body readers", SINGLE_GENERIC_FORMAT, 1)).put(MessageBodyWriter.class, new ExtDescriptor("Message body writers", SINGLE_GENERIC_FORMAT, 1)).put(ReaderInterceptor.class, new ExtDescriptor("Reader interceptors", SIMPLE_FORMAT, 0)).put(WriterInterceptor.class, new ExtDescriptor("Writer interceptors", SIMPLE_FORMAT, 0)).put(ContainerRequestFilter.class, new ExtDescriptor("Container request filters", SIMPLE_FORMAT, 0)).put(ContainerResponseFilter.class, new ExtDescriptor("Container response filters", SIMPLE_FORMAT, 0)).put(DynamicFeature.class, new ExtDescriptor("Dynamic features", SIMPLE_FORMAT, 0)).put(InjectionResolver.class, new ExtDescriptor("Injection resolvers", INJECTION_FORMAT, 1)).put(ValueParamProvider.class, new ExtDescriptor("Param value providers", SIMPLE_FORMAT, 0)).put(ApplicationEventListener.class, new ExtDescriptor("Application event listeners", SIMPLE_FORMAT, 0)).put(ModelProcessor.class, new ExtDescriptor("Model processors", SIMPLE_FORMAT, 0)).build();
 
     private ProviderRenderUtil() {
     }
@@ -70,19 +56,7 @@ public final class ProviderRenderUtil {
      */
     @SuppressWarnings("unchecked")
     public static List<Class> detectProviderTypes(final Class<?> provider) {
-        final List<Class> res = new ArrayList<>();
-        boolean recognized = false;
-        for (Map.Entry<Class, ExtDescriptor> entry : DESCRIPTORS.entrySet()) {
-            final Class ext = entry.getKey();
-            if (ext.isAssignableFrom(provider)) {
-                recognized = true;
-                res.add(ext);
-            }
-        }
-        if (!recognized) {
-            res.add(Object.class);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,16 +70,8 @@ public final class ProviderRenderUtil {
      *                    {@link ru.vyarus.dropwizard.guice.module.installer.install.binding.LazyBinding}
      * @return rendered provider line
      */
-    public static String render(final Class<?> ext,
-                                final Class provider,
-                                final boolean isHkManaged,
-                                final boolean isLazy) {
-        if (ext.equals(MessageBodyWriter.class) || ext.equals(MessageBodyReader.class)) {
-            return renderMessageReaderWriter(ext, provider, isHkManaged, isLazy);
-        }
-        return DESCRIPTORS.containsKey(ext)
-                ? renderLine(ext, provider, DESCRIPTORS.get(ext), isHkManaged, isLazy)
-                : renderUnknown(provider, isHkManaged, isLazy);
+    public static String render(final Class<?> ext, final Class provider, final boolean isHkManaged, final boolean isLazy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,18 +85,8 @@ public final class ProviderRenderUtil {
      *                    {@link ru.vyarus.dropwizard.guice.module.installer.install.binding.LazyBinding}
      * @return rendered provider line
      */
-    public static String render(final Class<?> ext,
-                                final Object instance,
-                                final boolean isHkManaged,
-                                final boolean isLazy) {
-        final Class<?> type = instance.getClass();
-        String res = null;
-        if (ParamInjectionResolver.class.isAssignableFrom(type)) {
-            res = renderParamInjectionResolver((ParamInjectionResolver) instance, isHkManaged, isLazy);
-        } else if (ext.equals(InjectionResolver.class)) {
-            res = renderInjectionResolver((InjectionResolver) instance, isHkManaged, isLazy);
-        }
-        return res == null ? render(ext, type, isHkManaged, isLazy) : res;
+    public static String render(final Class<?> ext, final Object instance, final boolean isHkManaged, final boolean isLazy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,20 +94,15 @@ public final class ProviderRenderUtil {
      * @return name of extension type group (e.g. "Exception mappers") or "Other" if it is not a known extension type
      */
     public static String getTypeName(final Class<?> ext) {
-        final ExtDescriptor desc = DESCRIPTORS.get(ext);
-        return desc != null ? desc.name : "Other";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String renderUnknown(final Class<?> provider, final boolean isHkManaged, final boolean isLazy) {
-        return String.format(SIMPLE_FORMAT, RenderUtils
-                .renderClassLine(provider, collectMarkers(Object.class, provider, isHkManaged, isLazy)));
+        return String.format(SIMPLE_FORMAT, RenderUtils.renderClassLine(provider, collectMarkers(Object.class, provider, isHkManaged, isLazy)));
     }
 
     @SuppressWarnings("checkstyle:NPathComplexity")
-    private static List<String> collectMarkers(final Class<?> ext,
-                                               final Class<?> provider,
-                                               final boolean isHkManaged,
-                                               final boolean isLazy) {
+    private static List<String> collectMarkers(final Class<?> ext, final Class<?> provider, final boolean isHkManaged, final boolean isLazy) {
         final List<String> markers = new ArrayList<>();
         if (isHkManaged) {
             markers.add("jersey managed");
@@ -169,11 +120,7 @@ public final class ProviderRenderUtil {
         return markers;
     }
 
-    private static String renderLine(final Class ext,
-                                     final Class provider,
-                                     final ExtDescriptor desc,
-                                     final boolean isHkManaged,
-                                     final boolean isLazy) {
+    private static String renderLine(final Class ext, final Class provider, final ExtDescriptor desc, final boolean isHkManaged, final boolean isLazy) {
         final Object[] params = new Object[1 + desc.generics];
         int pos = 0;
         final GenericsContext generics = GenericsResolver.resolve(provider).type(ext);
@@ -192,18 +139,10 @@ public final class ProviderRenderUtil {
     // artifact, not present by default (but it is a transitive dependency for dropwizard-testing),
     // and so can't be checked with isAssignableFrom
     private static boolean isAbstractCollectionJaxbProvider(final Class provider) {
-        return (MessageBodyReader.class.isAssignableFrom(provider)
-                || MessageBodyWriter.class.isAssignableFrom(provider))
-                && GenericsResolver.resolve(provider).getGenericsInfo()
-                .getComposingTypes().stream()
-                .map(Class::getName)
-                .anyMatch("org.glassfish.jersey.jaxb.internal.AbstractCollectionJaxbProvider"::equals);
+        return (MessageBodyReader.class.isAssignableFrom(provider) || MessageBodyWriter.class.isAssignableFrom(provider)) && GenericsResolver.resolve(provider).getGenericsInfo().getComposingTypes().stream().map(Class::getName).anyMatch("org.glassfish.jersey.jaxb.internal.AbstractCollectionJaxbProvider"::equals);
     }
 
-    private static String renderMessageReaderWriter(final Class<?> ext,
-                                                    final Class provider,
-                                                    final boolean isHkManaged,
-                                                    final boolean isLazy) {
+    private static String renderMessageReaderWriter(final Class<?> ext, final Class provider, final boolean isHkManaged, final boolean isLazy) {
         String media = "";
         if (MessageBodyReader.class.equals(ext)) {
             final Consumes consume = FeatureUtils.getAnnotation(provider, Consumes.class);
@@ -221,31 +160,21 @@ public final class ProviderRenderUtil {
         return String.format("%-100s %s", res, media);
     }
 
-    private static String renderParamInjectionResolver(final ParamInjectionResolver instance,
-                                                       final boolean hkManaged,
-                                                       final boolean lazy) {
+    private static String renderParamInjectionResolver(final ParamInjectionResolver instance, final boolean hkManaged, final boolean lazy) {
         try {
             final Field field = ParamInjectionResolver.class.getDeclaredField("valueParamProvider");
             field.setAccessible(true);
             final ValueParamProvider param = (ValueParamProvider) field.get(instance);
             final Class<? extends ParamInjectionResolver> type = instance.getClass();
-            return String.format("@%-30s %s using %s %s",
-                    instance.getAnnotation().getSimpleName(),
-                    RenderUtils.renderClassLine(type),
-                    param.getClass().getSimpleName(),
-                    RenderUtils.markers(collectMarkers(InjectionResolver.class, type, hkManaged, lazy)));
+            return String.format("@%-30s %s using %s %s", instance.getAnnotation().getSimpleName(), RenderUtils.renderClassLine(type), param.getClass().getSimpleName(), RenderUtils.markers(collectMarkers(InjectionResolver.class, type, hkManaged, lazy)));
         } catch (Exception e) {
             throw new IllegalStateException("Failed to access provider field", e);
         }
     }
 
-    private static String renderInjectionResolver(final InjectionResolver instance,
-                                                  final boolean hkManaged,
-                                                  final boolean lazy) {
+    private static String renderInjectionResolver(final InjectionResolver instance, final boolean hkManaged, final boolean lazy) {
         final Class<? extends InjectionResolver> type = instance.getClass();
-        return String.format(INJECTION_FORMAT, instance.getAnnotation().getSimpleName(),
-                RenderUtils.renderClassLine(type,
-                        collectMarkers(InjectionResolver.class, type, hkManaged, lazy)));
+        return String.format(INJECTION_FORMAT, instance.getAnnotation().getSimpleName(), RenderUtils.renderClassLine(type, collectMarkers(InjectionResolver.class, type, hkManaged, lazy)));
     }
 
     /**
@@ -253,8 +182,11 @@ public final class ProviderRenderUtil {
      */
     @SuppressWarnings("checkstyle:VisibilityModifier")
     private static class ExtDescriptor {
+
         public final String name;
+
         public final String format;
+
         public final int generics;
 
         ExtDescriptor(final String name, final String format, final int generics) {

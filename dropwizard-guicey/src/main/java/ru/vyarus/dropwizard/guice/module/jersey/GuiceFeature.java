@@ -10,11 +10,9 @@ import ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding;
 import ru.vyarus.dropwizard.guice.module.jersey.hk2.GuiceBridgeActivator;
 import ru.vyarus.dropwizard.guice.module.jersey.hk2.InstallerBinder;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.LifecycleSupport;
-
 import jakarta.inject.Provider;
 import jakarta.ws.rs.core.Feature;
 import jakarta.ws.rs.core.FeatureContext;
-
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.JerseyTime;
 
 /**
@@ -52,9 +50,13 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.JerseyTime;
 public class GuiceFeature implements Feature, Provider<InjectionManager> {
 
     private final Provider<Injector> provider;
+
     private final StatsTracker tracker;
+
     private final LifecycleSupport lifecycle;
+
     private final boolean enableBridge;
+
     private InjectionManager injectionManager;
 
     /**
@@ -65,8 +67,7 @@ public class GuiceFeature implements Feature, Provider<InjectionManager> {
      * @param lifecycle    listeners support
      * @param enableBridge true to enable hk guice bridge
      */
-    public GuiceFeature(final Provider<Injector> provider, final StatsTracker tracker,
-                        final LifecycleSupport lifecycle, final boolean enableBridge) {
+    public GuiceFeature(final Provider<Injector> provider, final StatsTracker tracker, final LifecycleSupport lifecycle, final boolean enableBridge) {
         this.provider = provider;
         this.tracker = tracker;
         this.lifecycle = lifecycle;
@@ -75,26 +76,11 @@ public class GuiceFeature implements Feature, Provider<InjectionManager> {
 
     @Override
     public boolean configure(final FeatureContext context) {
-        tracker.startJerseyTimer(JerseyTime);
-        injectionManager = InjectionManagerProvider.getInjectionManager(context);
-        lifecycle.jerseyConfiguration(injectionManager);
-        final Injector injector = this.provider.get();
-
-        if (enableBridge) {
-            Preconditions.checkState(JerseyBinding.isBridgeAvailable(),
-                    "HK2 bridge is requested, but dependency not found: "
-                            + "'org.glassfish.hk2:guice-bridge:2.6.1' (check that dependency "
-                            + "version match HK2 version used in your dropwizard)");
-            new GuiceBridgeActivator(injectionManager, injector).activate();
-        }
-
-        context.register(new InstallerBinder(injector, tracker, lifecycle));
-        tracker.stopJerseyTimer(JerseyTime);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InjectionManager get() {
-        return Preconditions.checkNotNull(injectionManager, "Jersey InjectionManager is not yet available");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

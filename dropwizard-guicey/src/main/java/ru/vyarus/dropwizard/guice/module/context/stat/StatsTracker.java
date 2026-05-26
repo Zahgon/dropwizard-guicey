@@ -3,13 +3,11 @@ package ru.vyarus.dropwizard.guice.module.context.stat;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.Maps;
-
 import java.time.Duration;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.GuiceyTime;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.JerseyTime;
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.OverallTime;
@@ -23,9 +21,13 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.OverallTime;
  * @since 27.07.2016
  */
 public final class StatsTracker {
+
     private final Map<Stat, StatTimer> timers = Maps.newEnumMap(Stat.class);
+
     private final Map<Stat, Integer> counters = Maps.newEnumMap(Stat.class);
+
     private final GuiceStatsTracker guiceStats = new GuiceStatsTracker();
+
     private final Map<DetailStat, Map<Class<?>, Stopwatch>> detailStats = Maps.newEnumMap(DetailStat.class);
 
     /**
@@ -45,11 +47,7 @@ public final class StatsTracker {
      * @return timer to measure time
      */
     public StatTimer timer(final Stat name) {
-        final StatTimer watch = timers.computeIfAbsent(name, k -> new StatTimer(Stopwatch.createUnstarted()));
-        // if time was measured before then new time will sum with current (if timer already started then current
-        // start would be ignored)
-        watch.start();
-        return watch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +56,7 @@ public final class StatsTracker {
      * @param name timer name
      */
     public void stopTimer(final Stat name) {
-        Preconditions.checkNotNull(timers.get(name), "No started timer for " + name).stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,8 +67,7 @@ public final class StatsTracker {
      * @return detail timer
      */
     public Stopwatch detailTimer(final DetailStat name, final Class<?> type) {
-        return detailStats.computeIfAbsent(name, detailStat -> new LinkedHashMap<>())
-                .computeIfAbsent(type, aClass -> Stopwatch.createUnstarted()).start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,9 +77,7 @@ public final class StatsTracker {
      * @param count counter value
      */
     public void count(final Stat name, final int count) {
-        Integer value = counters.get(name);
-        value = value == null ? count : value + count;
-        counters.put(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,11 +88,7 @@ public final class StatsTracker {
      * @param name jersey statistics name
      */
     public void startJerseyTimer(final Stat name) {
-        timer(GuiceyTime);
-        if (JerseyTime != name) {
-            timer(JerseyTime);
-        }
-        timer(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,19 +97,14 @@ public final class StatsTracker {
      * @param name jersey statistic name
      */
     public void stopJerseyTimer(final Stat name) {
-        timers.get(GuiceyTime).stop();
-        if (JerseyTime != name) {
-            timers.get(JerseyTime).stop();
-        }
-        timers.get(name).stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return collected timers map
      */
     public Map<Stat, Stopwatch> getTimers() {
-        return timers.entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getStopwatch()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,27 +112,21 @@ public final class StatsTracker {
      * @return detail stats
      */
     public Map<Class<?>, Duration> getDetails(final DetailStat name) {
-        final Map<Class<?>, Stopwatch> details = detailStats.get(name);
-        if (details == null) {
-            return Collections.emptyMap();
-        }
-        final Map<Class<?>, Duration> res = new LinkedHashMap<>();
-        details.forEach((type, stopwatch) -> res.put(type, stopwatch.elapsed()));
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return collected counters map
      */
     public Map<Stat, Integer> getCounters() {
-        return counters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guice stats logger tracker object
      */
     public GuiceStatsTracker getGuiceStats() {
-        return guiceStats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,10 +134,6 @@ public final class StatsTracker {
      * to not call stop enough times.
      */
     public void verifyTimersDone() {
-        timers.get(OverallTime).stop();
-        for (final Map.Entry<Stat, Stopwatch> entry : getTimers().entrySet()) {
-            Preconditions.checkState(!entry.getValue().isRunning(),
-                    "Timer is still running after application startup", entry.getKey());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

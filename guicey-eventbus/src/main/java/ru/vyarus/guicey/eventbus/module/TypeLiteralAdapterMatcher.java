@@ -10,6 +10,7 @@ import com.google.inject.matcher.Matcher;
  * @since 02.12.2016
  */
 public class TypeLiteralAdapterMatcher implements Matcher<TypeLiteral<?>> {
+
     private final Matcher<? super Class<?>> classMatcher;
 
     /**
@@ -23,16 +24,16 @@ public class TypeLiteralAdapterMatcher implements Matcher<TypeLiteral<?>> {
 
     @Override
     public boolean matches(final TypeLiteral<?> typeLiteral) {
-        return classMatcher.matches(typeLiteral.getRawType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Matcher<TypeLiteral<?>> and(final Matcher<? super TypeLiteral<?>> other) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Matcher<TypeLiteral<?>> or(final Matcher<? super TypeLiteral<?>> other) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,8 +11,11 @@ import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
  * @since 05.12.2019
  */
 public class MappedViewPath {
+
     private final ViewPath path;
+
     private final String mapping;
+
     private final String prefix;
 
     /**
@@ -30,7 +33,7 @@ public class MappedViewPath {
      * @return hidden rest path
      */
     public ViewPath getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,7 +42,7 @@ public class MappedViewPath {
      * @return resource prefix mapping url
      */
     public String getMapping() {
-        return mapping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,18 +51,18 @@ public class MappedViewPath {
      * @return rest prefix used for matching.
      */
     public String getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return server pages application url, leading to this rest method
      */
     public String getMappedUrl() {
-        return PathUtils.leadingSlash(PathUtils.path(mapping, path.getUrl().substring(prefix.length())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return path.getMethod().getHttpMethod() + " " + getMappedUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

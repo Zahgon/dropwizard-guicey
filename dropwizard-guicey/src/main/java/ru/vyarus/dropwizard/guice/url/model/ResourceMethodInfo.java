@@ -7,7 +7,6 @@ import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
 import ru.vyarus.dropwizard.guice.url.model.param.ParameterSource;
 import ru.vyarus.dropwizard.guice.url.resource.debug.CallAnalysisReportBuilder;
 import ru.vyarus.java.generics.resolver.util.TypeToStringUtils;
-
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,25 +32,35 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
 
     // resource class with annotations (but could be not for sub-resources)
     private final Class<?> resource;
+
     private final String resourcePath;
 
     private final List<Class<?>> subResources;
+
     // in case of sub resources each method call analyzed separately
     private final List<ResourceMethodInfo> steps;
 
     // method with annotations!
     private final Method method;
+
     private final String path;
+
     private final String httpMethod;
 
     private final List<String> consumes = new ArrayList<>();
+
     private final List<String> produces = new ArrayList<>();
 
     private final Map<String, Object> pathParams = new HashMap<>();
+
     private final Map<String, Object> queryParams = new HashMap<>();
+
     private final Map<String, Object> headerParams = new HashMap<>();
+
     private final Map<String, Object> cookieParams = new HashMap<>();
+
     private final Map<String, Object> formParams = new HashMap<>();
+
     private final Map<String, Object> matrixParams = new HashMap<>();
 
     private Object entity;
@@ -65,11 +74,7 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @param path         method path
      * @param httpMethod   http method
      */
-    public ResourceMethodInfo(final Class<?> resource,
-                              final String resourcePath,
-                              final Method method,
-                              final String path,
-                              final @Nullable String httpMethod) {
+    public ResourceMethodInfo(final Class<?> resource, final String resourcePath, final Method method, final String path, @Nullable final String httpMethod) {
         this(resource, resourcePath, method, path, httpMethod, null, null);
     }
 
@@ -84,13 +89,7 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @param subResources sub resource classes
      * @param steps        separate analysis for each method call in the chain
      */
-    public ResourceMethodInfo(final Class<?> resource,
-                              final String resourcePath,
-                              final Method method,
-                              final String path,
-                              final @Nullable String httpMethod,
-                              final @Nullable List<Class<?>> subResources,
-                              final @Nullable List<ResourceMethodInfo> steps) {
+    public ResourceMethodInfo(final Class<?> resource, final String resourcePath, final Method method, final String path, @Nullable final String httpMethod, @Nullable final List<Class<?>> subResources, @Nullable final List<ResourceMethodInfo> steps) {
         this.resource = resource;
         this.resourcePath = resourcePath;
         this.method = method;
@@ -107,14 +106,14 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @return annotated resource class (where annotations declared)
      */
     public Class<?> getResource() {
-        return resource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return sub resources or empty if direct resource method
      */
     public List<Class<?>> getSubResources() {
-        return subResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,14 +124,14 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @return separate methods analysis results for sub resource lookups or empty for single method call
      */
     public List<ResourceMethodInfo> getSteps() {
-        return steps;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return resource path (without method), resolved from {@link jakarta.ws.rs.Path} annotation
      */
     public String getResourcePath() {
-        return resourcePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,49 +142,49 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @return method with jersey annotations
      */
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return {@link jakarta.ws.rs.Consumes} annotation value from method or class
      */
     public List<String> getConsumes() {
-        return consumes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return {@link jakarta.ws.rs.Produces} annotation value from method or clas
      */
     public List<String> getProduces() {
-        return produces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return map of not null arguments, passed for {@link jakarta.ws.rs.PathParam}
      */
     public Map<String, Object> getPathParams() {
-        return pathParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return map of not null arguments, passed for {@link jakarta.ws.rs.QueryParam}
      */
     public Map<String, Object> getQueryParams() {
-        return queryParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return map of not null arguments, passed for {@link jakarta.ws.rs.HeaderParam}
      */
     public Map<String, Object> getHeaderParams() {
-        return headerParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return map of not null arguments, passed for {@link jakarta.ws.rs.CookieParam}
      */
     public Map<String, Object> getCookieParams() {
-        return cookieParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,21 +192,21 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * {@link org.glassfish.jersey.media.multipart.FormDataParam}
      */
     public Map<String, Object> getFormParams() {
-        return formParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return map of not null arguments, passed for {@link jakarta.ws.rs.MatrixParam}.
      */
     public Map<String, Object> getMatrixParams() {
-        return matrixParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return method path, resolved from {@link jakarta.ws.rs.Path} annotation
      */
     public String getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,14 +214,14 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * {@link jakarta.ws.rs.GET}, {@link jakarta.ws.rs.POST}, etc.
      */
     public String getHttpMethod() {
-        return httpMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return entity object
      */
     public Object getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,14 +230,14 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @param entity entity object
      */
     public void setEntity(final Object entity) {
-        this.entity = entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return full method path ({@link #getResourcePath()} with {@link #getPath()})
      */
     public String getFullPath() {
-        return PathUtils.path(resourcePath, path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,10 +248,7 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @return associated value
      */
     public Object getParameterValue(final ParameterSource source) {
-        if (Parameter.Source.ENTITY == source.getType()) {
-            return getEntity();
-        }
-        return getMapBySource(source.getType()).get(source.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,13 +258,7 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @param value  new value
      */
     public void setParameterValue(final ParameterSource source, final Object value) {
-        Preconditions.checkArgument(!source.isSourceOnly(),
-                "Parameter %s value is handled internally and manual modifications are not allowed", source);
-        if (Parameter.Source.ENTITY == source.getType()) {
-            setEntity(value);
-        } else {
-            getMapBySource(source.getType()).put(source.getName(), value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,30 +267,12 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @param other other data
      */
     public void apply(final ResourceMethodInfo other) {
-        // assuming processing method chain from left to right and so more specific consume or produce annotations
-        // must override
-        if (!other.consumes.isEmpty()) {
-            this.consumes.clear();
-            this.consumes.addAll(other.consumes);
-        }
-        if (!other.produces.isEmpty()) {
-            this.produces.clear();
-            this.produces.addAll(other.produces);
-        }
-
-        this.pathParams.putAll(other.pathParams);
-        this.queryParams.putAll(other.queryParams);
-        this.matrixParams.putAll(other.matrixParams);
-        this.headerParams.putAll(other.headerParams);
-        this.cookieParams.putAll(other.cookieParams);
-        this.formParams.putAll(other.formParams);
-        this.parameterSources.putAll(other.parameterSources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return resource.getSimpleName() + "." + TypeToStringUtils.toStringMethod(method, null)
-                + " (" + getFullPath() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,19 +282,26 @@ public class ResourceMethodInfo extends ParametersSourceSupport {
      * @return rendered analysis report
      */
     public String getAnalysisReport() {
-        return CallAnalysisReportBuilder.buildDebugReport(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private Map<String, Object> getMapBySource(final Parameter.Source source) {
-        return switch (source) {
-            case PATH -> getPathParams();
-            case QUERY -> getQueryParams();
-            case HEADER -> getHeaderParams();
-            case MATRIX -> getMatrixParams();
-            case COOKIE -> getCookieParams();
-            case FORM -> getFormParams();
-            default -> throw new IllegalArgumentException("Unsupported source type: " + source);
+        return switch(source) {
+            case PATH ->
+                getPathParams();
+            case QUERY ->
+                getQueryParams();
+            case HEADER ->
+                getHeaderParams();
+            case MATRIX ->
+                getMatrixParams();
+            case COOKIE ->
+                getCookieParams();
+            case FORM ->
+                getFormParams();
+            default ->
+                throw new IllegalArgumentException("Unsupported source type: " + source);
         };
     }
 }

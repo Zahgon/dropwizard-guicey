@@ -20,8 +20,7 @@ public abstract class ConfigurationPhaseEvent extends GuiceyLifecycleEvent {
      * @param type    event type
      * @param context event context
      */
-    public ConfigurationPhaseEvent(final GuiceyLifecycle type,
-                                   final EventsContext context) {
+    public ConfigurationPhaseEvent(final GuiceyLifecycle type, final EventsContext context) {
         super(type, context);
         this.bootstrap = context.getBootstrap();
     }
@@ -30,6 +29,6 @@ public abstract class ConfigurationPhaseEvent extends GuiceyLifecycleEvent {
      * @return bootstrap object
      */
     public Bootstrap getBootstrap() {
-        return bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

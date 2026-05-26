@@ -9,7 +9,6 @@ import ru.vyarus.dropwizard.guice.module.installer.order.Order;
 import ru.vyarus.dropwizard.guice.module.installer.order.Ordered;
 import ru.vyarus.dropwizard.guice.module.installer.util.FeatureUtils;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -27,22 +26,21 @@ public class ManagedInstaller implements FeatureInstaller, InstanceInstaller<Man
 
     @Override
     public boolean matches(final Class<?> type) {
-        return FeatureUtils.is(type, Managed.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(final Environment environment, final Managed instance) {
-        reporter.line(RenderUtils.renderClassLine(FeatureUtils.getInstanceClass(instance)));
-        environment.lifecycle().manage(instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getRecognizableSigns() {
-        return Collections.singletonList("implements " + Managed.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

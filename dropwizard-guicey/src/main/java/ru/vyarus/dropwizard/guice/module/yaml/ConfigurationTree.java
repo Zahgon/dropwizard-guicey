@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import io.dropwizard.core.Configuration;
 import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 import ru.vyarus.dropwizard.guice.module.support.ConfigurationTreeAwareModule;
-
 import java.lang.annotation.Annotation;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -47,8 +46,10 @@ public class ConfigurationTree {
 
     // root configuration class, super classes and interfaces
     private final List<Class> rootTypes;
+
     // all visible internal paths
     private final List<ConfigPath> paths;
+
     // unique custom types from paths (could be bound by type - no duplicates)
     private final List<ConfigPath> uniqueTypePaths;
 
@@ -68,9 +69,7 @@ public class ConfigurationTree {
      * @param paths           configuration paths
      * @param uniqueTypePaths unique object paths
      */
-    public ConfigurationTree(final List<Class> rootTypes,
-                             final List<ConfigPath> paths,
-                             final List<ConfigPath> uniqueTypePaths) {
+    public ConfigurationTree(final List<Class> rootTypes, final List<ConfigPath> paths, final List<ConfigPath> uniqueTypePaths) {
         this.rootTypes = rootTypes;
         this.paths = paths;
         this.uniqueTypePaths = uniqueTypePaths;
@@ -83,7 +82,7 @@ public class ConfigurationTree {
      * interfaces
      */
     public List<Class> getRootTypes() {
-        return new ArrayList<>(rootTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +97,7 @@ public class ConfigurationTree {
      * @return all configuration value paths (including all steps, e.g. "sub", "sub.smth")
      */
     public List<ConfigPath> getPaths() {
-        return new ArrayList<>(paths);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,12 +111,10 @@ public class ConfigurationTree {
      * @return list of all configuration value paths, containing unique custom objects
      */
     public List<ConfigPath> getUniqueTypePaths() {
-        return new ArrayList<>(uniqueTypePaths);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     // ---------------------------------------------------------- Structure search (tree traverse examples)
-
     /**
      * Case-insensitive exact match.
      *
@@ -125,10 +122,7 @@ public class ConfigurationTree {
      * @return path descriptor or null if not found
      */
     public ConfigPath findByPath(final String path) {
-        return paths.stream()
-                .filter(it -> it.getPath().equalsIgnoreCase(path))
-                .findFirst()
-                .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,9 +137,7 @@ public class ConfigurationTree {
      * @return list of annotated (on field or getter) configuration paths
      */
     public List<ConfigPath> findAllByAnnotation(final Annotation annotation) {
-        return paths.stream()
-                .filter(path -> path.getQualifier() != null && annotation.equals(path.getQualifier()))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,10 +149,7 @@ public class ConfigurationTree {
      * @return list of annotated (on field or getter) configuration paths
      */
     public List<ConfigPath> findAllByAnnotation(final Class<? extends Annotation> qualifierType) {
-        return paths.stream()
-                .filter(path -> path.getQualifier() != null
-                        && qualifierType.equals(path.getQualifier().annotationType()))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,13 +166,7 @@ public class ConfigurationTree {
      * @throws java.lang.IllegalStateException if multiple paths found
      */
     public ConfigPath findByAnnotation(final Annotation annotation) {
-        final List<ConfigPath> res = findAllByAnnotation(annotation);
-        Preconditions.checkState(res.size() <= 1,
-                "Multiple configuration paths qualified with annotation %s:\n%s",
-                RenderUtils.renderAnnotation(annotation), res.stream()
-                        .map(path -> "\t\t" + path.toString())
-                        .collect(Collectors.joining("\n")));
-        return res.isEmpty() ? null : res.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,13 +179,7 @@ public class ConfigurationTree {
      * @throws java.lang.IllegalStateException if multiple paths found
      */
     public ConfigPath findByAnnotation(final Class<? extends Annotation> qualifierType) {
-        final List<ConfigPath> res = findAllByAnnotation(qualifierType);
-        Preconditions.checkState(res.size() <= 1,
-                "Multiple configuration paths qualified with annotation type @%s:\n%s",
-                qualifierType.getSimpleName(), res.stream()
-                        .map(path -> "\t\t" + path.toString())
-                        .collect(Collectors.joining("\n")));
-        return res.isEmpty() ? null : res.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,10 +196,7 @@ public class ConfigurationTree {
      * @return all paths with the same or sub type for specified type or empty list
      */
     public List<ConfigPath> findAllByType(final Class<?> type) {
-        return paths.stream()
-                // do not allow search for all booleans or integers (completely meaningless)
-                .filter(it -> it.isCustomType() && type.isAssignableFrom(it.getDeclaredType()))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,9 +212,7 @@ public class ConfigurationTree {
      * @return all properties declared in (originated in for sub object paths) required configuration class.
      */
     public List<ConfigPath> findAllFrom(final Class<? extends Configuration> confType) {
-        return paths.stream()
-                .filter(it -> it.getRootDeclarationClass() == confType)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,9 +222,7 @@ public class ConfigurationTree {
      * @see #findAllRootPathsFrom(Class)
      */
     public List<ConfigPath> findAllRootPaths() {
-        return paths.stream()
-                .filter(it -> !it.getPath().contains(DOT))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,15 +234,10 @@ public class ConfigurationTree {
      * @see #findAllRootPaths()
      */
     public List<ConfigPath> findAllRootPathsFrom(final Class<? extends Configuration> confType) {
-        return paths.stream()
-                .filter(it -> !it.getPath().contains(DOT) && it.getRootDeclarationClass() == confType)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     // ---------------------------------------------------------- Value search
-
-
     /**
      * <pre>{@code class Config extends Configuration {
      *          SubConfig sub = { // shown instance contents
@@ -289,8 +254,7 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T> T valueByPath(final String path) {
-        final ConfigPath item = findByPath(path);
-        return item != null ? (T) item.getValue() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,11 +278,7 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T> List<? extends T> valuesByType(final Class<T> type) {
-        return (List<? extends T>) findAllByType(type).stream()
-                .map(ConfigPath::getValue)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -334,9 +294,7 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T, K extends T> K valueByType(final Class<T> type) {
-        final List<ConfigPath> items = findAllByType(type)
-                .stream().filter(Objects::nonNull).collect(Collectors.toList());
-        return items.isEmpty() ? null : (K) items.get(0).getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,11 +322,7 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T, K extends T> K valueByUniqueDeclaredType(final Class<T> type) {
-        return (K) uniqueTypePaths.stream()
-                .filter(it -> type.equals(it.getDeclaredType()))
-                .findFirst()
-                .map(ConfigPath::getValue)
-                .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,10 +340,7 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T> Set<T> annotatedValues(final Annotation annotation) {
-        return findAllByAnnotation(annotation).stream()
-                .map(path -> (T) path.getValue())
-                .filter(Objects::nonNull)
-                .collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -404,10 +355,7 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T> Set<T> annotatedValues(final Class<? extends Annotation> qualifierType) {
-        return findAllByAnnotation(qualifierType).stream()
-                .map(path -> (T) path.getValue())
-                .filter(Objects::nonNull)
-                .collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -426,8 +374,7 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T> T annotatedValue(final Annotation annotation) {
-        final ConfigPath path = findByAnnotation(annotation);
-        return path == null ? null : (T) path.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -443,10 +390,8 @@ public class ConfigurationTree {
      */
     @SuppressWarnings("unchecked")
     public <T> T annotatedValue(final Class<? extends Annotation> qualifierType) {
-        final ConfigPath path = findByAnnotation(qualifierType);
-        return path == null ? null : (T) path.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void sortContent() {
         final Comparator<ConfigPath> comparator = (o1, o2) -> {

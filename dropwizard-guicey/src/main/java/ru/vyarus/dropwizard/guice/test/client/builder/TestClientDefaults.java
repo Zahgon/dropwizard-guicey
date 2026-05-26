@@ -9,7 +9,6 @@ import jakarta.ws.rs.core.NewCookie;
 import jakarta.ws.rs.ext.RuntimeDelegate;
 import org.eclipse.jetty.http.HttpHeader;
 import ru.vyarus.dropwizard.guice.test.client.TestClient;
-
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
@@ -30,7 +29,7 @@ import java.util.function.Supplier;
  * @author Vyacheslav Rusakov
  * @since 23.09.2025
  */
-@SuppressWarnings({"PMD.TooManyMethods", "PMD.ExcessivePublicCount"})
+@SuppressWarnings({ "PMD.TooManyMethods", "PMD.ExcessivePublicCount" })
 public abstract class TestClientDefaults<T extends TestClient<?>> {
 
     /**
@@ -58,7 +57,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultHeader(final HttpHeader name, final Object value) {
-        return defaultHeader(name.toString(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +71,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultHeader(final String name, final Object value) {
-        return defaultHeader(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +85,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultHeader(final HttpHeader name, final Supplier<Object> supplier) {
-        return defaultHeader(name.toString(), supplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,8 +99,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultHeader(final String name, final Supplier<Object> supplier) {
-        defaults.header(name, supplier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +117,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultQueryParam(final String name, final Object value) {
-        return defaultQueryParam(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,8 +135,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultQueryParam(final String name, final Supplier<Object> supplier) {
-        defaults.queryParam(name, supplier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,7 +153,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultMatrixParam(final String name, final Object value) {
-        return defaultMatrixParam(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,8 +171,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultMatrixParam(final String name, final Supplier<Object> supplier) {
-        defaults.matrixParam(name, supplier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,7 +186,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultPathParam(final String name, final Object value) {
-        return defaultPathParam(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,8 +198,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultPathParam(final String name, final Supplier<Object> supplier) {
-        defaults.pathParam(name, supplier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +213,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see org.glassfish.jersey.client.ClientProperties
      */
     public T defaultProperty(final String name, final Object value) {
-        return defaultProperty(name, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,8 +228,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see org.glassfish.jersey.client.ClientProperties
      */
     public T defaultProperty(final String name, final Supplier<Object> supplier) {
-        defaults.property(name, supplier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,8 +242,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultRegister(final Class<?> type) {
-        defaults.register(type);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,8 +257,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultRegister(final Object extension) {
-        defaults.register(extension);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,8 +274,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public <K> T defaultRegister(final Class<K> type, final Supplier<K> supplier) {
-        defaults.register(type, supplier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,8 +286,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see #defaultFormDateFormat(String) for short declaration
      */
     public T defaultFormDateFormatter(final DateFormat formatter) {
-        defaults.formDateFormatter(formatter);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,8 +298,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see #defaultFormDateFormat(String) for short declaration
      */
     public T defaultFormDateTimeFormatter(final DateTimeFormatter formatter) {
-        defaults.formDateTimeFormatter(formatter);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,9 +311,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      */
     @SuppressWarnings("PMD.SimpleDateFormatNeedsLocale")
     public T defaultFormDateFormat(final String format) {
-        defaults.formDateFormatter(new SimpleDateFormat(format));
-        defaults.formDateTimeFormatter(DateTimeFormatter.ofPattern(format));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +326,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see jakarta.ws.rs.core.NewCookie
      */
     public T defaultCookie(final String name, final String value) {
-        return defaultCookie(name, () -> new NewCookie.Builder(name).value(value).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,7 +342,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see jakarta.ws.rs.core.NewCookie
      */
     public T defaultCookie(final Cookie cookie) {
-        return defaultCookie(cookie.getName(), () -> cookie);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,8 +359,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see jakarta.ws.rs.core.NewCookie
      */
     public T defaultCookie(final String name, final Supplier<Cookie> supplier) {
-        defaults.cookie(name, supplier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,8 +373,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see jakarta.ws.rs.core.MediaType
      */
     public T defaultAccept(final String... accept) {
-        this.defaults.accept(accept);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,10 +387,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see jakarta.ws.rs.core.MediaType
      */
     public T defaultAccept(final MediaType... accept) {
-        final String[] array = Arrays.stream(accept).map(mediaType ->
-                        RuntimeDelegate.getInstance().createHeaderDelegate(MediaType.class).toString(mediaType))
-                .toArray(String[]::new);
-        return defaultAccept(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,8 +400,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultLanguage(final String... languages) {
-        this.defaults.acceptLanguage(languages);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -432,8 +413,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultLanguage(final Locale... languages) {
-        final String[] res = Arrays.stream(languages).map(Locale::toString).toArray(String[]::new);
-        return defaultLanguage(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -446,8 +426,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultEncoding(final String... encodings) {
-        this.defaults.acceptEncoding(encodings);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -460,8 +439,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultCacheControl(final String cacheControl) {
-        this.defaults.cacheControl(cacheControl);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -474,8 +452,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultCacheControl(final CacheControl cacheControl) {
-        this.defaults.cacheControl(cacheControl);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -486,8 +463,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultDebug(final boolean debug) {
-        this.defaults.debug(debug);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -497,8 +473,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultPathConfiguration(final Function<WebTarget, WebTarget> modifier) {
-        this.defaults.configurePath(modifier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,8 +483,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return builder instance for chained calls
      */
     public T defaultRequestConfiguration(final Consumer<Invocation.Builder> modifier) {
-        this.defaults.configureRequest(modifier);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,14 +493,14 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return a copy of client defaults
      */
     public TestRequestConfig getDefaults() {
-        return new TestRequestConfig(defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return if any default configured
      */
     public boolean hasDefaults() {
-        return defaults.hasConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -535,7 +509,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default headers specified
      */
     public boolean hasDefaultHeaders() {
-        return !defaults.getConfiguredHeaders().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -544,7 +518,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default query params specified
      */
     public boolean hasDefaultQueryParams() {
-        return !defaults.getConfiguredQueryParams().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -553,7 +527,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default matrix params specified
      */
     public boolean hasDefaultMatrixParams() {
-        return !defaults.getConfiguredMatrixParams().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -562,7 +536,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default path params specified
      */
     public boolean hasDefaultPathParams() {
-        return !defaults.getConfiguredPathParams().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -571,7 +545,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default client properties specified
      */
     public boolean hasDefaultProperties() {
-        return !defaults.getConfiguredProperties().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -580,7 +554,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default client extensions specified
      */
     public boolean hasDefaultExtensions() {
-        return !defaults.getConfiguredExtensions().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -589,7 +563,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if cookies specified
      */
     public boolean hasDefaultCookies() {
-        return !defaults.getConfiguredCookies().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,7 +572,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default Accept header specified
      */
     public boolean hasDefaultAccepts() {
-        return !defaults.getConfiguredAccepts().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -607,7 +581,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default Accept-Language header specified
      */
     public boolean hasDefaultLanguages() {
-        return !defaults.getConfiguredLanguages().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -616,7 +590,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default Accept-Encoding header specified
      */
     public boolean hasDefaultEncodings() {
-        return !defaults.getConfiguredEncodings().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -625,7 +599,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return true if default Cache header specified
      */
     public boolean hasDefaultCacheControl() {
-        return defaults.getConfiguredCacheControl() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -636,8 +610,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see #defaultFormDateTimeFormatter(java.time.format.DateTimeFormatter)
      */
     public boolean hasDefaultFormDateFormatter() {
-        return defaults.getConfiguredFormDateFormatter() != null
-                || defaults.getConfiguredFormDateTimeFormatter() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -648,8 +621,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see #defaultRequestConfiguration(java.util.function.Consumer)
      */
     public boolean hasDefaultCustomConfigurators() {
-        return !defaults.getConfiguredPathModifiers().isEmpty()
-                || !defaults.getConfiguredRequestModifiers().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -657,7 +629,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @see #defaultDebug(boolean)
      */
     public boolean isDebugEnabled() {
-        return defaults.isDebugEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,8 +638,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      * @return rest client itself for chained calls
      */
     public T reset() {
-        defaults.clear();
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -677,8 +648,7 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      */
     @SuppressWarnings("PMD.SystemPrintln")
     public T printDefaults() {
-        System.out.println(defaults.printConfiguration());
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -686,6 +656,6 @@ public abstract class TestClientDefaults<T extends TestClient<?>> {
      */
     @SuppressWarnings("unchecked")
     protected T self() {
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

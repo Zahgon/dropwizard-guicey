@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.url.model.param;
 
 import jakarta.ws.rs.ext.ParamConverter;
 import org.glassfish.jersey.model.Parameter;
-
 import java.lang.reflect.Method;
 
 /**
@@ -16,10 +15,15 @@ import java.lang.reflect.Method;
 public class ParameterSource {
 
     private final Parameter parameter;
+
     private final Object value;
+
     private final Class<?> resource;
+
     private final Method method;
+
     private final int argumentPosition;
+
     private Class<ParamConverter<?>> usedConverter;
 
     /**
@@ -31,8 +35,7 @@ public class ParameterSource {
      * @param method           resource method
      * @param argumentPosition argument position (for bean param - bean position)
      */
-    public ParameterSource(final Parameter parameter, final Object value,
-                           final Class<?> resource, final Method method, final int argumentPosition) {
+    public ParameterSource(final Parameter parameter, final Object value, final Class<?> resource, final Method method, final int argumentPosition) {
         this.parameter = parameter;
         this.value = value;
         this.resource = resource;
@@ -44,70 +47,70 @@ public class ParameterSource {
      * @return jersey parameter instance (could be used for conversions)
      */
     public Parameter getParameter() {
-        return parameter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return user provided value (argument or bean param field value)
      */
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return resource class
      */
     public Class<?> getResource() {
-        return resource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return source method
      */
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return method argument number
      */
     public int getArgumentPosition() {
-        return argumentPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return applied converter or null
      */
     public Class<ParamConverter<?>> getUsedConverter() {
-        return usedConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param usedConverter register used converter
      */
     public void setUsedConverter(final Class<ParamConverter<?>> usedConverter) {
-        this.usedConverter = usedConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return parameter type
      */
     public Parameter.Source getType() {
-        return parameter.getSource();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return parameter name or null for entity
      */
     public String getName() {
-        return parameter.getSourceName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if it's a bean parameter source
      */
     public boolean isBeanParam() {
-        return this instanceof BeanParameterSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,19 +120,12 @@ public class ParameterSource {
      * @return true if only declaration source is contained
      */
     public boolean isSourceOnly() {
-        return this instanceof DeclarationSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("PMD.UseStringBufferForStringAppends")
     public String toString() {
-        String name = parameter.getSourceName();
-        // for source-only cases annotation can't keep the name (in this case argument contains multiple params)
-        if (isSourceOnly()) {
-            name = "\"" + name + "\" from";
-        } else if (parameter.getSourceAnnotation() != null) {
-            name = "@" + parameter.getSourceAnnotation().annotationType().getSimpleName() + "(\"" + name + "\")";
-        }
-        return parameter.getSource() + " " + name + " " + parameter.getRawType().getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

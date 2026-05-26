@@ -9,7 +9,6 @@ import org.jspecify.annotations.Nullable;
 import ru.vyarus.dropwizard.guice.test.client.builder.track.RequestData;
 import ru.vyarus.dropwizard.guice.test.client.builder.track.RequestTracker;
 import ru.vyarus.dropwizard.guice.test.client.builder.track.impl.mock.TargetMock;
-
 import java.net.URI;
 import java.util.Arrays;
 import java.util.Map;
@@ -21,12 +20,15 @@ import java.util.Map;
  * @author Vyacheslav Rusakov
  * @since 04.10.2025
  */
-@SuppressWarnings({"PMD.TooManyMethods", "PMD.AvoidFieldNameMatchingMethodName"})
+@SuppressWarnings({ "PMD.TooManyMethods", "PMD.AvoidFieldNameMatchingMethodName" })
 public class TargetTracker implements WebTarget, TrackableData {
 
     private final RequestTracker tracker;
+
     private final RequestData data;
+
     private WebTarget target;
+
     private UriBuilder uriBuilder;
 
     /**
@@ -54,168 +56,127 @@ public class TargetTracker implements WebTarget, TrackableData {
 
     @Override
     public URI getUri() {
-        return target.getUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UriBuilder getUriBuilder() {
-        return uriBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget path(final String path) {
-        data.path(path);
-        target(target.path(path));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplate(final String name, final Object value) {
-        data.resolveTemplate(name, value, false, false);
-        target(target.resolveTemplate(name, value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplate(final String name, final Object value, final boolean encodeSlashInPath) {
-        data.resolveTemplate(name, value, encodeSlashInPath, false);
-        target(target.resolveTemplate(name, value, encodeSlashInPath));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplateFromEncoded(final String name, final Object value) {
-        data.resolveTemplate(name, value, false, true);
-        target(target.resolveTemplateFromEncoded(name, value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplates(final Map<String, Object> templateValues) {
-        data.resolveTemplates(templateValues, false, false);
-        target(target.resolveTemplates(templateValues));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplates(final Map<String, Object> templateValues, final boolean encodeSlashInPath) {
-        data.resolveTemplates(templateValues, encodeSlashInPath, false);
-        target(target.resolveTemplates(templateValues, encodeSlashInPath));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget resolveTemplatesFromEncoded(final Map<String, Object> templateValues) {
-        data.resolveTemplates(templateValues, false, true);
-        target(target.resolveTemplatesFromEncoded(templateValues));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget matrixParam(final String name, final Object... values) {
-        data.matrixParam(name, values);
-        target(target.matrixParam(name, values));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget queryParam(final String name, final Object... values) {
-        data.queryParam(name, values);
-        target(target.queryParam(name, values));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder request() {
-        data.url(target.getUri().toString());
-        return new BuilderTracker(tracker, target.request());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder request(final String... acceptedResponseTypes) {
-        data.accept(acceptedResponseTypes);
-        data.url(target.getUri().toString());
-        return new BuilderTracker(tracker, target.request(acceptedResponseTypes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Invocation.Builder request(final MediaType... acceptedResponseTypes) {
-        data.accept(Arrays.stream(acceptedResponseTypes).map(MediaType::toString).toArray(String[]::new));
-        data.url(target.getUri().toString());
-        return new BuilderTracker(tracker, target.request(acceptedResponseTypes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Configuration getConfiguration() {
-        return target.getConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget property(final String name, final Object value) {
-        data.property(name, value);
-        target(target.property(name, value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass) {
-        data.register(componentClass, -1);
-        target(target.register(componentClass));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass, final int priority) {
-        data.register(componentClass, priority);
-        target(target.register(componentClass, priority));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass, final Class<?>... contracts) {
-        data.register(componentClass, -1, contracts);
-        target(target.register(componentClass, contracts));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Class<?> componentClass, final Map<Class<?>, Integer> contracts) {
-        data.register(componentClass, contracts);
-        target(target.register(componentClass, contracts));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component) {
-        data.register(component, -1);
-        target(target.register(component));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component, final int priority) {
-        data.register(component, priority);
-        target(target.register(component, priority));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component, final Class<?>... contracts) {
-        data.register(component, -1, contracts);
-        target(target.register(component, contracts));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebTarget register(final Object component, final Map<Class<?>, Integer> contracts) {
-        data.register(component, contracts);
-        target(target.register(component, contracts));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RequestTracker getTracker() {
-        return tracker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void target(final WebTarget target) {

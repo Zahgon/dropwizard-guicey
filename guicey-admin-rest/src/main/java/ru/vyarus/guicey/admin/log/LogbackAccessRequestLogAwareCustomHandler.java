@@ -26,22 +26,7 @@ import ru.vyarus.guicey.admin.rest.AdminRestServlet;
 public class LogbackAccessRequestLogAwareCustomHandler extends Handler.Wrapper {
 
     @Override
-    public boolean handle(final Request request,
-                          final Response response,
-                          final Callback callback) throws Exception {
-        final boolean handled = super.handle(request, response, callback);
-        // apply ONLY for rest simulation (for other cases simply not required, because requests not logged)
-        if (handled && request.getAttribute(AdminRestServlet.ADMIN_PROPERTY) != null) {
-            final ServletContextRequest servletContextRequest = Request.as(request, ServletContextRequest.class);
-            if (servletContextRequest != null) {
-                final Request unwrapped = Request.unWrap(request);
-                if (!(unwrapped instanceof HttpChannelState.ChannelRequest channelRequest)) {
-                    throw new IllegalStateException(
-                            "Expecting unwrapped request to be an instance of HttpChannelState.ChannelRequest");
-                }
-                channelRequest.setLoggedRequest(servletContextRequest);
-            }
-        }
-        return handled;
+    public boolean handle(final Request request, final Response response, final Callback callback) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

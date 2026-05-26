@@ -35,17 +35,12 @@ public class WebInstallersBundle extends UniqueGuiceyBundle {
 
     @Override
     public void initialize(final GuiceyBootstrap bootstrap) {
-        bootstrap.installers(
-                WebFilterInstaller.class,
-                WebServletInstaller.class,
-                WebListenerInstaller.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final GuiceyEnvironment environment) {
-        nameContext(environment.environment().getApplicationContext(), "Application context");
-        nameContext(environment.environment().getAdminContext(), "Admin context");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void nameContext(final MutableServletContextHandler context, final String name) {

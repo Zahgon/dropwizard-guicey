@@ -10,7 +10,6 @@ import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
 import ru.vyarus.dropwizard.guice.test.util.ConfigModifier;
 import ru.vyarus.dropwizard.guice.test.util.ConfigOverrideUtils;
 import ru.vyarus.dropwizard.guice.test.util.HooksUtil;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -29,34 +28,42 @@ import java.util.function.Supplier;
  */
 @SuppressWarnings("PMD.AvoidFieldNameMatchingMethodName")
 public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder<C, T>> {
+
     /**
      * Application class.
      */
     protected final Class<? extends Application<C>> app;
+
     /**
      * Configuration file path.
      */
     protected String configPath;
+
     /**
      * Configuration source provider.
      */
     protected ConfigurationSourceProvider configSourceProvider;
+
     /**
      * Configuration overrides.
      */
     protected final Map<String, Supplier<String>> configOverrides = new HashMap<>();
+
     /**
      * Configuration modifiers.
      */
     protected final List<ConfigModifier<C>> modifiers = new ArrayList<>();
+
     /**
      * Configuration instance (instead of file).
      */
     protected C configObject;
+
     /**
      * Configuration overrides property prefix.
      */
     protected String propertyPrefix;
+
     /**
      * Rest context mapping.
      */
@@ -78,8 +85,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return builder instance for chained calls
      */
     public T config(@Nullable final String path) {
-        this.configPath = path;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,8 +97,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return builder instance for chained calls
      */
     public T config(@Nullable final C config) {
-        this.configObject = config;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,8 +107,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return builder instance for chained calls
      */
     public T configSourceProvider(@Nullable final ConfigurationSourceProvider provider) {
-        this.configSourceProvider = provider;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,10 +118,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @see #configModifiers(ru.vyarus.dropwizard.guice.test.util.ConfigModifier[])
      */
     public T configOverrides(final String... overrides) {
-        for (String over : overrides) {
-            configOverride(over);
-        }
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,13 +129,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @see #configModifiers(ru.vyarus.dropwizard.guice.test.util.ConfigModifier[])
      */
     public T configOverride(@Nullable final String override) {
-        if (override != null) {
-            final int idx = override.indexOf(':');
-            Preconditions.checkState(idx > 0,
-                    "Incorrect configuration override declaration: must be 'key: value', but found '%s'", override);
-            configOverride(override.substring(0, idx).trim(), override.substring(idx + 1).trim());
-        }
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +141,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @see #configModifiers(ru.vyarus.dropwizard.guice.test.util.ConfigModifier[])
      */
     public T configOverride(final String key, final String value) {
-        return configOverride(key, () -> value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,8 +152,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return builder instance for chained calls
      */
     public T configOverride(final String key, final Supplier<String> value) {
-        this.configOverrides.put(key, value);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,8 +172,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      */
     @SafeVarargs
     public final T configModifiers(final ConfigModifier<C>... modifiers) {
-        Collections.addAll(this.modifiers, modifiers);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,8 +191,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      */
     @SafeVarargs
     public final T configModifiers(final Class<? extends ConfigModifier<? extends Configuration>>... modifiers) {
-        this.modifiers.addAll(ConfigOverrideUtils.createModifiers(modifiers));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,10 +203,8 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return builder instance for chained calls
      */
     public T propertyPrefix(@Nullable final String prefix) {
-        this.propertyPrefix = prefix;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Shortcut for hooks registration (method simply immediately registers provided hooks).
@@ -224,8 +214,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      */
     @SafeVarargs
     public final T hooks(final Class<? extends GuiceyConfigurationHook>... hooks) {
-        HooksUtil.register(HooksUtil.create(hooks));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,8 +224,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return builder instance for chained calls
      */
     public T hooks(final GuiceyConfigurationHook... hooks) {
-        HooksUtil.register(Arrays.asList(hooks));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,16 +234,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return configuration overrides
      */
     protected ConfigOverride[] prepareOverrides(final String prefix) {
-        final ConfigOverride[] override = new ConfigOverride[configOverrides.size() + (restMapping == null ? 0 : 1)];
-        int i = 0;
-        for (Map.Entry<String, Supplier<String>> entry : configOverrides.entrySet()) {
-            override[i++] = ConfigOverride.config(prefix,
-                    entry.getKey(), entry.getValue());
-        }
-        if (restMapping != null) {
-            override[i] = ConfigOverrideUtils.overrideRestMapping(prefix, restMapping);
-        }
-        return override;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,8 +251,7 @@ public abstract class BaseBuilder<C extends Configuration, T extends BaseBuilder
      * @return builder instance for chained calls
      */
     public T restMapping(final String restMapping) {
-        this.restMapping = restMapping;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")

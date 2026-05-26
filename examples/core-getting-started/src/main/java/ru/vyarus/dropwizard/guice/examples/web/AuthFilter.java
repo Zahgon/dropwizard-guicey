@@ -14,20 +14,16 @@ public class AuthFilter implements Filter {
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
-            throws IOException, ServletException {
-        if ("me".equals(request.getParameter("user"))) {
-            chain.doFilter(request, response);
-        } else {
-            ((HttpServletResponse) response)
-                    .sendError(HttpServletResponse.SC_UNAUTHORIZED, "Not authorized");
-        }
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

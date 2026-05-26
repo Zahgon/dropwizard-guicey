@@ -12,13 +12,21 @@ import java.util.List;
 public class StubRestConfig {
 
     private final List<Class<?>> resources = new ArrayList<>();
+
     private final List<Class<?>> disableResources = new ArrayList<>();
+
     private final List<Class<?>> jerseyExtensions = new ArrayList<>();
+
     private boolean disableAllJerseyExtensions;
+
     private boolean disableDropwizardExceptionMappers;
+
     private final List<Class<?>> disableJerseyExtensions = new ArrayList<>();
+
     private boolean logRequests = true;
+
     private TestContainerPolicy container = TestContainerPolicy.DEFAULT;
+
     private boolean debug;
 
     /**
@@ -28,7 +36,7 @@ public class StubRestConfig {
      * @see #getDisableResources() to disable some default resources
      */
     public List<Class<?>> getResources() {
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +50,7 @@ public class StubRestConfig {
      * @return resources to disable
      */
     public List<Class<?>> getDisableResources() {
-        return disableResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,14 +63,14 @@ public class StubRestConfig {
      * @return jersey extensions to use in stub
      */
     public List<Class<?>> getJerseyExtensions() {
-        return jerseyExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to disable all application jersey extensions
      */
     public boolean isDisableAllJerseyExtensions() {
-        return disableAllJerseyExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,14 +83,14 @@ public class StubRestConfig {
      * @param disableAllJerseyExtensions true to disable all application jersey extensions
      */
     public void setDisableAllJerseyExtensions(final boolean disableAllJerseyExtensions) {
-        this.disableAllJerseyExtensions = disableAllJerseyExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true dropwizard exception mappers
      */
     public boolean isDisableDropwizardExceptionMappers() {
-        return disableDropwizardExceptionMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +100,7 @@ public class StubRestConfig {
      * @param disableDropwizardExceptionMappers true dropwizard exception mappers
      */
     public void setDisableDropwizardExceptionMappers(final boolean disableDropwizardExceptionMappers) {
-        this.disableDropwizardExceptionMappers = disableDropwizardExceptionMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,14 +114,14 @@ public class StubRestConfig {
      * @return jersey extensions to disable
      */
     public List<Class<?>> getDisableJerseyExtensions() {
-        return disableJerseyExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to print all requests and responses into console
      */
     public boolean isLogRequests() {
-        return logRequests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,14 +130,14 @@ public class StubRestConfig {
      * @param logRequests true to print all requests and responses into console
      */
     public void setLogRequests(final boolean logRequests) {
-        this.logRequests = logRequests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return required test container policy
      */
     public TestContainerPolicy getContainer() {
-        return container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,14 +147,14 @@ public class StubRestConfig {
      * @param container required test container policy
      */
     public void setContainer(final TestContainerPolicy container) {
-        this.container = container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true to enable client debug logs
      */
     public boolean isDebug() {
-        return debug;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,6 +163,6 @@ public class StubRestConfig {
      * @param debug true to enable debug logs
      */
     public void setDebug(final boolean debug) {
-        this.debug = debug;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

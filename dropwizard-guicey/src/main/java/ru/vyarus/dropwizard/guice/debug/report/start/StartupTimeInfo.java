@@ -5,7 +5,6 @@ import com.google.common.collect.Multimap;
 import org.eclipse.jetty.util.Uptime;
 import ru.vyarus.dropwizard.guice.module.context.stat.StatsInfo;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -28,37 +27,50 @@ public class StartupTimeInfo {
 
     // from guice bundle creation until last dropwizard bundle init (not include app init method)
     private Duration initTime;
+
     // last dropwizard bundle run finished (time since app start); does not include app run method)
     private Duration runPoint;
+
     // exclusive web lifecycle start time
     private Duration webTime;
 
     // time since start for each dropwizard bundle (can't be counted exclusively)
     private final Map<Class<?>, Duration> bundlesInitPoints = new LinkedHashMap<>();
+
     private final Multimap<Class<?>, Class<?>> guiceyBundleTransitives = ArrayListMultimap.create();
+
     private List<Class<? extends GuiceyBundle>> guiceyBundlesInitOrder;
+
     // exclusive run time for each bundle
     private final Map<Class<?>, Duration> bundlesRunTimes = new LinkedHashMap<>();
 
     private Duration initListenersTime;
+
     private Duration runListenersTime;
 
     private Duration initInstallersTime;
+
     private Duration initExtensionsTime;
+
     // configuration and environment creation time
     private Duration dwPreRunTime;
 
     // pure jersey time
     private Duration jerseyTime;
+
     // time between lifecycle starting and start
     private Duration lifecycleTime;
+
     // have to separate - otherwise can't differentiate them
     private final Map<Class, Duration> managedTimes = new LinkedHashMap<>();
+
     // managed or lifecycle
     private final Map<Class, String> managedTypes = new LinkedHashMap<>();
 
     private final List<Class> initEvents = new ArrayList<>();
+
     private final List<Class> runEvents = new ArrayList<>();
+
     private final List<Class> webEvents = new ArrayList<>();
 
     private StatsInfo stats;
@@ -67,230 +79,230 @@ public class StartupTimeInfo {
      * @return jvm time before application
      */
     public long getJvmStart() {
-        return jvmStart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return from guice bundle creation until last dropwizard bundle init (not include app init method)
      */
     public Duration getInitTime() {
-        return initTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param initTime overall init time
      */
     public void setInitTime(final Duration initTime) {
-        this.initTime = initTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guice bundles hierarchy
      */
     public Multimap<Class<?>, Class<?>> getGuiceyBundleTransitives() {
-        return guiceyBundleTransitives;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guicey bundles in initialization order
      */
     public List<Class<? extends GuiceyBundle>> getGuiceyBundlesInitOrder() {
-        return guiceyBundlesInitOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param guiceyBundlesInitOrder guicey bundles in initialization order
      */
     public void setGuiceyBundlesInitOrder(final List<Class<? extends GuiceyBundle>> guiceyBundlesInitOrder) {
-        this.guiceyBundlesInitOrder = guiceyBundlesInitOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return last dropwizard bundle run finished (time since app start); does not include app run method)
      */
     public Duration getRunPoint() {
-        return runPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param runPoint last dropwizard bundle run finished
      */
     public void setRunPoint(final Duration runPoint) {
-        this.runPoint = runPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return exclusive web lifecycle start time
      */
     public Duration getWebTime() {
-        return webTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param webTime exclusive web lifecycle start time
      */
     public void setWebTime(final Duration webTime) {
-        this.webTime = webTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return time since start for each dropwizard bundle (can't be counted exclusively)
      */
     public Map<Class<?>, Duration> getBundlesInitPoints() {
-        return bundlesInitPoints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return bundles run times
      */
     public Map<Class<?>, Duration> getBundlesRunTimes() {
-        return bundlesRunTimes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return overall listeners time during initialization
      */
     public Duration getInitListenersTime() {
-        return initListenersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param initListenersTime overall listeners time during initialization
      */
     public void setInitListenersTime(final Duration initListenersTime) {
-        this.initListenersTime = initListenersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return overall listeners time during run
      */
     public Duration getRunListenersTime() {
-        return runListenersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param runListenersTime overall listeners time during run
      */
     public void setRunListenersTime(final Duration runListenersTime) {
-        this.runListenersTime = runListenersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return overall extensions init time
      */
     public Duration getInitExtensionsTime() {
-        return initExtensionsTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param initExtensionsTime overall extensions init time
      */
     public void setInitExtensionsTime(final Duration initExtensionsTime) {
-        this.initExtensionsTime = initExtensionsTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return overall installers init time
      */
     public Duration getInitInstallersTime() {
-        return initInstallersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param initInstallersTime overall installers init time
      */
     public void setInitInstallersTime(final Duration initInstallersTime) {
-        this.initInstallersTime = initInstallersTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return time between last dw bundle init and first run (config and environment creation)
      */
     public Duration getDwPreRunTime() {
-        return dwPreRunTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param dwPreRunTime time between last dw bundle init and first run (config and environment creation)
      */
     public void setDwPreRunTime(final Duration dwPreRunTime) {
-        this.dwPreRunTime = dwPreRunTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return jersey time
      */
     public Duration getJerseyTime() {
-        return jerseyTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param jerseyTime jersey time
      */
     public void setJerseyTime(final Duration jerseyTime) {
-        this.jerseyTime = jerseyTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return jersey startup time
      */
     public Duration getLifecycleTime() {
-        return lifecycleTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param lifecycleTime jersey startup time
      */
     public void setLifecycleTime(final Duration lifecycleTime) {
-        this.lifecycleTime = lifecycleTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return managed objects startup times
      */
     public Map<Class, Duration> getManagedTimes() {
-        return managedTimes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of managed objects
      */
     public Map<Class, String> getManagedTypes() {
-        return managedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guicey events executed during initialization
      */
     public List<Class> getInitEvents() {
-        return initEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guicey events executed during run
      */
     public List<Class> getRunEvents() {
-        return runEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return guicey events executed during web start
      */
     public List<Class> getWebEvents() {
-        return webEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return stats instance
      */
     public StatsInfo getStats() {
-        return stats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param stats stats instance
      */
     public void setStats(final StatsInfo stats) {
-        this.stats = stats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

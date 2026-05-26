@@ -16,9 +16,7 @@ import java.util.List;
 public class LegacyModeDuplicatesDetector implements DuplicateConfigDetector {
 
     @Override
-    public Object getDuplicateItem(final List<Object> registered,
-                                   final Object newItem) {
-        // method will be called only if instance of the same type is already registered
-        return registered.get(0);
+    public Object getDuplicateItem(final List<Object> registered, final Object newItem) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

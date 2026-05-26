@@ -4,7 +4,6 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import ru.vyarus.dropwizard.guice.debug.report.jersey.util.ProviderRenderUtil;
 import ru.vyarus.dropwizard.guice.module.installer.util.Reporter;
-
 import java.util.Collection;
 
 /**
@@ -34,20 +33,12 @@ public class ProviderReporter extends Reporter {
      * @return reporter itself
      */
     public ProviderReporter provider(final Class<?> provider, final boolean isHkManaged, final boolean isLazy) {
-        // recognize all extension types and render lines accordingly
-        for (Class ext : ProviderRenderUtil.detectProviderTypes(provider)) {
-            // could be Object if no types detected ("Other" section)
-            prerender.put(ext, ProviderRenderUtil.render(ext, provider, isHkManaged, isLazy));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        for (Class cls : prerender.keySet()) {
-            reportGroup(ProviderRenderUtil.getTypeName(cls), prerender.get(cls));
-        }
-        super.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void printAll(final Collection<String> lines) {

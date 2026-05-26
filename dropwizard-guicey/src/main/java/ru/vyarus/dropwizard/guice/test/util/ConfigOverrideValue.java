@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.test.util;
 
 import com.google.common.base.Preconditions;
 import io.dropwizard.testing.ConfigOverride;
-
 import java.util.function.Supplier;
 
 /**
@@ -19,8 +18,11 @@ public class ConfigOverrideValue extends ConfigOverride implements ConfigurableP
     private static final String DOT = ".";
 
     private final String key;
+
     private final Supplier<String> value;
+
     private String prefix;
+
     private String originalValue;
 
     /**
@@ -36,21 +38,16 @@ public class ConfigOverrideValue extends ConfigOverride implements ConfigurableP
 
     @Override
     public void setPrefix(final String prefix) {
-        this.prefix = prefix.endsWith(DOT) ? prefix : prefix + DOT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addToSystemProperties() {
-        Preconditions.checkNotNull(prefix, "Prefix is not defined");
-        this.originalValue = System.setProperty(prefix + key, value.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeFromSystemProperties() {
-        if (originalValue != null) {
-            System.setProperty(prefix + key, originalValue);
-        } else {
-            System.clearProperty(prefix + key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,6 +1,5 @@
 package ru.vyarus.dropwizard.guice;
 
-
 import com.google.common.base.Preconditions;
 import com.google.inject.Injector;
 import com.google.inject.Module;
@@ -64,12 +63,10 @@ import ru.vyarus.dropwizard.guice.module.installer.bundle.listener.GuiceyStartup
 import ru.vyarus.dropwizard.guice.module.installer.internal.CommandSupport;
 import ru.vyarus.dropwizard.guice.module.jersey.debug.HK2DebugBundle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycleListener;
-
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
-
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.GuiceFilterRegistration;
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.InjectorStage;
 import static ru.vyarus.dropwizard.guice.GuiceyOptions.ScanPackages;
@@ -124,12 +121,13 @@ import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.Jers
  * @see ru.vyarus.dropwizard.guice.module.GuiceyConfigurationInfo for configuratio diagnostic
  * @since 31.08.2014
  */
-@SuppressWarnings({"PMD.ExcessiveImports", "PMD.TooManyMethods",
-        "PMD.ExcessivePublicCount", "PMD.GodClass", "PMD.CouplingBetweenObjects"})
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.TooManyMethods", "PMD.ExcessivePublicCount", "PMD.GodClass", "PMD.CouplingBetweenObjects" })
 public final class GuiceBundle implements ConfiguredBundle<Configuration> {
 
     private final ConfigurationContext context = new ConfigurationContext();
+
     private InjectorFactory injectorFactory = new DefaultInjectorFactory();
+
     private GuiceyBundleLookup bundleLookup = new DefaultBundleLookup();
 
     GuiceBundle() {
@@ -141,43 +139,12 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
 
     @Override
     public void initialize(final Bootstrap bootstrap) {
-        // perform classpath scan if required, register dropwizard bundles
-        final GuiceyInitializer starter = new GuiceyInitializer(bootstrap, context);
-
-        // resolve and init all guicey bundles
-        starter.initializeBundles(bundleLookup);
-        // scan for commands (if enabled)
-        starter.findCommands();
-        // scan for installers (if scan enabled) and installers initialization
-        starter.resolveInstallers();
-        // scan for extensions, if scan enabled. (no installation because more extensions could be added in run phase)
-        starter.scanExtensions();
-
-        starter.initFinished();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final Configuration configuration, final Environment environment) throws Exception {
-        // deep configuration parsing (config paths resolution)
-        final GuiceyRunner runner = new GuiceyRunner(context, configuration, environment);
-
-        // process guicey bundles
-        runner.runBundles();
-        // register all manual and classpath scan extensions (bundles may register more extensions)
-        runner.registerExtensions();
-        // prepare guice modules for injector creation
-        runner.prepareModules();
-        // create injector
-        runner.createInjector(injectorFactory,
-                runner.analyzeAndRepackageBindings());
-        // install extensions by instance
-        runner.installExtensions();
-        // injected services could be used in run application method
-        runner.injectApplication();
-        // inject command fields
-        runner.injectCommands();
-
-        runner.runFinished();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,29 +155,24 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
      * @throws IllegalStateException if injector is not yet created
      */
     public Injector getInjector() {
-        // InjectorLookup not used because it requires application instance, which may not be available yet
-        return context.getSharedState().getOrFail(Injector.class, "Guice not initialized");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return builder instance to construct bundle
      */
     public static Builder builder() {
-        return new Builder()
-                // enable diagnostic logs with system property (on compiled app): -Dguicey.hooks=diagnostic
-                .hookAlias(DiagnosticHook.ALIAS, DiagnosticHook.class)
-                // enable startup logs with: -Dguicey.hooks=startup-time
-                .hookAlias(StartupTimeHook.ALIAS, StartupTimeHook.class)
-                // enable guice provision time logs with: -Dguicey.hooks=provision-time
-                .hookAlias(GuiceProvisionTimeHook.ALIAS, GuiceProvisionTimeHook.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder encapsulates bundle configuration options.
      */
-    @SuppressWarnings({"checkstyle:ClassDataAbstractionCoupling", "checkstyle:ClassFanOutComplexity"})
+    @SuppressWarnings({ "checkstyle:ClassDataAbstractionCoupling", "checkstyle:ClassFanOutComplexity" })
     public static class Builder {
+
         private final GuiceBundle bundle = new GuiceBundle();
+
         private boolean buildCalled;
 
         /**
@@ -247,8 +209,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.module.installer.InstallersOptions
          */
         public <K extends Enum<? extends Option> & Option> Builder option(final K option, final Object value) {
-            bundle.context.setOption(option, value);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -287,8 +248,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          */
         @SuppressWarnings("unchecked")
         public <K extends Enum & Option> Builder options(final Map<Enum, Object> options) {
-            ((Map<K, Object>) (Map) options).forEach(this::option);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -298,8 +258,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder injectorFactory(final InjectorFactory injectorFactory) {
-            bundle.injectorFactory = injectorFactory;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -312,8 +271,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see #duplicateConfigDetector(DuplicateConfigDetector)
          */
         public Builder bundleLookup(final GuiceyBundleLookup bundleLookup) {
-            bundle.bundleLookup = bundleLookup;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -322,7 +280,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder disableBundleLookup() {
-            return bundleLookup(new VoidBundleLookup());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -335,8 +293,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see GuiceyOptions#ScanPackages
          */
         public Builder enableAutoConfig(final String... basePackages) {
-            final String[] packs = basePackages.length > 0 ? basePackages : new String[]{GuiceyInitializer.APP_PKG};
-            return option(ScanPackages, packs);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -370,8 +327,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.test.util.ClassFilters for simple annotation predicates implementation
          */
         public Builder autoConfigFilter(final Predicate<Class<?>> filter) {
-            bundle.context.addAutoScanFilter(filter);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -396,8 +352,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder duplicateConfigDetector(final DuplicateConfigDetector detector) {
-            bundle.context.setDuplicatesDetector(detector);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -418,7 +373,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder uniqueItems(final Class<?>... configurationItems) {
-            return duplicateConfigDetector(new UniqueItemsDuplicatesDetector(configurationItems));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -445,9 +400,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.module.support.DropwizardAwareModule
          */
         public Builder modules(final Module... modules) {
-            Preconditions.checkState(modules.length > 0, "Specify at least one module");
-            bundle.context.registerModules(modules);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -471,8 +424,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * bindings in test (edge case(
          */
         public Builder modulesOverride(final Module... modules) {
-            bundle.context.registerModulesOverride(modules);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -491,7 +443,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see GuiceyOptions#SearchCommands
          */
         public Builder searchCommands() {
-            return option(SearchCommands, true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -502,7 +454,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see GuiceyOptions#UseCoreInstallers
          */
         public Builder noDefaultInstallers() {
-            return option(UseCoreInstallers, false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -522,7 +474,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see GuiceyOptions#GuiceFilterRegistration
          */
         public Builder noGuiceFilter() {
-            return option(GuiceFilterRegistration, EnumSet.noneOf(DispatcherType.class));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -536,8 +488,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          */
         @SafeVarargs
         public final Builder installers(final Class<? extends FeatureInstaller>... installers) {
-            bundle.context.registerInstallers(installers);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -560,8 +511,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder extensions(final Class<?>... extensionClasses) {
-            bundle.context.registerExtensions(extensionClasses);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -580,8 +530,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder extensionsOptional(final Class<?>... extensionClasses) {
-            bundle.context.registerExtensionsOptional(extensionClasses);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -597,8 +546,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder bundles(final GuiceyBundle... bundles) {
-            bundle.context.registerBundles(bundles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -619,8 +567,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder dropwizardBundles(final ConfiguredBundle... bundles) {
-            bundle.context.registerDropwizardBundles(bundles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -636,8 +583,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          */
         @SafeVarargs
         public final Builder disableInstallers(final Class<? extends FeatureInstaller>... installers) {
-            bundle.context.disableInstallers(installers);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -653,8 +599,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public final Builder disableExtensions(final Class<?>... extensions) {
-            bundle.context.disableExtensions(extensions);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -675,8 +620,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          */
         @SafeVarargs
         public final Builder disableModules(final Class<? extends Module>... modules) {
-            bundle.context.disableModules(modules);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -689,8 +633,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          */
         @SafeVarargs
         public final Builder disableBundles(final Class<? extends GuiceyBundle>... bundles) {
-            bundle.context.disableBundle(bundles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -703,8 +646,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          */
         @SafeVarargs
         public final Builder disableDropwizardBundles(final Class<? extends ConfiguredBundle>... bundles) {
-            bundle.context.disableDropwizardBundle(bundles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -759,8 +701,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          */
         @SafeVarargs
         public final Builder disable(final Predicate<? extends ItemInfo>... predicates) {
-            bundle.context.registerDisablePredicates(predicates);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -789,8 +730,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.module.lifecycle.UniqueGuiceyLifecycleListener
          */
         public Builder listen(final GuiceyLifecycleListener... listeners) {
-            bundle.context.lifecycle().register(listeners);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -812,8 +752,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see HK2DebugBundle
          */
         public Builder strictScopeControl() {
-            bundle.context.registerBundles(new HK2DebugBundle());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -836,9 +775,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.module.installer.feature.jersey.GuiceManaged
          */
         public Builder useHK2ForJerseyExtensions() {
-            option(JerseyExtensionsManagedByGuice, false);
-            option(UseHkBridge, true);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -859,7 +796,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.debug.hook.DiagnosticHook
          */
         public Builder printDiagnosticInfo() {
-            return listen(new ConfigurationDiagnostic());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -872,7 +809,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder printExtensionsHelp() {
-            return listen(new ExtensionsHelpDiagnostic());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -891,18 +828,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ConfigurationDiagnostic
          */
         public Builder printAvailableInstallers() {
-            return listen(ConfigurationDiagnostic.builder("Available installers report")
-                    .printConfiguration(new DiagnosticConfig()
-                            .printInstallers()
-                            .printNotUsedInstallers()
-                            .printInstallerInterfaceMarkers())
-                    .printContextTree(new ContextTreeConfig()
-                            .hideCommands()
-                            .hideDuplicateRegistrations()
-                            .hideEmptyBundles()
-                            .hideExtensions()
-                            .hideModules())
-                    .build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -926,7 +852,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.module.yaml.bind.Config
          */
         public Builder printConfigurationBindings() {
-            return listen(new YamlBindingsDiagnostic());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -936,11 +862,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder printCustomConfigurationBindings() {
-            return listen(new YamlBindingsDiagnostic(
-                    new BindingsConfig()
-                            .showConfigurationTree()
-                            .showNullValues()
-                            .showCustomConfigOnly()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -954,9 +876,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see #printAllGuiceBindings() to show entire injector state
          */
         public Builder printGuiceBindings() {
-            return listen(new GuiceBindingsDiagnostic(new GuiceConfig()
-                    .hideGuiceBindings()
-                    .hideGuiceyBindings()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -966,7 +886,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see #printGuiceBindings() to show only user-provided bindings
          */
         public Builder printAllGuiceBindings() {
-            return listen(new GuiceBindingsDiagnostic(new GuiceConfig()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -977,7 +897,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder printGuiceAopMap() {
-            return printGuiceAopMap(new GuiceAopConfig());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -992,7 +912,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder printGuiceAopMap(final GuiceAopConfig config) {
-            return listen(new GuiceAopDiagnostic(config));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1030,7 +950,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.debug.hook.GuiceProvisionTimeHook for simple usage in tests
          */
         public Builder printGuiceProvisionTime() {
-            return bundles(new GuiceProvisionDiagnostic(true));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1043,7 +963,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see LifecycleDiagnostic
          */
         public Builder printLifecyclePhases() {
-            return listen(new LifecycleDiagnostic(false));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1056,7 +976,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see LifecycleDiagnostic
          */
         public Builder printLifecyclePhasesDetailed() {
-            return listen(new LifecycleDiagnostic(true));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1069,11 +989,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder printWebMappings() {
-            return listen(new WebMappingsDiagnostic(new MappingsConfig()
-                    .showMainContext()
-                    .showAdminContext()
-                    .showDropwizardMappings()
-                    .showGuiceMappings()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1086,7 +1002,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder printJerseyConfig() {
-            return listen(new JerseyConfigDiagnostic());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1113,7 +1029,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see ru.vyarus.dropwizard.guice.debug.hook.StartupTimeHook
          */
         public Builder printStartupTime() {
-            return listen(new StartupTimeDiagnostic());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1133,7 +1049,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder printSharedStateUsage() {
-            return listen(new SharedStateDiagnostic());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1149,8 +1065,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder hookAlias(final String name, final Class<? extends GuiceyConfigurationHook> hook) {
-            ConfigurationHooksSupport.registerSystemHookAlias(name, hook);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1172,8 +1087,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder whenConfigurationReady(final Consumer<GuiceyEnvironment> runPhaseAction) {
-            bundle.context.addDelayedConfiguration(runPhaseAction);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1192,8 +1106,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder withSharedState(final Consumer<SharedConfigurationState> stateAction) {
-            stateAction.accept(bundle.context.getSharedState());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1211,7 +1124,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public <C extends Configuration> Builder onGuiceyStartup(final GuiceyStartupListener<C> listener) {
-            return listen(new GuiceyStartupListenerAdapter<>(listener));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1230,7 +1143,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder onApplicationStartup(final ApplicationStartupListener listener) {
-            return listen(new ApplicationStartupListenerAdapter(listener));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1247,7 +1160,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder onApplicationShutdown(final ApplicationShutdownListener listener) {
-            return listen(new ApplicationShutdownListenerAdapter(listener));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1264,8 +1177,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder listenServer(final ServerLifecycleListener listener) {
-            withEnvironment(environment -> environment.lifecycle().addServerLifecycleListener(listener));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1285,8 +1197,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder listenJetty(final LifeCycle.Listener listener) {
-            withEnvironment(environment -> environment.lifecycle().addEventListener(listener));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1299,8 +1210,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @return builder instance for chained calls
          */
         public Builder listenJersey(final ApplicationEventListener listener) {
-            withEnvironment(environment -> environment.jersey().register(listener));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1309,8 +1219,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see GuiceyOptions#InjectorStage
          */
         public GuiceBundle build(final Stage stage) {
-            option(InjectorStage, stage);
-            return build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1318,13 +1227,7 @@ public final class GuiceBundle implements ConfiguredBundle<Configuration> {
          * @see GuiceyOptions#InjectorStage
          */
         public GuiceBundle build() {
-            Preconditions.checkState(!buildCalled,
-                    ".build() was already called for guice bundle. Most likely, it was called second time in "
-                            + GuiceyConfigurationHook.class.getSimpleName());
-            buildCalled = true;
-            bundle.context.runHooks(this);
-            bundle.context.stat().stopTimer(Stat.BundleBuilderTime);
-            return bundle;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void withEnvironment(final Consumer<Environment> action) {

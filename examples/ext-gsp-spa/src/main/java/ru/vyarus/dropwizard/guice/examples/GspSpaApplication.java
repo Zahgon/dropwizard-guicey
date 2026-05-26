@@ -15,46 +15,16 @@ import ru.vyarus.guicey.gsp.ServerPagesBundle;
 public class GspSpaApplication extends Application<Configuration> {
 
     public static void main(String[] args) throws Exception {
-        new GspSpaApplication().run(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-
-        bootstrap.addBundle(GuiceBundle.builder()
-                // view rest for example 3
-                .extensions(ComplexIndexView.class)
-                .bundles(
-                        // global views support
-                        ServerPagesBundle.builder().build(),
-                        // application registration
-                        ServerPagesBundle.app("app", "/app/", "/app/")
-                                // index page is now freemarker template
-                                .indexPage("index.ftl")
-                                .spaRouting()
-                                .build(),
-
-                        // same application registration on different url
-                        ServerPagesBundle.app("app2", "/app/", "/app2/")
-                                // index page is now freemarker template
-                                .indexPage("index.ftl")
-                                .spaRouting()
-                                .build(),
-
-                        // same application but with index page served as view
-                        ServerPagesBundle.app("app3", "/app/", "/app3/")
-                                // index page is now freemarker template
-                                .mapViews("/views/app3/") // <-- map rest views for application
-                                .indexPage("/index/")  // <-- rest view path, not actual page
-                                .spaRouting()
-                                .build()
-                )
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

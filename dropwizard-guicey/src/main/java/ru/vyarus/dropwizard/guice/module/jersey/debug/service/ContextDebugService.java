@@ -6,15 +6,12 @@ import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.install.JerseyInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.internal.ExtensionsHolder;
 import ru.vyarus.dropwizard.guice.module.installer.util.JerseyBinding;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Provider;
 import jakarta.inject.Singleton;
-
 import java.util.List;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
 import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.JerseyExtensionsManagedByGuice;
 
 /**
@@ -31,11 +28,15 @@ import static ru.vyarus.dropwizard.guice.module.installer.InstallersOptions.Jers
 public class ContextDebugService {
 
     private final Provider<ExtensionsHolder> holder;
+
     private final Options options;
+
     private final List<Class<?>> hkManaged = Lists.newArrayList();
+
     private final List<Class<?>> guiceManaged = Lists.newArrayList();
 
     private final Lock lock = new ReentrantLock();
+
     private List<Class<?>> managedTypes;
 
     /**
@@ -54,17 +55,7 @@ public class ContextDebugService {
      * @return list of all types that must be tracked
      */
     public List<Class<?>> getManagedTypes() {
-        if (managedTypes == null) {
-            lock.lock();
-            try {
-                if (managedTypes == null) {
-                    managedTypes = buildManagedTypes();
-                }
-            } finally {
-                lock.unlock();
-            }
-        }
-        return managedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,11 +64,7 @@ public class ContextDebugService {
      * @param type instantiated bean type
      */
     public void hkManage(final Class<?> type) {
-        if (!JerseyBinding.isJerseyManaged(type, options.get(JerseyExtensionsManagedByGuice))) {
-            throw new WrongContextException("HK2 creates service %s which must be managed by guice.",
-                    type.getName());
-        }
-        hkManaged.add(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,25 +73,21 @@ public class ContextDebugService {
      * @param type instantiated bean type
      */
     public void guiceManage(final Class<?> type) {
-        if (JerseyBinding.isJerseyManaged(type, options.get(JerseyExtensionsManagedByGuice))) {
-            throw new WrongContextException("Guice creates service %s which must be managed by HK2.",
-                    type.getName());
-        }
-        guiceManaged.add(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return classes of all tracked beans instantiated by HK2 (so far)
      */
     public List<Class<?>> getHkManaged() {
-        return Lists.newArrayList(hkManaged);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return classes of all tracked beans instantiated by guice (so far)
      */
     public List<Class<?>> getGuiceManaged() {
-        return Lists.newArrayList(guiceManaged);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Class<?>> buildManagedTypes() {

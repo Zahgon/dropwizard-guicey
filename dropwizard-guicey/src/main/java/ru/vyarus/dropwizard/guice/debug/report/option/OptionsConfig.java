@@ -20,15 +20,18 @@ import java.util.Set;
 public class OptionsConfig {
 
     private final Set<Class<Enum>> hiddenGroups = new HashSet<>();
+
     private final Set<Enum> hidden = new HashSet<>();
+
     private boolean notUsed;
+
     private boolean notDefined;
 
     /**
      * @return true to show not used options marker, false otherwise
      */
     public boolean isShowNotUsedMarker() {
-        return notUsed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,21 +40,21 @@ public class OptionsConfig {
      * @return true to show options with default values (not overridden by user), false otherwise
      */
     public boolean isShowNotDefinedOptions() {
-        return notDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return set of option classed to hide or empty set
      */
     public Set<Class<Enum>> getHiddenGroups() {
-        return hiddenGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return set of options to hide or empty set
      */
     public Set<Enum> getHiddenOptions() {
-        return hidden;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,8 +63,7 @@ public class OptionsConfig {
      * @return config instance for chained calls
      */
     public OptionsConfig showNotUsedMarker() {
-        notUsed = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,8 +73,7 @@ public class OptionsConfig {
      * @return config instance for chained calls
      */
     public OptionsConfig showNotDefinedOptions() {
-        notDefined = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,8 +84,7 @@ public class OptionsConfig {
      */
     @SafeVarargs
     public final OptionsConfig hideGroups(final Class<Enum>... groups) {
-        Collections.addAll(hiddenGroups, groups);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +94,6 @@ public class OptionsConfig {
      * @return config instance for chained calls
      */
     public OptionsConfig hideOptions(final Enum... options) {
-        Collections.addAll(hidden, options);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

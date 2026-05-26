@@ -8,7 +8,6 @@ import ru.vyarus.dropwizard.guice.test.jupiter.env.field.AnnotatedTestFieldSetup
 import ru.vyarus.dropwizard.guice.test.jupiter.env.listen.EventContext;
 import ru.vyarus.dropwizard.guice.test.responsemodel.ModelTracker;
 import ru.vyarus.dropwizard.guice.test.responsemodel.ModelInterceptorHook;
-
 import java.util.List;
 
 /**
@@ -22,6 +21,7 @@ import java.util.List;
 public class ModelFieldsSupport extends AnnotatedTestFieldSetup<InterceptModel, ModelTracker> {
 
     private static final String TEST_VIEWS_FIELDS = "TEST_VIEWS_FIELDS";
+
     private ModelInterceptorHook hook;
 
     /**
@@ -32,64 +32,43 @@ public class ModelFieldsSupport extends AnnotatedTestFieldSetup<InterceptModel, 
     }
 
     @Override
-    protected void fieldDetected(final ExtensionContext context,
-                                 final AnnotatedField<InterceptModel, ModelTracker> field) {
-        Preconditions.checkState(hook == null, "Only one @%s field should be declared in test",
-                InterceptModel.class.getSimpleName());
-        hook = new ModelInterceptorHook(field.getAnnotation().interceptErrors());
+    protected void fieldDetected(final ExtensionContext context, final AnnotatedField<InterceptModel, ModelTracker> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void registerHooks(final TestExtension extension) {
-        extension.hooks(hook);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected <K> void initializeField(final AnnotatedField<InterceptModel, ModelTracker> field,
-                                       final ModelTracker userValue) {
-        // not used
+    protected <K> void initializeField(final AnnotatedField<InterceptModel, ModelTracker> field, final ModelTracker userValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeValueInjection(final EventContext context,
-                                        final AnnotatedField<InterceptModel, ModelTracker> field) {
-        // not used
+    protected void beforeValueInjection(final EventContext context, final AnnotatedField<InterceptModel, ModelTracker> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected ModelTracker injectFieldValue(final EventContext context,
-                                                final AnnotatedField<InterceptModel, ModelTracker> field) {
-        return hook.getTracker();
+    protected ModelTracker injectFieldValue(final EventContext context, final AnnotatedField<InterceptModel, ModelTracker> field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("PMD.SystemPrintln")
-    protected void report(final EventContext context,
-                          final List<AnnotatedField<InterceptModel, ModelTracker>> annotatedFields) {
-        final StringBuilder report = new StringBuilder("\nResource response model interception enabled (@")
-                .append(InterceptModel.class.getSimpleName()).append(") on ").append(setupContextName)
-                .append(":\n\n");
-        fields.forEach(field -> report.append(
-                String.format("\t%-40s",
-                        field.getField().getDeclaringClass().getSimpleName() + "." + field.getField().getName())
-        ));
-        System.out.println(report);
+    protected void report(final EventContext context, final List<AnnotatedField<InterceptModel, ModelTracker>> annotatedFields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeTest(final EventContext context,
-                              final AnnotatedField<InterceptModel, ModelTracker> field,
-                              final ModelTracker value) {
-        // not used
+    protected void beforeTest(final EventContext context, final AnnotatedField<InterceptModel, ModelTracker> field, final ModelTracker value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void afterTest(final EventContext context,
-                             final AnnotatedField<InterceptModel, ModelTracker> field,
-                             final ModelTracker value) {
-        if (value != null) {
-            // clear models after each test method
-            value.clear();
-        }
+    protected void afterTest(final EventContext context, final AnnotatedField<InterceptModel, ModelTracker> field, final ModelTracker value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

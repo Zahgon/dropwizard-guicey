@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.examples.rest;
 
 import ru.vyarus.dropwizard.guice.examples.validator.CustomCondition;
-
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 
@@ -15,18 +14,17 @@ import jakarta.ws.rs.*;
 @Produces("application/json")
 public class ValResource {
 
-
     // simple validation
     @GET
     @Path("/q")
     public String doStaff(@NotNull @QueryParam("q") String something) {
-        return "done";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // validation with custom guice-aware validator
     @GET
     @Path("/custom")
     public String withCustomValidator(@CustomCondition @QueryParam("q") String something) {
-        return "done";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

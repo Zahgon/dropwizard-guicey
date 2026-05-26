@@ -7,7 +7,6 @@ import com.google.inject.internal.util.StackTraceElements;
 import com.google.inject.spi.Element;
 import com.google.inject.spi.ElementSource;
 import jakarta.inject.Scope;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -44,19 +43,7 @@ public final class BindingUtils {
      * @return modules chain from declaration point or single {@link #JIT_MODULE} if binding is a JIT binding
      */
     public static List<String> getModules(final Element element) {
-        final List<String> modules;
-        if (element.getSource() instanceof ElementSource) {
-            ElementSource source = (ElementSource) element.getSource();
-            // if module was repackaged by elements api, we need an original source in order to build correct report
-            if (source.getOriginalElementSource() != null) {
-                source = source.getOriginalElementSource();
-            }
-            modules = replaceLambdaModuleClasses(source.getModuleClassNames());
-        } else {
-            // consider JIT binding
-            modules = Collections.singletonList(JIT_MODULE);
-        }
-        return modules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,18 +55,7 @@ public final class BindingUtils {
      */
     @SuppressWarnings("unchecked")
     public static Class<? extends Module> getModuleClass(final String name) {
-        final Class<? extends Module> res;
-        if (!JIT_MODULE.equals(name)) {
-            try {
-                res = (Class) Class.forName(name);
-            } catch (ClassNotFoundException e) {
-                throw new IllegalStateException("Failed to resolve module class", e);
-            }
-        } else {
-            // for JIT bindings use pure interface as module name
-            res = Module.class;
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,9 +65,7 @@ public final class BindingUtils {
      * @return top module class name
      */
     public static Class<? extends Module> getTopDeclarationModule(final Element element) {
-        final List<String> modulesStack = getModules(element);
-        // top most element is top most module (registered by user)
-        return getModuleClass(modulesStack.get(modulesStack.size() - 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,23 +75,7 @@ public final class BindingUtils {
      * @return binding declaration source
      */
     public static String getDeclarationSource(final Binding binding) {
-        String res = "UNKNOWN";
-        final Object source = binding.getSource();
-        if (source instanceof ElementSource) {
-            final ElementSource src = (ElementSource) source;
-            StackTraceElement traceElement = null;
-            if (src.getDeclaringSource() instanceof StackTraceElement) {
-                traceElement = (StackTraceElement) src.getDeclaringSource();
-            } else if (src.getDeclaringSource() instanceof Method) {
-                traceElement = (StackTraceElement) StackTraceElements.forMember((Method) src.getDeclaringSource());
-            }
-            if (traceElement != null) {
-                res = traceElement.toString();
-            }
-        } else if (source instanceof Class) {
-            res = ((Class) source).getName();
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<String> replaceLambdaModuleClasses(final List<String> modules) {
@@ -160,21 +118,7 @@ public final class BindingUtils {
      * @param countGuiceSpecific true to count guice-specific annotations (with {@link ScopeAnnotation})
      * @return detected annotation or null
      */
-    public static Class<? extends Annotation> findScopingAnnotation(final Class<?> type,
-                                                                    final boolean countGuiceSpecific) {
-        Class<? extends Annotation> res = null;
-        for (Annotation ann : type.getAnnotations()) {
-            final Class<? extends Annotation> annType = ann.annotationType();
-            if (annType.isAnnotationPresent(Scope.class)) {
-                res = annType;
-                break;
-            }
-            // guice has special marker annotation
-            if (countGuiceSpecific && annType.isAnnotationPresent(ScopeAnnotation.class)) {
-                res = annType;
-                break;
-            }
-        }
-        return res;
+    public static Class<? extends Annotation> findScopingAnnotation(final Class<?> type, final boolean countGuiceSpecific) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

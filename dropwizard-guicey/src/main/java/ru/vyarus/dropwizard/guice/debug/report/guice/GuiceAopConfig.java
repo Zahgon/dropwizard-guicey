@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.debug.report.guice;
 import com.google.inject.matcher.Matcher;
 import org.aopalliance.intercept.MethodInterceptor;
 import ru.vyarus.dropwizard.guice.debug.report.guice.util.NonObjectMethodMatcher;
-
 import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.HashSet;
@@ -18,9 +17,12 @@ import java.util.Set;
 public class GuiceAopConfig {
 
     private boolean hideDeclarations;
+
     private Matcher<? super Class<?>> typeMatcher;
+
     // hide Object methods by default
     private Matcher<? super Method> methodMatcher = new NonObjectMethodMatcher();
+
     private final Set<Class<? extends MethodInterceptor>> showOnly = new HashSet<>();
 
     /**
@@ -29,8 +31,7 @@ public class GuiceAopConfig {
      * @return config instance for chained calls
      */
     public GuiceAopConfig hideDeclarationsBlock() {
-        hideDeclarations = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,8 +41,7 @@ public class GuiceAopConfig {
      * @return config instance for chained calls
      */
     public GuiceAopConfig types(final Matcher<? super Class<?>> matcher) {
-        typeMatcher = matcher;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,8 +51,7 @@ public class GuiceAopConfig {
      * @return config instance for chained calls
      */
     public GuiceAopConfig methods(final Matcher<? super Method> matcher) {
-        methodMatcher = matcher;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,35 +62,34 @@ public class GuiceAopConfig {
      */
     @SafeVarargs
     public final GuiceAopConfig interceptors(final Class<? extends MethodInterceptor>... interceptors) {
-        Collections.addAll(showOnly, interceptors);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if declaration block must not be shown
      */
     public boolean isHideDeclarationsBlock() {
-        return hideDeclarations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured type matcher or null
      */
     public Matcher<? super Class<?>> getTypeMatcher() {
-        return typeMatcher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured method matcher or null
      */
     public Matcher<? super Method> getMethodMatcher() {
-        return methodMatcher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of interceptor classes to show or empty list
      */
     public Set<Class<? extends MethodInterceptor>> getShowOnly() {
-        return showOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

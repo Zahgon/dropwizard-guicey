@@ -36,28 +36,11 @@ public final class ResourceParametersConverter {
      * @param manager jersey injection manager (used to obtain converters)
      */
     public static void convertParameters(final ResourceMethodInfo info, final InjectionManager manager) {
-        final ParamConverterFactory factory = new ParamConverterFactory(
-                Providers.getProviders(manager, ParamConverterProvider.class),
-                Providers.getCustomProviders(manager, ParamConverterProvider.class));
-        for (ParameterSource source : info.selectParameterSources(source ->
-                // source only means not real declaration (used when single parameter declares multiple values)
-                !source.isSourceOnly()
-                        // avoid using converter for entity because it would always be to string instead of
-                        // json serialization
-                        && Parameter.Source.ENTITY != source.getType())) {
-            final Parameter param = source.getParameter();
-            final ParamConverter<?> converter = factory
-                    .getConverter(param.getRawType(), param.getType(), param.getAnnotations());
-            if (converter != null) {
-                convertValue(source, converter, info);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    private static void convertValue(final ParameterSource source,
-                                     final ParamConverter converter,
-                                     final ResourceMethodInfo info) {
+    private static void convertValue(final ParameterSource source, final ParamConverter converter, final ResourceMethodInfo info) {
         final Object value = info.getParameterValue(source);
         final String val = converter.toString(value);
         info.setParameterValue(source, val);

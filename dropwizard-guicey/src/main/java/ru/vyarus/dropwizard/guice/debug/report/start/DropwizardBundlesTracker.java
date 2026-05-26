@@ -13,7 +13,6 @@ import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
 import ru.vyarus.dropwizard.guice.module.context.stat.DetailStat;
 import ru.vyarus.dropwizard.guice.module.context.stat.Stat;
 import ru.vyarus.dropwizard.guice.module.context.stat.StatsInfo;
-
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -33,8 +32,9 @@ import java.util.stream.Collectors;
  * @author Vyacheslav Rusakov
  * @since 09.03.2025
  */
-@SuppressFBWarnings({"CT_CONSTRUCTOR_THROW", "EQ_DOESNT_OVERRIDE_EQUALS", "SE_BAD_FIELD"})
+@SuppressFBWarnings({ "CT_CONSTRUCTOR_THROW", "EQ_DOESNT_OVERRIDE_EQUALS", "SE_BAD_FIELD" })
 public class DropwizardBundlesTracker extends ArrayList<ConfiguredBundle> {
+
     /**
      * Logger.
      */
@@ -44,10 +44,12 @@ public class DropwizardBundlesTracker extends ArrayList<ConfiguredBundle> {
      * Stats.
      */
     private final StatsInfo stats;
+
     /**
      * Startup info.
      */
     private final StartupTimeInfo info;
+
     /**
      * OverallTime stat would finish with lifecycle listener event slightly earlier than listener in startup
      * diagnostic (because it will be registered later). Use custom timer for more accurate time measuring.
@@ -55,7 +57,6 @@ public class DropwizardBundlesTracker extends ArrayList<ConfiguredBundle> {
     private final Stopwatch webTimer = Stopwatch.createUnstarted();
 
     // start timer since guice bundle startup - the earliest point we can track
-
     /**
      * Create bundles tracker.
      *
@@ -73,48 +74,32 @@ public class DropwizardBundlesTracker extends ArrayList<ConfiguredBundle> {
      * @return web time tracker
      */
     public Stopwatch getWebTimer() {
-        return webTimer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean add(final ConfiguredBundle configuredBundle) {
-        // intercept bundle addition - at this moment bundle initialization already done, so we will eventually know
-        // bundles initialization done point
-        // Wrap with tracker to know the point of bundles run done (there may be other bundles registered after guice)
-        super.add(new BundleRunTracker(configuredBundle));
-        // register time since initialization start! Because bundles can init other bundles we can't know exact
-        // bundle init time, but can show time point when init was done!
-        info.getBundlesInitPoints().put(configuredBundle.getClass(), stats.duration(Stat.OverallTime));
-        // last init done - init phase completed
-        info.setInitTime(stats.duration(Stat.OverallTime));
-        info.setInitInstallersTime(stats.duration(Stat.InstallersTime));
-        info.setInitExtensionsTime(stats.duration(Stat.ExtensionsRecognitionTime));
-        info.setInitListenersTime(stats.duration(Stat.ListenersTime));
-
-        if (configuredBundle instanceof GuiceBundle) {
-            info.getInitEvents().addAll(stats.getDetailedStats(DetailStat.Listener).keySet());
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(final int index, final ConfiguredBundle element) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(final Collection<? extends ConfiguredBundle> c) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(final int index, final Collection<? extends ConfiguredBundle> c) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfiguredBundle set(final int index, final ConfiguredBundle element) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -124,10 +109,7 @@ public class DropwizardBundlesTracker extends ArrayList<ConfiguredBundle> {
             configuredBundles.setAccessible(true);
             final List<ConfiguredBundle> existing = (List<ConfiguredBundle>) configuredBundles.get(bootstrap);
             if (!existing.isEmpty()) {
-                logger.warn("Initialization time not tracked for bundles (move them after guice bundle to "
-                        + "measure time): {}", existing.stream()
-                        .map(configuredBundle -> RenderUtils.getClassName(configuredBundle.getClass()))
-                        .collect(Collectors.joining(", ")));
+                logger.warn("Initialization time not tracked for bundles (move them after guice bundle to " + "measure time): {}", existing.stream().map(configuredBundle -> RenderUtils.getClassName(configuredBundle.getClass())).collect(Collectors.joining(", ")));
                 // pack with tracker (for run phase)
                 existing.forEach(this::add);
             }
@@ -151,23 +133,7 @@ public class DropwizardBundlesTracker extends ArrayList<ConfiguredBundle> {
         @Override
         @SuppressWarnings("unchecked")
         public void run(final Configuration configuration, final Environment environment) throws Exception {
-            if (info.getDwPreRunTime() == null) {
-                // time between last dw bundle init and first run (config and environment creation)
-                info.setDwPreRunTime(stats.duration(Stat.OverallTime).minus(info.getInitTime()));
-            }
-            final Stopwatch bundleTimer = Stopwatch.createStarted();
-            bundle.run(configuration, environment);
-            info.getBundlesRunTimes().put(bundle.getClass(), bundleTimer.stop().elapsed());
-            // last bundle run end - end of run phase (application run can't be tracked)
-            info.setRunPoint(stats.duration(Stat.OverallTime));
-            info.setRunListenersTime(stats.duration(Stat.ListenersTime).minus(info.getInitListenersTime()));
-            // reset because it would start after each dropwizard bundle run
-            webTimer.reset().start();
-
-            if (bundle instanceof GuiceBundle) {
-                info.getRunEvents().addAll(stats.getDetailedStats(DetailStat.Listener).keySet());
-                info.getRunEvents().removeAll(info.getInitEvents());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

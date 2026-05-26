@@ -3,13 +3,11 @@ package ru.vyarus.dropwizard.guice.examples.web;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.vyarus.dropwizard.guice.examples.service.SampleService;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.servlet.ServletRequestEvent;
 import jakarta.servlet.ServletRequestListener;
 import jakarta.servlet.annotation.WebListener;
-
 
 /**
  * @author Vyacheslav Rusakov
@@ -20,6 +18,7 @@ import jakarta.servlet.annotation.WebListener;
 public class SampleRequestListener implements ServletRequestListener {
 
     private final Logger logger = LoggerFactory.getLogger(SampleRequestListener.class);
+
     private int calls;
 
     @Inject
@@ -27,16 +26,15 @@ public class SampleRequestListener implements ServletRequestListener {
 
     @Override
     public void requestDestroyed(ServletRequestEvent sre) {
-        logger.info("{} request destroyed", service.listenerPart());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void requestInitialized(ServletRequestEvent sre) {
-        logger.info("{} request initiated", service.listenerPart());
-        calls++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCalls() {
-        return calls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

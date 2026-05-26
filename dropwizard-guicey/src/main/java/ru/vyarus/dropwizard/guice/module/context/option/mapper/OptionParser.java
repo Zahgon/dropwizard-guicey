@@ -25,11 +25,7 @@ public final class OptionParser {
      */
     @SuppressWarnings("unchecked")
     public static <T extends Enum & Option> T recognizeOption(final String option) {
-        final Enum res = StringConverter.convert(Enum.class, option);
-        Preconditions.checkState(Option.class.isAssignableFrom(res.getDeclaringClass()),
-                "%s is not an option type (must be enum and implement Option interface)",
-                res.getDeclaringClass());
-        return (T) res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,13 +40,6 @@ public final class OptionParser {
      */
     @SuppressWarnings("unchecked")
     public static <V, T extends Enum & Option> V parseValue(final T option, final String value) {
-        Preconditions.checkState(StringUtils.isNotBlank(value),
-                "Empty value is not allowed for option %s", option);
-        try {
-            return (V) StringConverter.convert(option.getType(), value);
-        } catch (Exception ex) {
-            throw new IllegalStateException(String.format("Failed to convert '%s' value for option %s.%s",
-                    value, option.getDeclaringClass().getSimpleName(), option), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

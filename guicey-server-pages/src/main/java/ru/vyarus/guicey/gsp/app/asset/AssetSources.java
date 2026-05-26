@@ -3,7 +3,6 @@ package ru.vyarus.guicey.gsp.app.asset;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import ru.vyarus.dropwizard.guice.module.installer.util.PathUtils;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.PathUtils.SLASH;
 
 /**
@@ -25,6 +24,7 @@ public class AssetSources {
 
     // sub url --> package mapping
     private final Multimap<String, String> locations = LinkedHashMultimap.create();
+
     // root package --> class loader mapping
     private final Multimap<String, ClassLoader> loaders = LinkedHashMultimap.create();
 
@@ -34,7 +34,7 @@ public class AssetSources {
      * @param location asset classpath location
      */
     public void attach(final String location) {
-        attach(SLASH, location);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +47,7 @@ public class AssetSources {
      * @param location asset classpath location
      */
     public void attach(final String url, final String location) {
-        attach(url, location, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +60,7 @@ public class AssetSources {
      * @param loader   class loader to use for assets loading (may be null to use default)
      */
     public void attach(final String location, final ClassLoader loader) {
-        attach(SLASH, location, loader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,18 +74,14 @@ public class AssetSources {
      * @param loader   class loader to use for assets loading (may be null to use default)
      */
     public void attach(final String url, final String location, final ClassLoader loader) {
-        final String path = PathUtils.normalizeClasspathPath(location);
-        locations.put(PathUtils.normalizeRelativePath(url), path);
-        // always use default loader to preserve class loaders order (otherwise overrides would not always work)
-        // duplicates will be avoided automatically (multimap does not allow duplicates, but preserve order)
-        loaders.put(path, loader == null ? DEFAULT_LOADER : loader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configured assets classpath locations by url
      */
     public Multimap<String, String> getLocations() {
-        return locations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +90,7 @@ public class AssetSources {
      * @return configured class loaders for packages
      */
     public Multimap<String, ClassLoader> getLoaders() {
-        return loaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +99,6 @@ public class AssetSources {
      * @param assets other assets configuration
      */
     public void merge(final AssetSources assets) {
-        this.locations.putAll(assets.locations);
-        this.loaders.putAll(assets.loaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

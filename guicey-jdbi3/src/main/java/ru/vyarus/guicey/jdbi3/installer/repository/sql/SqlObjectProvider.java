@@ -4,7 +4,6 @@ import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.TransactionalHandleSupplier;
 import org.jdbi.v3.core.extension.Extensions;
 import org.jdbi.v3.core.extension.NoSuchExtensionException;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Provider;
 
@@ -25,6 +24,7 @@ public class SqlObjectProvider<T> implements Provider<T> {
 
     @Inject
     private Jdbi jdbi;
+
     @Inject
     private TransactionalHandleSupplier handleProvider;
 
@@ -43,15 +43,7 @@ public class SqlObjectProvider<T> implements Provider<T> {
 
     @Override
     public T get() {
-        // lazy sql proxy creation
-        if (res == null) {
-            synchronized (this) {
-                if (res == null) {
-                    res = create();
-                }
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +52,7 @@ public class SqlObjectProvider<T> implements Provider<T> {
      * @return true if jdbi proxy created, false if not
      */
     public boolean isInitialized() {
-        return res != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private T create() {
@@ -68,11 +60,8 @@ public class SqlObjectProvider<T> implements Provider<T> {
         if (!extensionType.isInterface()) {
             throw new IllegalArgumentException("On-demand extensions are only supported for interfaces.");
         }
-
         // OnDemandExtensions::create(Jdbi, Class)
         // We don't need to create jdk proxy here -  extension instance is enough.
-        return jdbi.getConfig(Extensions.class)
-                .findFor(extensionType, handleProvider)
-                .orElseThrow(() -> new NoSuchExtensionException(extensionType));
+        return jdbi.getConfig(Extensions.class).findFor(extensionType, handleProvider).orElseThrow(() -> new NoSuchExtensionException(extensionType));
     }
 }

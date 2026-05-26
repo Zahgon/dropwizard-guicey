@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.module.jersey.debug.service;
 
 import com.google.common.collect.Lists;
 import com.google.inject.spi.ProvisionListener;
-
 import jakarta.inject.Inject;
 import java.util.List;
 
@@ -19,16 +18,12 @@ import java.util.List;
 public class GuiceInstanceListener implements ProvisionListener {
 
     private ContextDebugService contextDebugService;
+
     private final List<Class<?>> created = Lists.newArrayList();
 
     @Override
     public <T> void onProvision(final ProvisionInvocation<T> provision) {
-        final Class type = provision.getBinding().getKey().getTypeLiteral().getRawType();
-        if (contextDebugService == null) {
-            created.add(type);
-        } else {
-            checkType(type);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,8 +33,7 @@ public class GuiceInstanceListener implements ProvisionListener {
      */
     @Inject
     public void setContextDebugService(final ContextDebugService contextDebugService) {
-        this.contextDebugService = contextDebugService;
-        checkCollected();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkCollected() {

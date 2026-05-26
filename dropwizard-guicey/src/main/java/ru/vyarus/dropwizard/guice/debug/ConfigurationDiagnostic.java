@@ -55,12 +55,17 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.jersey.ApplicationStart
  */
 @SuppressWarnings("checkstyle:ClassDataAbstractionCoupling")
 public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
+
     private final Logger logger = LoggerFactory.getLogger(ConfigurationDiagnostic.class);
 
     private final String reportTitle;
+
     private final Boolean statsConfig;
+
     private final OptionsConfig optionsConfig;
+
     private final DiagnosticConfig config;
+
     private final ContextTreeConfig treeConfig;
 
     /**
@@ -68,19 +73,7 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
      * Suitable for bundle usage with lookup mechanism.
      */
     public ConfigurationDiagnostic() {
-        this(builder()
-                .printStartupStats(true)
-
-                .printOptions(new OptionsConfig()
-                        .showNotDefinedOptions()
-                        .showNotUsedMarker())
-
-                .printConfiguration(new DiagnosticConfig()
-                        .printDefaults())
-
-                .printContextTree(new ContextTreeConfig()
-                        .hideNotUsedInstallers()
-                        .hideCommands()));
+        this(builder().printStartupStats(true).printOptions(new OptionsConfig().showNotDefinedOptions().showNotUsedMarker()).printConfiguration(new DiagnosticConfig().printDefaults()).printContextTree(new ContextTreeConfig().hideNotUsedInstallers().hideCommands()));
     }
 
     ConfigurationDiagnostic(final Builder builder) {
@@ -93,34 +86,24 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
 
     @Override
     protected void applicationStarted(final ApplicationStartedEvent event) {
-        final StringBuilder res = new StringBuilder(reportTitle);
-        final GuiceyConfigurationInfo info = event.getConfigurationInfo();
-
-        report("STARTUP STATS", new StatsRenderer(info), statsConfig, res);
-        report("OPTIONS", new OptionsRenderer(info), optionsConfig, res);
-        report("CONFIGURATION", new DiagnosticRenderer(info), config, res);
-        report("CONFIGURATION TREE", new ContextTreeRenderer(info), treeConfig, res);
-
-        logger.info(res.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object obj) {
-        // allow only one instance with the same title
-        return obj instanceof ConfigurationDiagnostic
-                && reportTitle.equals(((ConfigurationDiagnostic) obj).reportTitle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return reportTitle.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return diagnostic report configuration builder
      */
     public static Builder builder() {
-        return new Builder("Diagnostic report");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,17 +111,12 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
      * @return builder for bundle configuration
      */
     public static Builder builder(final String reportTitle) {
-        return new Builder(Preconditions.checkNotNull(reportTitle, "Report title required"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private <T> void report(final String name,
-                            final ReportRenderer<T> renderer,
-                            final T config,
-                            final StringBuilder res) {
+    private <T> void report(final String name, final ReportRenderer<T> renderer, final T config, final StringBuilder res) {
         if (config != null) {
-            res.append(Reporter.NEWLINE).append(Reporter.NEWLINE)
-                    .append("---------------------------------------------------------------------------[")
-                    .append(name).append(']').append(renderer.renderReport(config));
+            res.append(Reporter.NEWLINE).append(Reporter.NEWLINE).append("---------------------------------------------------------------------------[").append(name).append(']').append(renderer.renderReport(config));
         }
     }
 
@@ -148,9 +126,13 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
     public static class Builder {
 
         private final String reportTitle;
+
         private Boolean statsConfig;
+
         private OptionsConfig optionsConfig;
+
         private DiagnosticConfig config;
+
         private ContextTreeConfig treeConfig;
 
         /**
@@ -173,8 +155,7 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
          * @see StatsRenderer
          */
         public Builder printStartupStats(final boolean hideSmallTimes) {
-            this.statsConfig = hideSmallTimes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -184,8 +165,7 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
          * @return builder instance for chained calls
          */
         public Builder printOptions(final OptionsConfig config) {
-            this.optionsConfig = config;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -202,10 +182,7 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
          * @see DiagnosticRenderer
          */
         public Builder printConfiguration(final DiagnosticConfig config) {
-            this.config = config;
-            Preconditions.checkState(!config.isEmptyConfig(),
-                    "Empty config provided. Use at least one print option.");
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -219,15 +196,14 @@ public class ConfigurationDiagnostic extends GuiceyLifecycleAdapter {
          * @see ContextTreeRenderer
          */
         public Builder printContextTree(final ContextTreeConfig treeConfig) {
-            this.treeConfig = treeConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return configured listener instance
          */
         public ConfigurationDiagnostic build() {
-            return new ConfigurationDiagnostic(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

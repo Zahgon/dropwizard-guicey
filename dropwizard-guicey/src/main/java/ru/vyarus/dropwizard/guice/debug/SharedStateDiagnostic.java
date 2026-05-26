@@ -18,10 +18,11 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.jersey.ApplicationStart
  * @since 20.03.2025
  */
 public class SharedStateDiagnostic extends UniqueGuiceyLifecycleListener {
+
     private final Logger logger = LoggerFactory.getLogger(SharedStateDiagnostic.class);
 
     @Override
     protected void applicationStarted(final ApplicationStartedEvent event) {
-        logger.info("Shared configuration state usage: \n{}", event.getSharedState().getAccessReport());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,7 +7,6 @@ import org.jdbi.v3.core.config.ConfigRegistry;
 import org.jdbi.v3.core.extension.AttachedExtensionHandler;
 import org.jdbi.v3.core.extension.ExtensionHandler;
 import org.jdbi.v3.core.extension.ExtensionHandlerFactory;
-
 import java.lang.reflect.Method;
 import java.util.Optional;
 
@@ -27,33 +26,32 @@ public class InjectionHandlerFactory implements ExtensionHandlerFactory {
 
     @Override
     public boolean accepts(final Class<?> extensionType, final Method method) {
-        return method.getAnnotation(Inject.class) != null
-                || method.getAnnotation(com.google.inject.Inject.class) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ExtensionHandler> createExtensionHandler(final Class<?> extensionType, final Method method) {
-        return Optional.of(new InjectionHandler(injector, method.getReturnType()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Handler provides guice managed instance on method call.
      */
     private static class InjectionHandler implements ExtensionHandler {
+
         private final Injector injector;
+
         private final Class<?> type;
 
         InjectionHandler(final Injector injector, final Class<?> type) {
             this.injector = Preconditions.checkNotNull(injector, "No injector");
             this.type = Preconditions.checkNotNull(type, "No type");
-            Preconditions.checkState(type != Void.class && type != void.class,
-                    "Only non void (getter) method could be anotated with @Inject in order"
-                            + "to provide guice bean.");
+            Preconditions.checkState(type != Void.class && type != void.class, "Only non void (getter) method could be anotated with @Inject in order" + "to provide guice bean.");
         }
 
         @Override
         public AttachedExtensionHandler attachTo(ConfigRegistry config, Object target) {
-            return (handleSupplier, args) -> injector.getInstance(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

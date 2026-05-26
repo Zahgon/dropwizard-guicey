@@ -18,14 +18,11 @@ public class GspInfoModule extends UniqueModule implements EnvironmentAwareModul
 
     @Override
     protected void configure() {
-        final ServerPagesGlobalState config = SharedConfigurationState
-                .lookupOrFail(environment, ServerPagesGlobalState.class,
-                "%s bundle not registered", ServerPagesGlobalState.class.getSimpleName());
-        bind(GspInfoService.class).toInstance(new GspInfoService(config));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setEnvironment(final Environment environment) {
-        this.environment = environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

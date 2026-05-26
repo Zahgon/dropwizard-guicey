@@ -1,7 +1,6 @@
 package ru.vyarus.dropwizard.guice.test.client.util;
 
 import com.google.common.base.Preconditions;
-
 import java.util.Optional;
 
 /**
@@ -24,25 +23,20 @@ public final class MultipartCheck {
      * @return true if the multipart jar is available
      */
     public static boolean isEnabled() {
-        return getMultipartFeatureClass().isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return multipart feature class or null if jar not available
      */
     public static Optional<Class<?>> getMultipartFeatureClass() {
-        try {
-            return Optional.of(Class.forName(MULTIPART_FEATURE));
-        } catch (ClassNotFoundException e) {
-            return Optional.empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @throws IllegalStateException if the multipart jar is not available
      */
     public static void requireEnabled() {
-        Preconditions.checkState(isEnabled(), "Multipart feature is not enabled. Either add "
-                + "'io.dropwizard:dropwizard-forms' or 'org.glassfish.jersey.media:jersey-media-multipart'.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

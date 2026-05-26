@@ -33,32 +33,30 @@ public class GuiceyBundleItemInfoImpl extends BundleItemInfoImpl<GuiceyBundle> i
         super(ConfigItem.Bundle, bundle);
     }
 
-
     @Override
     public boolean isFromLookup() {
-        return getRegisteredBy().contains(ConfigScope.BundleLookup.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTransitive() {
-        return getRegisteredBy().stream()
-                .noneMatch(type -> ConfigScope.recognize(type) != ConfigScope.GuiceyBundle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDropwizard() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInitOrder() {
-        return initOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param initOrder initialization order
      */
     public void setInitOrder(final int initOrder) {
-        this.initOrder = initOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

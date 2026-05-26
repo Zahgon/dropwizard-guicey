@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.module.context.option;
 
 import ru.vyarus.dropwizard.guice.module.context.option.internal.OptionHolder;
 import ru.vyarus.dropwizard.guice.module.context.option.internal.OptionsSupport;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -49,7 +48,7 @@ public final class OptionsInfo {
      * @see #getOptionGroups() for option groups
      */
     public <T extends Enum & Option> Set<T> getOptions() {
-        return options.getOptions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,10 +58,7 @@ public final class OptionsInfo {
      * @return list of used option enums sorted by name
      */
     public List<Class<Enum>> getOptionGroups() {
-        // java 11 compilation workaround (for cannot infer type error)
-        return (List<Class<Enum>>) (List) getOptions().stream().map(Enum::getDeclaringClass).distinct()
-                .sorted(Comparator.comparing(Class::getSimpleName))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,8 +68,7 @@ public final class OptionsInfo {
      * @throws IllegalArgumentException if option was not used
      */
     public <V> V getValue(final Enum option) {
-        final OptionHolder<V> holder = options.getHolder(option);
-        return holder == null ? null : holder.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,8 +82,7 @@ public final class OptionsInfo {
      * @throws IllegalArgumentException if option was not used
      */
     public boolean isUsed(final Enum option) {
-        final OptionHolder holder = options.getHolder(option);
-        return holder != null && holder.isUsed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,8 +93,7 @@ public final class OptionsInfo {
      * @throws IllegalArgumentException if option was not used
      */
     public boolean isSet(final Enum option) {
-        final OptionHolder holder = options.getHolder(option);
-        return holder != null && holder.isSet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,6 +104,6 @@ public final class OptionsInfo {
      * @return true if option registered (was used or set), false otherwise
      */
     public boolean knowsOption(final Enum option) {
-        return options.containsOption(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

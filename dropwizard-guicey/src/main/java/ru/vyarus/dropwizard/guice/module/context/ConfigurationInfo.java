@@ -8,7 +8,6 @@ import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemInfo;
 import ru.vyarus.dropwizard.guice.module.context.info.impl.ItemInfoImpl;
-
 import java.util.*;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -36,11 +35,12 @@ public final class ConfigurationInfo {
 
     // NOTE: ItemId for instance is equal to ItemId of class, but there would always be instance ItemIds
     // if something was registered and class ItemId if item was disabled but never queried
-
     // required structure to preserve registration order
     private final Multimap<ConfigItem, ItemId> itemsHolder = LinkedHashMultimap.create();
+
     // preserve all class types + pure disable (without registrations) of instance types
     private final Map<ItemId, ItemInfo> classTypes = Maps.newHashMap();
+
     // preserve all instance types together
     private final Multimap<Class<?>, ItemInfo> instanceTypes = LinkedHashMultimap.create();
 
@@ -59,7 +59,6 @@ public final class ConfigurationInfo {
                 final ItemId id = ItemId.from(item);
                 itemsHolder.put(type, id);
                 final ItemInfoImpl info = context.getInfo(item);
-
                 // put instance item pure disable descriptor into classTypes
                 if (info.getItemType().isInstanceConfig() && info.getRegistrationAttempts() > 0) {
                     instanceTypes.put(info.getType(), info);
@@ -79,8 +78,7 @@ public final class ConfigurationInfo {
      */
     @SuppressWarnings("unchecked")
     public <T> List<ItemId<T>> getItems(final ConfigItem type) {
-        final Collection res = itemsHolder.get(type);
-        return res.isEmpty() ? Collections.emptyList() : new ArrayList<>(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,8 +95,7 @@ public final class ConfigurationInfo {
      * @return registered item ids in registration order, filtered with provided filter or empty list
      */
     public <T, K extends ItemInfo> List<ItemId<T>> getItems(final ConfigItem type, final Predicate<K> filter) {
-        final List<ItemId<T>> items = getItems(type);
-        return filter(items, filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,10 +109,9 @@ public final class ConfigurationInfo {
      * @param filter predicate to filter definitions
      * @return registered item ids in registration order, filtered with provided filter or empty list
      */
-    @SuppressWarnings({"unchecked", "PMD.UseDiamondOperator"})
+    @SuppressWarnings({ "unchecked", "PMD.UseDiamondOperator" })
     public List<ItemId<Object>> getItems(final Predicate<? extends ItemInfo> filter) {
-        final List<ItemId<Object>> items = new ArrayList(itemsHolder.values());
-        return filter(items, filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,16 +120,7 @@ public final class ConfigurationInfo {
      */
     @SuppressWarnings("unchecked")
     public List<ItemId<Object>> getItems(final Class<?> type) {
-        final List<ItemInfo> instances = getInfos(type);
-        if (instances.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        final List<ItemId<Object>> res = new ArrayList<>();
-        for (ItemInfo item : instances) {
-            res.add(item.getId());
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,26 +137,7 @@ public final class ConfigurationInfo {
      */
     @SuppressWarnings("unchecked")
     public <T extends ItemInfo> T getInfo(final ItemId id) {
-        if (id.getIdentity() == null) {
-            // check if trying to reach instance descriptor by class identity
-            final int instancesCnt = instanceTypes.get(id.getType()).size();
-            Preconditions.checkState(instancesCnt == 0,
-                    "Class id descriptor (%s) can't be used to reach instance configurations: %s. "
-                            + "Use getInfos(class) instead.",
-                    id, instancesCnt);
-        }
-
-        // searching instance
-        final boolean instanceType = id.getIdentity() != null;
-        if (instanceType) {
-            for (ItemInfo info : instanceTypes.get(id.getType())) {
-                if (info.getId().equals(id)) {
-                    return (T) info;
-                }
-            }
-        }
-
-        return instanceType ? null : (T) classTypes.get(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,14 +150,7 @@ public final class ConfigurationInfo {
      */
     @SuppressWarnings("unchecked")
     public <T extends ItemInfo> List<T> getInfos(final Class<?> type) {
-        final ItemId id = ItemId.from(type);
-        // it may be request for class item or for all instance items (of provided class)
-        if (instanceTypes.containsKey(id.getType())) {
-            return new ArrayList<>((Collection<T>) instanceTypes.get(id.getType()));
-        }
-        // if item is only disabled without actual registration
-        final T res = (T) classTypes.get(id);
-        return res == null ? Collections.emptyList() : Collections.singletonList(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,14 +162,14 @@ public final class ConfigurationInfo {
      * @return all registrations matching filter or empty list if nothing registered
      */
     public <T extends ItemInfo> List<T> getInfos(final ConfigItem type, final Predicate<T> filter) {
-        return filterInfos(getItems(type), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of executed hooks
      */
     public List<Class<? extends GuiceyConfigurationHook>> getHooks() {
-        return hooks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T, K extends ItemInfo> List<ItemId<T>> filter(final List<ItemId<T>> items, final Predicate<K> filter) {
@@ -217,8 +178,6 @@ public final class ConfigurationInfo {
 
     @SuppressWarnings("unchecked")
     private <K extends ItemInfo> List<K> filterInfos(final List<ItemId<Object>> items, final Predicate<K> filter) {
-        return items.stream()
-                .map(itemId -> (K) getInfo(itemId))
-                .filter(filter).collect(Collectors.toList());
+        return items.stream().map(itemId -> (K) getInfo(itemId)).filter(filter).collect(Collectors.toList());
     }
 }

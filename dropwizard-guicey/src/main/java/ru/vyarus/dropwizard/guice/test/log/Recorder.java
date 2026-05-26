@@ -6,7 +6,6 @@ import ch.qos.logback.classic.filter.ThresholdFilter;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import org.slf4j.LoggerFactory;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,8 +17,11 @@ import java.util.List;
  * @since 26.02.2025
  */
 public class Recorder {
+
     private final ListAppender<ILoggingEvent> appender = new ListAppender<>();
+
     private final List<String> loggers;
+
     private final Level level;
 
     /**
@@ -34,11 +36,9 @@ public class Recorder {
         this.level = Level.toLevel(level.toString());
         // custom name (field name) to clearly see custom appender
         appender.setName(name);
-
         final ThresholdFilter levelFilter = new ThresholdFilter();
         levelFilter.setLevel(level.toString());
         levelFilter.start();
-
         appender.addFilter(levelFilter);
     }
 
@@ -47,7 +47,7 @@ public class Recorder {
      * @see #getRecordedLogs() for easy navigation
      */
     public List<ILoggingEvent> getRecords() {
-        return appender.list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,14 +56,14 @@ public class Recorder {
      * @return recorded logs navigation object
      */
     public RecordedLogs getRecordedLogs() {
-        return new RecordedLogs(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear recordings.
      */
     public void clear() {
-        appender.list.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,19 +73,7 @@ public class Recorder {
      * DON'T call this method manually: simply no need - hook will call it in appropriate moments.
      */
     public void attach() {
-        final boolean rootLevelMatch = isRootLevelMatch();
-        getMatchedLoggers().forEach(logger -> {
-            if (!logger.isAttached(appender)) {
-                logger.addAppender(appender);
-            }
-            // lower logger level to receive all required events
-            // if logger does not have level - see root logger (root loger threshold might be lower than required
-            // so it would be not correct to set level at any case)
-            if ((logger.getLevel() != null && !isLevelMatch(logger)) || !rootLevelMatch) {
-                logger.setLevel(level);
-            }
-        });
-        appender.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,8 +83,7 @@ public class Recorder {
      * and so stale appenders would be removed in any case before each new test.
      */
     public void destroy() {
-        appender.stop();
-        getMatchedLoggers().forEach(logger -> logger.detachAppender(appender));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isRootLevelMatch() {

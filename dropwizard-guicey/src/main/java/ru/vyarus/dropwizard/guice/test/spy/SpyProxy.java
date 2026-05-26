@@ -5,7 +5,6 @@ import com.google.inject.Provider;
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
 import org.mockito.Mockito;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -22,9 +21,13 @@ import java.util.function.Consumer;
  * @param <T> bean type
  */
 public class SpyProxy<T> implements MethodInterceptor, Provider<T> {
+
     private final Class<T> type;
+
     private final List<Consumer<T>> startupInitializers = new ArrayList<>();
+
     private Provider<T> instanceProvider;
+
     private volatile T spy;
 
     /**
@@ -48,8 +51,7 @@ public class SpyProxy<T> implements MethodInterceptor, Provider<T> {
      * @return proxy instance
      */
     public final SpyProxy<T> withInitializer(final Consumer<T> initializer) {
-        this.startupInitializers.add(initializer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,30 +61,21 @@ public class SpyProxy<T> implements MethodInterceptor, Provider<T> {
      * @param instanceProvider bean instance provider, used to get bean instance for spying
      */
     public void setInstanceProvider(final Provider<T> instanceProvider) {
-        Preconditions.checkState(this.instanceProvider == null, "Instance provider already set");
-        this.instanceProvider = instanceProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return proxied bean type
      */
     public Class<T> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return spy instance
      */
     public synchronized T getSpy() {
-        if (spy == null) {
-            // lazy spy init
-            final T bean = Preconditions.checkNotNull(instanceProvider.get());
-            spy = Mockito.spy(bean);
-            for (Consumer<T> initializer : startupInitializers) {
-                initializer.accept(spy);
-            }
-        }
-        return spy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,23 +86,12 @@ public class SpyProxy<T> implements MethodInterceptor, Provider<T> {
      */
     @Override
     public T get() {
-        return getSpy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("PMD.CompareObjectsWithEquals")
     public synchronized Object invoke(final MethodInvocation methodInvocation) throws Throwable {
-        // WARNING: for proper execution, this requires this AOP handler to be top most!
-        // (otherwise, some interceptors would be called multiple times)
-
-        final boolean isSpyCalled = methodInvocation.getThis() == spy;
-        if (isSpyCalled) {
-            // second call (from spy) - normal execution, including all underlying aop
-            return methodInvocation.proceed();
-        }
-
-        // first call - interceptor breaks the AOP chain by calling the same method on spy object, which
-        // wraps the same proxied bean (so interceptor would be called second time)
-        return methodInvocation.getMethod().invoke(getSpy(), methodInvocation.getArguments());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

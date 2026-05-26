@@ -14,8 +14,9 @@ import org.jspecify.annotations.Nullable;
  */
 @Singleton
 public class UserAuthorizer implements Authorizer<User> {
+
     @Override
     public boolean authorize(User user, String role, @Nullable ContainerRequestContext requestContext) {
-        return user.getRoles().contains(role);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

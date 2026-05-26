@@ -35,94 +35,13 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.run.ModulesAnalyzedEven
  * @author Vyacheslav Rusakov
  * @since 18.04.2018
  */
-@SuppressWarnings({"checkstyle:ClassFanOutComplexity", "PMD.TooManyMethods", "PMD.CouplingBetweenObjects"})
+@SuppressWarnings({ "checkstyle:ClassFanOutComplexity", "PMD.TooManyMethods", "PMD.CouplingBetweenObjects" })
 public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
 
     @Override
-    @SuppressWarnings({"checkstyle:CyclomaticComplexity", "checkstyle:MissingSwitchDefault",
-            "checkstyle:JavaNCSS",
-            "PMD.NcssCount", "PMD.CyclomaticComplexity"})
+    @SuppressWarnings({ "checkstyle:CyclomaticComplexity", "checkstyle:MissingSwitchDefault", "checkstyle:JavaNCSS", "PMD.NcssCount", "PMD.CyclomaticComplexity" })
     public void onEvent(final GuiceyLifecycleEvent event) {
-        switch (event.getType()) {
-            case ConfigurationHooksProcessed:
-                configurationHooksProcessed((ConfigurationHooksProcessedEvent) event);
-                break;
-            case BeforeInit:
-                beforeInit((BeforeInitEvent) event);
-                break;
-            case DropwizardBundlesInitialized:
-                dropwizardBundlesInitialized((DropwizardBundlesInitializedEvent) event);
-                break;
-            case BundlesFromLookupResolved:
-                lookupBundlesResolved((BundlesFromLookupResolvedEvent) event);
-                break;
-            case BundlesResolved:
-                bundlesResolved((BundlesResolvedEvent) event);
-                break;
-            case BundlesInitialized:
-                bundlesInitialized((BundlesInitializedEvent) event);
-                break;
-            case CommandsResolved:
-                commandsResolved((CommandsResolvedEvent) event);
-                break;
-            case InstallersResolved:
-                installersResolved((InstallersResolvedEvent) event);
-                break;
-            case ClasspathExtensionsResolved:
-                classpathExtensionsResolved((ClasspathExtensionsResolvedEvent) event);
-                break;
-            case Initialized:
-                initialized((InitializedEvent) event);
-                break;
-            case BeforeRun:
-                beforeRun((BeforeRunEvent) event);
-                break;
-            case BundlesStarted:
-                bundlesStarted((BundlesStartedEvent) event);
-                break;
-            case ManualExtensionsValidated:
-                manualExtensionsValidated((ManualExtensionsValidatedEvent) event);
-                break;
-            case ModulesAnalyzed:
-                modulesAnalyzed((ModulesAnalyzedEvent) event);
-                break;
-            case ExtensionsResolved:
-                extensionsResolved((ExtensionsResolvedEvent) event);
-                break;
-            case InjectorCreation:
-                injectorCreation((InjectorCreationEvent) event);
-                break;
-            case ExtensionsInstalledBy:
-                extensionsInstalledBy((ExtensionsInstalledByEvent) event);
-                break;
-            case ExtensionsInstalled:
-                extensionsInstalled((ExtensionsInstalledEvent) event);
-                break;
-            case ApplicationRun:
-                applicationRun((ApplicationRunEvent) event);
-                break;
-            case ApplicationStarting:
-                applicationStarting((ApplicationStartingEvent) event);
-                break;
-            case JerseyConfiguration:
-                jerseyConfiguration((JerseyConfigurationEvent) event);
-                break;
-            case JerseyExtensionsInstalledBy:
-                jerseyExtensionsInstalledBy((JerseyExtensionsInstalledByEvent) event);
-                break;
-            case JerseyExtensionsInstalled:
-                jerseyExtensionsInstalled((JerseyExtensionsInstalledEvent) event);
-                break;
-            case ApplicationStarted:
-                applicationStarted((ApplicationStartedEvent) event);
-                break;
-            case ApplicationShutdown:
-                applicationShutdown((ApplicationShutdownEvent) event);
-                break;
-            case ApplicationStopped:
-                applicationStopped((ApplicationStoppedEvent) event);
-                break;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +53,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ConfigurationHooksProcessed
      */
     protected void configurationHooksProcessed(final ConfigurationHooksProcessedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +67,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#BeforeInit
      */
     protected void beforeInit(final BeforeInitEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +78,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#DropwizardBundlesInitialized
      */
     protected void dropwizardBundlesInitialized(final DropwizardBundlesInitializedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +89,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#BundlesFromLookupResolved
      */
     protected void lookupBundlesResolved(final BundlesFromLookupResolvedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +100,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#BundlesResolved
      */
     protected void bundlesResolved(final BundlesResolvedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +111,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#BundlesInitialized
      */
     protected void bundlesInitialized(final BundlesInitializedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +122,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#CommandsResolved
      */
     protected void commandsResolved(final CommandsResolvedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +133,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#InstallersResolved
      */
     protected void installersResolved(final InstallersResolvedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +144,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ClasspathExtensionsResolved
      */
     protected void classpathExtensionsResolved(final ClasspathExtensionsResolvedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,7 +156,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#Initialized
      */
     protected void initialized(final InitializedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +166,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#BeforeRun
      */
     protected void beforeRun(final BeforeRunEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,7 +176,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#BundlesStarted
      */
     protected void bundlesStarted(final BundlesStartedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,7 +188,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ManualExtensionsValidated
      */
     protected void manualExtensionsValidated(final ManualExtensionsValidatedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +198,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ModulesAnalyzed
      */
     protected void modulesAnalyzed(final ModulesAnalyzedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +209,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ExtensionsResolved
      */
     protected void extensionsResolved(final ExtensionsResolvedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,7 +220,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#InjectorCreation
      */
     protected void injectorCreation(final InjectorCreationEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,7 +231,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ExtensionsInstalledBy
      */
     protected void extensionsInstalledBy(final ExtensionsInstalledByEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,7 +241,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ExtensionsInstalled
      */
     protected void extensionsInstalled(final ExtensionsInstalledEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,7 +255,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ApplicationRun
      */
     protected void applicationRun(final ApplicationRunEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,7 +269,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ApplicationStarting
      */
     protected void applicationStarting(final ApplicationStartingEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -362,7 +281,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#JerseyConfiguration
      */
     protected void jerseyConfiguration(final JerseyConfigurationEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,7 +292,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#JerseyExtensionsInstalledBy
      */
     protected void jerseyExtensionsInstalledBy(final JerseyExtensionsInstalledByEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -384,7 +303,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#JerseyExtensionsInstalled
      */
     protected void jerseyExtensionsInstalled(final JerseyExtensionsInstalledEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,7 +315,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ApplicationStarted
      */
     protected void applicationStarted(final ApplicationStartedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,7 +327,7 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ApplicationShutdown
      */
     protected void applicationShutdown(final ApplicationShutdownEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -420,6 +339,6 @@ public class GuiceyLifecycleAdapter implements GuiceyLifecycleListener {
      * @see GuiceyLifecycle#ApplicationStopped
      */
     protected void applicationStopped(final ApplicationStoppedEvent event) {
-        // empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

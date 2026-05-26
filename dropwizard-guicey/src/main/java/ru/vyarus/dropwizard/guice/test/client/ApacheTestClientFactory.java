@@ -14,6 +14,6 @@ public class ApacheTestClientFactory extends DefaultTestClientFactory {
 
     @Override
     protected void configure(final JerseyClientBuilder builder, final DropwizardTestSupport<?> support) {
-        builder.getConfiguration().connectorProvider(new Apache5ConnectorProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

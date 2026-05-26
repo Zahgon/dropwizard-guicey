@@ -13,19 +13,16 @@ import ru.vyarus.guice.dropwizard.examples.module.RootModule;
 public class SampleApplication extends Application<SampleConfiguration> {
 
     public static void main(String[] args) throws Exception {
-        new SampleApplication().run(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void initialize(Bootstrap<SampleConfiguration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                .enableAutoConfig()
-                .modules(new RootModule())
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(SampleConfiguration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

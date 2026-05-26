@@ -39,7 +39,7 @@ public class ApplicationRunEvent extends InjectorPhaseEvent {
      * @param listener jetty listener
      */
     public void registerJettyListener(final LifeCycle.Listener listener) {
-        getEnvironment().lifecycle().addEventListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,6 +47,6 @@ public class ApplicationRunEvent extends InjectorPhaseEvent {
      * @see org.glassfish.jersey.server.monitoring.ApplicationEvent.Type for available events
      */
     public void registerJerseyListener(final ApplicationEventListener listener) {
-        getEnvironment().jersey().register(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

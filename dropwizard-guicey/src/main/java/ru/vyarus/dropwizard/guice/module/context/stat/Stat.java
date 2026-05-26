@@ -83,7 +83,6 @@ public enum Stat {
      * Guicey listeners execution time.
      */
     ListenersTime(true),
-
     /**
      * Guicey time in dropwizard run phase (without jersey time). Part of {@link #GuiceyTime}.
      */
@@ -131,7 +130,6 @@ public enum Stat {
      * ({@link #InjectorCreationTime}).
      */
     BindingsResolutionTime(true),
-
     /**
      * Time of parsed bindings analysis. Part of {@link #ExtensionsRecognitionTime}.
      */
@@ -145,7 +143,6 @@ public enum Stat {
      * Part of {@link #RunTime}.
      */
     ExtensionsInstallationTime(true),
-
     /**
      * Guicey initialization time inside jersey context. Jersey is started only when server command used
      * (after guice context startup and so out of scope of guice bundle execution).
@@ -168,20 +165,20 @@ public enum Stat {
      * @return true is timer stat, false otherwise
      */
     public boolean isTimer() {
-        return timer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @throws IllegalStateException is current stat is not timer
      */
     public void requiresTimer() {
-        Preconditions.checkState(isTimer(), "%s is not timer stat", name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @throws IllegalStateException is current stat is not counter stat
      */
     public void requiresCounter() {
-        Preconditions.checkState(!isTimer(), "%s is not counter stat", name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

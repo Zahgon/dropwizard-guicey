@@ -14,18 +14,16 @@ import ru.vyarus.guicey.eventbus.EventBusBundle;
 public class EventBusApp extends Application<Configuration> {
 
     public static void main(String[] args) throws Exception {
-        new EventBusApp().run(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                .enableAutoConfig()
-                .bundles(new EventBusBundle())
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

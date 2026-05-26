@@ -16,7 +16,6 @@ import ru.vyarus.dropwizard.guice.test.client.TestClientFactory;
 import ru.vyarus.dropwizard.guice.test.util.ConfigOverrideUtils;
 import ru.vyarus.dropwizard.guice.test.util.RandomPortsListener;
 import ru.vyarus.dropwizard.guice.test.util.RunResult;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -40,7 +39,9 @@ import java.util.function.Function;
 public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, TestSupportBuilder<C>> {
 
     private boolean randomPorts;
+
     private final List<TestListener<C>> listeners = new ArrayList<>();
+
     private TestClientFactory factory = new DefaultTestClientFactory();
 
     /**
@@ -58,7 +59,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @return builder instance for chained calls
      */
     public TestSupportBuilder<C> randomPorts() {
-        return randomPorts(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,8 +69,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @return builder instance for chained calls
      */
     public TestSupportBuilder<C> randomPorts(final boolean randomPorts) {
-        this.randomPorts = randomPorts;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,8 +83,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @return builder instance for chained calls
      */
     public TestSupportBuilder<C> clientFactory(final TestClientFactory factory) {
-        this.factory = factory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +95,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @return builder instance for chained calls
      */
     public TestSupportBuilder<C> apacheClient() {
-        return clientFactory(new ApacheTestClientFactory());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,8 +106,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @return builder instance for chained calls
      */
     public TestSupportBuilder<C> listen(final TestListener<C> listener) {
-        this.listeners.add(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,10 +122,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @return guicey test support implementation
      */
     public GuiceyTestSupport<C> buildCore() {
-        if (!listeners.isEmpty()) {
-            throw new IllegalStateException("Listeners could be used only with run* methods.");
-        }
-        return buildCoreInternal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,10 +138,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @return dropwizard test support implementation
      */
     public DropwizardTestSupport<C> buildWeb() {
-        if (!listeners.isEmpty()) {
-            throw new IllegalStateException("Listeners could be used only with run* methods.");
-        }
-        return buildWebInternal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,7 +153,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
     public RunResult<C> runCore() throws Exception {
-        return runCore(injector -> new RunResult<C>(TestSupport.getContext(), injector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +169,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
     public <T> T runCore(@Nullable final TestSupport.RunCallback<T> action) throws Exception {
-        return run(buildCoreInternal(), action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +184,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
     public RunResult<C> runCoreWithoutManaged() throws Exception {
-        return runCoreWithoutManaged(injector -> new RunResult<C>(TestSupport.getContext(), injector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,9 +201,8 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
     public <T> T runCoreWithoutManaged(@Nullable final TestSupport.RunCallback<T> action) throws Exception {
-        return run(buildCoreInternal().disableManagedLifecycle(), action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Start and stop application with web services. Mostly useful to test application startup errors
@@ -225,7 +216,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
     public RunResult<C> runWeb() throws Exception {
-        return runWeb(injector -> new RunResult<C>(TestSupport.getContext(), injector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,7 +232,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      *                   extra exception wrapper, we get exact exceptions as they would be thrown in real application)
      */
     public <T> T runWeb(@Nullable final TestSupport.RunCallback<T> action) throws Exception {
-        return run(buildWebInternal(), action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // "unsafe" building (without listeners check)
@@ -260,7 +251,6 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
         if (randomPorts) {
             support.addListener(new RandomPortsListener<>());
         }
-
         return support;
     }
 
@@ -270,8 +260,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
         if (configObject != null && restMapping != null && !restMapping.isEmpty()) {
             // rest mapping can't be applied with config override in case of a raw config object,
             // so need to use modifier instead
-            configModifiers(config -> ((AbstractServerFactory) config.getServerFactory())
-                    .setJerseyRootPath(ConfigOverrideUtils.formatRestMapping(restMapping)));
+            configModifiers(config -> ((AbstractServerFactory) config.getServerFactory()).setJerseyRootPath(ConfigOverrideUtils.formatRestMapping(restMapping)));
         }
         final Function<Application<C>, Command> cmd = ConfigOverrideUtils.buildCommandFactory(modifiers);
         if (configObject != null) {
@@ -281,23 +270,19 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
             support = new DropwizardTestSupport<>(app, configObject, cmd);
         } else {
             final String prefix = MoreObjects.firstNonNull(propertyPrefix, "dw.");
-            support = new DropwizardTestSupport<>(app, configPath, configSourceProvider,
-                    prefix, cmd, prepareOverrides(prefix));
+            support = new DropwizardTestSupport<>(app, configPath, configSourceProvider, prefix, cmd, prepareOverrides(prefix));
         }
         if (randomPorts) {
             support.addListener(new RandomPortsListener<>());
         }
-
         return support;
     }
 
-    private <T> T run(final DropwizardTestSupport<C> support,
-                      @Nullable final TestSupport.RunCallback<T> callback) throws Exception {
+    private <T> T run(final DropwizardTestSupport<C> support, @Nullable final TestSupport.RunCallback<T> callback) throws Exception {
         return runWithListeners(support, callback);
     }
 
-    private <T> T runWithListeners(final DropwizardTestSupport<C> support,
-                                   @Nullable final TestSupport.RunCallback<T> callback) throws Exception {
+    private <T> T runWithListeners(final DropwizardTestSupport<C> support, @Nullable final TestSupport.RunCallback<T> callback) throws Exception {
         // setup (before run)
         for (TestListener<C> testListener : listeners) {
             testListener.setup(support);
@@ -340,6 +325,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
      * @param <C> configuration type
      */
     public interface TestListener<C extends Configuration> {
+
         /**
          * Called before application startup.
          *
@@ -347,7 +333,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
          * @throws Exception any errors pass through
          */
         default void setup(final DropwizardTestSupport<C> support) throws Exception {
-            // empty
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -362,7 +348,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
          * @throws Exception any errors pass through
          */
         default void run(final DropwizardTestSupport<C> support, final Injector injector) throws Exception {
-            //empty
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -376,7 +362,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
          * @throws Exception any errors pass through
          */
         default void stop(final DropwizardTestSupport<C> support, final Injector injector) throws Exception {
-            // empty
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -386,7 +372,7 @@ public class TestSupportBuilder<C extends Configuration> extends BaseBuilder<C, 
          * @throws Exception any errors pass through
          */
         default void cleanup(final DropwizardTestSupport<C> support) throws Exception {
-            // empty
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

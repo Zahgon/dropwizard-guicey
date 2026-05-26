@@ -4,7 +4,6 @@ import com.google.inject.Module;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.RunPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -19,8 +18,11 @@ import java.util.List;
 public class InjectorCreationEvent extends RunPhaseEvent {
 
     private final List<Module> modules;
+
     private final List<Module> overriding;
+
     private final List<Module> disabled;
+
     private final List<Module> ignored;
 
     /**
@@ -32,11 +34,7 @@ public class InjectorCreationEvent extends RunPhaseEvent {
      * @param disabled   disabled modules
      * @param ignored    ignored modules (duplicates)
      */
-    public InjectorCreationEvent(final EventsContext context,
-                                 final List<Module> modules,
-                                 final List<Module> overriding,
-                                 final List<Module> disabled,
-                                 final List<Module> ignored) {
+    public InjectorCreationEvent(final EventsContext context, final List<Module> modules, final List<Module> overriding, final List<Module> disabled, final List<Module> ignored) {
         super(GuiceyLifecycle.InjectorCreation, context);
         this.modules = modules;
         this.overriding = overriding;
@@ -53,7 +51,7 @@ public class InjectorCreationEvent extends RunPhaseEvent {
      * @return list of all enabled guice modules or empty list if no modules registered or all of them were disabled
      */
     public List<Module> getModules() {
-        return modules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,20 +62,20 @@ public class InjectorCreationEvent extends RunPhaseEvent {
      * were disabled
      */
     public List<Module> getOverridingModules() {
-        return overriding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of all disabled modules or empty list
      */
     public List<Module> getDisabled() {
-        return disabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of all ignored modules (duplicates) or empty list
      */
     public List<Module> getIgnored() {
-        return ignored;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

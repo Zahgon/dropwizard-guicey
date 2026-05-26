@@ -21,17 +21,11 @@ import ru.vyarus.dropwizard.guice.module.lifecycle.event.jersey.ApplicationStart
  * @since 26.10.2019
  */
 public class JerseyConfigDiagnostic extends UniqueGuiceyLifecycleListener {
+
     private final Logger logger = LoggerFactory.getLogger(JerseyConfigDiagnostic.class);
 
     @Override
     protected void applicationStarted(final ApplicationStartedEvent event) {
-        if (!event.isJerseyStarted()) {
-            // report can't be shown in lightweight tests (jersey injector not started)
-            return;
-        }
-        final Boolean guiceFirstMode = event.getOptions().get(InstallersOptions.JerseyExtensionsManagedByGuice);
-        final String report = new JerseyConfigRenderer(event.getInjectionManager(), guiceFirstMode)
-                .renderReport(new JerseyConfig());
-        logger.info("Jersey configuration = {}", report);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

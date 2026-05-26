@@ -25,21 +25,16 @@ public class MarkersInstaller implements FeatureInstaller, InstanceInstaller<Mar
 
     @Override
     public boolean matches(Class<?> type) {
-        // recognize classes implementing interface
-        return FeatureUtils.is(type, Marker.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void install(Environment environment, Marker instance) {
-        // register instance in guice bean
-        InjectorLookup.getInstance(environment, MarkersCollector.class).get().register(instance);
-        // register instance for console report
-        reporter.line(RenderUtils.renderClass(instance.getClass()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void report() {
-        // report all markers to console
-        reporter.report();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.debug.report.guice;
 import com.google.inject.Module;
 import ru.vyarus.dropwizard.guice.module.GuiceBootstrapModule;
 import ru.vyarus.dropwizard.guice.module.yaml.bind.ConfigBindingModule;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -17,6 +16,7 @@ import java.util.List;
 public class GuiceConfig {
 
     private final List<String> ignorePackages = new ArrayList<>();
+
     private final List<Class<? extends Module>> ignoreModules = new ArrayList<>();
 
     /**
@@ -24,8 +24,7 @@ public class GuiceConfig {
      * @return config object for chained calls
      */
     public GuiceConfig hidePackages(final String... pkgs) {
-        Collections.addAll(ignorePackages, pkgs);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,8 +33,7 @@ public class GuiceConfig {
      */
     @SafeVarargs
     public final GuiceConfig hideModules(final Class<? extends Module>... modules) {
-        Collections.addAll(ignoreModules, modules);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +42,7 @@ public class GuiceConfig {
      * @return config object for chained calls
      */
     public GuiceConfig hideGuiceBindings() {
-        return hidePackages("com.google.inject");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +51,7 @@ public class GuiceConfig {
      * @return config object for chained calls
      */
     public GuiceConfig hideGuiceyBindings() {
-        return hideModules(GuiceBootstrapModule.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,20 +60,20 @@ public class GuiceConfig {
      * @return config object for chained calls
      */
     public GuiceConfig hideYamlBindings() {
-        return hideModules(ConfigBindingModule.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of packages to ignore or empty list
      */
     public List<String> getIgnorePackages() {
-        return ignorePackages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of modules to ignore or empty list
      */
     public List<Class<? extends Module>> getIgnoreModules() {
-        return ignoreModules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

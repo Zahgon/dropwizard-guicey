@@ -14,7 +14,6 @@ import ru.vyarus.dropwizard.guice.module.context.stat.DetailStat;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBootstrap;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyEnvironment;
-
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -30,6 +29,7 @@ import java.util.stream.Collectors;
  * @since 01.08.2015
  */
 public final class BundleSupport {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(BundleSupport.class);
 
     private BundleSupport() {
@@ -48,15 +48,7 @@ public final class BundleSupport {
      * @param context configuration context
      */
     public static void initBundles(final ConfigurationContext context) {
-        final List<Class<? extends GuiceyBundle>> path = new ArrayList<>();
-        final List<GuiceyBundle> bundles = context.getEnabledBundles();
-        final List<GuiceyBundle> initOrder = new ArrayList<>();
-        final GuiceyBootstrap guiceyBootstrap = new GuiceyBootstrap(context, path, initOrder);
-
-        initBundles(context, guiceyBootstrap, path, initOrder, bundles);
-        context.storeBundlesInitOrder(initOrder);
-        context.lifecycle().bundlesInitialized(new ArrayList<>(initOrder), context.getDisabledBundles(),
-                context.getIgnoredItems(ConfigItem.Bundle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,15 +61,8 @@ public final class BundleSupport {
      * @param initOrder bundles initialization order (appendable)
      * @param bundles   bundles to install
      */
-    public static void initBundles(final ConfigurationContext context,
-                                   final GuiceyBootstrap bootstrap,
-                                   final List<Class<? extends GuiceyBundle>> path,
-                                   final List<GuiceyBundle> initOrder,
-                                   final List<GuiceyBundle> bundles) {
-        for (GuiceyBundle bundle : bundles) {
-            // iterating bundles as tree in order to detect cycles
-            initBundle(path, initOrder, bundle, context, bootstrap);
-        }
+    public static void initBundles(final ConfigurationContext context, final GuiceyBootstrap bootstrap, final List<Class<? extends GuiceyBundle>> path, final List<GuiceyBundle> initOrder, final List<GuiceyBundle> bundles) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,17 +72,7 @@ public final class BundleSupport {
      * @throws Exception if something goes wrong
      */
     public static void runBundles(final ConfigurationContext context) throws Exception {
-        final GuiceyEnvironment env = new GuiceyEnvironment(context);
-        // process delayed configurations before bundles
-        context.processDelayedConfigurations(env);
-        // important to process bundles in the same order as they were initialized
-        final List<GuiceyBundle> bundlesOrdered = context.getBundlesOrdered();
-        for (GuiceyBundle bundle : bundlesOrdered) {
-            final Stopwatch timer = context.stat().detailTimer(DetailStat.BundleRun, bundle.getClass());
-            bundle.run(env);
-            timer.stop();
-        }
-        context.lifecycle().bundlesStarted(bundlesOrdered);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,17 +83,7 @@ public final class BundleSupport {
      * @return list cleared from duplicates
      */
     public static <T> List<T> removeDuplicates(final List<T> list) {
-        final List<Class> registered = Lists.newArrayList();
-        final Iterator it = list.iterator();
-        while (it.hasNext()) {
-            final Class type = it.next().getClass();
-            if (registered.contains(type)) {
-                it.remove();
-            } else {
-                registered.add(type);
-            }
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,14 +95,7 @@ public final class BundleSupport {
      * @return filtered list
      */
     public static <T> List<T> removeTypes(final List<T> list, final List<Class<? extends T>> filter) {
-        final Iterator it = list.iterator();
-        while (it.hasNext()) {
-            final Class type = it.next().getClass();
-            if (filter.contains(type)) {
-                it.remove();
-            }
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,28 +106,18 @@ public final class BundleSupport {
      */
     @SuppressWarnings("unchecked")
     public static <T> List<T> findBundles(final Bootstrap bootstrap, final Class<T> type) {
-        final List bundles = Lists.newArrayList(resolveBundles(bootstrap, "configuredBundles"));
-        bundles.removeIf(o -> !type.isAssignableFrom(o.getClass()));
-        return bundles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void initBundle(final List<Class<? extends GuiceyBundle>> path,
-                                   final List<GuiceyBundle> initOrder,
-                                   final GuiceyBundle bundle,
-                                   final ConfigurationContext context,
-                                   final GuiceyBootstrap bootstrap) {
+    private static void initBundle(final List<Class<? extends GuiceyBundle>> path, final List<GuiceyBundle> initOrder, final GuiceyBundle bundle, final ConfigurationContext context, final GuiceyBootstrap bootstrap) {
         final Class<? extends GuiceyBundle> bundleType = bundle.getClass();
-
         if (path.contains(bundleType)) {
             final String name = bundleType.getSimpleName();
-            throw new IllegalStateException(String.format("Bundles registration loop detected: %s ) -> %s ...",
-                    path.stream().map(Class::getSimpleName).collect(Collectors.joining(" -> "))
-                            .replace(name, "( " + name), name));
+            throw new IllegalStateException(String.format("Bundles registration loop detected: %s ) -> %s ...", path.stream().map(Class::getSimpleName).collect(Collectors.joining(" -> ")).replace(name, "( " + name), name));
         }
         // same path instance used for all bundles installation, so it's important to clear its state
         path.add(bundleType);
         LOGGER.debug("Initializing bundle ({} level): {}", path.size(), bundleType.getName());
-
         // disabled bundles are not processed (so nothing will be registered from it)
         // important to check here because transitive bundles may appear to be disabled
         final ItemId id = ItemId.from(bundle);

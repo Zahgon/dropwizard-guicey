@@ -13,6 +13,7 @@ import java.util.List;
 public class User implements Principal {
 
     private String name;
+
     private List<String> roles;
 
     public User(String name, String... roles) {
@@ -22,10 +23,10 @@ public class User implements Principal {
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getRoles() {
-        return roles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

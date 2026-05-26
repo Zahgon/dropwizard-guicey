@@ -19,13 +19,21 @@ import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
 public class EventsContext {
 
     private final StatsTracker tracker;
+
     private final Options options;
+
     private final SharedConfigurationState sharedState;
+
     private Bootstrap bootstrap;
+
     private Configuration configuration;
+
     private ConfigurationTree configurationTree;
+
     private Environment environment;
+
     private Injector injector;
+
     private InjectionManager injectionManager;
 
     /**
@@ -35,9 +43,7 @@ public class EventsContext {
      * @param options     options
      * @param sharedState shared state
      */
-    public EventsContext(final StatsTracker tracker,
-                         final Options options,
-                         final SharedConfigurationState sharedState) {
+    public EventsContext(final StatsTracker tracker, final Options options, final SharedConfigurationState sharedState) {
         this.tracker = tracker;
         this.options = options;
         this.sharedState = sharedState;
@@ -47,104 +53,104 @@ public class EventsContext {
      * @param bootstrap bootstrap
      */
     public void setBootstrap(final Bootstrap bootstrap) {
-        this.bootstrap = bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param configuration configuration
      */
     public void setConfiguration(final Configuration configuration) {
-        this.configuration = configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param configurationTree parsed configuration
      */
     public void setConfigurationTree(final ConfigurationTree configurationTree) {
-        this.configurationTree = configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param environment environment
      */
     public void setEnvironment(final Environment environment) {
-        this.environment = environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param injector injector
      */
     public void setInjector(final Injector injector) {
-        this.injector = injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param injectionManager injection manager
      */
     public void setInjectionManager(final InjectionManager injectionManager) {
-        this.injectionManager = injectionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return tracker
      */
     public StatsTracker getTracker() {
-        return tracker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return options
      */
     public Options getOptions() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return shared state
      */
     public SharedConfigurationState getSharedState() {
-        return sharedState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return bootstrap
      */
     public Bootstrap getBootstrap() {
-        return bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return configuration
      */
     public Configuration getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return parsed configuration
      */
     public ConfigurationTree getConfigurationTree() {
-        return configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return environment
      */
     public Environment getEnvironment() {
-        return environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return injector
      */
     public Injector getInjector() {
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return jersey injection manager
      */
     public InjectionManager getInjectionManager() {
-        return injectionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

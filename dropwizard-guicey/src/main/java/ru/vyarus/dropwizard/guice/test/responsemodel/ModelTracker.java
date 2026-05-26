@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.test.responsemodel;
 
 import ru.vyarus.dropwizard.guice.test.responsemodel.intercept.ResponseInterceptorFilter;
 import ru.vyarus.dropwizard.guice.test.responsemodel.model.ResponseModel;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -29,7 +28,7 @@ public class ModelTracker {
      * @return all intercepted view models
      */
     public List<ResponseModel> getViewModels() {
-        return filter.getInterceptedModels();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,17 +36,14 @@ public class ModelTracker {
      * @return all intercepted models for resource
      */
     public List<ResponseModel> getViewModels(final Class<?> resource) {
-        return filter.getInterceptedModels().stream()
-                .filter(model -> model.getResourceClass().equals(resource))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return last intercepted model
      */
     public ResponseModel getLastModel() {
-        return filter.getInterceptedModels().isEmpty() ? null
-                : filter.getInterceptedModels().get(filter.getInterceptedModels().size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,17 +51,13 @@ public class ModelTracker {
      * @return last intercepted model for resource
      */
     public ResponseModel getLastModel(final Class<?> resource) {
-        return filter.getInterceptedModels().stream()
-                .filter(model -> model.getResourceClass().equals(resource))
-                // last element required
-                .reduce((viewModel, viewModel2) -> viewModel2)
-                .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear all collected models.
      */
     public void clear() {
-        filter.getInterceptedModels().clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

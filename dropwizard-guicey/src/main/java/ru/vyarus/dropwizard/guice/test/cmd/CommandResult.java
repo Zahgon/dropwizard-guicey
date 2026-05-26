@@ -23,15 +23,25 @@ import jakarta.annotation.Nullable;
  * @since 20.11.2023
  */
 public class CommandResult<C extends Configuration> {
+
     private final boolean success;
+
     private final Throwable exception;
+
     private final String output;
+
     private final String errorOutput;
+
     private final Command command;
+
     private final Application<C> application;
+
     private final Bootstrap<C> bootstrap;
+
     private final C configuration;
+
     private final Environment environment;
+
     private final Injector injector;
 
     /**
@@ -48,17 +58,8 @@ public class CommandResult<C extends Configuration> {
      * @param environment   environment instance
      * @param injector      injector instance
      */
-    @SuppressWarnings({"checkstyle:ParameterNumber", "PMD.ExcessiveParameterList"})
-    public CommandResult(final boolean success,
-                         @Nullable final Throwable exception,
-                         final String output,
-                         final String errorOutput,
-                         @Nullable final Command command,
-                         final Application<C> app,
-                         final Bootstrap<C> bootstrap,
-                         @Nullable final C configuration,
-                         @Nullable final Environment environment,
-                         @Nullable final Injector injector) {
+    @SuppressWarnings({ "checkstyle:ParameterNumber", "PMD.ExcessiveParameterList" })
+    public CommandResult(final boolean success, @Nullable final Throwable exception, final String output, final String errorOutput, @Nullable final Command command, final Application<C> app, final Bootstrap<C> bootstrap, @Nullable final C configuration, @Nullable final Environment environment, @Nullable final Injector injector) {
         this.success = success;
         this.exception = exception;
         this.output = output;
@@ -75,7 +76,7 @@ public class CommandResult<C extends Configuration> {
      * @return true for successful execution, false is exception was thrown
      */
     public boolean isSuccess() {
-        return success;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +84,7 @@ public class CommandResult<C extends Configuration> {
      */
     @Nullable
     public Throwable getException() {
-        return exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,9 +97,8 @@ public class CommandResult<C extends Configuration> {
      * @see #getErrorOutput() for error output only
      */
     public String getOutput() {
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Note that default command
@@ -108,7 +108,7 @@ public class CommandResult<C extends Configuration> {
      * @return error output or empty string
      */
     public String getErrorOutput() {
-        return errorOutput;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,21 +120,21 @@ public class CommandResult<C extends Configuration> {
      */
     @Nullable
     public Command getCommand() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return application instance used for execution
      */
     public Application<C> getApplication() {
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return bootstrap object used for execution
      */
     public Bootstrap<C> getBootstrap() {
-        return bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +144,7 @@ public class CommandResult<C extends Configuration> {
      */
     @Nullable
     public C getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +152,7 @@ public class CommandResult<C extends Configuration> {
      */
     @Nullable
     public Environment getEnvironment() {
-        return environment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,6 +162,6 @@ public class CommandResult<C extends Configuration> {
      */
     @Nullable
     public Injector getInjector() {
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

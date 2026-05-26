@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.bundle.lookup;
 import com.google.common.collect.Lists;
 import ru.vyarus.dropwizard.guice.bundle.GuiceyBundleLookup;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
-
 import java.util.List;
 import java.util.ServiceLoader;
 
@@ -23,6 +22,6 @@ public class ServiceLoaderBundleLookup implements GuiceyBundleLookup {
 
     @Override
     public List<GuiceyBundle> lookup() {
-        return Lists.newArrayList(ServiceLoader.load(GuiceyBundle.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

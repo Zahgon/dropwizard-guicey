@@ -22,17 +22,6 @@ public class CoreInstallersBundle extends UniqueGuiceyBundle {
 
     @Override
     public void initialize(final GuiceyBootstrap bootstrap) {
-        bootstrap.installers(
-                LifeCycleInstaller.class,
-                ManagedInstaller.class,
-                JerseyFeatureInstaller.class,
-                JerseyProviderInstaller.class,
-                ResourceInstaller.class,
-                EagerSingletonInstaller.class,
-                HealthCheckInstaller.class,
-                TaskInstaller.class,
-                PluginInstaller.class
-        );
-        bootstrap.bundles(new WebInstallersBundle());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

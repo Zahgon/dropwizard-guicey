@@ -5,7 +5,6 @@ import com.google.inject.matcher.Matchers;
 import org.mockito.Mockito;
 import ru.vyarus.dropwizard.guice.GuiceBundle;
 import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -56,21 +55,13 @@ import java.util.Map;
 public class SpiesHook implements GuiceyConfigurationHook {
 
     private final Map<Class<?>, SpyProxy> spies = new HashMap<>();
+
     private boolean initialized;
 
     @Override
     @SuppressWarnings("unchecked")
     public void configure(final GuiceBundle.Builder builder) throws Exception {
-        if (!spies.isEmpty()) {
-            builder.modulesOverride(binder -> {
-                spies.forEach((type, spy) -> {
-                    spy.setInstanceProvider(binder.getProvider(type));
-                    // real binding isn't overridden, just used aop to intercept call and redirect into spy
-                    binder.bindInterceptor(Matchers.only(type), Matchers.any(), spy);
-                });
-            });
-        }
-        initialized = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,12 +86,7 @@ public class SpiesHook implements GuiceyConfigurationHook {
      * @param <T> bean type
      */
     public <T> SpyProxy<T> spy(final Class<T> type) {
-        Preconditions.checkState(!initialized, "Too late. Spies already applied.");
-        Preconditions.checkState(!spies.containsKey(type), "Mock object for type %s is already registered.",
-                type.getSimpleName());
-        final SpyProxy<T> spy = new SpyProxy<>(type);
-        spies.put(type, spy);
-        return spy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,15 +97,13 @@ public class SpiesHook implements GuiceyConfigurationHook {
      */
     @SuppressWarnings("unchecked")
     public <T> T getSpy(final Class<T> type) {
-        return (T) Preconditions.checkNotNull(
-                spies.get(type), "Spy not registered for type %s", type.getSimpleName())
-                .getSpy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reset all registered spies.
      */
     public void resetSpies() {
-        spies.values().forEach(spyProxy -> Mockito.reset(spyProxy.getSpy()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

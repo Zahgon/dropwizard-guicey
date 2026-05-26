@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.module.installer.util;
 import com.google.common.base.Joiner;
 import com.google.common.base.Splitter;
 import com.google.common.collect.Lists;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -29,18 +28,7 @@ public final class PropertyUtils {
      * @return list of resolved instance or empty list if nothing configured
      */
     public static <T> List<T> getProperty(final String name, final Map<String, String> aliases) {
-        final String prop = System.getProperty(name);
-        List<T> res = Collections.emptyList();
-        if (prop != null) {
-            final Iterable<String> classes = Splitter.on(',').omitEmptyStrings().trimResults().split(prop);
-            try {
-                res = toInstances(toClasses(classes, aliases));
-            } catch (Exception e) {
-                throw new IllegalStateException(String.format(
-                        "Failed to parse system property '%s' value: '%s'", name, prop), e);
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,10 +36,8 @@ public final class PropertyUtils {
      * @param types classes to write to property
      */
     public static void setProperty(final String name, final Class<?>... types) {
-        final String prop = Joiner.on(',').join(toStrings(Lists.newArrayList(types)));
-        System.setProperty(name, prop);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private static List<String> toStrings(final Iterable<Class> list) {
         final List<String> res = Lists.newArrayList();
@@ -62,8 +48,7 @@ public final class PropertyUtils {
     }
 
     @SuppressWarnings("unchecked")
-    private static <T> List<Class<T>> toClasses(final Iterable<String> list, final Map<String, String> aliases)
-            throws Exception {
+    private static <T> List<Class<T>> toClasses(final Iterable<String> list, final Map<String, String> aliases) throws Exception {
         final List<Class<T>> res = Lists.newArrayList();
         for (String cls : list) {
             res.add((Class<T>) Class.forName(aliases.getOrDefault(cls, cls)));

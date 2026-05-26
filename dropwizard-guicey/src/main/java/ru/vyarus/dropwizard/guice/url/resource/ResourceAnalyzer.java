@@ -16,7 +16,6 @@ import ru.vyarus.dropwizard.guice.url.util.Caller;
 import ru.vyarus.dropwizard.guice.url.util.MultipartParamsSupport;
 import ru.vyarus.java.generics.resolver.GenericsResolver;
 import ru.vyarus.java.generics.resolver.util.TypeToStringUtils;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -47,9 +46,7 @@ public final class ResourceAnalyzer {
      * @param method   target method to verify
      */
     public static void validateResourceMethod(final Class<?> resource, final Method method) {
-        Preconditions.checkState(method.getDeclaringClass().isAssignableFrom(resource),
-                "Method '%s' does not belong to resource '%s'",
-                TypeToStringUtils.toStringMethod(method, null), resource.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +61,7 @@ public final class ResourceAnalyzer {
      *                               interfaces
      */
     public static String getResourcePath(final Class<?> resource) {
-        return PathUtils.normalizeAbsolutePath(findAnnotatedResource(resource).getAnnotation(Path.class).value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,12 +75,7 @@ public final class ResourceAnalyzer {
      * @throws java.lang.IllegalStateException if annotation not found
      */
     public static String getMethodPath(final Method method) {
-        final Path path = method.getAnnotation(Path.class);
-        if (path == null) {
-            // method might miss path annotation if the path is the same as resource path
-            return "/";
-        }
-        return PathUtils.normalizeAbsolutePath(findAnnotatedMethod(method).getAnnotation(Path.class).value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,8 +88,7 @@ public final class ResourceAnalyzer {
      * @throws java.lang.IllegalStateException if method with annotations not found
      */
     public static String getMethodPath(final Class<?> resource, final String method) {
-        final Method target = findMethod(resource, method);
-        return getMethodPath(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,10 +98,7 @@ public final class ResourceAnalyzer {
      * @return resource class or its superclass or interface where {@link jakarta.ws.rs.Path} annotation declared
      */
     public static Class<?> findAnnotatedResource(final Class<?> resource) {
-        return getAnnotatedResource(resource).orElseThrow(() -> new IllegalStateException(String.format(
-                "@Path annotation was not found on resource %s or any of it's super classes and interfaces",
-                resource.getSimpleName()
-        )));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,16 +111,7 @@ public final class ResourceAnalyzer {
      * @throws java.lang.IllegalStateException when method not found
      */
     public static Method findMethod(final Class<?> resource, final String methodName, final Class<?>... parameters) {
-        final Method method;
-        try {
-            method = resource.getMethod(methodName, parameters);
-        } catch (Exception ex) {
-            throw new IllegalStateException(String.format("Method '%s(%s)' not found in class '%s'",
-                    methodName,
-                    Arrays.stream(parameters).map(Class::getSimpleName).collect(Collectors.joining(", ")),
-                    resource.getSimpleName()), ex);
-        }
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,30 +129,7 @@ public final class ResourceAnalyzer {
      * @throws java.lang.IllegalStateException if the method is not found or multiple methods found
      */
     public static Method findMethod(final Class<?> resource, final String method) {
-        final Method[] methods = resource.getMethods();
-        final List<Method> found = new ArrayList<>();
-        for (final Method m : methods) {
-            if (method.equals(m.getName()) && !m.isSynthetic()) {
-                found.add(m);
-            }
-        }
-        Preconditions.checkState(!found.isEmpty(), "Method '%s' not found in class '%s'",
-                method, resource.getSimpleName());
-        if (found.size() > 1) {
-            // search for no-args method
-            final Method single = found.stream().filter(method1 -> method1.getParameterCount() == 0).findAny()
-                    .orElseThrow(() ->
-                            new IllegalStateException(String.format(
-                                    "Method with name '%s' is not unique in class '%s': %s",
-                                    method, resource.getSimpleName(), found.stream()
-                                            .map(method1 -> TypeToStringUtils.toStringMethod(method1, null))
-                                            .collect(Collectors.joining(", "))))
-                    );
-            found.clear();
-            found.add(single);
-        }
-
-        return findAnnotatedMethod(found.get(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,33 +141,7 @@ public final class ResourceAnalyzer {
      * @throws java.lang.IllegalStateException if method with annotations not found
      */
     public static Method findAnnotatedMethod(final Method method) {
-        Method res = null;
-        // searching for annotated method (could be Path or method annotation)
-        if (!isJerseyAnnotated(method)) {
-            // try to search in superclasses and interfaces (for declaring class!)
-            for (Class<?> type : GenericsResolver.resolve(method.getDeclaringClass())
-                    .getGenericsInfo().getComposingTypes()) {
-                for (Method cand : type.getDeclaredMethods()) {
-                    // searching same method, but annotated
-                    if (cand.getName().equals(method.getName())
-                            && cand.getParameterTypes().length == method.getParameterTypes().length
-                            // not count possible type differences
-                            && Arrays.equals(cand.getParameterTypes(), method.getParameterTypes())
-                            && isJerseyAnnotated(cand)) {
-                        res = cand;
-                        break;
-                    }
-                }
-                if (res != null) {
-                    break;
-                }
-            }
-            Preconditions.checkState(res != null, "Annotated method %s was not found in class hierarchy of %s",
-                    TypeToStringUtils.toStringMethod(method, null), method.getDeclaringClass().getSimpleName());
-        } else {
-            res = method;
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,7 +156,7 @@ public final class ResourceAnalyzer {
      * @return true if method contains jersey annotations
      */
     public static boolean isJerseyAnnotated(final Method method) {
-        return method.getAnnotation(Path.class) != null || getHttpMethod(method).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,10 +171,7 @@ public final class ResourceAnalyzer {
      * @throws java.lang.IllegalStateException if annotation not found
      */
     public static String findHttpMethod(final Method method) {
-        return getHttpMethod(method).orElseThrow(() -> new IllegalStateException(String.format(
-                "Http method type annotation was not found on resource method: %s",
-                TypeToStringUtils.toStringMethod(method, null)
-        )));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,13 +181,7 @@ public final class ResourceAnalyzer {
      * @return http method or null
      */
     public static Optional<String> getHttpMethod(final Method method) {
-        String httpMethod = null;
-        for (Annotation ann : method.getAnnotations()) {
-            if (ann.annotationType().isAnnotationPresent(HttpMethod.class)) {
-                httpMethod = ann.annotationType().getAnnotation(HttpMethod.class).value();
-            }
-        }
-        return Optional.ofNullable(httpMethod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,10 +212,7 @@ public final class ResourceAnalyzer {
      * @return method analysis info
      */
     public static <T> ResourceMethodInfo analyzeMethodCall(final Class<T> resource, final Caller<T> consumer) {
-        final List<MethodCall> methods = ResourceMethodLookup.getMethodCalls(resource, consumer);
-        Preconditions.checkState(methods.size() == 1, "Only one resource method call is required, but %s recorded",
-                methods.size());
-        return analyzeMethodCall(methods.get(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,48 +231,7 @@ public final class ResourceAnalyzer {
      * @return analysis result
      */
     public static ResourceMethodInfo analyzeMethodCall(final MethodCall call) {
-        final List<ResourceMethodInfo> infos = new ArrayList<>();
-        MethodCall current = call;
-        while (current != null) {
-            infos.add(analyzeSingleCall(current));
-            current = current.getSubCall();
-        }
-
-        // simple case
-        if (infos.size() == 1) {
-            return infos.get(0);
-        }
-
-        // sub resource call
-
-        // creating a result based on the last call (actual sub-resource method call)
-        final ResourceMethodInfo last = infos.get(infos.size() - 1);
-        final ResourceMethodInfo first = infos.get(0);
-        // full path starting from the first resource (including all methods and sub resources)
-        final List<String> resourcePath = new ArrayList<>();
-        final List<Class<?>> subResources = new ArrayList<>();
-        for (ResourceMethodInfo info : infos) {
-            subResources.add(info.getResource());
-            // only method path counted!
-            resourcePath.add(info.getPath());
-        }
-
-        // consider sub resources as part of the method call (method call relative to the root resource)
-        final ResourceMethodInfo res = new ResourceMethodInfo(first.getResource(),
-                // root resource path
-                first.getResourcePath(),
-                last.getMethod(),
-                // only lookup methods path is counted + actual resource method
-                PathUtils.path(resourcePath.toArray(new String[0])),
-                last.getHttpMethod(),
-                // sub resource classes, excluding root resource
-                subResources.subList(1, subResources.size()),
-                infos);
-
-        // apply data from left to right (right data should override left)
-        infos.forEach(res::apply);
-
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -365,34 +242,12 @@ public final class ResourceAnalyzer {
      * @return single call analysis info
      */
     public static ResourceMethodInfo analyzeSingleCall(final MethodCall call) {
-        // jersey restriction: all annotations MUST be on the same method!
-        // the resource might not contain annotation in case of sub-resource
-        final Class<?> annotatedResource = getAnnotatedResource(call.getResource()).orElse(null);
-        final Method annotated = findAnnotatedMethod(call.getMethod());
-        final String path = getMethodPath(annotated);
-        // sub-resource locator may lack http method annotation
-        final String httpMethod = getHttpMethod(annotated).orElse(null);
-        final ResourceMethodInfo info = new ResourceMethodInfo(
-                MoreObjects.firstNonNull(annotatedResource, call.getResource()),
-                annotatedResource == null ? "/" : getResourcePath(annotatedResource),
-                annotated, path, httpMethod);
-
-        detectMediaTypes(info, info.getResource(), annotated);
-        
-        final Multimap<String, Object> multipart = ArrayListMultimap.create();
-        // analyze parameters
-        MethodParametersAnalyzer.analyze(call.getResource(), call.getMethod(), call.getArgs(), info, multipart);
-        if (!multipart.isEmpty()) {
-            // multipart params often doubled (stream with metadata) so need to process all at once
-            MultipartParamsSupport.processFormParams(info.getFormParams(), multipart);
-        }
-        return info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Optional<Class<?>> getAnnotatedResource(final Class<?> resource) {
         Path ann = resource.getAnnotation(Path.class);
         Class<?> res = resource;
-
         if (ann == null) {
             // try to search in superclasses and interfaces
             for (Class<?> type : GenericsResolver.resolve(resource).getGenericsInfo().getComposingTypes()) {
@@ -406,19 +261,15 @@ public final class ResourceAnalyzer {
         return Optional.ofNullable(ann == null ? null : res);
     }
 
-    private static void detectMediaTypes(final ResourceMethodInfo info,
-                                         final Class<?> resource,
-                                         final Method method) {
+    private static void detectMediaTypes(final ResourceMethodInfo info, final Class<?> resource, final Method method) {
         Consumes consumes = method.getAnnotation(Consumes.class);
         Produces produces = method.getAnnotation(Produces.class);
-
         if (consumes == null) {
             consumes = resource.getAnnotation(Consumes.class);
         }
         if (produces == null) {
             produces = resource.getAnnotation(Produces.class);
         }
-
         if (consumes != null) {
             Collections.addAll(info.getConsumes(), consumes.value());
             // clear default

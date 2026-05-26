@@ -1,9 +1,7 @@
 package ru.vyarus.dropwizard.guice.debug.util;
 
 import com.google.common.collect.Lists;
-
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.NEWLINE;
 import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 
@@ -17,10 +15,13 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.Reporter.TAB;
 public class TreeNode {
 
     private static final String THROUGH = "\u2502   ";
+
     private static final String LEAF = "\u251c\u2500\u2500 ";
+
     private static final String LAST_LEAF = "\u2514\u2500\u2500 ";
 
     private final String name;
+
     private final List<TreeNode> children = Lists.newArrayList();
 
     /**
@@ -39,9 +40,7 @@ public class TreeNode {
      * @return child node instance, already attached to current node
      */
     public TreeNode child(final String name, final Object... args) {
-        final TreeNode node = new TreeNode(name, args);
-        children.add(node);
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,14 +50,14 @@ public class TreeNode {
      * @param node node to add
      */
     public void child(final TreeNode node) {
-        children.add(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true when node is subtree, false otherwise
      */
     public boolean hasChildren() {
-        return !children.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,11 +66,10 @@ public class TreeNode {
      * @param res target builder
      */
     public void render(final StringBuilder res) {
-        render(res, "", true, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void render(final StringBuilder res, final String prefix,
-                        final boolean isTail, final boolean gapBefore) {
+    private void render(final StringBuilder res, final String prefix, final boolean isTail, final boolean gapBefore) {
         if (prefix.isEmpty()) {
             // root node
             res.append(TAB).append(name).append(NEWLINE);

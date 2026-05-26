@@ -12,11 +12,10 @@ import com.google.inject.Stage;
  * @author Nicholas Pace
  * @since Dec 26, 2014
  */
-
 public class DefaultInjectorFactory implements InjectorFactory {
 
     @Override
     public Injector createInjector(final Stage stage, final Iterable<? extends Module> modules) {
-        return Guice.createInjector(stage, modules);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,15 +18,11 @@ public class CustomInstallerApplication extends Application<Configuration> {
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                .installers(MarkersInstaller.class)
-                .extensions(SampleMarker.class)
-                // to show that marker was installed by custom installer
-                .printDiagnosticInfo()
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

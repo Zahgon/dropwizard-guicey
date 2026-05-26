@@ -16,29 +16,16 @@ import ru.vyarus.guicey.jdbi3.JdbiBundle;
 public class Jdbi3Application extends Application<Jdbi3AppConfiguration> {
 
     public static void main(String[] args) throws Exception {
-        new Jdbi3Application().run(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initialize(Bootstrap<Jdbi3AppConfiguration> bootstrap) {
-
-        bootstrap.addBundle(GuiceBundle.builder()
-                .enableAutoConfig()
-                .bundles(JdbiBundle
-                        .<Jdbi3AppConfiguration>forDatabase((conf, env) -> conf.getDatabase())
-                        .withPlugins(new H2DatabasePlugin()))
-                .build());
-        // used for manual run to init db
-        bootstrap.addBundle(new FlywayBundle<Jdbi3AppConfiguration>() {
-            @Override
-            public PooledDataSourceFactory getDataSourceFactory(Jdbi3AppConfiguration configuration) {
-                return configuration.getDatabase();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Jdbi3AppConfiguration configuration, Environment environment) throws Exception {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,7 +15,6 @@ import ru.vyarus.dropwizard.guice.test.client.builder.TestClientDefaults;
 import ru.vyarus.dropwizard.guice.test.client.builder.TestClientRequestBuilder;
 import ru.vyarus.dropwizard.guice.test.client.builder.TestRequestConfig;
 import ru.vyarus.dropwizard.guice.url.util.RestPathUtils;
-
 import java.net.URI;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -130,13 +129,14 @@ import java.util.function.Supplier;
  * @author Vyacheslav Rusakov
  * @since 13.09.2025
  */
-@SuppressWarnings({"PMD.CouplingBetweenObjects", "PMD.TooManyMethods"})
+@SuppressWarnings({ "PMD.CouplingBetweenObjects", "PMD.TooManyMethods" })
 public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
 
     /**
      * Injector provider for registered {@link jakarta.ws.rs.ext.ParamConverter} search.
      */
     protected final Provider<Injector> injectorProvider;
+
     private final Supplier<WebTarget> root;
 
     /**
@@ -145,8 +145,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param root     base target supplier
      * @param defaults defaults (inherited)
      */
-    public TestClient(final @Nullable Supplier<WebTarget> root,
-                      final @Nullable TestRequestConfig defaults) {
+    public TestClient(@Nullable final Supplier<WebTarget> root, @Nullable final TestRequestConfig defaults) {
         this(null, root, defaults);
     }
 
@@ -161,8 +160,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      *                         rest method call analysis arguments conversion
      * @param defaults         default configurations
      */
-    protected TestClient(@Nullable final Provider<Injector> injectorProvider,
-                         @Nullable final TestRequestConfig defaults) {
+    protected TestClient(@Nullable final Provider<Injector> injectorProvider, @Nullable final TestRequestConfig defaults) {
         this(injectorProvider, null, defaults);
     }
 
@@ -174,13 +172,9 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param root             root target supplier
      * @param defaults         (optional) defaults
      */
-    public TestClient(final @Nullable Provider<Injector> injectorProvider,
-                      final @Nullable Supplier<WebTarget> root,
-                      final @Nullable TestRequestConfig defaults) {
+    public TestClient(@Nullable final Provider<Injector> injectorProvider, @Nullable final Supplier<WebTarget> root, @Nullable final TestRequestConfig defaults) {
         super(new TestRequestConfig(defaults));
-        Preconditions.checkState(root != null || !getClass().equals(TestClient.class),
-                "Target supplier may not be null for direct TestClient object usage: it could be null only for "
-                        + "classes, extending TestClient (because they override getRoot() method)");
+        Preconditions.checkState(root != null || !getClass().equals(TestClient.class), "Target supplier may not be null for direct TestClient object usage: it could be null only for " + "classes, extending TestClient (because they override getRoot() method)");
         this.root = root;
         this.injectorProvider = injectorProvider;
     }
@@ -189,11 +183,10 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return base URI for this client
      */
     public URI getBaseUri() {
-        return getRoot().getUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------------ PURE JERSEY
-
     /**
      * Creates a web target to call under testing. This is a pure jersey api method for generic cases: in most cases,
      * it would be simplir to use provided shortcuts (like {@link #get(String, Object...)}).
@@ -208,8 +201,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return jersey web target object
      */
     public WebTarget target(final String path, final Object... args) {
-        final String target = path == null || path.isEmpty() ? "" : String.format(path, args);
-        return getRoot().path(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,11 +213,10 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return request object, ready to be sent
      */
     public Invocation.Builder request(final String path, final Object... args) {
-        return defaults.applyRequestConfiguration(target(path, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------------ SUB CLIENTS
-
     /**
      * Construct a sub-client with the provided path. Useful when performing multiple tests for common base url
      * (e.g. testing one resource methods).
@@ -245,11 +236,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return new client with a different root path
      */
     public TestClient<?> subClient(final String path, final Object... args) {
-        Preconditions.checkState(!path.toLowerCase().startsWith("http"),
-                "Only sub urls relative to current client url could be used. For completely custom external "
-                        + "client creation use ClientSupport.externalClient()");
-        // client INHERITS current defaults
-        return new TestClient<>(injectorProvider, () -> target(String.format(path, args)), defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,9 +253,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return client with a constructed path (relative to the current client path)
      */
     public TestClient<?> subClient(final Consumer<UriBuilder> consumer) {
-        final UriBuilder uriBuilder = UriBuilder.newInstance();
-        consumer.accept(uriBuilder);
-        return new TestClient<>(injectorProvider, () -> target(uriBuilder.toString()), defaults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,9 +265,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return rest client for provided resource
      */
     public <K> ResourceClient<K> subClient(final Consumer<UriBuilder> consumer, final Class<K> resource) {
-        final UriBuilder uriBuilder = UriBuilder.newInstance();
-        consumer.accept(uriBuilder);
-        return new ResourceClient<>(injectorProvider, () -> target(uriBuilder.toString()), defaults, resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,9 +292,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return resource client (with a resource path, relative to the current client path)
      */
     public <R> ResourceClient<R> restClient(final Class<R> resource) {
-        final String target = RestPathUtils.getResourcePath(resource);
-        // last class used for a resource type to get methods on
-        return new ResourceClient<>(injectorProvider, () -> target(target), defaults, resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,11 +309,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>         sub-resource type
      * @return sub-resource client
      */
-    public <R> ResourceClient<R> subResourceClient(final String path, final Class<R> subResource,
-                                                   final Object... args) {
-        final String target = String.format(path, args);
-        // last class used for a resource type to get methods on
-        return new ResourceClient<>(injectorProvider, () -> target(target), defaults, subResource);
+    public <R> ResourceClient<R> subResourceClient(final String path, final Class<R> subResource, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,11 +325,10 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return rest client for provided resource
      */
     public <R> ResourceClient<R> asRestClient(final Class<R> resource) {
-        return new ResourceClient<>(injectorProvider, () -> target("/"), defaults, resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------------ REQUEST SHORTCUTS
-
     /**
      * GET call shortcut. Almost the same as jersey {@code client.target(path).request().get(Void.class)}:
      * <p>
@@ -375,7 +352,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param args variables for path placeholders (String.format() arguments)
      */
     public void get(final String path, final Object... args) {
-        get(path, Void.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,8 +379,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R get(final String path, final @Nullable Class<R> result, final Object... args) {
-        return handleShortcut(buildGet(path, args), result);
+    public <R> R get(final String path, @Nullable final Class<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,8 +408,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R get(final String path, final @Nullable GenericType<R> result, final Object... args) {
-        return handleShortcut(buildGet(path, args), result);
+    public <R> R get(final String path, @Nullable final GenericType<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -461,8 +438,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param body entity object (everything except {@link Entity} converted to JSON)
      * @param args variables for path placeholders (String.format() arguments)
      */
-    public void post(final String path, final @Nullable Object body, final Object... args) {
-        post(path, body, Void.class, args);
+    public void post(final String path, @Nullable final Object body, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -493,9 +470,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R post(final String path, final @Nullable Object body, final @Nullable Class<R> result,
-                      final Object... args) {
-        return handleShortcut(buildPost(path, body, args), result);
+    public <R> R post(final String path, @Nullable final Object body, @Nullable final Class<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -527,9 +503,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R post(final String path, final @Nullable Object body, final @Nullable GenericType<R> result,
-                      final Object... args) {
-        return handleShortcut(buildPost(path, body, args), result);
+    public <R> R post(final String path, @Nullable final Object body, @Nullable final GenericType<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -556,7 +531,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param args variables for path placeholders (String.format() arguments)
      */
     public void put(final String path, final Object body, final Object... args) {
-        put(path, body, Void.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -584,8 +559,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R put(final String path, final Object body, final @Nullable Class<R> result, final Object... args) {
-        return handleShortcut(buildPut(path, body, args), result);
+    public <R> R put(final String path, final Object body, @Nullable final Class<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -614,9 +589,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R put(final String path, final Object body, final @Nullable GenericType<R> result,
-                     final Object... args) {
-        return handleShortcut(buildPut(path, body, args), result);
+    public <R> R put(final String path, final Object body, @Nullable final GenericType<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -651,8 +625,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param body entity object (everything except {@link Entity} converted to JSON)
      * @param args variables for path placeholders (String.format() arguments)
      */
-    public void patch(final String path, final @Nullable Object body, final Object... args) {
-        patch(path, body, Void.class, args);
+    public void patch(final String path, @Nullable final Object body, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -689,9 +663,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R patch(final String path, final @Nullable Object body, final @Nullable Class<R> result,
-                       final Object... args) {
-        return handleShortcut(buildPatch(path, body, args), result);
+    public <R> R patch(final String path, @Nullable final Object body, @Nullable final Class<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -728,9 +701,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R patch(final String path, final @Nullable Object body, final @Nullable GenericType<R> result,
-                       final Object... args) {
-        return handleShortcut(buildPatch(path, body, args), result);
+    public <R> R patch(final String path, @Nullable final Object body, @Nullable final GenericType<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -757,7 +729,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param args variables for path placeholders (String.format() arguments)
      */
     public void delete(final String path, final Object... args) {
-        delete(path, Void.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -785,8 +757,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R delete(final String path, final @Nullable Class<R> result, final Object... args) {
-        return handleShortcut(buildDelete(path, args), result);
+    public <R> R delete(final String path, @Nullable final Class<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -815,12 +787,11 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param <R>    result type
      * @return mapped result object or null (if class not declared)
      */
-    public <R> R delete(final String path, final @Nullable GenericType<R> result, final Object... args) {
-        return handleShortcut(buildDelete(path, args), result);
+    public <R> R delete(final String path, @Nullable final GenericType<R> result, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------------------------------------------------------------------ REQUEST BUILDERS
-
     /**
      * Generic request builder.
      * <p>
@@ -836,10 +807,8 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return request builder
      * @see jakarta.ws.rs.HttpMethod
      */
-    public TestClientRequestBuilder build(final String method, final String path, final @Nullable Object body,
-                                          final Object... args) {
-        return new TestClientRequestBuilder(target(path, args), method,
-                body != null ? getEntity(body) : null, defaults);
+    public TestClientRequestBuilder build(final String method, final String path, @Nullable final Object body, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -859,7 +828,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return request builder
      */
     public TestClientRequestBuilder buildGet(final String path, final Object... args) {
-        return build(HttpMethod.GET, path, null, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -880,7 +849,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return request builder
      */
     public TestClientRequestBuilder buildPost(final String path, final Object entity, final Object... args) {
-        return build(HttpMethod.POST, path, entity, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -898,7 +867,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return request builder
      */
     public TestClientRequestBuilder buildPut(final String path, final Object entity, final Object... args) {
-        return build(HttpMethod.PUT, path, entity, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -924,7 +893,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return request builder
      */
     public TestClientRequestBuilder buildPatch(final String path, final Object entity, final Object... args) {
-        return build(HttpMethod.PATCH, path, entity, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -941,7 +910,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return request builder
      */
     public TestClientRequestBuilder buildDelete(final String path, final Object... args) {
-        return build(HttpMethod.DELETE, path, null, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -992,13 +961,13 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @param args variables for path placeholders (String.format() arguments)
      * @return form builder
      */
-    public FormBuilder buildForm(final @Nullable String path, final Object... args) {
-        return new FormBuilder(target(path, args), defaults);
+    public FormBuilder buildForm(@Nullable final String path, final Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Client for: " + getRoot().getUri().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1008,13 +977,7 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return entity itself if value is an entity or json entity
      */
     protected Entity<?> getEntity(final Object entity) {
-        final Entity<?> body;
-        if (entity == null || entity instanceof Entity) {
-            body = (Entity<?>) entity;
-        } else {
-            body = Entity.json(entity);
-        }
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1025,20 +988,14 @@ public class TestClient<T extends TestClient<?>> extends TestClientDefaults<T> {
      * @return root target
      */
     protected WebTarget getRoot() {
-        // for direct usage
-        if (root != null) {
-            return root.get();
-        }
-        // for extended classes which pass null as supplier
-        throw new UnsupportedOperationException("Implementing class must override this method it it can't provider "
-                + "a correct supplier in constructor");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private <R> R handleShortcut(final TestClientRequestBuilder request, final @Nullable Class<R> result) {
+    private <R> R handleShortcut(final TestClientRequestBuilder request, @Nullable final Class<R> result) {
         return handleShortcut(request, result == null ? null : new GenericType<>(result));
     }
 
-    private <R> R handleShortcut(final TestClientRequestBuilder request, final @Nullable GenericType<R> result) {
+    private <R> R handleShortcut(final TestClientRequestBuilder request, @Nullable final GenericType<R> result) {
         // immediate result mapping with bypassing exceptions in rest stubs mode (if not exception mapper registered)
         return request.as(result);
     }

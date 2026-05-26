@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.GuiceyLifecycleEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.Set;
 
 /**
@@ -38,6 +37,6 @@ public class ConfigurationHooksProcessedEvent extends GuiceyLifecycleEvent {
      * @return set of all used hooks
      */
     public Set<GuiceyConfigurationHook> getHooks() {
-        return hooks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

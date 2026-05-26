@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.module.jersey.support;
 
 import com.google.inject.Injector;
 import ru.vyarus.dropwizard.guice.debug.util.RenderUtils;
-
 import java.util.function.Supplier;
 
 /**
@@ -16,6 +15,7 @@ import java.util.function.Supplier;
 public class LazyGuiceFactory<T> implements Supplier<T> {
 
     private final Injector injector;
+
     private final Class<Supplier<T>> type;
 
     /**
@@ -31,11 +31,11 @@ public class LazyGuiceFactory<T> implements Supplier<T> {
 
     @Override
     public T get() {
-        return injector.getInstance(type).get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "LazyGuiceFactory for " + RenderUtils.getClassName(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package ru.vyarus.guice.examples.ui.person;
 
 import ru.vyarus.guice.examples.dao.PersonDao;
 import ru.vyarus.guicey.gsp.views.template.Template;
-
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -27,12 +26,12 @@ public class PersonPage {
     @GET
     @Path("/")
     public PersonView getMaster() {
-        return new PersonView(dao.find(1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @GET
     @Path("/{id}")
     public PersonView getPerson(@PathParam("id") Integer id) {
-        return new PersonView(dao.find(id));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

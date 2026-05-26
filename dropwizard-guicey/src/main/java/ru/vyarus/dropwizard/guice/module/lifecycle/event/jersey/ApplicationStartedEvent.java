@@ -38,8 +38,7 @@ public class ApplicationStartedEvent extends JerseyPhaseEvent {
      * @see ru.vyarus.dropwizard.guice.test.jupiter.TestGuiceyApp
      */
     public boolean isJettyStarted() {
-        return getEnvironment().getApplicationContext().getServer() != null
-                && getEnvironment().getApplicationContext().getServer().isStarted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,9 +51,6 @@ public class ApplicationStartedEvent extends JerseyPhaseEvent {
      * @return rendered configuration or empty string if called under lightweight guicey test
      */
     public String renderJerseyConfig(final JerseyConfig config) {
-        final Boolean guiceFirstMode = getOptions().get(InstallersOptions.JerseyExtensionsManagedByGuice);
-        return isJerseyStarted()
-                ? new JerseyConfigRenderer(getInjectionManager(), guiceFirstMode).renderReport(config)
-                : "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

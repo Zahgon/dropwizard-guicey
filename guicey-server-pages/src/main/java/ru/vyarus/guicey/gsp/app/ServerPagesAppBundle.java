@@ -13,11 +13,9 @@ import ru.vyarus.guicey.gsp.app.filter.redirect.ErrorRedirect;
 import ru.vyarus.guicey.gsp.views.ViewRendererConfigurationModifier;
 import ru.vyarus.guicey.gsp.views.template.ManualErrorHandling;
 import ru.vyarus.guicey.spa.SpaBundle;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static ru.vyarus.dropwizard.guice.module.installer.util.PathUtils.SLASH;
@@ -35,9 +33,11 @@ import static ru.vyarus.dropwizard.guice.module.installer.util.PathUtils.SLASH;
 public class ServerPagesAppBundle implements GuiceyBundle {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ServerPagesAppBundle.class);
+
     private static final String COMMA = ", ";
 
     private final ServerPagesApp app;
+
     private ServerPagesGlobalState config;
 
     /**
@@ -51,21 +51,12 @@ public class ServerPagesAppBundle implements GuiceyBundle {
 
     @Override
     public void initialize(final GuiceyBootstrap bootstrap) {
-        // global bundle is unique, so only the first registered instance would actually work
-        // This removes the requirement for manual registration of the default bundle, but
-        // if user wants to customize it - it could be registered manually before app bundles
-        bootstrap.bundles(ServerPagesBundle.builder().build());
-        this.config = bootstrap.sharedStateOrFail(ServerPagesGlobalState.class,
-                "Either server pages support bundle was not installed (use %s.builder() to create bundle) "
-                        + " or it was installed after '%s' application bundle",
-                ServerPagesBundle.class.getSimpleName(), app.name);
-        // register application globally
-        config.register(app);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final GuiceyEnvironment environment) {
-        validateRequirements();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateRequirements() {
@@ -79,17 +70,16 @@ public class ServerPagesAppBundle implements GuiceyBundle {
             available.add(key);
             required.remove(key);
         }
-        Preconditions.checkState(required.isEmpty(),
-                "Required template engines are missed for server pages application '%s': %s "
-                        + "(available engines: %s)",
-                app.name, String.join(COMMA, required), String.join(COMMA, available));
+        Preconditions.checkState(required.isEmpty(), "Required template engines are missed for server pages application '%s': %s " + "(available engines: %s)", app.name, String.join(COMMA, required), String.join(COMMA, available));
     }
 
     /**
      * Server pages application bundle builder.
      */
     public static class AppBuilder {
+
         private final ServerPagesApp app;
+
         private final ClassLoader loader;
 
         /**
@@ -101,20 +91,14 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @param uri         mapped uri
          * @param loader      resources loader
          */
-        public AppBuilder(final boolean mainContext,
-                          final String name,
-                          final String path,
-                          final String uri,
-                          final ClassLoader loader) {
+        public AppBuilder(final boolean mainContext, final String name, final String path, final String uri, final ClassLoader loader) {
             this.app = new ServerPagesApp();
             // if loader is null, default loader would be set automatically by AssetSources
             this.loader = loader;
-
             app.mainContext = mainContext;
             app.name = checkNotNull(name, "Name is required");
             // both side paths are required!
             app.uriPath = PathUtils.leadingSlash(PathUtils.trailingSlash(uri));
-
             app.mainAssetsPath = PathUtils.normalizeClasspathPath(path);
             checkArgument(!SLASH.equals(app.mainAssetsPath), "%s is the classpath root", app.mainAssetsPath);
             // register main path for assets lookup
@@ -135,8 +119,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @see #mapViews(String, String) for mapping other rest views on sub urls
          */
         public AppBuilder mapViews(final String prefix) {
-            app.viewPrefixes.map(prefix);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -159,8 +142,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @return builder instance for chained calls
          */
         public AppBuilder mapViews(final String subUrl, final String prefix) {
-            app.viewPrefixes.map(subUrl, prefix);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -177,8 +159,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @return builder instance for chained calls
          */
         public AppBuilder requireRenderers(final String... names) {
-            app.requiredRenderers = Arrays.asList(names);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -187,7 +168,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @return builder instance for chained calls
          */
         public AppBuilder spaRouting() {
-            return spaRouting(null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -199,11 +180,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @see SpaBundle.Builder#preventRedirectRegex(String) for more info about regexp
          */
         public AppBuilder spaRouting(final String noRedirectRegex) {
-            if (noRedirectRegex != null) {
-                app.spaNoRedirectRegex = noRedirectRegex;
-            }
-            app.spaSupport = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -218,8 +195,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @return builder instance for chained calls
          */
         public AppBuilder indexPage(final String name) {
-            app.indexFile = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -231,7 +207,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @see #errorPage(int, String) for registereing error page on exact return code
          */
         public AppBuilder errorPage(final String path) {
-            return errorPage(ErrorRedirect.DEFAULT_ERROR_PAGE, path);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -261,10 +237,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @see #errorPage(String) for global errors page
          */
         public AppBuilder errorPage(final int code, final String path) {
-            checkArgument(code >= ErrorRedirect.CODE_400 || code == ErrorRedirect.DEFAULT_ERROR_PAGE,
-                    "Only error codes (4xx, 5xx) allowed for mapping");
-            app.errorPages.put(code, path);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -282,8 +255,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @see #attachAssets(String, String) to register assets on specific sub url
          */
         public AppBuilder attachAssets(final String path) {
-            app.assetLocations.attach(path, loader);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -300,8 +272,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @return builder instance for chained calls
          */
         public AppBuilder attachAssets(final String subUrl, final String path) {
-            app.assetLocations.attach(subUrl, path, loader);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -314,7 +285,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @return builder instance for chained calls
          */
         public AppBuilder attachWebjars() {
-            return attachAssets("META-INF/resources/webjars/");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -331,8 +302,7 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @see ServerPagesBundle#FILE_REQUEST_PATTERN default pattern
          */
         public AppBuilder filePattern(final String regex) {
-            app.fileRequestPattern = checkNotNull(regex, "Regex can't be null");
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -357,21 +327,15 @@ public class ServerPagesAppBundle implements GuiceyBundle {
          * @param modifier modification callback
          * @return builder instance for chained calls
          */
-        public AppBuilder viewsConfigurationModifier(
-                final String name,
-                final ViewRendererConfigurationModifier modifier) {
-            // in case of multiple applications, it should be obvious from logs who changed config
-            LOGGER.info("Server pages application '{}' modifies '{}' section of views configuration",
-                    app.name, name);
-            app.viewsConfigModifiers.put(name, modifier);
-            return this;
+        public AppBuilder viewsConfigurationModifier(final String name, final ViewRendererConfigurationModifier modifier) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return configured dropwizard bundle instance
          */
         public ServerPagesAppBundle build() {
-            return new ServerPagesAppBundle(app);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

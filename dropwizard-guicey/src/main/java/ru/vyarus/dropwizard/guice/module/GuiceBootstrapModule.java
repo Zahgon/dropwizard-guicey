@@ -14,7 +14,6 @@ import ru.vyarus.dropwizard.guice.module.jersey.Jersey2Module;
 import ru.vyarus.dropwizard.guice.module.support.DropwizardAwareModule;
 import ru.vyarus.dropwizard.guice.module.support.scope.Prototype;
 import ru.vyarus.dropwizard.guice.module.yaml.bind.ConfigBindingModule;
-
 import jakarta.inject.Singleton;
 
 /**
@@ -53,19 +52,7 @@ public class GuiceBootstrapModule<T extends Configuration> extends DropwizardAwa
 
     @Override
     protected void configure() {
-        bindScope(Prototype.class, Scopes.NO_SCOPE);
-        bindEnvironment();
-        install(new InstallerModule(context));
-        install(new Jersey2Module(bootstrap().getApplication(), environment(), context));
-
-        // let guice beans use options the same way as bundles (with usage tracking)
-        bind(Options.class).toInstance(options());
-
-        // provide access for configuration info collected during startup
-        bind(ConfigurationInfo.class).toInstance(new ConfigurationInfo(context));
-        bind(StatsInfo.class).toInstance(new StatsInfo(context.stat()));
-        bind(OptionsInfo.class).toInstance(new OptionsInfo(context.options()));
-        bind(GuiceyConfigurationInfo.class).in(Singleton.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

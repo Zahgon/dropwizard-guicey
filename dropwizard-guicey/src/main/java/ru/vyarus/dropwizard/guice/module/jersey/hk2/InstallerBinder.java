@@ -7,10 +7,8 @@ import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.install.JerseyInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.internal.ExtensionsHolder;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.LifecycleSupport;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.JerseyInstallerTime;
 
 /**
@@ -26,7 +24,9 @@ import static ru.vyarus.dropwizard.guice.module.context.stat.Stat.JerseyInstalle
 public class InstallerBinder extends AbstractBinder {
 
     private final Injector injector;
+
     private final StatsTracker tracker;
+
     private final LifecycleSupport lifecycle;
 
     /**
@@ -36,8 +36,7 @@ public class InstallerBinder extends AbstractBinder {
      * @param tracker   tracker
      * @param lifecycle listeners support
      */
-    public InstallerBinder(final Injector injector, final StatsTracker tracker,
-                           final LifecycleSupport lifecycle) {
+    public InstallerBinder(final Injector injector, final StatsTracker tracker, final LifecycleSupport lifecycle) {
         this.injector = injector;
         this.tracker = tracker;
         this.lifecycle = lifecycle;
@@ -46,23 +45,6 @@ public class InstallerBinder extends AbstractBinder {
     @Override
     @SuppressWarnings("unchecked")
     protected void configure() {
-        tracker.startJerseyTimer(JerseyInstallerTime);
-        final ExtensionsHolder holder = injector.getInstance(ExtensionsHolder.class);
-        final List<Class<?>> allInstalled = new ArrayList<>();
-        for (FeatureInstaller installer : holder.getInstallers()) {
-            if (installer instanceof JerseyInstaller) {
-                final List<Class<?>> features = holder.getExtensions(installer.getClass());
-                if (features != null) {
-                    for (Class<?> type : features) {
-                        ((JerseyInstaller) installer).install(this, injector, type);
-                    }
-                    allInstalled.addAll(features);
-                }
-                installer.report();
-                lifecycle.jerseyExtensionsInstalled(installer.getClass(), features);
-            }
-        }
-        lifecycle.jerseyExtensionsInstalled(allInstalled);
-        tracker.stopJerseyTimer(JerseyInstallerTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

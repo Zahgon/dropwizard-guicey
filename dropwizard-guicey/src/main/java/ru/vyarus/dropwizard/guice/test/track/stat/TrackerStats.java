@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.test.track.stat;
 
 import ru.vyarus.dropwizard.guice.test.track.MethodTrack;
 import ru.vyarus.dropwizard.guice.test.track.Tracker;
-
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,12 +26,9 @@ public class TrackerStats {
      *
      * @param trackers trackers
      */
-    @SuppressWarnings({"unchecked", "PMD.UnnecessaryCast"})
+    @SuppressWarnings({ "unchecked", "PMD.UnnecessaryCast" })
     public TrackerStats(final Tracker... trackers) {
-        this((List<MethodTrack>) Arrays.stream(trackers)
-                .map(Tracker::getTracks)
-                .flatMap(List::stream)
-                .collect(Collectors.<MethodTrack>toList()));
+        this((List<MethodTrack>) Arrays.stream(trackers).map(Tracker::getTracks).flatMap(List::stream).collect(Collectors.<MethodTrack>toList()));
     }
 
     /**
@@ -48,42 +44,20 @@ public class TrackerStats {
      * @return methods summary sorted by the slowness (the slowest go first)
      */
     public List<MethodSummary> getMethods() {
-        return methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return rendered report or null if no tracks
      */
     public String render() {
-        if (methods.isEmpty()) {
-            return null;
-        }
-        final String format = "%-40s %-50s %-10s %-10s %-10s %-10s %-10s %-10s %-10s%n";
-        final StringBuilder builder = new StringBuilder();
-        builder.append('\t').append(String.format(format,
-                "[service]", "[method]", "[calls]", "[fails]", "[min]", "[max]", "[median]", "[75%]", "[95%]"));
-        for (final MethodSummary summary : methods) {
-            builder.append('\t').append(String.format(format,
-                    summary.getService().getSimpleName(),
-                    summary.toStringMethod(),
-                    summary.getTracks()
-                            + (summary.getInstancesCount() > 1 ? " (" + summary.getInstancesCount() + ")" : ""),
-                    summary.getErrors(),
-                    summary.getMin(),
-                    summary.getMax(),
-                    summary.getMedian(),
-                    summary.get75thPercentile(),
-                    summary.get95thPercentile()));
-        }
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<MethodSummary> buildSummary(final List<MethodTrack> tracks) {
         final Map<Method, MethodSummary> idx = new HashMap<>();
         for (final MethodTrack track : tracks) {
-            idx.computeIfAbsent(track.getMethod(),
-                            method -> new MethodSummary(track.getService(), track.getMethod(), track.getTimer()))
-                    .add(track);
+            idx.computeIfAbsent(track.getMethod(), method -> new MethodSummary(track.getService(), track.getMethod(), track.getTimer())).add(track);
         }
         final List<MethodSummary> res = new ArrayList<>(idx.values());
         Collections.sort(res);

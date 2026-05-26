@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.module.lifecycle.event.configuration;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.ConfigurationPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -26,8 +25,7 @@ public class ClasspathExtensionsResolvedEvent extends ConfigurationPhaseEvent {
      * @param context    event context
      * @param extensions extensions
      */
-    public ClasspathExtensionsResolvedEvent(final EventsContext context,
-                                            final List<Class<?>> extensions) {
+    public ClasspathExtensionsResolvedEvent(final EventsContext context, final List<Class<?>> extensions) {
         super(GuiceyLifecycle.ClasspathExtensionsResolved, context);
         this.extensions = extensions;
     }
@@ -36,6 +34,6 @@ public class ClasspathExtensionsResolvedEvent extends ConfigurationPhaseEvent {
      * @return all detected classpath extensions (including possibly disabled in the future)
      */
     public List<Class<?>> getExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

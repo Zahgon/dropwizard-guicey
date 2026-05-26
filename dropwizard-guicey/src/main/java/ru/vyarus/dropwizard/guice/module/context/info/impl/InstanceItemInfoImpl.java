@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.module.context.info.impl;
 import ru.vyarus.dropwizard.guice.module.context.ConfigItem;
 import ru.vyarus.dropwizard.guice.module.context.info.InstanceItemInfo;
 import ru.vyarus.dropwizard.guice.module.context.info.ItemId;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +16,9 @@ import java.util.List;
 public abstract class InstanceItemInfoImpl<T> extends ItemInfoImpl implements InstanceItemInfo<T> {
 
     private final T instance;
+
     private int instanceCount;
+
     private final List<ItemId> duplicates = new ArrayList<>();
 
     /**
@@ -44,28 +45,28 @@ public abstract class InstanceItemInfoImpl<T> extends ItemInfoImpl implements In
 
     @Override
     public T getInstance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInstanceCount() {
-        return instanceCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param instanceCount instances count
      */
     public void setInstanceCount(final int instanceCount) {
-        this.instanceCount = instanceCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ItemId> getDuplicates() {
-        return duplicates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return super.toString() + (getInstanceCount() > 0 ? " (#" + getInstanceCount() + ")" : "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

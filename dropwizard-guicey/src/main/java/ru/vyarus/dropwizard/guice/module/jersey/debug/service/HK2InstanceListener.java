@@ -4,10 +4,8 @@ import com.google.common.collect.Lists;
 import org.glassfish.hk2.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
-
 import java.util.List;
 
 /**
@@ -36,18 +34,11 @@ public class HK2InstanceListener implements InstanceLifecycleListener {
 
     @Override
     public Filter getFilter() {
-        final List<String> managedTypes = Lists.transform(contextDebugService.getManagedTypes(), Class::getName);
-        return d -> d.getDescriptorType() == DescriptorType.CLASS
-                && managedTypes.contains(d.getImplementation());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void lifecycleEvent(final InstanceLifecycleEvent event) {
-        final Class<?> implClass = event.getActiveDescriptor().getImplementationClass();
-        // checking only object creation
-        if (event.getEventType() == InstanceLifecycleEventType.PRE_PRODUCTION) {
-            logger.info("HK2 creates service: {}", implClass.getName());
-            contextDebugService.hkManage(implClass);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

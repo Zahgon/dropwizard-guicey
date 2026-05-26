@@ -17,10 +17,6 @@ public class SampleService {
     PetApi petApi;
 
     public Pet findPet(long id) {
-        try {
-            return petApi.getPetById(id);
-        } catch (ApiException e) {
-            throw new IllegalStateException("Failed to call petclinic", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,7 +15,6 @@ import ru.vyarus.dropwizard.guice.test.spy.SpiesHook;
 import ru.vyarus.dropwizard.guice.test.spy.SpyProxy;
 import ru.vyarus.dropwizard.guice.test.util.PrintUtils;
 import ru.vyarus.dropwizard.guice.test.util.TestSetupUtils;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -39,6 +38,7 @@ import java.util.stream.Collectors;
 public class SpyFieldsSupport extends AnnotatedTestFieldSetup<SpyBean, Object> {
 
     private static final String TEST_SPY_FIELDS = "TEST_SPY_FIELDS";
+
     private static final String FIELD_SPY = "FIELD_SPY";
 
     private final SpiesHook hook = new SpiesHook();
@@ -52,76 +52,44 @@ public class SpyFieldsSupport extends AnnotatedTestFieldSetup<SpyBean, Object> {
 
     @Override
     protected void fieldDetected(final ExtensionContext context, final AnnotatedField<SpyBean, Object> field) {
-        // nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void registerHooks(final TestExtension extension) {
-        extension.hooks(hook);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     protected <K> void initializeField(final AnnotatedField<SpyBean, Object> field, final Object userValue) {
-        if (userValue != null) {
-            throw new IllegalStateException(getDeclarationErrorPrefix(field)
-                    + "manual spy declaration is not supported. "
-                    + "Use @" + MockBean.class.getSimpleName() + " instead to specify manual spy object.");
-        }
-        final SpyProxy<K> proxy = hook.spy((Class<K>) field.getType());
-        final Class<Consumer<K>>[] initializers = (Class<Consumer<K>>[]) (Class[]) field.getAnnotation().initializers();
-        for (Class<Consumer<K>> initializer : initializers) {
-            proxy.withInitializer(InstanceUtils.create(initializer));
-        }
-        field.setCustomData(FIELD_SPY, proxy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void beforeValueInjection(final EventContext context, final AnnotatedField<SpyBean, Object> field) {
-        final SpyProxy<?> spy = Preconditions.checkNotNull(field.getCustomData(FIELD_SPY));
-        final Binding<?> binding = context.getInjector().getBinding(spy.getType());
-        Preconditions.checkState(!isInstanceBinding(binding), getDeclarationErrorPrefix(field)
-                + "target bean '%s' bound by instance and so can't be spied", spy.getType().getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object injectFieldValue(final EventContext context, final AnnotatedField<SpyBean, Object> field) {
-        // inject already initialized spy from aop interceptor
-        final SpyProxy aop = field.getCustomData(FIELD_SPY);
-        return aop.getSpy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("PMD.SystemPrintln")
     protected void report(final EventContext context, final List<AnnotatedField<SpyBean, Object>> annotatedFields) {
-        final StringBuilder report = new StringBuilder("\nApplied spies (@")
-                .append(SpyBean.class.getSimpleName()).append(") on ").append(setupContextName).append(":\n\n");
-        fields.forEach(field -> report.append(
-                String.format("\t%-30s %-20s%n",
-                        '#' + field.getField().getName(),
-                        RenderUtils.renderClassLine(field.getType()))));
-        System.out.println(report);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void beforeTest(final EventContext context,
-                              final AnnotatedField<SpyBean, Object> field, final Object value) {
-        // only after test (spy might be used in setup)
+    protected void beforeTest(final EventContext context, final AnnotatedField<SpyBean, Object> field, final Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("PMD.SystemPrintln")
-    protected void afterTest(final EventContext context,
-                             final AnnotatedField<SpyBean, Object> field, final Object value) {
-        if (field.getAnnotation().printSummary()) {
-            final String res = Mockito.mockingDetails(value).printInvocations();
-            System.out.println(PrintUtils.getPerformanceReportSeparator(context.getJunitContext())
-                    + "@" + SpyBean.class.getSimpleName() + " stats on [After each] for "
-                    + TestSetupUtils.getContextTestName(context.getJunitContext()) + ":\n\n"
-                    + Arrays.stream(res.split("\n")).map(s -> "\t" + s).collect(Collectors.joining("\n")));
-        }
-        if (field.getAnnotation().autoReset() && value != null) {
-            Mockito.reset(value);
-        }
+    protected void afterTest(final EventContext context, final AnnotatedField<SpyBean, Object> field, final Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

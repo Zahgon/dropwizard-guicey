@@ -12,12 +12,6 @@ public class SampleModule extends DropwizardAwareModule<Configuration> {
 
     @Override
     protected void configure() {
-        // 3rd party guice modules installation
-        install(new Some3rdPatyModule());
-
-        // example access to dropwizard objects from module
-        configuration();
-        environment();
-        bootstrap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

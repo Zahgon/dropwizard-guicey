@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.ConfigurationPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -17,7 +16,9 @@ import java.util.List;
  * @since 19.04.2018
  */
 public class InstallersResolvedEvent extends ConfigurationPhaseEvent {
+
     private final List<FeatureInstaller> installers;
+
     private final List<Class<? extends FeatureInstaller>> disabled;
 
     /**
@@ -27,9 +28,7 @@ public class InstallersResolvedEvent extends ConfigurationPhaseEvent {
      * @param installers installers
      * @param disabled   disabled installers
      */
-    public InstallersResolvedEvent(final EventsContext context,
-                                   final List<FeatureInstaller> installers,
-                                   final List<Class<? extends FeatureInstaller>> disabled) {
+    public InstallersResolvedEvent(final EventsContext context, final List<FeatureInstaller> installers, final List<Class<? extends FeatureInstaller>> disabled) {
         super(GuiceyLifecycle.InstallersResolved, context);
         this.installers = installers;
         this.disabled = disabled;
@@ -40,7 +39,7 @@ public class InstallersResolvedEvent extends ConfigurationPhaseEvent {
      * disabled
      */
     public List<FeatureInstaller> getInstallers() {
-        return installers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,6 +48,6 @@ public class InstallersResolvedEvent extends ConfigurationPhaseEvent {
      * @return list of disabled installer types
      */
     public List<Class<? extends FeatureInstaller>> getDisabled() {
-        return disabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package ru.vyarus.dropwizard.guice.test.track;
 import com.codahale.metrics.Timer;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import ru.vyarus.dropwizard.guice.test.util.PrintUtils;
-
 import java.lang.reflect.Method;
 import java.time.Duration;
 
@@ -30,17 +29,27 @@ import java.time.Duration;
 public class MethodTrack implements Comparable<MethodTrack> {
 
     private final Method method;
+
     private final Class<?> service;
+
     private final String instanceHash;
+
     private final long started;
+
     private final Duration duration;
+
     // arguments may contain non-primitive objects which could be modified after track recording,
     // and so we can't rely on this for reporting
     private final Object[] rawArguments;
+
     private final String[] arguments;
+
     private final Object rawResult;
+
     private final String result;
+
     private final Throwable throwable;
+
     // indicates what arguments were strings to quote it in output (arguments + result)
     private final boolean[] stringMarkers;
 
@@ -63,19 +72,8 @@ public class MethodTrack implements Comparable<MethodTrack> {
      * @param stringMarkers string arguments markers
      * @param timer         metrics
      */
-    @SuppressWarnings({"ParameterNumber", "PMD.ExcessiveParameterList", "PMD.ConstructorCallsOverridableMethod"})
-    public MethodTrack(final Class<?> service,
-                       final Method method,
-                       final String instanceHash,
-                       final long started,
-                       final Duration duration,
-                       final Object[] rawArguments,
-                       final String[] arguments,
-                       final Object rawResult,
-                       final String result,
-                       final Throwable throwable,
-                       final boolean[] stringMarkers,
-                       final Timer timer) {
+    @SuppressWarnings({ "ParameterNumber", "PMD.ExcessiveParameterList", "PMD.ConstructorCallsOverridableMethod" })
+    public MethodTrack(final Class<?> service, final Method method, final String instanceHash, final long started, final Duration duration, final Object[] rawArguments, final String[] arguments, final Object rawResult, final String result, final Throwable throwable, final boolean[] stringMarkers, final Timer timer) {
         this.method = method;
         this.service = service;
         this.instanceHash = instanceHash;
@@ -94,35 +92,35 @@ public class MethodTrack implements Comparable<MethodTrack> {
      * @return called method
      */
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return type of called guice bean
      */
     public Class<?> getService() {
-        return service;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return called instance hash
      */
     public String getInstanceHash() {
-        return instanceHash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return method start time
      */
     public long getStarted() {
-        return started;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return method duration
      */
     public Duration getDuration() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +131,7 @@ public class MethodTrack implements Comparable<MethodTrack> {
      */
     @SuppressWarnings("PMD.MethodReturnsInternalArray")
     public Object[] getRawArguments() {
-        return rawArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,14 +145,14 @@ public class MethodTrack implements Comparable<MethodTrack> {
      */
     @SuppressWarnings("PMD.MethodReturnsInternalArray")
     public String[] getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if method is void (no return)
      */
     public boolean isVoidMethod() {
-        return method.getReturnType().equals(void.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +162,7 @@ public class MethodTrack implements Comparable<MethodTrack> {
      * @return result object or null if raw objects keeping disabled
      */
     public Object getRawResult() {
-        return rawResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,28 +171,28 @@ public class MethodTrack implements Comparable<MethodTrack> {
      * @return string representation of the result
      */
     public String getResult() {
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return error thrown by method or null
      */
     public Throwable getThrowable() {
-        return throwable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if no error appears, false otherwise
      */
     public boolean isSuccess() {
-        return throwable == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return timer for all executions of this method (shared instance)
      */
     public Timer getTimer() {
-        return timer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,15 +202,7 @@ public class MethodTrack implements Comparable<MethodTrack> {
      */
     @SuppressWarnings("PMD.UseStringBufferForStringAppends")
     public String[] getQuotedArguments() {
-        final String[] res = new String[arguments.length];
-        for (int i = 0; i < arguments.length; i++) {
-            String arg = arguments[i];
-            if (stringMarkers[i]) {
-                arg = "\"" + arg + "\"";
-            }
-            res[i] = arg;
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,35 +211,23 @@ public class MethodTrack implements Comparable<MethodTrack> {
      * @return result string or null if method is void
      */
     public String getQuotedResult() {
-        if (isVoidMethod()) {
-            return null;
-        }
-        return stringMarkers[arguments.length] ? "\"" + result + "\"" : result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return string representation of method call (with arguments and return value)
      */
     public String toStringTrack() {
-        // put all strings in quotes to make obvious not trimmed or empty strings
-        final StringBuilder res = new StringBuilder(method.getName())
-                .append('(').append(String.join(", ", getQuotedArguments())).append(')');
-        if (!isSuccess()) {
-            res.append(" ERROR ").append(throwable.getClass().getSimpleName())
-                    .append(": ").append(throwable.getMessage());
-        } else if (!isVoidMethod()) {
-            res.append(" = ").append(getQuotedResult());
-        }
-        return res.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toStringTrack() + "\t (" + PrintUtils.ms(duration) + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(final MethodTrack o) {
-        return Long.compare(started, o.getStarted());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

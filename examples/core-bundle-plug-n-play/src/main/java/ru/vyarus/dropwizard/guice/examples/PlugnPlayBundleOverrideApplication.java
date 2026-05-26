@@ -15,14 +15,11 @@ public class PlugnPlayBundleOverrideApplication extends Application<Configuratio
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                // override default bundle
-                .bundles(new SampleBundle("changed!"))
-                .printDiagnosticInfo()
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

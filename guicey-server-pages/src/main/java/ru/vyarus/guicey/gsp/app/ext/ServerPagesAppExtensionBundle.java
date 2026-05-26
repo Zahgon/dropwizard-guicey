@@ -30,13 +30,7 @@ public class ServerPagesAppExtensionBundle implements GuiceyBundle {
 
     @Override
     public void run(final GuiceyEnvironment environment) throws Exception {
-        environment.sharedStateOrFail(ServerPagesGlobalState.class,
-                        "Either server pages support bundle was not installed (use %s.builder() to create bundle) "
-                                + " or it was installed after '%s' application extension bundle",
-                        ServerPagesBundle.class.getSimpleName(), this.ext.getName())
-                // delayed callback will be called just before gsp application initialization
-                // (after guicey initialization complete, but before jersey init)
-                .extendApp(ext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,6 +39,7 @@ public class ServerPagesAppExtensionBundle implements GuiceyBundle {
     public static class AppExtensionBuilder {
 
         private final ServerPagesAppExtensionBundle bundle;
+
         private final ClassLoader loader;
 
         /**
@@ -81,8 +76,7 @@ public class ServerPagesAppExtensionBundle implements GuiceyBundle {
          * @see ru.vyarus.guicey.gsp.app.ServerPagesAppBundle.AppBuilder#mapViews(String, String)
          */
         public AppExtensionBuilder mapViews(final String subUrl, final String prefix) {
-            bundle.ext.getViews().map(subUrl, prefix);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -96,8 +90,7 @@ public class ServerPagesAppExtensionBundle implements GuiceyBundle {
          * @see ru.vyarus.guicey.gsp.app.ServerPagesAppBundle.AppBuilder#attachAssets(String)
          */
         public AppExtensionBuilder attachAssets(final String path) {
-            bundle.ext.getAssets().attach(path, loader);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -114,8 +107,7 @@ public class ServerPagesAppExtensionBundle implements GuiceyBundle {
          * @see ru.vyarus.guicey.gsp.app.ServerPagesAppBundle.AppBuilder#attachAssets(String, String)
          */
         public AppExtensionBuilder attachAssets(final String subUrl, final String path) {
-            bundle.ext.getAssets().attach(subUrl, path, loader);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -133,15 +125,14 @@ public class ServerPagesAppExtensionBundle implements GuiceyBundle {
          * @return builder instance for chained calls
          */
         public AppExtensionBuilder delayedConfiguration(final DelayedConfigurationCallback callback) {
-            bundle.ext.setDelayedCallback(callback);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return bundle instance
          */
         public ServerPagesAppExtensionBundle build() {
-            return bundle;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

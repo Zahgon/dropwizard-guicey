@@ -18,32 +18,11 @@ public class ServletsDemoApplication extends Application<Configuration> {
 
     @Override
     public void initialize(Bootstrap<Configuration> bootstrap) {
-        bootstrap.addBundle(GuiceBundle.builder()
-                // classpath scan or direct bindings (not in servlet module) could be used for registration instead
-                .extensions(
-                        SampleServlet.class,
-                        SampleFilter.class,
-                        // just to show registration in admin context
-                        AdminServlet.class,
-                        SampleRequestListener.class)
-
-                // registration with guice ServletModule
-                .modules(new ServletModule() {
-                    @Override
-                    protected void configureServlets() {
-                        // note that if filter will be mapped as /gsample/* it will not apply to servlet call
-                        serve("/gsample").with(GuiceServlet.class);
-                        filter("/gsample").through(GuiceFilter.class);
-                    }
-                })
-
-                // show web related registrations
-                .printWebMappings()
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(Configuration configuration, Environment environment) throws Exception {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

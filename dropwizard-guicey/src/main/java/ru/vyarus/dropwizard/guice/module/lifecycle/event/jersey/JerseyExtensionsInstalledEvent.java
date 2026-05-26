@@ -4,7 +4,6 @@ import ru.vyarus.dropwizard.guice.module.installer.feature.jersey.JerseyManaged;
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.JerseyPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
-
 import java.util.List;
 
 /**
@@ -34,8 +33,7 @@ public class JerseyExtensionsInstalledEvent extends JerseyPhaseEvent {
      * @param extensions installed extensions
      */
     @SuppressWarnings("checkstyle:ParameterNumber")
-    public JerseyExtensionsInstalledEvent(final EventsContext context,
-                                          final List<Class<?>> extensions) {
+    public JerseyExtensionsInstalledEvent(final EventsContext context, final List<Class<?>> extensions) {
         super(GuiceyLifecycle.JerseyExtensionsInstalled, context);
         this.extensions = extensions;
     }
@@ -44,6 +42,6 @@ public class JerseyExtensionsInstalledEvent extends JerseyPhaseEvent {
      * @return list of all installed extensions
      */
     public List<Class<?>> getExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

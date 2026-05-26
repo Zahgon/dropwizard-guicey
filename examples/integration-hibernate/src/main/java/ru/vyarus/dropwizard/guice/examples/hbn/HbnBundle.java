@@ -19,6 +19,6 @@ public class HbnBundle extends HibernateBundle<HbnAppConfiguration> {
 
     @Override
     public PooledDataSourceFactory getDataSourceFactory(HbnAppConfiguration configuration) {
-        return configuration.getDataSourceFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

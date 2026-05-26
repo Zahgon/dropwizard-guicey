@@ -14,10 +14,12 @@ import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
  */
 @SuppressWarnings("PMD.AvoidStringBufferField")
 public class Reporter {
+
     /**
      * Newline.
      */
     public static final String NEWLINE = String.format("%n");
+
     /**
      * Tab.
      */
@@ -27,8 +29,11 @@ public class Reporter {
     private static final Marker MARKER = MarkerFactory.getMarker("installer reporter");
 
     private final Logger logger;
+
     private StringBuilder message;
+
     private int counter;
+
     private boolean wasEmptyLine;
 
     /**
@@ -52,10 +57,7 @@ public class Reporter {
      * @return reporter instance
      */
     public final Reporter line(final String line, final Object... args) {
-        counter++;
-        wasEmptyLine = false;
-        message.append(TAB).append(String.format(line, args)).append(NEWLINE);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,9 +66,7 @@ public class Reporter {
      * @return reporter instance
      */
     public final Reporter emptyLine() {
-        wasEmptyLine = true;
-        message.append(NEWLINE);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,20 +75,13 @@ public class Reporter {
      * @return reporter instance
      */
     public final Reporter separate() {
-        if (message.length() > 0 && !wasEmptyLine) {
-            emptyLine();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Prints composed report into logger or do nothing if no lines were provided.
      */
     public void report() {
-        if (counter > 0) {
-            logger.info(MARKER, message.toString());
-        }
-        // report could be called multiple times when JRebel used
-        message = new StringBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

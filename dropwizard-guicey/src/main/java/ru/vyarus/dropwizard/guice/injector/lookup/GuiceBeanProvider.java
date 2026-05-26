@@ -9,7 +9,6 @@ import io.dropwizard.core.Application;
 import io.dropwizard.core.setup.Environment;
 import jakarta.inject.Provider;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
 import java.util.Optional;
@@ -43,8 +42,11 @@ import java.util.function.Supplier;
 public final class GuiceBeanProvider<T> implements Provider<T> {
 
     private final Key<T> key;
+
     private final Supplier<Environment> environment;
+
     private final Supplier<Application<?>> application;
+
     private final boolean optional;
 
     /**
@@ -55,10 +57,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
      * @param application application supplier or null
      * @param optional    true to ignore all errors and return null value
      */
-    private GuiceBeanProvider(final Key<T> key,
-                              final @Nullable Supplier<Environment> environment,
-                              final @Nullable Supplier<Application<?>> application,
-                              final boolean optional) {
+    private GuiceBeanProvider(final Key<T> key, @Nullable final Supplier<Environment> environment, @Nullable final Supplier<Application<?>> application, final boolean optional) {
         this.key = Preconditions.checkNotNull(key, "Key required");
         this.environment = environment;
         this.application = application;
@@ -75,7 +74,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
      * @return provider builder
      */
     public static <T> Builder<T> provide(final Class<T> type) {
-        return new Builder<>(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,24 +90,13 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
      * @return provider builder
      */
     public static <T> Builder<T> provide(final TypeLiteral<T> type) {
-        return new Builder<>(type.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     @SuppressWarnings("unchecked")
     public T get() {
-        final Injector injector = environment != null ? getInjector(environment.get())
-                : getInjector(application.get());
-
-        // extra case support: Injector itself requested
-        final boolean isInjectorRequested = key.getTypeLiteral().getRawType().equals(Injector.class)
-                && key.getAnnotation() == null && key.getAnnotationType() == null;
-        if (injector == null || isInjectorRequested) {
-            // optional case (no injector) or injector request
-            return (T) injector;
-        }
-        return injector.getInstance(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Injector getInjector(final Application<?> app) {
@@ -117,9 +105,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
         }
         Preconditions.checkNotNull(app, "Application required");
         final Optional<Injector> injector = InjectorLookup.getInjector(app);
-        return optional && injector.isEmpty() ? null : injector.orElseThrow(() ->
-                new IllegalStateException("Injector is not available for provided application "
-                        + "or wrong application instance provided"));
+        return optional && injector.isEmpty() ? null : injector.orElseThrow(() -> new IllegalStateException("Injector is not available for provided application " + "or wrong application instance provided"));
     }
 
     private Injector getInjector(final Environment env) {
@@ -128,10 +114,8 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
         }
         Preconditions.checkNotNull(env, "Environment required");
         final Optional<Injector> injector = InjectorLookup.getInjector(env);
-        return optional && injector.isEmpty() ? null : injector.orElseThrow(() ->
-                new IllegalStateException("Injector is not available for provided environment"));
+        return optional && injector.isEmpty() ? null : injector.orElseThrow(() -> new IllegalStateException("Injector is not available for provided environment"));
     }
-
 
     /**
      * Provider builder.
@@ -139,7 +123,9 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
      * @param <T> target type
      */
     public static class Builder<T> {
+
         private Key<T> key;
+
         private boolean optional;
 
         /**
@@ -159,9 +145,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return builder instance
          */
         public Builder<T> qualified(final Class<? extends Annotation> annotation) {
-            checkQualifier();
-            key = key.withAnnotation(annotation);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -171,7 +155,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return builder instance
          */
         public Builder<T> qualified(final String name) {
-            return qualified(Names.named(name));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -182,9 +166,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return builder instance
          */
         public Builder<T> qualified(final Annotation annotation) {
-            checkQualifier();
-            key = key.withAnnotation(annotation);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -197,8 +179,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return builder instance
          */
         public Builder<T> nullWhenNoInjector() {
-            optional = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -208,7 +189,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return provider instance
          */
         public Provider<T> forApp(final Application<?> application) {
-            return forApp(() -> application);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -218,7 +199,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return provider instance
          */
         public Provider<T> forApp(final Supplier<Application<?>> application) {
-            return new GuiceBeanProvider<>(key, null, application, optional);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -228,7 +209,7 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return provider instance
          */
         public Provider<T> forEnv(final Environment environment) {
-            return forEnv(() -> environment);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -238,12 +219,11 @@ public final class GuiceBeanProvider<T> implements Provider<T> {
          * @return provider instance
          */
         public Provider<T> forEnv(final Supplier<Environment> environment) {
-            return new GuiceBeanProvider<>(key, environment, null, optional);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void checkQualifier() {
-            Preconditions.checkState(key.getAnnotation() == null && key.getAnnotationType() == null,
-                    "Qualification already applied");
+            Preconditions.checkState(key.getAnnotation() == null && key.getAnnotationType() == null, "Qualification already applied");
         }
     }
 }

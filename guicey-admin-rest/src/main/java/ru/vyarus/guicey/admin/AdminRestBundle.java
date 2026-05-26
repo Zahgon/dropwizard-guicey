@@ -30,7 +30,9 @@ import ru.vyarus.guicey.admin.rest.AdminRestServlet;
  * @since 05.08.2015
  */
 public class AdminRestBundle extends UniqueGuiceyBundle {
+
     private static final String ROOT_PATH = "/*";
+
     private final Logger logger = LoggerFactory.getLogger(AdminRestBundle.class);
 
     private final String path;
@@ -55,20 +57,17 @@ public class AdminRestBundle extends UniqueGuiceyBundle {
 
     @Override
     public void run(final GuiceyEnvironment environment) throws Exception {
-        environment.manage(new ServletRegistration(environment.environment()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void registerServlet(final String path, final Environment environment) {
-        environment.admin()
-                .addServlet("adminRest", new AdminRestServlet(environment.getJerseyServletContainer()))
-                .addMapping(path);
+        environment.admin().addServlet("adminRest", new AdminRestServlet(environment.getJerseyServletContainer())).addMapping(path);
         environment.jersey().register(AdminResourceFilter.class);
         // dropwizard request logging consists of two parts: LogbackAccessRequestLogAwareHandler
         // prepares request for logging and LogbackAccessRequestLog performs log
         // In admin context LogbackAccessRequestLogAwareHandler not registered, but our admin servlet calls
         // the main context, which will trigger LogbackAccessRequestLog, but without a proper handler it would fail
-        environment.getAdminContext()
-                .insertHandler(new LogbackAccessRequestLogAwareCustomHandler());
+        environment.getAdminContext().insertHandler(new LogbackAccessRequestLogAwareCustomHandler());
         logger.info("Admin REST registered on path: {}", path);
     }
 
@@ -77,6 +76,7 @@ public class AdminRestBundle extends UniqueGuiceyBundle {
      * is available only on managed start phase.
      */
     private class ServletRegistration implements Managed {
+
         private final Environment environment;
 
         ServletRegistration(final Environment environment) {
@@ -85,22 +85,12 @@ public class AdminRestBundle extends UniqueGuiceyBundle {
 
         @Override
         public void start() throws Exception {
-            String restPath = path;
-            if (Strings.isNullOrEmpty(restPath)) {
-                restPath = environment.jersey().getUrlPattern();
-                // we can't map rest to the root of admin context
-                if (ROOT_PATH.equals(restPath)) {
-                    restPath = "/api/*";
-                }
-            }
-            Preconditions.checkState(restPath.endsWith(ROOT_PATH),
-                    "Rest path must end with '/*', but configured one is not: %s", restPath);
-            registerServlet(restPath, environment);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void stop() throws Exception {
-            // not needed
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

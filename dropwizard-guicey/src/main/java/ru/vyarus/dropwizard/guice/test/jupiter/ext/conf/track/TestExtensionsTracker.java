@@ -10,7 +10,6 @@ import ru.vyarus.dropwizard.guice.test.jupiter.env.EnableSetup;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.TestEnvironmentSetup;
 import ru.vyarus.dropwizard.guice.test.jupiter.env.field.AnnotatedField;
 import ru.vyarus.dropwizard.guice.test.util.ConfigModifier;
-
 import java.lang.annotation.Annotation;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -36,6 +35,7 @@ public class TestExtensionsTracker {
      * System property enables debug output for all used guicey extensions.
      */
     public static final String GUICEY_EXTENSIONS_DEBUG = "guicey.extensions.debug";
+
     /**
      * Enabled value for {@link #GUICEY_EXTENSIONS_DEBUG} system property.
      */
@@ -51,18 +51,23 @@ public class TestExtensionsTracker {
      * Setup objects registration sources.
      */
     protected final List<String> extensionsSource = new ArrayList<>();
+
     /**
      * Hooks registration sources.
      */
     protected final List<String> hooksSource = new ArrayList<>();
+
     /**
      * Configuration modifiers registration sources.
      */
     protected final List<String> configModifierSource = new ArrayList<>();
+
     private final List<PerformanceTrack> performance = new ArrayList<>();
 
     private GuiceyTestTime testPhase;
+
     private Class<? extends TestEnvironmentSetup> contextSetupObject;
+
     // setup object in field could be a lambda, and it could register hook with lambda - need to remember field name
     // to provide meaningful registration context in the report
     private final Map<Class<?>, String> fieldSetupObjectsReference = new HashMap<>();
@@ -71,7 +76,7 @@ public class TestExtensionsTracker {
      * @param setup context test extension
      */
     public void setContextSetupObject(final Class<? extends TestEnvironmentSetup> setup) {
-        contextSetupObject = setup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,15 +86,8 @@ public class TestExtensionsTracker {
      * @param instance test instance
      */
     @SuppressWarnings("unchecked")
-    public final void extensionsFromFields(final List<AnnotatedField<EnableSetup, TestEnvironmentSetup>> fields,
-                                           final Object instance) {
-        final String prefix = "@" + EnableSetup.class.getSimpleName();
-        RegistrationTrackUtils.fromField(extensionsSource, prefix,
-                (List<AnnotatedField<?, ?>>) (List) fields, instance);
-        // store meaningful names to clearly identify lambda hook registration source
-        fields.forEach(field -> fieldSetupObjectsReference
-                .put(field.getCachedValue().getClass(), prefix + " "
-                        + RegistrationTrackUtils.getFieldDescriptor(field)));
+    public final void extensionsFromFields(final List<AnnotatedField<EnableSetup, TestEnvironmentSetup>> fields, final Object instance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,13 +97,8 @@ public class TestExtensionsTracker {
      * @param exts setup objects
      */
     @SafeVarargs
-    public final void extensionsFromAnnotation(final Class<? extends Annotation> ann,
-                                               final Class<? extends TestEnvironmentSetup>... exts) {
-        // sync actual extension registration order with tracking info
-        final List<String> tmp = new ArrayList<>(extensionsSource);
-        extensionsSource.clear();
-        RegistrationTrackUtils.fromClass(extensionsSource, "@" + ann.getSimpleName() + "(setup)", exts, true);
-        extensionsSource.addAll(tmp);
+    public final void extensionsFromAnnotation(final Class<? extends Annotation> ann, final Class<? extends TestEnvironmentSetup>... exts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,19 +109,8 @@ public class TestExtensionsTracker {
      * @param instance  test instance
      */
     @SuppressWarnings("unchecked")
-    public final void hooksFromFields(final List<AnnotatedField<EnableHook, GuiceyConfigurationHook>> fields,
-                                      final boolean baseHooks,
-                                      final Object instance) {
-        if (!fields.isEmpty()) {
-            // hooks from fields in base classes activated before configured hooks
-            final List<String> tmp = baseHooks ? new ArrayList<>(hooksSource) : Collections.emptyList();
-            if (baseHooks) {
-                hooksSource.clear();
-            }
-            RegistrationTrackUtils.fromField(hooksSource, "@" + EnableHook.class.getSimpleName(),
-                    (List<AnnotatedField<?, ?>>) (List) fields, instance);
-            hooksSource.addAll(tmp);
-        }
+    public final void hooksFromFields(final List<AnnotatedField<EnableHook, GuiceyConfigurationHook>> fields, final boolean baseHooks, final Object instance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,9 +120,8 @@ public class TestExtensionsTracker {
      * @param exts hooks
      */
     @SafeVarargs
-    public final void hooksFromAnnotation(final Class<? extends Annotation> ann,
-                                          final Class<? extends GuiceyConfigurationHook>... exts) {
-        RegistrationTrackUtils.fromClass(hooksSource, "@" + ann.getSimpleName() + "(hooks)", exts, true);
+    public final void hooksFromAnnotation(final Class<? extends Annotation> ann, final Class<? extends GuiceyConfigurationHook>... exts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,8 +130,7 @@ public class TestExtensionsTracker {
      * @param exts setup objects
      */
     public final void extensionInstances(final TestEnvironmentSetup... exts) {
-        RegistrationTrackUtils.fromInstance(extensionsSource, String.format("@%s.setup(obj)",
-                RegisterExtension.class.getSimpleName()), exts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,8 +140,7 @@ public class TestExtensionsTracker {
      */
     @SafeVarargs
     public final void extensionClasses(final Class<? extends TestEnvironmentSetup>... exts) {
-        RegistrationTrackUtils.fromClass(extensionsSource, String.format("@%s.setup(class)",
-                RegisterExtension.class.getSimpleName()), exts, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,8 +151,7 @@ public class TestExtensionsTracker {
      */
     @SafeVarargs
     public final List<TestEnvironmentSetup> lookupExtensions(final TestEnvironmentSetup... exts) {
-        RegistrationTrackUtils.fromInstance(extensionsSource, "lookup (service loader)", exts);
-        return Arrays.asList(exts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,8 +162,7 @@ public class TestExtensionsTracker {
      */
     @SafeVarargs
     public final List<TestEnvironmentSetup> defaultExtensions(final TestEnvironmentSetup... exts) {
-        RegistrationTrackUtils.fromInstance(extensionsSource, "default extension", exts);
-        return Arrays.asList(exts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +171,7 @@ public class TestExtensionsTracker {
      * @param exts hooks
      */
     public final void hookInstances(final GuiceyConfigurationHook... exts) {
-        RegistrationTrackUtils.fromInstance(hooksSource, String.format("%s.hooks(obj)", getHookContext()), exts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,7 +181,7 @@ public class TestExtensionsTracker {
      */
     @SafeVarargs
     public final void hookClasses(final Class<? extends GuiceyConfigurationHook>... exts) {
-        RegistrationTrackUtils.fromClass(hooksSource, String.format("%s.hooks(class)", getHookContext()), exts, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,10 +191,8 @@ public class TestExtensionsTracker {
      * @param exts modifiers
      */
     @SafeVarargs
-    public final void configModifiersFromAnnotation(final Class<? extends Annotation> ann,
-                                                    final Class<? extends ConfigModifier>... exts) {
-        RegistrationTrackUtils.fromClass(configModifierSource, "@" + ann.getSimpleName() + "(configModifiers)",
-                exts, true);
+    public final void configModifiersFromAnnotation(final Class<? extends Annotation> ann, final Class<? extends ConfigModifier>... exts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,8 +202,7 @@ public class TestExtensionsTracker {
      */
     @SafeVarargs
     public final void configModifierClasses(final Class<? extends ConfigModifier>... mods) {
-        RegistrationTrackUtils.fromClass(configModifierSource, String.format("%s.configModifiers(class)",
-                getHookContext()), mods, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,8 +211,7 @@ public class TestExtensionsTracker {
      * @param exts modifiers
      */
     public final void configModifierInstances(final ConfigModifier... exts) {
-        RegistrationTrackUtils.fromInstance(configModifierSource, String.format("%s.configModifiers(obj)",
-                getHookContext()), exts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,7 +221,7 @@ public class TestExtensionsTracker {
      * @param phase   phase
      */
     public void lifecyclePhase(final ExtensionContext context, final GuiceyTestTime phase) {
-        testPhase = phase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,14 +231,7 @@ public class TestExtensionsTracker {
      * @param duration duration
      */
     public void performanceTrack(final GuiceyTestTime name, final Duration duration) {
-        PerformanceTrack track = performance.stream()
-                .filter(tr -> tr.phase == testPhase && tr.name == name)
-                .findFirst().orElse(null);
-        if (track == null) {
-            track = new PerformanceTrack(name, testPhase);
-            performance.add(track);
-        }
-        track.registerDuration(duration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,9 +239,7 @@ public class TestExtensionsTracker {
      */
     @SuppressFBWarnings("PA_PUBLIC_PRIMITIVE_ATTRIBUTE")
     public void enableDebugFromSystemProperty() {
-        if (!debug && DEBUG_ENABLED.equalsIgnoreCase(System.getProperty(GUICEY_EXTENSIONS_DEBUG))) {
-            debug = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,9 +249,7 @@ public class TestExtensionsTracker {
      */
     @SuppressWarnings("PMD.SystemPrintln")
     public void logUsedHooksAndSetupObjects(final String configPrefix) {
-        if (debug && (!extensionsSource.isEmpty() || !hooksSource.isEmpty())) {
-            System.out.println(TrackerReportBuilder.buildSetupReport(configPrefix, extensionsSource, hooksSource));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,9 +259,7 @@ public class TestExtensionsTracker {
      */
     @SuppressWarnings("PMD.SystemPrintln")
     public void logOverriddenConfigs(final String configPrefix) {
-        if (debug) {
-            System.out.println(TrackerReportBuilder.buildConfigsReport(configPrefix, configModifierSource));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,9 +270,7 @@ public class TestExtensionsTracker {
      */
     @SuppressWarnings("PMD.SystemPrintln")
     public void logGuiceyTestTime(final GuiceyTestTime phase, final ExtensionContext context) {
-        if (debug) {
-            System.out.println(TrackerReportBuilder.buildPerformanceReport(performance, context, phase));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getHookContext() {

@@ -5,7 +5,6 @@ import com.google.inject.Binding;
 import ru.vyarus.dropwizard.guice.GuiceBundle;
 import ru.vyarus.dropwizard.guice.debug.GuiceProvisionDiagnostic;
 import ru.vyarus.dropwizard.guice.hook.GuiceyConfigurationHook;
-
 import java.time.Duration;
 
 /**
@@ -36,19 +35,19 @@ public class GuiceProvisionTimeHook implements GuiceyConfigurationHook {
      * System property hook alias name.
      */
     public static final String ALIAS = "provision-time";
+
     private final GuiceProvisionDiagnostic diagnostic = new GuiceProvisionDiagnostic(true);
 
     @Override
     public void configure(final GuiceBundle.Builder builder) {
-        // this is the same as .printGuiceProvisionTime() call, but hook could be used in tests
-        builder.bundles(diagnostic);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear collected data.
      */
     public void clearData() {
-        diagnostic.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,13 +56,13 @@ public class GuiceProvisionTimeHook implements GuiceyConfigurationHook {
      * @return recorded provision data
      */
     public ListMultimap<Binding<?>, Duration> getRecordedData() {
-        return diagnostic.getRecordedData();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return render beans creation report from collected data
      */
     public String renderReport() {
-        return diagnostic.renderReport();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

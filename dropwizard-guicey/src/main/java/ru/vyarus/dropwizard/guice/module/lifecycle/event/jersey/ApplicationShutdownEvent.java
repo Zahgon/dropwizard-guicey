@@ -1,6 +1,5 @@
 package ru.vyarus.dropwizard.guice.module.lifecycle.event.jersey;
 
-
 import ru.vyarus.dropwizard.guice.module.lifecycle.GuiceyLifecycle;
 import ru.vyarus.dropwizard.guice.module.lifecycle.event.JerseyPhaseEvent;
 import ru.vyarus.dropwizard.guice.module.lifecycle.internal.EventsContext;
@@ -34,7 +33,6 @@ public class ApplicationShutdownEvent extends JerseyPhaseEvent {
      * @see ru.vyarus.dropwizard.guice.test.jupiter.TestGuiceyApp
      */
     public boolean isJettyStarted() {
-        return getEnvironment().getApplicationContext().getServer() != null
-                && getEnvironment().getApplicationContext().getServer().isStopping();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

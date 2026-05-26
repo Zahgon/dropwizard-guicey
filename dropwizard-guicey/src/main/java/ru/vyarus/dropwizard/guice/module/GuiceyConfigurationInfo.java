@@ -20,15 +20,12 @@ import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.bundle.GuiceyBundle;
 import ru.vyarus.dropwizard.guice.module.installer.internal.ExtensionsHolder;
 import ru.vyarus.dropwizard.guice.module.yaml.ConfigurationTree;
-
 import jakarta.inject.Inject;
-
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import static ru.vyarus.dropwizard.guice.module.context.info.ItemId.typesOnly;
 
 /**
@@ -44,9 +41,13 @@ import static ru.vyarus.dropwizard.guice.module.context.info.ItemId.typesOnly;
 public class GuiceyConfigurationInfo {
 
     private final ConfigurationInfo context;
+
     private final StatsInfo stats;
+
     private final OptionsInfo options;
+
     private final ExtensionsHolder holder;
+
     private final ConfigurationTree configurationTree;
 
     /**
@@ -59,9 +60,7 @@ public class GuiceyConfigurationInfo {
      * @param configurationTree parsed configuration
      */
     @Inject
-    public GuiceyConfigurationInfo(final ConfigurationInfo context, final StatsInfo stats,
-                                   final OptionsInfo options, final ExtensionsHolder holder,
-                                   final ConfigurationTree configurationTree) {
+    public GuiceyConfigurationInfo(final ConfigurationInfo context, final StatsInfo stats, final OptionsInfo options, final ExtensionsHolder holder, final ConfigurationTree configurationTree) {
         this.context = context;
         this.stats = stats;
         this.options = options;
@@ -76,7 +75,7 @@ public class GuiceyConfigurationInfo {
      * @return raw configuration info object
      */
     public ConfigurationInfo getData() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +85,7 @@ public class GuiceyConfigurationInfo {
      * @see ru.vyarus.dropwizard.guice.module.context.stat.Stat for available stats
      */
     public StatsInfo getStats() {
-        return stats;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +94,7 @@ public class GuiceyConfigurationInfo {
      * @see ru.vyarus.dropwizard.guice.GuiceyOptions for options example
      */
     public OptionsInfo getOptions() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +104,7 @@ public class GuiceyConfigurationInfo {
      * @return dropwizard configuration introspection result
      */
     public ConfigurationTree getConfigurationTree() {
-        return configurationTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +114,7 @@ public class GuiceyConfigurationInfo {
      * @return all enabled items registered in specified scope or empty list
      */
     public List<ItemId<Object>> getItemsByScope(final ConfigScope specialScope) {
-        return getItemsByScope(specialScope.getKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +128,7 @@ public class GuiceyConfigurationInfo {
      * @see ConfigScope for the list of all special scopes
      */
     public List<ItemId<Object>> getItemsByScope(final ItemId scope) {
-        return context.getItems(Filters.enabled().and(Filters.registeredBy(scope)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +139,7 @@ public class GuiceyConfigurationInfo {
      * @return all enabled items registered in specified scope or empty list
      */
     public List<ItemId<Object>> getItemsByScope(final Class<?> scope) {
-        return getItemsByScope(ItemId.from(scope));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +148,7 @@ public class GuiceyConfigurationInfo {
      * @see ConfigScope for the list of all special scopes
      */
     public Set<ItemId> getActiveScopes() {
-        return getActiveScopes(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,15 +157,7 @@ public class GuiceyConfigurationInfo {
      * @see ItemInfo#getRegisteredBy() for more info about scopes
      */
     public Set<ItemId> getActiveScopes(final boolean countDisables) {
-        final Set<ItemId> res = Sets.newHashSet();
-        context.getItems(it -> {
-            res.addAll(it.getRegisteredBy());
-            if (countDisables && it instanceof DisableSupport) {
-                res.addAll(((DisableSupport) it).getDisabledBy());
-            }
-            return true;
-        });
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,14 +171,12 @@ public class GuiceyConfigurationInfo {
      * found
      */
     public <T extends ItemInfo> T getInfo(final Class<?> type) {
-        final List<T> res = getInfos(type);
-        return res.isEmpty() ? null : res.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // NOTE shortcut for getting by ItemId not provided to avoid easy mistakes by obtaining info by class
     // and loosing instances in case of multiple instane of the same type registration
     // use getData().getInfo() instead
-
     /**
      * Shortcut for {@link ConfigurationInfo#getInfos(Class)}. Added to avoid confusion with {@link #getInfo(Class)}.
      *
@@ -198,11 +187,10 @@ public class GuiceyConfigurationInfo {
      * @see #getInfo(Class) shortcut method
      */
     public <T extends ItemInfo> List<T> getInfos(final Class<?> type) {
-        return getData().getInfos(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- COMMANDS
-
     /**
      * Note: only commands installed after classpath scan are tracked and so there might be only
      * one instance for each command type (in spite of the fact that commands descriptors are instance based).
@@ -211,11 +199,10 @@ public class GuiceyConfigurationInfo {
      * @see ru.vyarus.dropwizard.guice.GuiceBundle.Builder#searchCommands()
      */
     public List<Class<Command>> getCommands() {
-        return typesOnly(context.getItems(ConfigItem.Command));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- BUNDLES
-
     /**
      * Note that multiple instances could be installed for some bundles, but returned list will contain just
      * bundle type (no matter how many instances were actually installed).
@@ -226,7 +213,7 @@ public class GuiceyConfigurationInfo {
      * @return types of all installed and enabled bundles (including lookup bundles) or empty list
      */
     public List<Class<GuiceyBundle>> getGuiceyBundles() {
-        return typesOnly(getGuiceyBundleIds());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,13 +226,7 @@ public class GuiceyConfigurationInfo {
      */
     @SuppressWarnings("unchecked")
     public List<Class<? extends GuiceyBundle>> getGuiceyBundlesInInitOrder() {
-        final List<GuiceyBundleItemInfo> infos = context.getInfos(ConfigItem.Bundle, Filters.enabled());
-        return infos.stream()
-                // sort by initialization time to move transitive bundles up
-                // (by default, bundles in the registration order)
-                .sorted(Comparator.comparingInt(GuiceyBundleItemInfo::getInitOrder))
-                .map(info -> (Class<? extends GuiceyBundle>) info.getType())
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,7 +238,7 @@ public class GuiceyConfigurationInfo {
      * @see ConfigurationInfo#getInfo(ItemId) for loaded model object for id
      */
     public List<ItemId<GuiceyBundle>> getGuiceyBundleIds() {
-        return context.getItems(ConfigItem.Bundle, Filters.enabled());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +248,7 @@ public class GuiceyConfigurationInfo {
      * @return types of all installed and enabled dropwizard bundles or empty list
      */
     public List<Class<ConfiguredBundle>> getDropwizardBundles() {
-        return typesOnly(getDropwizardBundleIds());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +260,7 @@ public class GuiceyConfigurationInfo {
      * @see ConfigurationInfo#getInfo(ItemId) for loaded model object for id
      */
     public List<ItemId<ConfiguredBundle>> getDropwizardBundleIds() {
-        return context.getItems(ConfigItem.DropwizardBundle, Filters.enabled());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,16 +271,14 @@ public class GuiceyConfigurationInfo {
      * @see ru.vyarus.dropwizard.guice.bundle.GuiceyBundleLookup
      */
     public List<Class<GuiceyBundle>> getBundlesFromLookup() {
-        return typesOnly(context.getItems(ConfigItem.Bundle, Filters.lookupBundles()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all (guicey and dropwizard) enabled top-level bundles (without transitives)
      */
     public List<Class<Object>> getDirectBundles() {
-        return typesOnly(context.getItems(Filters.bundles()
-                .and(Filters.enabled())
-                .and(Filters.transitiveBundles().negate())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,8 +288,7 @@ public class GuiceyConfigurationInfo {
      * @return types of manually disabled bundles or empty list
      */
     public List<Class<Object>> getBundlesDisabled() {
-        return typesOnly(context.getItems(Filters.bundles()
-                .and(Filters.enabled().negate())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,13 +297,10 @@ public class GuiceyConfigurationInfo {
      * or empty list
      */
     public List<Class<Object>> getRelativelyInstalledBundles(final Class<?> bundle) {
-        return typesOnly(context.getItems(Filters.bundles()
-                .and(Filters.enabled())
-                .and(Filters.registrationScope(bundle))));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- MODULES
-
     /**
      * Note that multiple instances could be installed for some modules, but returned list will contain just
      * module type (no matter how many instances were actually installed).
@@ -333,7 +308,7 @@ public class GuiceyConfigurationInfo {
      * @return types of all registered and enabled guice modules (including normal and overriding) or empty list
      */
     public List<Class<Module>> getModules() {
-        return typesOnly(getModuleIds());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,7 +319,7 @@ public class GuiceyConfigurationInfo {
      * @see ConfigurationInfo#getInfo(ItemId) for loaded model object for id
      */
     public List<ItemId<Module>> getModuleIds() {
-        return context.getItems(ConfigItem.Module, Filters.enabled());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,7 +327,7 @@ public class GuiceyConfigurationInfo {
      * @see ru.vyarus.dropwizard.guice.GuiceBundle.Builder#modules(Module...)
      */
     public List<Class<Module>> getNormalModules() {
-        return typesOnly(getNormalModuleIds());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,8 +339,7 @@ public class GuiceyConfigurationInfo {
      * @see ConfigurationInfo#getInfo(ItemId) for loaded model object for id
      */
     public List<ItemId<Module>> getNormalModuleIds() {
-        return context.getItems(ConfigItem.Module, Filters.<ModuleItemInfo>enabled()
-                .and(Filters.overridingModule().negate()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,7 +347,7 @@ public class GuiceyConfigurationInfo {
      * @see ru.vyarus.dropwizard.guice.GuiceBundle.Builder#modulesOverride(Module...)
      */
     public List<Class<Module>> getOverridingModules() {
-        return typesOnly(getOverridingModuleIds());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,38 +359,36 @@ public class GuiceyConfigurationInfo {
      * @see ConfigurationInfo#getInfo(ItemId) for loaded model object for id
      */
     public List<ItemId<Module>> getOverridingModuleIds() {
-        return context.getItems(ConfigItem.Module, Filters.<ModuleItemInfo>enabled()
-                .and(Filters.overridingModule()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of manually disabled modules or empty list
      */
     public List<Class<Module>> getModulesDisabled() {
-        return typesOnly(context.getItems(ConfigItem.Module, Filters.enabled().negate()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- INSTALLERS
-
     /**
      * @return types of all registered installers (without disabled) or empty list
      */
     public List<Class<FeatureInstaller>> getInstallers() {
-        return typesOnly(context.getItems(ConfigItem.Installer, Filters.enabled()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return installer types, resolved by classpath scan (without disabled) or empty list
      */
     public List<Class<FeatureInstaller>> getInstallersFromScan() {
-        return typesOnly(context.getItems(ConfigItem.Installer, Filters.enabled().and(Filters.fromScan())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of manually disabled installers or empty list
      */
     public List<Class<FeatureInstaller>> getInstallersDisabled() {
-        return typesOnly(context.getItems(ConfigItem.Installer, Filters.enabled().negate()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -427,16 +399,15 @@ public class GuiceyConfigurationInfo {
      */
     @SuppressWarnings("unchecked")
     public List<Class<FeatureInstaller>> getInstallersOrdered() {
-        return (List) holder.getInstallerTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --------------------------------------------------------------------------- EXTENSIONS
-
     /**
      * @return all registered and enabled extension types (including resolved with classpath scan) or empty list
      */
     public List<Class<Object>> getExtensions() {
-        return typesOnly(context.getItems(ConfigItem.Extension, Filters.enabled()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -444,23 +415,21 @@ public class GuiceyConfigurationInfo {
      * @return list of extensions installed by provided installer or empty list
      */
     public List<Class<Object>> getExtensions(final Class<? extends FeatureInstaller> installer) {
-        return typesOnly(context.getItems(ConfigItem.Extension, Filters.installedBy(installer)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return enabled extension types, resolved by classpath scan or empty list
      */
     public List<Class<Object>> getExtensionsFromScan() {
-        return typesOnly(context.getItems(ConfigItem.Extension,
-                Filters.<ExtensionItemInfo>enabled().and(Filters.fromScan())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return enabled extension types, resolved by guice bindings scan or empty list
      */
     public List<Class<Object>> getExtensionsFromBindings() {
-        return typesOnly(context.getItems(ConfigItem.Extension,
-                Filters.<ExtensionItemInfo>enabled().and(Filters.fromBinding())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,10 +438,7 @@ public class GuiceyConfigurationInfo {
      * @return enabled extensions which was registered manually or empty list
      */
     public List<Class<Object>> getExtensionsRegisteredManually() {
-        return typesOnly(context.getItems(ConfigItem.Extension,
-                Filters.<ExtensionItemInfo>enabled()
-                        .and(it -> it.getRegistrationScopeType() == ConfigScope.Application
-                                || it.getRegistrationScopeType() == ConfigScope.GuiceyBundle)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -482,10 +448,7 @@ public class GuiceyConfigurationInfo {
      * @return list of enabled extensions, registered only manually or empty list
      */
     public List<Class<Object>> getExtensionsRegisteredManauallyOnly() {
-        return typesOnly(context.getItems(ConfigItem.Extension,
-                Filters.<ExtensionItemInfo>enabled()
-                        .and(Filters.fromScan().negate())
-                        .and(Filters.fromBinding().negate())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -499,15 +462,13 @@ public class GuiceyConfigurationInfo {
      */
     @SuppressWarnings("unchecked")
     public List<Class<Object>> getExtensionsOrdered(final Class<? extends FeatureInstaller> installer) {
-        final List<Class<?>> extensions = holder.getExtensions(installer);
-        return extensions == null ? Collections.emptyList() : (List) extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return types of manually disabled extensions or empty list
      */
     public List<Class<Object>> getExtensionsDisabled() {
-        return typesOnly(context.getItems(ConfigItem.Extension, Filters.enabled().negate()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,7 +4,6 @@ import org.junit.jupiter.api.extension.TestInstances;
 import org.junit.platform.commons.util.ReflectionUtils;
 import ru.vyarus.java.generics.resolver.util.GenericsUtils;
 import ru.vyarus.java.generics.resolver.util.map.EmptyGenericsMap;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -22,11 +21,16 @@ import java.util.Map;
  */
 @SuppressWarnings("PMD.GodClass")
 public class AnnotatedField<A extends Annotation, T> {
+
     private final A annotation;
+
     private final Field field;
+
     private final Class<?> testClass;
+
     // custom data assigned during processing
     private Map<String, Object> data;
+
     // required to track value change (last value set or get)
     private T cachedValue;
 
@@ -37,9 +41,7 @@ public class AnnotatedField<A extends Annotation, T> {
      * @param field      annotated field
      * @param testClass  test class where field was searcher
      */
-    public AnnotatedField(final A annotation,
-                          final Field field,
-                          final Class<?> testClass) {
+    public AnnotatedField(final A annotation, final Field field, final Class<?> testClass) {
         this.annotation = annotation;
         this.field = ReflectionUtils.makeAccessible(field);
         this.testClass = testClass;
@@ -49,7 +51,7 @@ public class AnnotatedField<A extends Annotation, T> {
      * @return field annotation instance (type of annotation defined by initial fields search)
      */
     public A getAnnotation() {
-        return annotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,8 +59,7 @@ public class AnnotatedField<A extends Annotation, T> {
      */
     @SuppressWarnings("unchecked")
     public Class<T> getType() {
-        // no generics used - assume type variables will never be used for the filed type itself
-        return (Class<T>) field.getType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,28 +71,28 @@ public class AnnotatedField<A extends Annotation, T> {
      * @return type arguments
      */
     public List<Class<?>> getTypeParameters() {
-        return GenericsUtils.resolveGenericsOf(field.getGenericType(), EmptyGenericsMap.getInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return class that declares field
      */
     public Class<?> getDeclaringClass() {
-        return field.getDeclaringClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return field name
      */
     public String getName() {
-        return field.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return field instance
      */
     public Field getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,22 +102,7 @@ public class AnnotatedField<A extends Annotation, T> {
      */
     @SuppressWarnings("unchecked")
     public T getValue(final Object instance) {
-        if (instance == null && !isStatic()) {
-            throw new IllegalStateException("Field " + toStringField()
-                    + " is not static: test instance required for obtaining value");
-        }
-        if (!isCompatible(instance)) {
-            throw new IllegalStateException("Invalid instance provided: "
-                    + (instance == null ? null : instance.getClass())
-                    + " for field " + toStringField());
-        }
-        try {
-            cachedValue = (T) field.get(instance);
-            return cachedValue;
-        } catch (IllegalAccessException e) {
-            throw new IllegalStateException("Failed to get field " + toStringField()
-                    + " value", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +113,7 @@ public class AnnotatedField<A extends Annotation, T> {
      * @return field value
      */
     public T getValue(final TestInstances instances) {
-        return getValue(findRequiredInstance(instances));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,21 +122,7 @@ public class AnnotatedField<A extends Annotation, T> {
      * @throws java.lang.IllegalStateException if non-static field set with null instance or other error appear
      */
     public void setValue(final Object instance, final T value) {
-        if (instance == null && !isStatic()) {
-            throw new IllegalStateException("Field " + toStringField()
-                    + " is not static: test instance required for setting value");
-        }
-        if (!isCompatible(instance)) {
-            throw new IllegalStateException("Invalid instance provided: "
-                    + (instance == null ? null : instance.getClass())
-                    + " for field " + toStringField());
-        }
-        try {
-            field.set(instance, value);
-            cachedValue = value;
-        } catch (IllegalAccessException e) {
-            throw new IllegalStateException("Failed to set field " + toStringField() + " value to " + value, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,45 +133,35 @@ public class AnnotatedField<A extends Annotation, T> {
      * @param value     value to set
      */
     public void setValue(final TestInstances instances, final T value) {
-        setValue(findRequiredInstance(instances), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if field is static
      */
     public boolean isStatic() {
-        return Modifier.isStatic(field.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if field declared directly in test class (not in base class)
      */
     public boolean isTestOwnField() {
-        return field.getDeclaringClass().equals(testClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Validation option: throw error if field is not static.
      */
     public void requireStatic() {
-        if (!isStatic()) {
-            throw new IllegalStateException(String.format(
-                    "Field %s annotated with @%s, must be static",
-                    toStringField(), annotation.annotationType().getSimpleName()
-            ));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Validation option: throw error if field is static.
      */
     public void requireNonStatic() {
-        if (isStatic()) {
-            throw new IllegalStateException(String.format(
-                    "Field %s annotated with @%s, must not be static",
-                    toStringField(), annotation.annotationType().getSimpleName()
-            ));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +170,7 @@ public class AnnotatedField<A extends Annotation, T> {
      * @return last obtained or set value
      */
     public Object getCachedValue() {
-        return cachedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +180,7 @@ public class AnnotatedField<A extends Annotation, T> {
      * @return true if the provided instance is a field class instance, false otherwise
      */
     public boolean isCompatible(final Object instance) {
-        return isStatic() || (instance != null && testClass.isAssignableFrom(instance.getClass()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,11 +193,7 @@ public class AnnotatedField<A extends Annotation, T> {
      *                                         required test instance
      */
     public Object findRequiredInstance(final TestInstances instances) {
-        if (instances == null) {
-            return null;
-        }
-        return instances.findInstance(testClass).orElseThrow(() ->
-                new IllegalStateException("No test instance found for test class: " + testClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,10 +204,7 @@ public class AnnotatedField<A extends Annotation, T> {
      * @param value value
      */
     public void setCustomData(final String key, final Object value) {
-        if (data == null) {
-            data = new HashMap<>();
-        }
-        data.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,7 +216,7 @@ public class AnnotatedField<A extends Annotation, T> {
      */
     @SuppressWarnings("unchecked")
     public <K> K getCustomData(final String key) {
-        return data == null ? null : (K) data.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,23 +226,21 @@ public class AnnotatedField<A extends Annotation, T> {
      * @return true if non null custom value set
      */
     public boolean isCustomDataSet(final String key) {
-        return data != null && data.get(key) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear custom state.
      */
     public void clearCustomData() {
-        if (data != null) {
-            data.clear();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return to string field with class and reduced package
      */
     public String toStringField() {
-        return TestFieldUtils.toString(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,25 +252,11 @@ public class AnnotatedField<A extends Annotation, T> {
      */
     @SuppressWarnings("PMD.CompareObjectsWithEquals")
     public T checkValueNotChanged(final TestInstances instance) {
-        final T currentValue = cachedValue;
-        // get will overwrite cache
-        final T value = getValue(instance);
-        if (value != currentValue) {
-            throw new IllegalStateException(String.format(
-                    "Field %s annotated with @%s value was changed: most likely, it happen in test setup method, "
-                            + "which is called after Injector startup and so too late to change binding values. "
-                            + "Manual initialization is possible in field directly.",
-                    toStringField(), annotation.annotationType().getSimpleName()
-            ));
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toStringField() + " ("
-                + "@" + annotation.annotationType().getSimpleName() + (isStatic() ? " static" : "")
-                + " " + field.getType().getSimpleName()
-                + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

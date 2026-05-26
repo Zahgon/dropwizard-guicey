@@ -1,7 +1,6 @@
 package ru.vyarus.guicey.gsp.app.rest.support;
 
 import ru.vyarus.guicey.gsp.app.util.TracelessException;
-
 import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.container.ContainerRequestContext;
 
@@ -30,6 +29,6 @@ public class TemplateRestCodeError extends WebApplicationException implements Tr
 
     @Override
     public int getStatus() {
-        return getResponse().getStatus();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

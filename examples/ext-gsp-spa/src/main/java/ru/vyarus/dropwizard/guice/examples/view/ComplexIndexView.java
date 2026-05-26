@@ -2,7 +2,6 @@ package ru.vyarus.dropwizard.guice.examples.view;
 
 import ru.vyarus.guicey.gsp.views.template.Template;
 import ru.vyarus.guicey.gsp.views.template.TemplateView;
-
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -21,11 +20,11 @@ public class ComplexIndexView {
 
     @GET
     public Model index() {
-        // just an example of computed model property
-        return new Model("sample string");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Model extends TemplateView {
+
         String sample;
 
         public Model(String sample) {
@@ -33,7 +32,7 @@ public class ComplexIndexView {
         }
 
         public String getSample() {
-            return sample;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

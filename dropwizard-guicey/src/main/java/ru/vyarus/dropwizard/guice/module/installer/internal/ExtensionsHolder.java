@@ -7,7 +7,6 @@ import ru.vyarus.dropwizard.guice.module.context.info.impl.ExtensionItemInfoImpl
 import ru.vyarus.dropwizard.guice.module.installer.FeatureInstaller;
 import ru.vyarus.dropwizard.guice.module.installer.order.OrderComparator;
 import ru.vyarus.dropwizard.guice.module.installer.order.Ordered;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -22,10 +21,15 @@ import java.util.Map;
  * @since 01.09.2014
  */
 public class ExtensionsHolder {
+
     private final List<FeatureInstaller> installers;
+
     private final List<ScanItem> scanExtensions = new ArrayList<>();
+
     private List<ExtensionItemInfoImpl> extensionsData;
+
     private final List<Class<? extends FeatureInstaller>> installerTypes;
+
     private final Map<Class<? extends FeatureInstaller>, List<Class<?>>> extensions = Maps.newHashMap();
 
     /**
@@ -42,7 +46,7 @@ public class ExtensionsHolder {
      * @return extensions recognized by classpath scan
      */
     public List<ScanItem> getScanExtensions() {
-        return scanExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,12 +57,7 @@ public class ExtensionsHolder {
      * @return true if extension accepted
      */
     public boolean acceptScanCandidate(final Class<?> candidate) {
-        final FeatureInstaller installer = ExtensionsSupport.findInstaller(candidate, installers);
-        final boolean recognized = installer != null;
-        if (recognized) {
-            scanExtensions.add(new ScanItem(candidate, installer));
-        }
-        return recognized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,38 +66,28 @@ public class ExtensionsHolder {
      * @param extensionsData extensions data
      */
     public void registerExtensions(final List<ExtensionItemInfoImpl> extensionsData) {
-        this.extensionsData = extensionsData;
-        // distribute extensions by installer for initialization
-        for (ExtensionItemInfoImpl ext : extensionsData) {
-            final Class<? extends FeatureInstaller> installer = ext.getInstalledBy();
-            Preconditions.checkArgument(installerTypes.contains(installer), "Installer %s not registered",
-                    installer.getSimpleName());
-            if (!extensions.containsKey(installer)) {
-                extensions.put(installer, Lists.<Class<?>>newArrayList());
-            }
-            extensions.get(installer).add(ext.getType());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return registered extensions objects
      */
     public List<ExtensionItemInfoImpl> getExtensionsData() {
-        return extensionsData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of all registered installer instances
      */
     public List<FeatureInstaller> getInstallers() {
-        return installers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return list of all registered installer types
      */
     public List<Class<? extends FeatureInstaller>> getInstallerTypes() {
-        return installerTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +95,7 @@ public class ExtensionsHolder {
      * @return list of all found extensions for installer or null if nothing found.
      */
     public List<Class<?>> getExtensions(final Class<? extends FeatureInstaller> installer) {
-        return extensions.get(installer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,23 +104,16 @@ public class ExtensionsHolder {
      * no order appear.
      */
     public void order() {
-        final OrderComparator comparator = new OrderComparator();
-        for (Class<? extends FeatureInstaller> installer : installerTypes) {
-            if (Ordered.class.isAssignableFrom(installer)) {
-                final List<Class<?>> extensions = this.extensions.get(installer);
-                if (extensions == null || extensions.size() <= 1) {
-                    continue;
-                }
-                extensions.sort(comparator);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Extension item, detected with classpath scan.
      */
     public static class ScanItem {
+
         private final Class<?> type;
+
         private final FeatureInstaller installer;
 
         /**
@@ -149,14 +131,14 @@ public class ExtensionsHolder {
          * @return extension type
          */
         public Class<?> getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * @return recognized installer
          */
         public FeatureInstaller getInstaller() {
-            return installer;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

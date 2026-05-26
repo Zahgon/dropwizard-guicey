@@ -8,7 +8,6 @@ import ru.vyarus.dropwizard.guice.test.jupiter.ext.TestDropwizardAppExtension;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.TestGuiceyAppExtension;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.ExtensionBuilder;
 import ru.vyarus.dropwizard.guice.test.jupiter.ext.conf.ExtensionConfig;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
@@ -22,13 +21,7 @@ import java.util.function.Function;
 @SuppressWarnings("PMD.UseVarargs")
 public final class RegistrationTrackUtils {
 
-    private static final List<Class<?>> EXT_INFRA = ImmutableList.of(
-            ExtensionBuilder.class,
-            TestExtensionsTracker.class,
-            ExtensionConfig.class,
-            RegistrationTrackUtils.class,
-            TestGuiceyAppExtension.class,
-            TestDropwizardAppExtension.class);
+    private static final List<Class<?>> EXT_INFRA = ImmutableList.of(ExtensionBuilder.class, TestExtensionsTracker.class, ExtensionConfig.class, RegistrationTrackUtils.class, TestGuiceyAppExtension.class, TestDropwizardAppExtension.class);
 
     private RegistrationTrackUtils() {
     }
@@ -41,11 +34,8 @@ public final class RegistrationTrackUtils {
      * @param classes items to append
      * @param fromAnnotation indicates class declaration in annotation
      */
-    public static void fromClass(final List<String> info, final String prefix, final Class<?>[] classes,
-                                 final boolean fromAnnotation) {
-        // it is not possible to detect the source file by annotation here
-        final String src = fromAnnotation ? prefix : buildSourceLocation(prefix);
-        track(info, Arrays.asList(classes), it -> it, it -> src);
+    public static void fromClass(final List<String> info, final String prefix, final Class<?>[] classes, final boolean fromAnnotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,8 +46,7 @@ public final class RegistrationTrackUtils {
      * @param instances instances to append
      */
     public static void fromInstance(final List<String> info, final String prefix, final Object[] instances) {
-        final String src = buildSourceLocation(prefix);
-        track(info, Arrays.asList(instances), Object::getClass, obj -> src);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,15 +57,8 @@ public final class RegistrationTrackUtils {
      * @param fields   fields to append
      * @param instance test instance or null for static fields
      */
-    public static void fromField(final List<String> info,
-                                 final String prefix,
-                                 final List<AnnotatedField<?, ?>> fields,
-                                 final Object instance) {
-        track(info, fields,
-                field -> field.getValue(instance).getClass(),
-                field -> formatSourceLocation(prefix + " " + getFieldDescriptor(field),
-                        "at " + RenderUtils.renderClass(field.getDeclaringClass()) + "#" + field.getName()
-                ));
+    public static void fromField(final List<String> info, final String prefix, final List<AnnotatedField<?, ?>> fields, final Object instance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +66,7 @@ public final class RegistrationTrackUtils {
      * @return field description string
      */
     public static String getFieldDescriptor(final AnnotatedField<?, ?> field) {
-        return RenderUtils.getClassName(field.getDeclaringClass()) + "#" + field.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String buildSourceLocation(final String prefix) {
@@ -96,10 +78,7 @@ public final class RegistrationTrackUtils {
         return String.format("%-50s %s", prefix, src);
     }
 
-    private static <T> void track(final List<String> info,
-                                  final List<T> objects,
-                                  final Function<T, Class> converter,
-                                  final Function<T, String> marker) {
+    private static <T> void track(final List<String> info, final List<T> objects, final Function<T, Class> converter, final Function<T, String> marker) {
         for (T obj : objects) {
             final Class<?> cls = converter.apply(obj);
             final String className;
